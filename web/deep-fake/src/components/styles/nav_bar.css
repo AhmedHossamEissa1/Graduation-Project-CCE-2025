@@ -1,0 +1,65 @@
+.app_bar{
+    display: flex;
+    justify-content: space-around;
+    padding: 0px 20px;
+    align-items: center;
+    color: white;
+}
+.deef-fake{
+    display: flex;
+}
+.deef-fake h3{
+    background: linear-gradient(90deg, #3DC2C0 0%, #51A9CF 46.77%, #816CF3 100%);
+     background-clip: text;
+  -webkit-text-fill-color: transparent;
+    font-family: "Bebas Neue";
+    font-size: 34px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 100%;
+}
+.deef-fake img{
+    width: 63px;
+    height: 38px;
+    margin-top: 31px;
+    margin-left: 16px;
+}
+
+.app_bar ul{
+    list-style: none;
+}
+.app_bar ul li a{
+    
+    color: #F8F8F8;
+    text-decoration: none;
+
+    font-weight: 400;
+    font-size: 18px;
+    font-style: normal;
+    text-transform: capitalize;
+}
+.app_bar ul li a:nth-child(2){
+        margin-left: 56px;
+        margin-right: 56px;
+}
+
+.app_bar .buttons button{
+    background-color: transparent;
+    border-radius: 8px;
+    border: 1px solid var(--cta, #CB26E7);
+    padding: 16px 40px;
+    cursor: pointer;
+
+}
+.app_bar .buttons button:hover{
+    color: white;
+    background: linear-gradient(66deg, #CB26E7 6.01%, #E664A0 58.55%);
+    transition: 0.5s;
+    -webkit-transition: 0.5s;
+    -moz-transition: 0.5s;
+    -ms-transition: 0.5s;
+    -o-transition: 0.5s;
+}
+.app_bar .buttons button:first-child{
+    margin-right: 16px;
+}

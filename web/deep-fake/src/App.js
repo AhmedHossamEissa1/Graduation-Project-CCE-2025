@@ -1,11 +1,9 @@
-import './App.css';
+import Home from "./Features/home/Home";
 
 function App() {
   return (
     <div className="App">
-      <header className="App-header">
-        Hi 
-      </header>
+      <Home />
     </div>
   );
 }

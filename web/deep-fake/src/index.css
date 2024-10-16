@@ -5,6 +5,17 @@ body {
     sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+     margin: 0;
+  padding: 0;
+  height: 100vh;
+    background: linear-gradient(
+    66deg,
+    #070f40 4.75%,
+    #111f46 35.69%,
+    #351444 71.41%,
+    #5c1c55 90.18%,
+    #7c2066 101.89%
+  );
 }
 
 code {
