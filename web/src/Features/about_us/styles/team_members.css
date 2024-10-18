@@ -1,0 +1,47 @@
+.team{
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    margin-left: 8.5%;
+    margin-right: 8.5%;
+}
+
+.member {
+  flex-basis: calc(33.33% - 10px); /* Each member takes ~33.33% of the row, minus a small gap */
+  margin-bottom: 20px; /* Space between rows */
+  text-align: center; /* Center-align content inside each member */
+}
+
+.team :nth-child(3n+1):nth-last-child(1) {
+  margin-left: auto;
+  margin-right: auto;
+  flex-basis: calc(33.33% - 10px); /* Same width, but centered */
+  margin-top: 200px;
+  position: relative;
+}
+.team :nth-child(3n+1):nth-last-child(1)::before{
+    position: absolute;
+    content: "Supervisor";
+    text-align: center;
+font-family: Roboto;
+font-size: 48px;
+font-style: normal;
+font-weight: 600;
+line-height: 100%; /* 48px */
+color: #F8F8F8;
+top: -30%;
+left: 17%px;
+
+}
+
+@media (max-width: 768px) {
+  .member {
+    flex-basis: calc(50% - 10px); /* Two per row on smaller screens */
+  }
+}
+
+@media (max-width: 480px) {
+  .member {
+    flex-basis: 100%; /* Full width on very small screens */
+  }
+}
