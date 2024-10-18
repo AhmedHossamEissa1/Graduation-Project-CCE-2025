@@ -1,0 +1,66 @@
+:root{
+    --text-color:#F8F8F8
+}
+.body{
+    display: flex;
+    justify-content: space-between;
+    margin-left: 120px;
+    margin-right: 120px;
+}
+
+.body .text h3{
+    color: var(--text-color);
+    font-family: Poppins;
+    font-size: 48px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 140%; /* 67.2px */
+    text-transform: capitalize;
+}
+.body .text p{
+    color: var(--text-color);
+    font-family: Poppins;
+font-size: 18px;
+font-style: normal;
+font-weight: 400;
+line-height: 160%; /* 28.8px */
+text-transform: capitalize;
+}
+
+.body .text button{
+    position: relative;
+    background: linear-gradient(66deg, #CB26E7 6.01%, #E664A0 58.55%);
+    color: white;
+        font-family: Poppins;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 600;
+    text-transform: capitalize;
+    margin-bottom: 5px;
+
+}
+.body .text button:hover{
+    color: white;
+}
+.body .text button::after{
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    left: 5px;
+    top: 5px;
+    border: 2px  solid #E664A0;
+    z-index: -1;
+    border-radius: 8px;
+    -webkit-border-radius: 8px;
+    -moz-border-radius: 8px;
+    -ms-border-radius: 8px;
+    -o-border-radius: 8px;
+}
+.body .text button img{
+   transform: translateY(7px);
+   -webkit-transform: translateY(7px);
+   -moz-transform: translateY(7px);
+   -ms-transform: translateY(7px);
+   -o-transform: translateY(7px);
+}

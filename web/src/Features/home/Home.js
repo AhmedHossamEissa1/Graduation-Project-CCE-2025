@@ -1,10 +1,10 @@
 import React from "react";
-// import NavBar from "../../components/nav_bar";
+import Body from "./components/Body";
 
 export default function Home() {
   return (
     <div>
-      <p>i am in home</p>
+      <Body/>
     </div>
   );
 }

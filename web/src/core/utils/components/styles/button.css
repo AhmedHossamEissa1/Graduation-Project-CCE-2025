@@ -1,4 +1,4 @@
-.app_bar .buttons button{
+ button{
     background-color: transparent;
     border-radius: 8px;
     border: 1px solid var(--cta, #CB26E7);
@@ -6,7 +6,7 @@
     cursor: pointer;
 
 }
-.app_bar .buttons button:hover{
+ button:hover{
     color: white;
     background: linear-gradient(66deg, #CB26E7 6.01%, #E664A0 58.55%);
     transition: 0.5s;
@@ -17,7 +17,7 @@
 }
 
 @media (max-width: 480px) {
-    .app_bar .buttons button{
+     button{
         padding: 16px;
     }
 }
