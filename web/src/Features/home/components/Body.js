@@ -2,10 +2,13 @@ import React from 'react'
 import talkingImage from "../../../assets/images/talking.svg";
 import "../styles/body.css"
 import arrow from "../../../assets/images/arrow.svg";
+import lines from "../../../assets/images/test.svg";
 
 export default function Body() {
   return (
     <div className="body">
+      {console.log(window.innerWidth)}
+      <img className="lines" src={lines} alt="" />
       <div className="text">
         <h3>
           Experience the
@@ -22,13 +25,14 @@ export default function Body() {
           <br /> await!
         </p>
 
-        <button className= "working">
+        <button className="working">
           How it work <img src={arrow} alt="" />
         </button>
       </div>
 
       <div className="image"></div>
-      <img src={talkingImage} alt="talking" />
+      <img className='talking' src={talkingImage} alt="talking" />
+
     </div>
   );
 }

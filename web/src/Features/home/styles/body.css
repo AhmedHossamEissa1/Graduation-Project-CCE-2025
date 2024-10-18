@@ -1,11 +1,21 @@
 :root{
-    --text-color:#F8F8F8
+    --text-color:#F8F8F8;
+    --gradient:linear-gradient(66deg, #CB26E7 6.01%, #E664A0 58.55%);
 }
 .body{
     display: flex;
     justify-content: space-between;
-    margin-left: 120px;
-    margin-right: 120px;
+    margin-left: 8.5%;
+    margin-right: 8.5%;
+    position: relative;
+}
+.body .lines {
+    position: absolute;
+    top: -70px;
+    left: 220px;
+    overflow: hidden;
+    max-width: 100%;
+    clip-path: inset(0)
 }
 
 .body .text h3{
@@ -26,10 +36,19 @@ font-weight: 400;
 line-height: 160%; /* 28.8px */
 text-transform: capitalize;
 }
+.body .text h3 span:nth-of-type(1){
+    color: #E664A0;
+}
+.body .text h3 span:last-child{
+    background: linear-gradient(66deg, #CB26E7 30.01%, #E664A0 58.55%);
+    -webkit-background-clip: text; 
+    background-clip: text; 
+    color: transparent;
+}
 
 .body .text button{
     position: relative;
-    background: linear-gradient(66deg, #CB26E7 6.01%, #E664A0 58.55%);
+    background: var(--gradient);
     color: white;
         font-family: Poppins;
     font-size: 16px;
@@ -63,4 +82,50 @@ text-transform: capitalize;
    -moz-transform: translateY(7px);
    -ms-transform: translateY(7px);
    -o-transform: translateY(7px);
+}
+
+.talking{
+    position: relative;
+    /*max-width: 400px;
+    max-height: 280px;
+    */left: -4%;
+    margin-top: 80px;
+    max-width: 100%;
+    transform: translateY(-55px);
+    -webkit-transform: translateY(-55px);
+    -moz-transform: translateY(-55px);
+    -ms-transform: translateY(-55px);
+    -o-transform: translateY(-55px);
+}
+
+@media (max-width: 980px) {
+    .talking{
+        display: none;
+    }
+
+}
+
+@media (max-width: 786px) {
+    .body .text h3{
+        font-size: 24px;
+    }
+        .body .text p{
+        font-size: 15px;
+    }
+}
+@media (max-width: 480px) {
+    .body .text h3{
+        font-size: 20px;
+    }
+    .body .text p{
+        font-size: 14px;
+        max-width: 90%;
+    }
+    .body .text button{
+        padding: 8px 20px;
+        font-size: 10px;
+    }
+    .body .lines{
+        display: none;
+    }
 }
