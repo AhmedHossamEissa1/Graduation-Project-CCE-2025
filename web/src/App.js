@@ -8,7 +8,7 @@ function App() {
       <div>
         <NavBar />
         <Routes>
-          <Route path="/home" component={Home} />
+          <Route path="/" element={<Home />} />
         </Routes>
       </div>
     </Router>

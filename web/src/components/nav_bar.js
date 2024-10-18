@@ -13,13 +13,22 @@ export default function NavBar() {
 
       <ul>
         <li>
-          <NavLink to="/home" activeClassName="active-link">
+          <NavLink
+            to="/"
+            className={({ isActive }) => (isActive ? "active-link" : "")}
+          >
             Home
           </NavLink>
-          <NavLink exact to="/" activeClassName="active-link">
+          <NavLink
+            to="/about"
+            className={({ isActive }) => (isActive ? "active-link" : "")}
+          >
             About
           </NavLink>
-          <NavLink to="/contact" activeClassName="active-link">
+          <NavLink
+            to="/contact"
+            className={({ isActive }) => (isActive ? "active-link" : "")}
+          >
             Contact Us
           </NavLink>
         </li>

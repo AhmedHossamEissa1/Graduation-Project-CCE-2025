@@ -4,7 +4,7 @@ import React from "react";
 export default function Home() {
   return (
     <div>
-      {/* <NavBar /> */}
+      <p>i am in home</p>
     </div>
   );
 }

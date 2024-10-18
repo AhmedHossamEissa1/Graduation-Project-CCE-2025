@@ -64,7 +64,24 @@
     margin-right: 16px;
 }
 
+ul li a {
+  text-decoration: none;
+  color: black;
+  padding: 10px;
+  transition: all 0.3s ease;
+}
+
+
 ul li a.active-link {
-  border-bottom: 2px solid #007bff; /* Add a blue border for the active link */
-  color: #007bff; /* Change the text color for the active link */
+  position: relative;
+}
+
+ul li a.active-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(66deg, #E766FF 6.01%, #41BDC3 58.55%, #7E6FF1 100%);
 }
