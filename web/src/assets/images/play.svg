@@ -1,0 +1,10 @@
+<svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="solar:play-broken">
+<path id="Vector" d="M6 24.0001V37.9341C6 42.5541 11.068 45.4721 15.194 43.2301L21.6 39.7461M6 16.0001V10.0661C6 5.44613 11.068 2.52813 15.194 4.77013L40.818 18.7061C41.7786 19.2169 42.5821 19.9795 43.1424 20.9121C43.7027 21.8447 43.9988 22.9122 43.9988 24.0001C43.9988 25.0881 43.7027 26.1556 43.1424 27.0882C42.5821 28.0207 41.7786 28.7833 40.818 29.2941L28.006 36.2621" stroke="url(#paint0_linear_154_1177)" stroke-width="3" stroke-linecap="round"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_154_1177" x1="8.65991" y1="44.0007" x2="51.0314" y2="25.6907" gradientUnits="userSpaceOnUse">
+<stop offset="0.590875" stop-color="#F273D1"/>
+</linearGradient>
+</defs>
+</svg>

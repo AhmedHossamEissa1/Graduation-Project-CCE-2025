@@ -1,0 +1,23 @@
+.card-list{
+    display: flex;
+    justify-content: space-between;
+    margin-left: 8.5%;
+    margin-right: 8.5%;
+    margin-top: 39px;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+@media (max-width: 480px) {
+    .card-list{
+        flex-direction: column;
+        width: 100%;
+    }
+}
+@media (max-width: 768px) {
+    .card-list{
+        flex-direction: column;
+        width: 100%;
+    }
+}
