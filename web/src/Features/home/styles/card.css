@@ -39,7 +39,10 @@ font-weight: 400;
 line-height: 160%; /* 25.6px */
 text-transform: capitalize;
 }
-
+.card-body:hover{
+    background-color: #7A3E86;
+    cursor: pointer;
+}
 @media (max-width: 480px) {
     .card-body{
         width: 100%;
