@@ -2,6 +2,7 @@ import React from 'react'
 import './styles/nav_bar.css'
 import voiceNav from "../assets/images/voice_nav.svg";
 import { NavLink } from "react-router-dom";
+import CustomButton from "../core/utils/components/button";
 
 export default function NavBar() {
   return (
@@ -35,8 +36,8 @@ export default function NavBar() {
       </ul>
 
       <div className="buttons">
-        <button>Sign In</button>
-        <button>Sign Up</button>
+        <CustomButton text="Sign In" />
+        <CustomButton text="Sign Up" />
       </div>
     </div>
   );

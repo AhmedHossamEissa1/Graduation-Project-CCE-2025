@@ -4,6 +4,7 @@
     padding: 0px 20px;
     align-items: center;
     color: white;
+    flex-wrap: wrap;
 }
 .deef-fake{
     display: flex;
@@ -21,7 +22,7 @@
 .deef-fake img{
     width: 63px;
     height: 38px;
-    margin-top: 31px;
+    margin-top: 32px;
     margin-left: 16px;
 }
 
@@ -42,24 +43,10 @@
         margin-left: 56px;
         margin-right: 56px;
 }
-
-.app_bar .buttons button{
-    background-color: transparent;
-    border-radius: 8px;
-    border: 1px solid var(--cta, #CB26E7);
-    padding: 16px 40px;
-    cursor: pointer;
-
+.app_bar .buttons{
+    display: flex;
 }
-.app_bar .buttons button:hover{
-    color: white;
-    background: linear-gradient(66deg, #CB26E7 6.01%, #E664A0 58.55%);
-    transition: 0.5s;
-    -webkit-transition: 0.5s;
-    -moz-transition: 0.5s;
-    -ms-transition: 0.5s;
-    -o-transition: 0.5s;
-}
+
 .app_bar .buttons button:first-child{
     margin-right: 16px;
 }
@@ -84,4 +71,56 @@ ul li a.active-link::after {
   width: 100%;
   height: 2px;
   background: linear-gradient(66deg, #E766FF 6.01%, #41BDC3 58.55%, #7E6FF1 100%);
+}
+
+
+
+@media (max-width: 768px) {
+    .app_bar {
+        flex-direction: column; /* Stack items vertically */
+        text-align: center;
+        padding: 10px 20px;
+    }
+
+    .app_bar ul {
+        flex-direction: column; /* Stack nav links vertically */
+        margin-top: 20px;
+    }
+
+    .app_bar ul li {
+        margin: 10px 0; /* Add space between vertically stacked links */
+    }
+
+    .app_bar .buttons {
+        margin-top: 20px;
+        flex-direction: column; /* Stack buttons vertically */
+    }
+
+    .app_bar .buttons button:first-child {
+        margin-bottom: 10px; /* Space between stacked buttons */
+        margin-right: 0;
+    }
+}
+
+/* Additional styles for smaller screens like mobile */
+@media (max-width: 480px) {
+    .app_bar {
+        padding: 10px;
+    }
+
+    .deef-fake h3 {
+        font-size: 18px; /* Smaller logo text size */
+    }
+
+    .app_bar ul li a {
+        font-size: 12px; /* Reduce nav link font size */
+    }
+    ul li a.active-link::after{
+        height: 1.2px;
+    }
+    .deef-fake img{
+        width: 33px;
+        height: 20px;
+        margin-top: 18px;
+    }
 }
