@@ -17,7 +17,7 @@
 }
 
 @media (max-width: 480px) {
-     button{
+    .app_bar .buttons button{
         padding: 16px;
     }
 }
