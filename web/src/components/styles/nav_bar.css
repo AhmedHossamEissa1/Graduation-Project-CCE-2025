@@ -63,3 +63,8 @@
 .app_bar .buttons button:first-child{
     margin-right: 16px;
 }
+
+ul li a.active-link {
+  border-bottom: 2px solid #007bff; /* Add a blue border for the active link */
+  color: #007bff; /* Change the text color for the active link */
+}

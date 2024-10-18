@@ -1,6 +1,7 @@
 import React from 'react'
 import './styles/nav_bar.css'
 import voiceNav from "../assets/images/voice_nav.svg";
+import { NavLink } from "react-router-dom";
 
 export default function NavBar() {
   return (
@@ -12,9 +13,15 @@ export default function NavBar() {
 
       <ul>
         <li>
-          <a href="/home">Home</a>
-          <a href="/">About</a>
-          <a href="/">Contact Us</a>
+          <NavLink to="/home" activeClassName="active-link">
+            Home
+          </NavLink>
+          <NavLink exact to="/" activeClassName="active-link">
+            About
+          </NavLink>
+          <NavLink to="/contact" activeClassName="active-link">
+            Contact Us
+          </NavLink>
         </li>
       </ul>
 
