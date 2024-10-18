@@ -1,0 +1,23 @@
+/* Parent container */
+.container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;  
+  margin-left: 8.5%;
+  margin-right: 8.5%;         
+}
+
+
+.navbar {
+  flex: 0 0 auto;  /* Prevent NavBar from growing or shrinking */
+}
+
+
+.detection-body {
+  flex: 1;          
+  border-radius: 28px;
+  background: rgba(0, 0, 0, 0.20);
+  display: flex;     
+  justify-content: center; 
+  align-items: center;     
+}

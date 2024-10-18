@@ -25,14 +25,13 @@ export default function Body() {
           <br /> await!
         </p>
 
-        <button className="working">
+        <button className="working custom-button">
           How it work <img src={arrow} alt="" />
         </button>
       </div>
 
       <div className="image"></div>
-      <img className='talking' src={talkingImage} alt="talking" />
-
+      <img className="talking" src={talkingImage} alt="talking" />
     </div>
   );
 }

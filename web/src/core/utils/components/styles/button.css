@@ -1,4 +1,4 @@
- button{
+ .custom-button{
     background-color: transparent;
     border-radius: 8px;
     border: 1px solid var(--cta, #CB26E7);
@@ -7,7 +7,7 @@
      color: white;
 
 }
- button:hover{
+ .custom-button:hover{
     background: linear-gradient(66deg, #CB26E7 6.01%, #E664A0 58.55%);
     transition: 0.5s;
     -webkit-transition: 0.5s;
