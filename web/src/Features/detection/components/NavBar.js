@@ -20,7 +20,7 @@ export default function NavBar() {
             Detection
           </NavLink>
           <NavLink
-            to="/Speech to speech"
+            to="/Speech-to-speech"
             className={({ isActive }) => (isActive ? "active-link" : "")}
           >
             Speech to speech
