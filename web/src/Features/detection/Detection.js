@@ -6,6 +6,7 @@ import Card from './components/CardDetect';
 import "./styles/card.css";
 import upload from "../../assets/images/upload.svg";
 import loadingIndicator from "../../assets/images/loading.svg";
+import VoiceResults from "./components/VoiceResults";
 
 
 export default function Detection()
@@ -42,17 +43,14 @@ export default function Detection()
       <div className="detection-body">
         <Card
           isloading={isLoading}
-          icon = {
-            isLoading ? (
-              loadingIndicator
-            ) : (
-              upload
-            )
-          }
+          icon={isLoading ? loadingIndicator : upload}
           title="From audio file"
           description={`Upload an audio file (Max file size: 50MB) (wav, mp3, flac & ogg supported). The AI will mimic your speaking style."`}
           clickHandler={handleIconClick}
         />
+
+        <VoiceResults />
+
         <input
           type="file"
           ref={fileInputRef}
