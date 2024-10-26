@@ -1,9 +1,9 @@
 import React from "react";
-import "../styles/nav_styles.css";
-import voiceNav from "../../../assets/images/voice_nav.svg";
 import { NavLink } from "react-router-dom";
+import voiceNav from "../../../assets/images/voice_nav.svg";
+import "../styles/nav_styles.css";
 
-export default function NavBar() {
+export default function DetectionNavBar() {
   return (
     <div className="app_bar">
       <div className="deef-fake">
@@ -20,7 +20,7 @@ export default function NavBar() {
             Detection
           </NavLink>
           <NavLink
-            to="/Speech-to-speech"
+            to="/speech-to-speech"
             className={({ isActive }) => (isActive ? "active-link" : "")}
           >
             Speech to speech

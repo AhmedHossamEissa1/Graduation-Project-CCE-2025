@@ -1,7 +1,7 @@
 .card-info{
 display: flex;
-width: 320px;
-height: 307px;
+max-width: 320px;
+max-height: 307px;
 padding: 16px;
 flex-direction: column;
 align-items: center;
@@ -56,4 +56,51 @@ font-weight: 600;
 line-height: 100%; /* 18px */
 text-transform: capitalize;
 cursor: pointer;
+}
+
+
+@media (max-width: 480px) {
+    .card-info{
+        gap: 6px;
+    }
+  .card-info h4{
+    font-size: 14px;
+  }
+   .card-info p{
+    font-size: 10px;
+  }
+   .card-info img{
+    width: 14px;
+    height: 14px;
+  }
+  .detect{
+    height: 25px;
+    font-size: 10px;
+  }
+
+
+}
+@media (min-width: 481px) and (max-width: 768px) {
+  .card-info h4{
+    font-size: 18px;
+  }
+  .card-info p{
+    font-size: 14px;
+  }
+  .card-info img{
+    width: 30px;
+    height: 30px;
+  }
+      .card-info{
+        gap: 8px;
+    }
+
+}
+
+@media (min-width: 769px) and (max-width: 980px) {
+  .card-info {
+    max-width:300px
+  }
+  
+
 }

@@ -2,6 +2,7 @@ import Home from "./Features/home/Home";
 import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
 import About from "./Features/about_us/About";
 import Detection from "./Features/detection/Detection";
+import Speech from "./Features/speech_to_speeach/Speech";
 // import NavBar from "./components/nav_bar"
 
 function App() {
@@ -11,7 +12,7 @@ function App() {
         <Route path="/" element={<Home />} />
         <Route path="/about" element={<About />} />
         <Route path="/detect-audio" element={<Detection />} />
-        {/* <Route path="/speech-to-speech" element={<SpeechToSpeech />} /> */}
+        <Route path="/speech-to-speech" element={<Speech />} />
         {/* <Route path="/interactive-games" element={<InteractiveGames />} /> */}
       </Routes>
     </Router>

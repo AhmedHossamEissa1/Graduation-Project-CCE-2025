@@ -2,7 +2,7 @@ import React from 'react'
 import "../styles/card.css"
 // import {useState } from "react";
 
-export default function Card({ title, description, icon, clickHandler,isloading}) {
+export default function Card({ title, description, icon, clickHandler,isloading,text,display}) {
   return (
     <div className="card-info">
       {isloading ? (
@@ -16,7 +16,9 @@ export default function Card({ title, description, icon, clickHandler,isloading}
       <h4>{title}</h4>
       <p>{description}</p>
 
-      <button className="detect">Detect</button>
+      <button className="detect" style={{ display: display ? display : "none" }}>
+        {text ? text : "Detect"}
+      </button>
     </div>
   );
 }
