@@ -1,0 +1,133 @@
+/* Base Styles */
+
+.games-container{
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+
+}
+.challenge {
+    text-align: center;
+    color: #f8f8f8;
+}
+
+.challenge .challenge-seperator {
+    height: 214px;
+}
+
+.challenge h2 {
+    font-family: Poppins;
+    font-size: 32px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 100%; /* 32px */
+    text-transform: capitalize;
+}
+
+.challenge p {
+    font-family: Poppins;
+    font-size: 24px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 100%; 
+    text-transform: capitalize;
+}
+
+.info {
+    text-align: center;
+    color: #f8f8f8;
+    gap: 8px;
+    border: 1px solid #CB26E7;
+    margin: 0 8.5%;
+    margin-bottom: 100px;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.info h5 {
+    font-family: Poppins;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 100%; 
+    text-transform: capitalize;
+}
+
+.info p {
+    margin: 0 10px;
+    text-align: center;
+    font-family: Poppins;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 160%; 
+    text-transform: capitalize;
+}
+
+.spacer {
+    flex-grow: 1;
+}
+
+/* Responsive Styles */
+@media (max-width: 768px) {
+    .challenge .challenge-seperator {
+        height: 220px;
+    }
+
+    .challenge h2 {
+        font-size: 24px;
+        line-height: 120%;
+    }
+
+    .challenge p {
+        font-size: 18px;
+        line-height: 120%; 
+    }
+
+    .info {
+        margin: 0 5%;
+        padding: 15px;
+        gap: 4px;
+    }
+
+    .info h5 {
+        font-size: 14px;
+        line-height: 120%;
+    }
+
+    .info p {
+        font-size: 12px;
+        line-height: 140%; 
+    }
+}
+
+@media (max-width: 480px) {
+    .challenge .challenge-seperator {
+        height: 150px;
+    }
+
+    .challenge h2 {
+        font-size: 20px;
+        line-height: 120%; 
+    }
+
+    .challenge p {
+        font-size: 16px;
+        line-height: 130%;
+    }
+
+    .info {
+        margin: 0 3%;
+        padding: 10px;
+    }
+
+    .info h5 {
+        font-size: 12px;
+        line-height: 130%; 
+    }
+
+    .info p {
+        font-size: 10px;
+        line-height: 140%; 
+    }
+}

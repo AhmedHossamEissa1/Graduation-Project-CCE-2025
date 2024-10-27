@@ -26,7 +26,7 @@ export default function DetectionNavBar() {
             Speech to speech
           </NavLink>
           <NavLink
-            to="/contact"
+            to="/interactive-games"
             className={({ isActive }) => (isActive ? "active-link" : "")}
           >
             Interactive Games
