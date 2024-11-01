@@ -1,0 +1,134 @@
+    .title {
+        display: flex;
+        justify-content: start;
+        align-items: center;
+        width: 80%;
+        padding: 20px;
+        color: #f8f8f8;
+        font-size: 24px;
+        font-weight: bold;
+        margin-left: 8.4%;
+        margin-right: 8.4%;
+    }
+
+
+    .questions-score {
+        font-family: Poppins;
+        font-size: 32px;
+        font-style: normal;
+        font-weight: 600;
+        line-height: 100%; /* 32px */
+        text-transform: capitalize;
+    }
+
+    /* Round section styling */
+    .questions-title {
+        margin-left: 15%;
+        text-align: center;
+    }
+
+    .questions-title h2 {
+        font-family: Poppins;
+    font-size: 32px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 100%; /* 32px */
+    text-transform: capitalize;
+    }
+
+    .questions-title p {
+        font-family: Poppins;
+font-size: 24px;
+font-style: normal;
+font-weight: 400;
+line-height: 100%; /* 24px */
+text-transform: capitalize;
+line-height: 1.6;
+letter-spacing: 1px;
+    }
+
+.choices{
+        display: flex;
+margin-bottom: 30px;
+justify-content: center;
+align-items: center;
+gap: 8px;
+    }
+
+.choices > button{
+border-radius: 8px;
+    color: #f8f8f8;
+    padding: 16px 56px;
+    cursor: pointer;
+}    
+.choices .real-button{
+    background-color: #3AC968;
+}
+.choices .fake-button{
+    background-color: #F43;
+}
+
+.choices > button:hover{
+    transition: 0.5s;
+    opacity: 0.75;
+    -webkit-transition: 0.5s;
+    -moz-transition: 0.5s;
+    -ms-transition: 0.5s;
+    -o-transition: 0.5s;
+}
+
+.audio{
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+
+@media (max-width: 480px) {
+.questions-score{
+font-size: 16px;
+}
+.questions-score{
+    font-size: 16px;
+    text-align: start;
+    width: 100%;
+}
+.questions-title p{
+    font-size: 14px;
+}
+.audio{
+    width: 100%;
+}
+.audio audio{
+    width: 90%;
+}
+.title{
+    flex-direction: column;
+}
+.questions-title{
+    margin-left: 11%;
+}
+.questions-title h2{
+    margin-left: 25%;
+}
+
+}
+@media (max-width: 768px) {
+
+    .questions-score{
+font-size: 18px;
+}
+.questions-title{
+    margin-left: 13%;
+}
+.questions-title h2{
+    margin-left: 18%;
+}
+
+.questions-title h2{
+    font-size: 20px;
+    text-align: start;
+}
+.questions-title p{
+    font-size: 16px;
+}
+}
