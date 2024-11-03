@@ -3,8 +3,22 @@ import './styles/nav_bar.css'
 import voiceNav from "../assets/images/voice_nav.svg";
 import { NavLink } from "react-router-dom";
 import CustomButton from "../core/utils/components/button";
+import { useNavigate } from "react-router-dom";
 
-export default function NavBar() {
+
+
+export default function NavBar()
+{
+  
+  const navigate = useNavigate();
+  const handleSignUp = () => {
+    navigate("/sign-up");
+  };
+
+    const handleSignIn = () => {
+      navigate("sign-in");
+    };
+
   return (
     <div className="app_bar">
       <div className="deef-fake">
@@ -36,8 +50,8 @@ export default function NavBar() {
       </ul>
 
       <div className="buttons">
-        <CustomButton text="Sign In" />
-        <CustomButton text="Sign Up" />
+        <CustomButton text="Sign In" handlRegister={handleSignIn} />
+        <CustomButton text="Sign Up" handlRegister={handleSignUp} />
       </div>
     </div>
   );

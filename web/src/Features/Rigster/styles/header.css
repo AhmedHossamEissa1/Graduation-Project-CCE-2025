@@ -1,0 +1,13 @@
+.header
+{
+    display: flex;
+}.header h3{
+    margin-left: 5%;
+    margin-right: 1%;
+    color: #f8f8f8;
+    font-family: "Bebas Neue";
+    font-size: 34px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 100%;
+}
