@@ -16,7 +16,7 @@ export default function FormSignUp() {
 
   return (
     <div className="signup">
-      <form action="">
+      <form action="" className="signup-form">
         <div className="signup-container">
           <div class="input-container">
             <label for="email" class="floating-label">

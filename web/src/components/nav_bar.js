@@ -16,7 +16,7 @@ export default function NavBar()
   };
 
     const handleSignIn = () => {
-      navigate("sign-in");
+      navigate("/sign-in");
     };
 
   return (

@@ -5,6 +5,11 @@
   align-items: center; 
   min-height: 100vh; 
 }
+.speech-body{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
 
 }
 .background{
@@ -15,18 +20,15 @@
     -moz-border-radius: 28px;
     -ms-border-radius: 28px;
     -o-border-radius: 28px;
-    /* display: flex; */
     padding: 40px;
-    /* margin-left: 2%; */
-    /* margin-right: 2%; */
     gap: 10px;
 }
-form {
+.speech-from {
     border: 1px solid #f8f8f8;
     padding-left: 5px;
     width: 35%;
 }
-form img{
+.speech-from img{
     transform: translateY(7px);
     -webkit-transform: translateY(7px);
     -moz-transform: translateY(7px);
@@ -34,7 +36,7 @@ form img{
     -o-transform: translateY(7px);
 }
 
-select {
+.speech-from select {
   padding: 8px;
   font-size: 16px;
   background-color: transparent;
@@ -49,15 +51,15 @@ text-transform: capitalize;
 border: none;
 border-bottom: 2px solid #333;
 }
-select option {
+.speech-from select option {
     padding: 8px;
     text-align: center;
 }
-select:focus {
+.speech-from select:focus {
     outline: none;
     border-color: #666;
 }
-select option{
+.speech-from select option{
 text-align: center;
 font-family: Poppins;
 font-size: 14px;
@@ -82,7 +84,7 @@ padding-bottom: 5px;
     .cards{
         flex-direction: column;
     }
-    form {
+    .speech-from {
         width: 100%;
     }
 
@@ -91,7 +93,7 @@ padding-bottom: 5px;
     .cards{
         flex-direction: column;
     }
-    form {
+    .speech-from {
         width: 70%;
     }
 

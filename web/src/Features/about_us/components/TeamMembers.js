@@ -1,6 +1,13 @@
 import React from 'react'
 import "../styles/team_members.css"
-import mohamed from "../../../assets/images/mohamed.jfif"
+import mohamed from "../../../assets/images/mohamed.png"
+import ahmed from "../../../assets/images/ahmed.png";
+import nour from "../../../assets/images/nour.png";
+import doctor from "../../../assets/images/doctor.png";
+import ali from "../../../assets/images/ali.png";
+import kiro from "../../../assets/images/kiro.png";
+import yones from "../../../assets/images/yones.png";
+
 import Member from './Member';
 
 const membersList = [
@@ -10,27 +17,27 @@ const membersList = [
   },
   {
     name: "Ahmed Yones",
-    image: mohamed,
+    image:yones ,
   },
   {
     name: "Ali Taha",
-    image: mohamed,
+    image: ali,
   },
   {
     name: "Nour Nafady",
-    image: mohamed,
+    image: nour,
   },
   {
     name: "Ahmed Hossam",
-    image: mohamed,
+    image: ahmed,
   },
   {
     name: "Kirollos Saad",
-    image: mohamed,
+    image: kiro,
   },
   {
     name: "Dr Mervat Mikhaiel",
-    image: mohamed,
+    image: doctor,
   },
 ];
 export default function TeamMembers()
