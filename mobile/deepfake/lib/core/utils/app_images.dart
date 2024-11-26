@@ -6,6 +6,10 @@ class Assets {
   /// assets/images/detection_upload.svg
   static const String assetsImagesDetectionUpload = "assets/images/detection_upload.svg";
 
+  /// Assets for assetsImagesHamburgerIconSvg
+  /// assets/images/Hamburger_icon.svg.png
+  static const String assetsImagesHamburgerIconSvg = "assets/images/Hamburger_icon.svg.png";
+
   /// Assets for assetsImagesHomeAboutIcon
   /// assets/images/home_about_icon.svg
   static const String assetsImagesHomeAboutIcon = "assets/images/home_about_icon.svg";

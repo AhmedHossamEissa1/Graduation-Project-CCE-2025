@@ -8,6 +8,7 @@ abstract class AppRouter {
   static const kHomeView = '/homeView';
 
   static final router = GoRouter(
+    initialLocation: kHomeView, // default start
     routes: [
       // GoRoute( //to add new Route (screen)
       //   path: '/',
