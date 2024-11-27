@@ -1,7 +1,13 @@
+import 'dart:developer';
+
+import 'package:deepfake/core/routing/app_router.dart';
 import 'package:deepfake/core/utils/app_images.dart';
-import 'package:deepfake/features/home/presentation/views/widgets/customCard.dart';
+import 'package:deepfake/core/utils/constants.dart';
+import 'package:deepfake/core/widgets/custom_appbar.dart';
+import 'package:deepfake/features/home/presentation/views/widgets/custom_card.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:go_router/go_router.dart';
 
 class HomeViewBody extends StatelessWidget {
   const HomeViewBody({super.key});
@@ -11,19 +17,27 @@ class HomeViewBody extends StatelessWidget {
     return ListView(
       scrollDirection: Axis.vertical,
       children: [
+        const CustomAppbar(),
+        kSizedBox73,
         Customcard(
+          onTap: () {},
           img: Assets.assetsImagesLamb,
           title: 'Detection Audio',
           description:
               'Analyze whether the audio is real or AI-generated in seconds. Perfect for ensuring authenticity in media or just for fun.',
         ),
         Customcard(
+          onTap: () {
+            log("click");
+            GoRouter.of(context).push(AppRouter.kSpeechView);
+          },
           img: Assets.assetsImagesSpeak,
           title: 'Speech To Speech',
           description:
               'AI Technology allows for highly realistic voice conversions, opening up new possibilities in entertainment, content creation, and beyond',
         ),
         Customcard(
+          onTap: () {},
           img: Assets.assetsImagesGame,
           title: 'Interactive Games',
           description:
@@ -38,10 +52,10 @@ class HomeViewBody extends StatelessWidget {
                 Assets.assetsImagesHomePlayVideo,
                 width: 28,
               ),
-              SizedBox(
+              const SizedBox(
                 width: 20,
               ),
-              Text(
+              const Text(
                 "watch how detect works",
                 style: TextStyle(
                     color: Color(0xffE974D0),

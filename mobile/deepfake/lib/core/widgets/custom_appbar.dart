@@ -1,4 +1,5 @@
-import 'package:deepfake/core/widgets/gradientText.dart';
+import 'package:deepfake/core/utils/styles.dart';
+import 'package:deepfake/core/widgets/gradient_text.dart';
 import 'package:flutter/material.dart';
 
 class CustomAppbar extends StatelessWidget {
@@ -22,17 +23,17 @@ class CustomAppbar extends StatelessWidget {
               ),
               const SizedBox(width: 12),
               GradientText(
-                style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                style: Styles.textStyle18,
                 text: 'AUDIO DEEP FAKE',
-                gradient: LinearGradient(colors: [
+                gradient: const LinearGradient(colors: [
                   Color(0XFF36CCBB),
                   Color(0XFF8865F8),
                 ]),
               ),
             ],
           ),
-          Row(
-            children: const [
+          const Row(
+            children: [
               Padding(
                 padding: EdgeInsets.only(right: 10),
                 child: Icon(
@@ -61,4 +62,3 @@ class CustomAppbar extends StatelessWidget {
     );
   }
 }
-

@@ -1,11 +1,13 @@
 
 import 'package:deepfake/features/home/presentation/views/home_view.dart';
+import 'package:deepfake/features/speech_to_speech/presentation/views/speech_view.dart';
 import 'package:go_router/go_router.dart';
 
 
 
 abstract class AppRouter {
   static const kHomeView = '/homeView';
+  static const kSpeechView = '/speechView';
 
   static final router = GoRouter(
     initialLocation: kHomeView, // default start
@@ -18,6 +20,11 @@ abstract class AppRouter {
       GoRoute( 
         path: kHomeView,
         builder: (context, state) => const HomeView(),
+      ),
+
+       GoRoute(
+        path: kSpeechView,
+        builder: (context, state) => const SpeechView(),
       ),
       
       
