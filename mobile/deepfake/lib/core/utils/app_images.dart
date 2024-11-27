@@ -6,9 +6,9 @@ class Assets {
   /// assets/images/detection_upload.svg
   static const String assetsImagesDetectionUpload = "assets/images/detection_upload.svg";
 
-  /// Assets for assetsImagesHamburgerIcon
-  /// assets/images/Hamburger_icon.svg
-  static const String assetsImagesHamburgerIcon = "assets/images/Hamburger_icon.svg";
+  /// Assets for assetsImagesGame
+  /// assets/images/game.png
+  static const String assetsImagesGame = "assets/images/game.png";
 
   /// Assets for assetsImagesHomeAboutIcon
   /// assets/images/home_about_icon.svg
@@ -34,6 +34,14 @@ class Assets {
   /// assets/images/home_speech_icon.svg
   static const String assetsImagesHomeSpeechIcon = "assets/images/home_speech_icon.svg";
 
+  /// Assets for assetsImagesIcons8HamburgerMenu
+  /// assets/images/icons8-hamburger-menu.svg
+  static const String assetsImagesIcons8HamburgerMenu = "assets/images/icons8-hamburger-menu.svg";
+
+  /// Assets for assetsImagesLamb
+  /// assets/images/lamb.png
+  static const String assetsImagesLamb = "assets/images/lamb.png";
+
   /// Assets for assetsImagesLogo
   /// assets/images/logo.svg
   static const String assetsImagesLogo = "assets/images/logo.svg";
@@ -49,6 +57,10 @@ class Assets {
   /// Assets for assetsImagesOnboardingImage3
   /// assets/images/onboarding_image3.svg
   static const String assetsImagesOnboardingImage3 = "assets/images/onboarding_image3.svg";
+
+  /// Assets for assetsImagesSpeak
+  /// assets/images/speak.png
+  static const String assetsImagesSpeak = "assets/images/speak.png";
 
   /// Assets for assetsImagesSpeeachToSpeeachRecord
   /// assets/images/speeach_to_speeach_record.svg
