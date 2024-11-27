@@ -1,3 +1,4 @@
+import 'package:deepfake/core/utils/app_images.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
@@ -6,23 +7,7 @@ class HomeViewBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: Row(
-          children: [
-            Row(
-              children: [
-                Image.asset('assets/images/home_speech_icon.svg'),
-              ],
-            ),
-            Row(
-              children: [],
-            )
-          ],
-        ),
-      ),
-      body:
-          Center(child: SvgPicture.asset('assets/images/home_speech_icon.svg')),
-    );
+    return Center(
+         child: SvgPicture.asset(Assets.assetsImagesHomePlayVideo));
   }
 }
