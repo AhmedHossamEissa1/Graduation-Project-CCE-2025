@@ -15,6 +15,7 @@ class HomeViewBody extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ListView(
+      physics: const BouncingScrollPhysics(),
       scrollDirection: Axis.vertical,
       children: [
         const CustomAppbar(),
