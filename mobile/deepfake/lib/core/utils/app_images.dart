@@ -2,6 +2,10 @@
 class Assets {
   Assets._();
   
+  /// Assets for assetsImagesAppIcon
+  /// assets/images/app_icon.png
+  static const String assetsImagesAppIcon = "assets/images/app_icon.png";
+
   /// Assets for assetsImagesDetectionUpload
   /// assets/images/detection_upload.svg
   static const String assetsImagesDetectionUpload = "assets/images/detection_upload.svg";
@@ -69,5 +73,13 @@ class Assets {
   /// Assets for assetsImagesSpeeachToSpeechDownload
   /// assets/images/speeach_to_speech_download.svg
   static const String assetsImagesSpeeachToSpeechDownload = "assets/images/speeach_to_speech_download.svg";
+
+  /// Assets for assetsImagesSpeechMicSmall
+  /// assets/images/speech_mic_small.svg
+  static const String assetsImagesSpeechMicSmall = "assets/images/speech_mic_small.svg";
+
+  /// Assets for assetsImagesSplash
+  /// assets/images/Splash.png
+  static const String assetsImagesSplash = "assets/images/Splash.png";
 }
 
