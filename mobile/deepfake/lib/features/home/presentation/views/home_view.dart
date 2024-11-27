@@ -9,7 +9,9 @@ class HomeView extends StatelessWidget {
   Widget build(BuildContext context) {
     return const Scaffold(
       body: GradientBackground(
-        child: HomeViewBody(),
+        child: SafeArea(
+          child: HomeViewBody(),
+        ),
       ),
     );
   }
