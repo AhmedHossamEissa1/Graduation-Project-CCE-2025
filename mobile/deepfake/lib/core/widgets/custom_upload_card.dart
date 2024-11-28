@@ -10,8 +10,6 @@ class CustomUploadCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: 350,
-      height: 300,
       decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(10),
           gradient:
@@ -52,8 +50,8 @@ class CustomUploadCard extends StatelessWidget {
                     fontWeight: FontWeight.w700, color: Color(0xff502075)),
               ),
             ),
-            width: 300,
             height: 50,
+            width: 280,
             decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(10), color: kAbledColor),
           )

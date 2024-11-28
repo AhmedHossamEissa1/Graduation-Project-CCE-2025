@@ -11,6 +11,18 @@ class DetectionViewBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Center(child: CustomUploadCard());
+    return Padding(
+      padding: const EdgeInsets.only(top: 100, left: 10, right: 10),
+      child: Container(
+        decoration: BoxDecoration(
+            color: Color(0xff18183A).withOpacity(0.3),
+            borderRadius: BorderRadius.circular(30)),
+        child: Padding(
+          padding:
+              const EdgeInsets.only(top: 20, left: 20, right: 20, bottom: 300),
+          child: SizedBox(child: CustomUploadCard()),
+        ),
+      ),
+    );
   }
 }
