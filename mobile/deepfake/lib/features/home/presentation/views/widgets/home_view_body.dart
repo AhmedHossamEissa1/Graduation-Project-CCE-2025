@@ -21,7 +21,10 @@ class HomeViewBody extends StatelessWidget {
         const CustomAppbar(),
         kSizedBox73,
         Customcard(
-          onTap: () {},
+          onTap: () {
+             log("click");
+            GoRouter.of(context).push(AppRouter.kDetectionView);
+          },
           img: Assets.assetsImagesLamb,
           title: 'Detection Audio',
           description:
