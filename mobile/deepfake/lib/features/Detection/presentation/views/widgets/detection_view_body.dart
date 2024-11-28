@@ -49,14 +49,14 @@ class DetectionViewBody extends StatelessWidget {
                 const EdgeInsets.only(top: 20, left: 10, right: 10, bottom: 30),
             child: Container(
               decoration: BoxDecoration(
-                  color: Color(0xff18183A).withOpacity(0.3),
+                  color: const Color(0xff18183A).withOpacity(0.3),
                   borderRadius: BorderRadius.circular(30)),
               child: Padding(
                 padding: const EdgeInsets.only(top: 20, left: 20, right: 20),
                 child: Column(
                   children: [
-                    CustomUploadCard(),
-                    SizedBox(
+                    const CustomUploadCard(),
+                    const SizedBox(
                       height: 20,
                     ),
                     Column(
@@ -77,25 +77,25 @@ class DetectionViewBody extends StatelessWidget {
                             ),
                           ],
                         ),
-                        SizedBox(
+                        const SizedBox(
                           height: 30,
                         ),
                         SoundCard(
                           soundCardModel: soundCards[0],
                         ),
-                        SizedBox(
+                        const SizedBox(
                           height: 20,
                         ),
                         SoundCard(
                           soundCardModel: soundCards[1],
                         ),
-                        SizedBox(
+                        const SizedBox(
                           height: 20,
                         ),
                         SoundCard(
                           soundCardModel: soundCards[2],
                         ),
-                        SizedBox(
+                        const SizedBox(
                           height: 20,
                         ),
                         SoundCard(
