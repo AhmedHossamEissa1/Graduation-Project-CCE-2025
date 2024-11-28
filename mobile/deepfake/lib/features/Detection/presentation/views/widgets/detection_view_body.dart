@@ -52,7 +52,8 @@ class DetectionViewBody extends StatelessWidget {
                       ),
                       SoundCard(
                         color: Colors.red,
-                        title: 'مشريبتش من نيلها طب جربت تغنيلها',
+                        title:
+                            'adsf ie fiwfwifwfiwegfwergwi gwngfw irgwri gk rmgir grn  gerngrngrn inrgir',
                         fakeOrReal: 'Fake!',
                         date: 'December 04,2023 11:27 AM',
                       ),
