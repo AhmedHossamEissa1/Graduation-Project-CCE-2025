@@ -1,3 +1,5 @@
+import 'package:deepfake/core/widgets/gradient_background.dart';
+import 'package:deepfake/features/Detection/presentation/views/widgets/detection_view_body.dart';
 import 'package:flutter/material.dart';
 
 class DetectionView extends StatelessWidget {
@@ -6,7 +8,10 @@ class DetectionView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Center(child: Text("detection page"),),
+      body: GradientBackground(
+          child: SafeArea(
+        child: DetectionViewBody(),
+      )),
     );
   }
 }
