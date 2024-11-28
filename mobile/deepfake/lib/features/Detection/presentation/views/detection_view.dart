@@ -8,6 +8,7 @@ class DetectionView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      
       body: GradientBackground(
           child: SafeArea(
         child: DetectionViewBody(),

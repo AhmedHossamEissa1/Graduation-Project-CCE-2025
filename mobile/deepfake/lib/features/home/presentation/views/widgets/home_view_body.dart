@@ -4,7 +4,7 @@ import 'package:deepfake/core/routing/app_router.dart';
 import 'package:deepfake/core/utils/app_images.dart';
 import 'package:deepfake/core/utils/constants.dart';
 import 'package:deepfake/core/widgets/custom_appbar.dart';
-import 'package:deepfake/features/home/presentation/views/widgets/custom_card.dart';
+import 'package:deepfake/features/home/presentation/views/widgets/custom_home_card.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
@@ -20,7 +20,7 @@ class HomeViewBody extends StatelessWidget {
       children: [
         const CustomAppbar(),
         kSizedBox73,
-        Customcard(
+        CustomHomecard(
           onTap: () {
              log("click");
             GoRouter.of(context).push(AppRouter.kDetectionView);
@@ -30,7 +30,7 @@ class HomeViewBody extends StatelessWidget {
           description:
               'Analyze whether the audio is real or AI-generated in seconds. Perfect for ensuring authenticity in media or just for fun.',
         ),
-        Customcard(
+        CustomHomecard(
           onTap: () {
             log("click");
             GoRouter.of(context).push(AppRouter.kSpeechView);
@@ -40,7 +40,7 @@ class HomeViewBody extends StatelessWidget {
           description:
               'AI Technology allows for highly realistic voice conversions, opening up new possibilities in entertainment, content creation, and beyond',
         ),
-        Customcard(
+        CustomHomecard(
           onTap: () {},
           img: Assets.assetsImagesGame,
           title: 'Interactive Games',

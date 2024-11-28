@@ -1,12 +1,12 @@
 import 'package:deepfake/core/utils/styles.dart';
 import 'package:flutter/material.dart';
 
-class Customcard extends StatelessWidget {
+class CustomHomecard extends StatelessWidget {
   final String img;
   final String title;
   final String description;
   final void Function()? onTap;
-  const Customcard({
+  const CustomHomecard({
     super.key,
     required this.img,
     required this.title,
