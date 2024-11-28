@@ -24,11 +24,10 @@ abstract class Styles {
   );
 
   static TextStyle textStyle18 = const TextStyle(
-    fontSize: 18,
-    fontWeight: FontWeight.w400,
-    color: kPrimaryTextColor,
-    fontFamily: 'Bebas Neue'
-  );
+      fontSize: 18,
+      fontWeight: FontWeight.w400,
+      color: kPrimaryTextColor,
+      fontFamily: 'Bebas Neue');
 
   static TextStyle textStyle14 = const TextStyle(
     fontSize: 14,
@@ -48,6 +47,12 @@ abstract class Styles {
     fontSize: 10,
     fontWeight: FontWeight.w600,
     color: kPrimaryTextColor,
+    fontFamily: 'Poppins',
+  );
+
+  static TextStyle textStyle12Black = const TextStyle(
+    fontSize: 12,
+    color: Colors.black,
     fontFamily: 'Poppins',
   );
 }

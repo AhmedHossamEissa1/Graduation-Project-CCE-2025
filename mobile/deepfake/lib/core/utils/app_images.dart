@@ -6,6 +6,10 @@ class Assets {
   /// assets/images/app_icon.png
   static const String assetsImagesAppIcon = "assets/images/app_icon.png";
 
+  /// Assets for assetsImagesCarbonPlayFilled
+  /// assets/images/carbon_play-filled.png
+  static const String assetsImagesCarbonPlayFilled = "assets/images/carbon_play-filled.png";
+
   /// Assets for assetsImagesDetectionUpload
   /// assets/images/detection_upload.svg
   static const String assetsImagesDetectionUpload = "assets/images/detection_upload.svg";

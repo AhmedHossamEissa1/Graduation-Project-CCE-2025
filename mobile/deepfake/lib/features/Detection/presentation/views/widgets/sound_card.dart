@@ -1,0 +1,82 @@
+import 'package:deepfake/core/utils/app_images.dart';
+import 'package:deepfake/core/utils/styles.dart';
+import 'package:deepfake/features/Detection/presentation/views/widgets/garbage.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+
+class SoundCard extends StatelessWidget {
+  final Color color;
+  final String title;
+  final String fakeOrReal;
+  final String date;
+  const SoundCard(
+      {super.key,
+      required this.color,
+      required this.title,
+      required this.fakeOrReal,
+      required this.date});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+        height: 90,
+        decoration: BoxDecoration(
+            borderRadius: BorderRadius.only(
+                topRight: Radius.circular(10),
+                bottomRight: Radius.circular(10),
+                bottomLeft: Radius.circular(15),
+                topLeft: Radius.circular(15)),
+            color: Colors.white),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+          children: [
+            Container(
+              decoration: BoxDecoration(
+                  color: color,
+                  borderRadius: BorderRadius.only(
+                      topLeft: Radius.circular(10),
+                      bottomLeft: Radius.circular(10))),
+              width: 15,
+            ),
+            IconButton(
+                onPressed: () {},
+                icon: Image.asset(Assets.assetsImagesCarbonPlayFilled)),
+            Column(
+              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                SizedBox(
+                  child: Text(
+                      style: Styles.textStyle12Black,
+                      overflow: TextOverflow.clip,
+                      title),
+                ),
+                Text(
+                  date,
+                  style: TextStyle(color: Color(0xff464646), fontSize: 10),
+                ),
+              ],
+            ),
+            Padding(
+              padding: const EdgeInsets.only(bottom: 30, left: 5),
+              child: Row(
+                children: [
+                  Container(
+                    child: Center(
+                        child: Text(
+                      fakeOrReal,
+                      style: Styles.textStyle14,
+                    )),
+                    width: 50,
+                    height: 30,
+                    decoration: BoxDecoration(
+                        color: color, borderRadius: BorderRadius.circular(10)),
+                  ),
+                  IconButton(onPressed: () {}, icon: Icon(Icons.delete)),
+                ],
+              ),
+            )
+          ],
+        ));
+  }
+}
