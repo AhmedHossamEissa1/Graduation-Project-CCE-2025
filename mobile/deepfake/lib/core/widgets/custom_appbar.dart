@@ -19,6 +19,7 @@ class CustomAppbar extends StatelessWidget {
           Row(
             children: [
               PopupMenuButton<int>(
+                offset: Offset(12, 45),
                 icon: Icon(
                   Icons.menu,
                   color: Colors.white,
@@ -28,16 +29,16 @@ class CustomAppbar extends StatelessWidget {
                   // Handle menu item actions based on `value`
                   switch (value) {
                     case 0:
-                    GoRouter.of(context).push(AppRouter.kDetectionView);
+                      GoRouter.of(context).push(AppRouter.kDetectionView);
                       break;
                     case 1:
                       GoRouter.of(context).push(AppRouter.kSpeechView);
                       break;
                     case 2:
-                      // Navigate or perform action for "Interactive Games"
+                      GoRouter.of(context).push(AppRouter.kGameView);
                       break;
                     case 3:
-                      // Navigate or perform action for "About"
+                      GoRouter.of(context).push(AppRouter.kAboutView);
                       break;
                   }
                 },

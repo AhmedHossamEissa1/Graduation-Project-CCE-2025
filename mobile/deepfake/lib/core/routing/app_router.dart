@@ -1,4 +1,5 @@
 import 'package:deepfake/features/Detection/presentation/views/detection_view.dart';
+import 'package:deepfake/features/about/presentation/views/about_view.dart';
 import 'package:deepfake/features/games/presentation/views/game_view.dart';
 import 'package:deepfake/features/home/presentation/views/home_view.dart';
 import 'package:deepfake/features/speech_to_speech/presentation/views/speech_view.dart';
@@ -8,7 +9,8 @@ abstract class AppRouter {
   static const kHomeView = '/homeView';
   static const kSpeechView = '/speechView';
   static const kDetectionView = '/detectionView';
-  static const kGame = '/gameView';
+  static const kGameView = '/gameView';
+  static const kAboutView = '/aboutView';
 
   static final router = GoRouter(
     initialLocation: kHomeView, // default start
@@ -34,8 +36,12 @@ abstract class AppRouter {
       ),
 
       GoRoute(
-        path: kGame,
+        path: kGameView,
         builder: (context, state) => const GameView(),
+      ),
+      GoRoute(
+        path: kAboutView,
+        builder: (context, state) => const AboutView(),
       ),
     ],
   );

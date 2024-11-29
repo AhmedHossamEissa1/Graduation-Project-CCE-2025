@@ -19,10 +19,12 @@ class HomeViewBody extends StatelessWidget {
       scrollDirection: Axis.vertical,
       children: [
         const CustomAppbar(),
-        kSizedBox73,
+        SizedBox(
+          height: 20,
+        ),
         CustomHomecard(
           onTap: () {
-             log("click");
+            log("click");
             GoRouter.of(context).push(AppRouter.kDetectionView);
           },
           img: Assets.assetsImagesLamb,
