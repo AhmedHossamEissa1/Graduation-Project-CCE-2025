@@ -23,8 +23,8 @@ class _CustomDropdownMenuState extends State<CustomDropdownMenu> {
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: MediaQuery.sizeOf(context).height * 0.08,
-      width: MediaQuery.sizeOf(context).width * 0.55,
+      height: MediaQuery.sizeOf(context).height * 0.06,
+      width: MediaQuery.sizeOf(context).width * 0.56,
       padding: const EdgeInsets.all(8),
       decoration: BoxDecoration(
         border: Border.all(color: Colors.white),

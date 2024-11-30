@@ -1,12 +1,11 @@
-import 'package:deepfake/core/utils/app_images.dart';
 import 'package:deepfake/core/utils/constants.dart';
 import 'package:deepfake/core/utils/styles.dart';
 import 'package:deepfake/core/widgets/custom_appbar.dart';
-import 'package:deepfake/core/widgets/custom_upload_card.dart';
+import 'package:deepfake/core/widgets/custom_button.dart';
+import 'package:deepfake/core/widgets/custom_card.dart';
 import 'package:deepfake/features/Detection/Data/Models/sound_card_model.dart';
 import 'package:deepfake/features/Detection/presentation/views/widgets/sound_card.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 
 class DetectionViewBody extends StatelessWidget {
   final List<SoundCardModel> soundCards = [
@@ -43,19 +42,24 @@ class DetectionViewBody extends StatelessWidget {
       reverse: true,
       child: Column(
         children: [
-          CustomAppbar(),
+          const CustomAppbar(),
           Padding(
             padding:
                 const EdgeInsets.only(top: 20, left: 10, right: 10, bottom: 30),
             child: Container(
               decoration: BoxDecoration(
-                  color: const Color(0xff18183A).withOpacity(0.3),
-                  borderRadius: BorderRadius.circular(30)),
+                color: const Color(0xff18183A).withOpacity(0.3),
+                borderRadius: BorderRadius.circular(30),
+              ),
               child: Padding(
                 padding: const EdgeInsets.only(top: 20, left: 20, right: 20),
                 child: Column(
                   children: [
-                    const CustomUploadCard(),
+                    const CustomCard(
+                      cardModel: kCardUploadModel,
+                      isButton: true,
+                      customButton: CustomButton(),
+                    ),
                     const SizedBox(
                       height: 20,
                     ),
