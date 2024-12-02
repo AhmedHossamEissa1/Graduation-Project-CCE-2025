@@ -1,7 +1,9 @@
 import 'package:deepfake/core/utils/constants.dart';
+import 'package:deepfake/core/utils/styles.dart';
 import 'package:deepfake/core/widgets/custom_appbar.dart';
+import 'package:deepfake/features/games/presentation/views/widgets/custom_button.dart';
+import 'package:deepfake/features/games/presentation/views/widgets/custom_text.dart';
 import 'package:flutter/material.dart';
-
 
 class GameViewBody extends StatelessWidget {
   const GameViewBody({super.key});
@@ -9,148 +11,77 @@ class GameViewBody extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return  Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
        const CustomAppbar(),
-        const SizedBox(
-          height: 30,
-        ),
-        Padding(
-        // padding:  const EdgeInsets.only(top: 30, left: 10, right: 10, bottom: 30),
-          padding: const EdgeInsets.symmetric(vertical: 30,horizontal: 10),
-          //padding: const EdgeInsets.all(16.0),
-          child: Container(
-            padding: const EdgeInsets.all(16),
-            margin: const EdgeInsets.symmetric(horizontal: 20),
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
-                colors: [
-                  Color(0xFFCB26E7).withOpacity(0.1),
-                  Color(0xFFE664A0).withOpacity(0.1),
-                ],
-                stops: [0.01, 0.59],
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-              ),
-              borderRadius: BorderRadius.circular(10),
-            ),
-            child: Stack(
-              children: [
-                // Positioned.fill ensures the ShaderMask covers the entire container
-                Positioned.fill(
-                  child: ShaderMask(
-                    // shaderCallback defines the gradient for the border
-                  shaderCallback: (bounds) => LinearGradient(
-                      colors: [
-                        Color(0xFFCB26E7),
-                        Color(0xFFE664A0),
-                      ],
-                      stops: [0.01, 0.59],
-                      begin: Alignment.topLeft,
-                      end: Alignment.bottomRight,
-                    ).createShader(bounds),
-                    child: Container(
-                      decoration: BoxDecoration(
-                        border: Border.all(color: Colors.white, width: 2),
-                        borderRadius: BorderRadius.circular(10),
-                      ),
-                    ),
-                  ),
-                ),
-                 Padding(
-                  padding: const EdgeInsets.all(16),
-                    // Using RichText to apply different styles to parts of the text
-                    child: RichText(
-                      textAlign: TextAlign.center,
-                      text: const TextSpan(
-                        children: [
-                          // First part of the text with semi-bold style and font size 14
-                          TextSpan(
-                            text: "Welcome to the Audio Deepfake Challenge!\n",
-                            style: TextStyle(
-                              fontFamily: 'Poppins',
-                              color: Colors.white,
-                              fontSize: 18,
-                              fontWeight: FontWeight.w600, // Semi-bold
-                            ),
-                          ),
-                          // Remaining part of the text with regular style and font size 12
-                          TextSpan(
-                            text: "In this exciting game, you will put your skills to the test by determining whether audio recordings are real or deep fakes.\n"
-                                "Are you ready to challenge the AI?\n"
-                                "Click the \"Next\" button to listen, then decide if the audio is real or fake. Each round counts towards your score.",
-                            style: TextStyle(
-                              fontFamily: 'Poppins',
-                              color: Colors.white,
-                              fontSize: 14,
-                              fontWeight: FontWeight.w400, // Regular
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                ),
-              ],
-            ),
+        kSizedBox73,
+       Padding(
+         padding: const EdgeInsets.all(16.0),
+         child: const CustomHeaderGameViewText(text:
+          'Score: 4/5'
           ),
-        ),
-        const SizedBox(
-          height: 18,
-        ),
-        const Text("Can You Detect the Audio Deep fake?",
-        style: TextStyle(
-          fontFamily: 'Poppins',
-          color: Colors.white,
-          fontSize: 18,
-          fontWeight: FontWeight.bold),
-        ),
-       const SizedBox(
-          height: 10,
-        ),
-        const Text("Challenge the AI and test your skills!?",
-          style: TextStyle(
-              fontFamily: 'Poppins',
-              color: Colors.white,
-              fontSize: 16,
+       ),
+        Center(
+          child: Column(
+          //  crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+             const CustomHeaderGameViewText(text:
+              'Round 0 of 5'
               ),
-        ),
-         kSizedBox16,
-         Container(
-            width: 226,
-           height: 46 ,
-           // Using a gradient for the button background
-           decoration: BoxDecoration(
-             gradient: LinearGradient(
-               colors: [
-                 Color(0xFFCB26E7),
-                 Color(0xFFE664A0),
-               ],
-               stops: [0.01, 0.59],
-               begin: Alignment.topLeft,
-               end: Alignment.bottomRight,
-             ),
-              borderRadius: BorderRadius.circular(10),
-           ),
-           child: ElevatedButton(
-             style: ElevatedButton.styleFrom(
-               backgroundColor: Colors.transparent, // Make button background transparent
-               shadowColor: Colors.transparent, // Remove shadow
-               shape: RoundedRectangleBorder(
-                 borderRadius: BorderRadius.circular(10),
-               ),
-             ),
-              onPressed: (){},
-              child: Text(
-                'Start the Challenge!',
-                style: TextStyle(
-                    fontFamily: 'Poppins',
-                    color: Colors.white,
-                    fontSize: 16,
-                    fontWeight: FontWeight.bold),
-              ),),
-         ),
+              const SizedBox(
+                height: 10,
+              ),
+              const CustomRegularGameViewText(
+                  text: "Can you identify if this audio is real or fake?"
+              ),
+              const SizedBox(
+                height: 20,
+              ),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Container(
+                    width: 152,
+                    height: 48 ,
+                    // Using a gradient for the button background
+                    decoration: BoxDecoration(
+                     color: Colors.green,
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                    child: ElevatedButton(
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: Colors.transparent, // Make button background transparent
+                        shadowColor: Colors.transparent, // Remove shadow
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(10),
+                        ),
+                      ),
+                      onPressed: (){
+                     //   GoRouter.of(context).go(AppRouter.kGameViewBody);
+                      },
 
+                      child: Text(
+                        'Real',
+                        style: TextStyle(
+                            fontFamily: 'Poppins',
+                            color: Colors.white,
+                            fontSize: 16,
+                            fontWeight: FontWeight.bold),
+                      ),),
+                  ),
+                  const SizedBox(
+                    width: 20,
+                  ),
+                 const CustomGameButton(
+                      text: 'Fake',
+                      color: Colors.red
+                  )
+                ],
+              ),
 
-
+            ],
+          ),
+        )
       ],
     );
   }

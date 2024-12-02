@@ -83,15 +83,16 @@ abstract class Styles {
   );
 
 
-
-
-
-
-
-
   static TextStyle textStyle12Black = const TextStyle(
     fontSize: 12,
     color: Colors.black,
     fontFamily: 'Poppins',
+  );
+
+  static TextStyle headerGameViewTextStyle= const TextStyle(
+    fontFamily: 'Poppins',
+    color: Colors.white,
+    fontSize: 16,
+    fontWeight: FontWeight.w600, // Semi-bold
   );
 }
