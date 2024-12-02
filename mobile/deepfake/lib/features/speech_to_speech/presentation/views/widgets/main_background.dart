@@ -1,5 +1,8 @@
+import 'dart:developer';
+
 import 'package:deepfake/core/utils/constants.dart';
 import 'package:deepfake/core/widgets/custom_card.dart';
+import 'package:deepfake/features/speech_to_speech/presentation/views/widgets/custom_controls.dart';
 import 'package:deepfake/features/speech_to_speech/presentation/views/widgets/custom_dropdown_menu.dart';
 import 'package:flutter/material.dart';
 
@@ -17,29 +20,30 @@ class MainBackground extends StatelessWidget {
         borderRadius: BorderRadius.circular(28),
         color: const Color(0x00000000).withOpacity(0.2),
       ),
-      child: const Padding(
-        padding: EdgeInsets.only(left: 16, right: 16),
+      child: Padding(
+        padding: const EdgeInsets.only(left: 16, right: 16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisSize: MainAxisSize.min,
           children: [
-            SizedBox(
-              height: 16,
-            ),
-            CustomDropdownMenu(),
-            SizedBox(
-              width: 16,
-            ),
-            SizedBox(
-              height: 16,
-            ),
+            kSizedBox16,
+            const CustomDropdownMenu(),
+            kSizedBox16,
             CustomCard(
+              onPressed: () {
+                log("click on upload");
+              },
               cardModel: kCardUploadModel,
             ),
-            SizedBox(
+            const SizedBox(
               height: 24,
             ),
-            CustomCard(cardModel: kCardUploadRecordModel),
+            CustomCard(onPressed: () {}, cardModel: kCardUploadRecordModel),
+            const SizedBox(
+              height: 48,
+            ),
+            // const AudioCard(),
+            const CustomControls(),
           ],
         ),
       ),

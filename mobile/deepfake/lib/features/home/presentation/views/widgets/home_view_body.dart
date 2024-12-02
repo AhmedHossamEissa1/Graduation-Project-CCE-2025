@@ -43,7 +43,9 @@ class HomeViewBody extends StatelessWidget {
               'AI Technology allows for highly realistic voice conversions, opening up new possibilities in entertainment, content creation, and beyond',
         ),
         CustomHomecard(
-          onTap: () {},
+          onTap: () {
+             GoRouter.of(context).push(AppRouter.kGameView);
+          },
           img: Assets.assetsImagesGame,
           title: 'Interactive Games',
           description:

@@ -2,13 +2,18 @@
 //padding
 
 import 'package:deepfake/core/utils/app_images.dart';
-import 'package:deepfake/core/utils/custom_card_model.dart';
+import 'package:deepfake/core/utils/models/custom_card_model.dart';
 import 'package:flutter/material.dart';
 
+//padding and sizedbox
 const kSizedBox73 = SizedBox(
   height: 73,
 );
+const kSizedBox16 = SizedBox(
+  height: 16,
+);
 
+//colors
 const kPadding16 = EdgeInsets.all(16);
 const kPrimaryTextColor = Color(0xffF8F8F8);
 const kBlackColor = Colors.black;
@@ -18,6 +23,15 @@ const kDisabledColor = Color(0xffA8A8A8);
 const kAbledColor = Color(0xffF8F8F8);
 const kTextSoundColor = Color(0xff464646);
 
+//gradients
+const kGradientCard = LinearGradient(
+  colors: [
+    Color(0xff502075),
+    Color(0xff783262),
+  ],
+);
+
+//card models
 const CustomCardModel kCardUploadModel = CustomCardModel(
   icon: Assets.assetsImagesDetectionUpload,
   description:

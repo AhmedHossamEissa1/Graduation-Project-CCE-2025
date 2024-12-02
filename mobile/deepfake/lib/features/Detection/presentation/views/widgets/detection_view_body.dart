@@ -55,10 +55,11 @@ class DetectionViewBody extends StatelessWidget {
                 padding: const EdgeInsets.only(top: 20, left: 20, right: 20),
                 child: Column(
                   children: [
-                    const CustomCard(
+                    CustomCard(
+                      onPressed: () {},
                       cardModel: kCardUploadModel,
                       isButton: true,
-                      customButton: CustomButton(),
+                      customButton: const CustomButton(),
                     ),
                     const SizedBox(
                       height: 20,

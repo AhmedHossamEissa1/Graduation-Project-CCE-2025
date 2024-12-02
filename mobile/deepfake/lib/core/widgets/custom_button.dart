@@ -4,8 +4,10 @@ import 'package:flutter/material.dart';
 
 class CustomButton extends StatelessWidget {
   const CustomButton({
-    super.key,
+    super.key, this.onPressed,
   });
+
+  final VoidCallback? onPressed;
 
   @override
   Widget build(BuildContext context) {
@@ -16,12 +18,16 @@ class CustomButton extends StatelessWidget {
         style: ButtonStyle(
           shape: WidgetStatePropertyAll(RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(8),
-          )),
+          ),),
           backgroundColor: const WidgetStatePropertyAll(
             kPrimaryTextColor,
           ),
         ),
-        onPressed: () {},
+        onPressed: () {
+          if (onPressed != null) {
+            onPressed!();
+          }
+        },
         child: Text(
           "Detect",
           style: Styles.textStyle14.copyWith(
