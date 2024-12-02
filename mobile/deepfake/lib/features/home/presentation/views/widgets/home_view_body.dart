@@ -2,7 +2,6 @@ import 'dart:developer';
 
 import 'package:deepfake/core/routing/app_router.dart';
 import 'package:deepfake/core/utils/app_images.dart';
-import 'package:deepfake/core/utils/constants.dart';
 import 'package:deepfake/core/widgets/custom_appbar.dart';
 import 'package:deepfake/features/home/presentation/views/widgets/custom_home_card.dart';
 import 'package:flutter/material.dart';
@@ -43,7 +42,9 @@ class HomeViewBody extends StatelessWidget {
               'AI Technology allows for highly realistic voice conversions, opening up new possibilities in entertainment, content creation, and beyond',
         ),
         CustomHomecard(
-          onTap: () {},
+          onTap: () {
+            GoRouter.of(context).push(AppRouter.kGameView);
+          },
           img: Assets.assetsImagesGame,
           title: 'Interactive Games',
           description:
