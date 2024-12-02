@@ -1,3 +1,5 @@
+import 'package:deepfake/core/widgets/gradient_background.dart';
+import 'package:deepfake/features/games/presentation/views/widgets/game_view_body.dart';
 import 'package:flutter/material.dart';
 
 class GameView extends StatelessWidget {
@@ -5,6 +7,13 @@ class GameView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(body: Center(child: Text("Game View"),),);
+    return const Scaffold(
+      backgroundColor: Colors.transparent,
+     body: GradientBackground(
+         child: SafeArea(
+             child: GameViewBody(),
+         ),
+     ),
+    );
   }
 }
