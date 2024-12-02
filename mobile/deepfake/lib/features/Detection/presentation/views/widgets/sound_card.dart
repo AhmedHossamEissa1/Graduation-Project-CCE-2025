@@ -13,8 +13,10 @@ class SoundCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    double screenWidth = MediaQuery.sizeOf(context).width;
+    double screenheight = MediaQuery.sizeOf(context).height;
     return Container(
-        height: 90,
+        height: screenheight * .13,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(10),
           color: Colors.white,
@@ -28,7 +30,7 @@ class SoundCard extends StatelessWidget {
                   borderRadius: const BorderRadius.only(
                       topLeft: Radius.circular(10),
                       bottomLeft: Radius.circular(10))),
-              width: 20,
+              width: screenWidth * 0.05,
             ),
             IconButton(
                 onPressed: () {},
@@ -38,7 +40,7 @@ class SoundCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 SizedBox(
-                  width: 130,
+                  width: screenWidth * 0.35,
                   child: AutoSizeText(
                     soundCardModel.title,
                     maxLines: 2,
@@ -46,7 +48,7 @@ class SoundCard extends StatelessWidget {
                   ),
                 ),
                 SizedBox(
-                  width: 150,
+                  width: screenWidth * 0.35,
                   child: AutoSizeText(
                     style:
                         const TextStyle(color: Color(0xff464646), fontSize: 10),
@@ -67,8 +69,8 @@ class SoundCard extends StatelessWidget {
                       soundCardModel.fakeOrReal,
                       style: Styles.textStyle14,
                     )),
-                    width: 50,
-                    height: 30,
+                    width: screenWidth * 0.15,
+                    height: screenWidth * 0.075,
                     decoration: BoxDecoration(
                         color: soundCardModel.color,
                         borderRadius: BorderRadius.circular(10)),
