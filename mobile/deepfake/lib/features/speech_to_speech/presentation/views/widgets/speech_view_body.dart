@@ -1,6 +1,6 @@
 import 'package:deepfake/core/utils/constants.dart';
 import 'package:deepfake/core/widgets/custom_appbar.dart';
-import 'package:deepfake/features/speech_to_speech/presentation/views/widgets/custom_dropdown_menu.dart';
+import 'package:deepfake/features/speech_to_speech/presentation/views/widgets/main_background.dart';
 import 'package:flutter/material.dart';
 
 class SpeechViewBody extends StatelessWidget {
@@ -8,27 +8,13 @@ class SpeechViewBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SingleChildScrollView(
-      physics: const BouncingScrollPhysics(),
+    return const SingleChildScrollView(
+      physics: BouncingScrollPhysics(),
       child: Column(
         children: [
-          const CustomAppbar(),
+          CustomAppbar(),
           kSizedBox73,
-          Container(
-            height: MediaQuery.sizeOf(context).height * 0.9,
-            width: MediaQuery.sizeOf(context).width * 0.93,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(28),
-              color: const Color(0x00000000).withOpacity(0.2),
-            ),
-            child: const Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                CustomDropdownMenu(),
-              ],
-            ),
-          ),
+          MainBackground(),
           kSizedBox73,
         ],
       ),

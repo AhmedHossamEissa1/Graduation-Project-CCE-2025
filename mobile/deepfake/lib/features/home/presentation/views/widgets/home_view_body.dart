@@ -44,6 +44,8 @@ class HomeViewBody extends StatelessWidget {
         CustomHomecard(
           onTap: () {
             GoRouter.of(context).push(AppRouter.kGameView);
+
+            GoRouter.of(context).push(AppRouter.kGameView);
           },
           img: Assets.assetsImagesGame,
           title: 'Interactive Games',

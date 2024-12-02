@@ -78,9 +78,25 @@ class Assets {
   /// assets/images/speeach_to_speech_download.svg
   static const String assetsImagesSpeeachToSpeechDownload = "assets/images/speeach_to_speech_download.svg";
 
+  /// Assets for assetsImagesSpeechCancelIcon
+  /// assets/images/speech_cancel_icon.svg
+  static const String assetsImagesSpeechCancelIcon = "assets/images/speech_cancel_icon.svg";
+
+  /// Assets for assetsImagesSpeechDownload
+  /// assets/images/speech_download.svg
+  static const String assetsImagesSpeechDownload = "assets/images/speech_download.svg";
+
+  /// Assets for assetsImagesSpeechInActivePlaySound
+  /// assets/images/speech_in_active_play_sound.svg
+  static const String assetsImagesSpeechInActivePlaySound = "assets/images/speech_in_active_play_sound.svg";
+
   /// Assets for assetsImagesSpeechMicSmall
   /// assets/images/speech_mic_small.svg
   static const String assetsImagesSpeechMicSmall = "assets/images/speech_mic_small.svg";
+
+  /// Assets for assetsImagesSpeechPlayAudio
+  /// assets/images/speech_play_audio.svg
+  static const String assetsImagesSpeechPlayAudio = "assets/images/speech_play_audio.svg";
 
   /// Assets for assetsImagesSplash
   /// assets/images/Splash.png

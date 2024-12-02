@@ -1,16 +1,47 @@
 //colors
 //padding
 
+import 'package:deepfake/core/utils/app_images.dart';
+import 'package:deepfake/core/utils/models/custom_card_model.dart';
 import 'package:flutter/material.dart';
 
+//padding and sizedbox
 const kSizedBox73 = SizedBox(
   height: 73,
 );
-const  kPrimaryTextColor = Color(0xffF8F8F8);
-const  kBlackColor = Colors.black;
-const  kGreenColor = Color(0xff3AC968);
-const  kRedColor = Color(0xffFF4433);
-const  kDisabledColor = Color(0xffA8A8A8);
-const  kAbledColor = Color(0xffF8F8F8);
-const  kTextSoundColor = Color(0xff464646);
+const kSizedBox16 = SizedBox(
+  height: 16,
+);
 
+//colors
+const kPadding16 = EdgeInsets.all(16);
+const kPrimaryTextColor = Color(0xffF8F8F8);
+const kBlackColor = Colors.black;
+const kGreenColor = Color(0xff3AC968);
+const kRedColor = Color(0xffFF4433);
+const kDisabledColor = Color(0xffA8A8A8);
+const kAbledColor = Color(0xffF8F8F8);
+const kTextSoundColor = Color(0xff464646);
+
+//gradients
+const kGradientCard = LinearGradient(
+  colors: [
+    Color(0xff502075),
+    Color(0xff783262),
+  ],
+);
+
+//card models
+const CustomCardModel kCardUploadModel = CustomCardModel(
+  icon: Assets.assetsImagesDetectionUpload,
+  description:
+      "Upload an audio file (Max file size: 50MB) (wav, mp3, flac & ogg supported). The AI will mimic your speaking style.",
+  title: "From Audio File",
+);
+
+const CustomCardModel kCardUploadRecordModel = CustomCardModel(
+  icon: Assets.assetsImagesSpeeachToSpeeachRecord,
+  description:
+      "Record yourself directly from your browser. The AI voice you select will imitate your speaking style, including cadence, vocal range, speed, and intonation.",
+  title: "From live audio recording",
+);
