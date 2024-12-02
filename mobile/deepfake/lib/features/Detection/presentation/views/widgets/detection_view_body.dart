@@ -38,6 +38,8 @@ class DetectionViewBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    double screenWidth = MediaQuery.of(context).size.width;
+    double screenheight = MediaQuery.of(context).size.height;
     return SingleChildScrollView(
       reverse: true,
       child: Column(
@@ -61,8 +63,8 @@ class DetectionViewBody extends StatelessWidget {
                       isButton: true,
                       customButton: const CustomButton(),
                     ),
-                    const SizedBox(
-                      height: 20,
+                    SizedBox(
+                      height: screenheight * 0.025,
                     ),
                     Column(
                       children: [
@@ -82,26 +84,26 @@ class DetectionViewBody extends StatelessWidget {
                             ),
                           ],
                         ),
-                        const SizedBox(
-                          height: 30,
+                        SizedBox(
+                          height: screenheight * 0.03,
                         ),
                         SoundCard(
                           soundCardModel: soundCards[0],
                         ),
-                        const SizedBox(
-                          height: 20,
+                        SizedBox(
+                          height: screenheight * 0.025,
                         ),
                         SoundCard(
                           soundCardModel: soundCards[1],
                         ),
-                        const SizedBox(
-                          height: 20,
+                        SizedBox(
+                          height: screenheight * 0.025,
                         ),
                         SoundCard(
                           soundCardModel: soundCards[2],
                         ),
-                        const SizedBox(
-                          height: 20,
+                        SizedBox(
+                          height: screenheight * 0.025,
                         ),
                         SoundCard(
                           soundCardModel: soundCards[3],

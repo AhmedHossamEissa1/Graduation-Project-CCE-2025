@@ -16,8 +16,8 @@ class CustomHomecard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    double screenWidth = MediaQuery.of(context).size.width;
-    double screenheight = MediaQuery.of(context).size.height;
+    double screenWidth = MediaQuery.sizeOf(context).width;
+    double screenheight = MediaQuery.sizeOf(context).height;
     return Padding(
       padding: const EdgeInsets.only(bottom: 30),
       child: GestureDetector(
