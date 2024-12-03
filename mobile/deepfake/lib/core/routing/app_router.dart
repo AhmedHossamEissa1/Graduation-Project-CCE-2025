@@ -3,7 +3,9 @@ import 'package:deepfake/features/about/presentation/views/about_view.dart';
 import 'package:deepfake/features/games/presentation/views/game_view.dart';
 import 'package:deepfake/features/games/presentation/views/widgets/game_view_body.dart';
 import 'package:deepfake/features/home/presentation/views/home_view.dart';
+import 'package:deepfake/features/speech_to_speech/presentation/manager/uploading/uploading_cubit.dart';
 import 'package:deepfake/features/speech_to_speech/presentation/views/speech_view.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 abstract class AppRouter {
@@ -29,12 +31,18 @@ abstract class AppRouter {
 
       GoRoute(
         path: kDetectionView,
-        builder: (context, state) => const DetectionView(),
+        builder: (context, state) => BlocProvider(
+          create: (context) => UploadingCubit(),
+          child: const DetectionView(),
+        ),
       ),
 
       GoRoute(
         path: kSpeechView,
-        builder: (context, state) => const SpeechView(),
+        builder: (context, state) => BlocProvider(
+          create: (context) => UploadingCubit(),
+          child: const SpeechView(),
+        ),
       ),
 
       GoRoute(
@@ -43,9 +51,9 @@ abstract class AppRouter {
       ),
 
       GoRoute(
-         // path: kGameViewBody,
-           path : AppRouter.kGameViewBody,
-          builder: (context, state) => const GameViewBody(),
+        // path: kGameViewBody,
+        path: AppRouter.kGameViewBody,
+        builder: (context, state) => const GameViewBody(),
       ),
 
       GoRoute(

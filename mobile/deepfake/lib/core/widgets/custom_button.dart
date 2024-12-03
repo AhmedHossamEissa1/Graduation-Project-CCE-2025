@@ -4,10 +4,12 @@ import 'package:flutter/material.dart';
 
 class CustomButton extends StatelessWidget {
   const CustomButton({
-    super.key, this.onPressed,
+    super.key,
+    this.onPressed, required this.text,
   });
 
   final VoidCallback? onPressed;
+  final String text;
 
   @override
   Widget build(BuildContext context) {
@@ -16,9 +18,11 @@ class CustomButton extends StatelessWidget {
       width: MediaQuery.sizeOf(context).width * 0.78,
       child: ElevatedButton(
         style: ButtonStyle(
-          shape: WidgetStatePropertyAll(RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(8),
-          ),),
+          shape: WidgetStatePropertyAll(
+            RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(8),
+            ),
+          ),
           backgroundColor: const WidgetStatePropertyAll(
             kPrimaryTextColor,
           ),
@@ -29,7 +33,7 @@ class CustomButton extends StatelessWidget {
           }
         },
         child: Text(
-          "Detect",
+          text,
           style: Styles.textStyle14.copyWith(
             color: const Color(0xff502075),
           ),
