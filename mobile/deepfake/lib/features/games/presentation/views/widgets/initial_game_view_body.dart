@@ -141,7 +141,8 @@ class InitialGameViewBody extends StatelessWidget {
                ),
              ),
               onPressed: (){
-                GoRouter.of(context).go(AppRouter.kGameViewBody);
+               GoRouter.of(context).push(AppRouter.kGameViewBody);
+              // GoRouter.of(context).go(AppRouter.kGameViewBody);
                 },
 
               child: Text(
