@@ -3,6 +3,7 @@ import 'package:deepfake/core/utils/styles.dart';
 import 'package:deepfake/core/widgets/custom_appbar.dart';
 import 'package:deepfake/features/games/presentation/views/widgets/custom_button.dart';
 import 'package:deepfake/features/games/presentation/views/widgets/custom_text.dart';
+import 'package:deepfake/features/games/presentation/views/widgets/sound_player.dart';
 import 'package:flutter/material.dart';
 
 class GameViewBody extends StatelessWidget {
@@ -78,6 +79,26 @@ class GameViewBody extends StatelessWidget {
                   )
                 ],
               ),
+          // SoundPlayer Widget for testing
+              Padding(
+                padding: EdgeInsets.symmetric(vertical: 10),
+                child: Material(
+                  color: Colors.transparent,
+                  child: SoundPlayer(
+                    currentTime: '0:00',
+                    totalTime: '1:23',
+                    progress: 0.0,
+                    isPlaying: false,
+                    onPlayPausePressed: () {
+                      print('Play/Pause button pressed');
+                    },
+                    onVolumePressed: () {
+                      print('Volume button pressed');
+                    },
+                  ),
+                ),
+              ),
+
 
             ],
           ),
