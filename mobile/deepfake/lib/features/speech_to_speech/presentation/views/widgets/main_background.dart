@@ -1,9 +1,12 @@
 import 'package:deepfake/core/utils/constants.dart';
 import 'package:deepfake/core/utils/helper/pick_audio.dart';
+import 'package:deepfake/core/widgets/custom_button.dart';
 import 'package:deepfake/core/widgets/custom_card.dart';
+import 'package:deepfake/features/speech_to_speech/presentation/manager/uploading/uploading_cubit.dart';
 import 'package:deepfake/features/speech_to_speech/presentation/views/widgets/custom_controls.dart';
 import 'package:deepfake/features/speech_to_speech/presentation/views/widgets/custom_dropdown_menu.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 class MainBackground extends StatelessWidget {
   const MainBackground({
@@ -29,15 +32,28 @@ class MainBackground extends StatelessWidget {
             const CustomDropdownMenu(),
             kSizedBox16,
             CustomCard(
+              cardId: "card2",
               onPressed: () async {
+                BlocProvider.of<UploadingCubit>(context).upload("card2");
                 audioPicker();
               },
-              cardModel: kCardUploadModel,
+              cardModel: kCardSpeechUploadModel,
+              customButton: const CustomButton(
+                text: "Convert",
+              ),
             ),
             const SizedBox(
               height: 24,
             ),
-            CustomCard(onPressed: () {}, cardModel: kCardUploadRecordModel),
+            CustomCard(
+              cardId: "card3",
+              onPressed: () {
+                
+                // BlocProvider.of<UploadingCubit>(context).upload("card3");
+              },
+              cardModel: kCardUploadRecordModel,
+              customButton: const CustomButton(text: "Convert"),
+            ),
             const SizedBox(
               height: 48,
             ),

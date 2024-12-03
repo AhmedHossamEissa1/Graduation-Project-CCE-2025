@@ -1,9 +1,9 @@
 import 'package:deepfake/core/utils/constants.dart';
 import 'package:deepfake/core/utils/models/custom_card_model.dart';
-import 'package:deepfake/core/utils/styles.dart';
+import 'package:deepfake/core/widgets/custom_bloc_consumer_uploading.dart';
 import 'package:deepfake/core/widgets/custom_button.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/svg.dart';
+
 
 class CustomCard extends StatelessWidget {
   const CustomCard(
@@ -11,19 +11,20 @@ class CustomCard extends StatelessWidget {
       required this.cardModel,
       this.isButton = false,
       this.customButton,
-      required this.onPressed});
+      required this.onPressed,
+      required this.cardId});
 
   final CustomCardModel cardModel;
   final bool isButton;
   final CustomButton? customButton;
   final void Function() onPressed;
+  final String cardId;
 
   @override
   Widget build(BuildContext context) {
     return Column(
       children: [
         Container(
-          // height: MediaQuery.sizeOf(context).height * 0.3,
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(10),
             gradient: kGradientCard,
@@ -33,38 +34,17 @@ class CustomCard extends StatelessWidget {
               const SizedBox(
                 height: 12,
               ),
-              IconButton(
+              // contentWidget,
+              CustomBlocConsumerUploading(
+                cardId: cardId,
+                cardModel: cardModel,
                 onPressed: onPressed,
-                icon: SvgPicture.asset(cardModel.icon),
               ),
+
+              customButton ?? const SizedBox(),
               const SizedBox(
-                height: 12,
-              ),
-              Text(
-                cardModel.title,
-                style: Styles.textStyle16,
-              ),
-              const SizedBox(
-                height: 16,
-              ),
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 25),
-                child: Text(
-                  cardModel.description,
-                  style: Styles.textStyle12,
-                ),
-              ),
-              const SizedBox(
-                height: 48,
-              ),
-              isButton ? const CustomButton(
-                onPressed: null,
-              ) : const SizedBox(),
-              isButton
-                  ? const SizedBox(
-                      height: 24,
-                    )
-                  : const SizedBox(),
+                height: 24,
+              )
             ],
           ),
         ),

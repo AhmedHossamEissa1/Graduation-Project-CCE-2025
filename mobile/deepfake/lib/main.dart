@@ -1,8 +1,11 @@
 import 'package:deepfake/core/routing/app_router.dart';
+import 'package:deepfake/core/utils/simple_bloc_observer.dart';
 import 'package:deepfake/core/widgets/gradient_background.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 void main() {
+  Bloc.observer = SimpleBlocObserver();
   runApp(const DeepFake());
 }
 
