@@ -23,7 +23,7 @@ class CustomCard extends StatelessWidget {
     return Column(
       children: [
         Container(
-          height: MediaQuery.sizeOf(context).height * 0.35,
+          // height: MediaQuery.sizeOf(context).height * 0.3,
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(10),
             gradient: kGradientCard,
@@ -58,6 +58,11 @@ class CustomCard extends StatelessWidget {
                 height: 48,
               ),
               isButton ? const CustomButton() : const SizedBox(),
+              isButton
+                  ? const SizedBox(
+                      height: 24,
+                    )
+                  : const SizedBox(),
             ],
           ),
         ),
