@@ -1,6 +1,5 @@
-import 'dart:developer';
-
 import 'package:deepfake/core/utils/constants.dart';
+import 'package:deepfake/core/utils/helper/pick_audio.dart';
 import 'package:deepfake/core/widgets/custom_card.dart';
 import 'package:deepfake/features/speech_to_speech/presentation/views/widgets/custom_controls.dart';
 import 'package:deepfake/features/speech_to_speech/presentation/views/widgets/custom_dropdown_menu.dart';
@@ -30,8 +29,8 @@ class MainBackground extends StatelessWidget {
             const CustomDropdownMenu(),
             kSizedBox16,
             CustomCard(
-              onPressed: () {
-                log("click on upload");
+              onPressed: () async {
+                audioPicker();
               },
               cardModel: kCardUploadModel,
             ),

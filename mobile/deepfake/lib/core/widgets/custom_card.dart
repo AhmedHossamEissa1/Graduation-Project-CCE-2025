@@ -57,7 +57,9 @@ class CustomCard extends StatelessWidget {
               const SizedBox(
                 height: 48,
               ),
-              isButton ? const CustomButton() : const SizedBox(),
+              isButton ? const CustomButton(
+                onPressed: null,
+              ) : const SizedBox(),
               isButton
                   ? const SizedBox(
                       height: 24,

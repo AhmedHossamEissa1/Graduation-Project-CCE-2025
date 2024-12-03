@@ -46,6 +46,11 @@
 		<key>UIApplicationSupportsIndirectInputEvents</key>
 		<true/>
 		<key>UIStatusBarHidden</key>
+		<key>NSPhotoLibraryUsageDescription</key>
+		<string>We need access to your photo library for file picking.</string>
+		<key>UIFileSharingEnabled</key>
+		<true/>
+
 		<false/>
 	</dict>
 </plist>
