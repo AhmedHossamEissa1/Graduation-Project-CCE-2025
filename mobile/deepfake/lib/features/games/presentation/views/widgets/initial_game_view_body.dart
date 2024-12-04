@@ -1,6 +1,7 @@
 import 'package:deepfake/core/routing/app_router.dart';
 import 'package:deepfake/core/utils/constants.dart';
 import 'package:deepfake/core/widgets/custom_appbar.dart';
+import 'package:deepfake/core/widgets/custom_buttons.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -154,6 +155,8 @@ class InitialGameViewBody extends StatelessWidget {
                     fontWeight: FontWeight.bold),
               ),),
          ),
+         kSizedBox16,
+         CustomButton(text: 'Start'),
 
 
 

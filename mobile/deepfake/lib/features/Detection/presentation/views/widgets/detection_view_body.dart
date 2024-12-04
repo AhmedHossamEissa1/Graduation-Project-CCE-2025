@@ -2,7 +2,7 @@ import 'package:deepfake/core/utils/constants.dart';
 import 'package:deepfake/core/utils/helper/pick_audio.dart';
 import 'package:deepfake/core/utils/styles.dart';
 import 'package:deepfake/core/widgets/custom_appbar.dart';
-import 'package:deepfake/core/widgets/custom_button.dart';
+import 'package:deepfake/core/widgets/custom_buttons.dart';
 import 'package:deepfake/core/widgets/custom_card.dart';
 import 'package:deepfake/features/Detection/Data/Models/sound_card_model.dart';
 import 'package:deepfake/features/Detection/presentation/views/widgets/sound_card.dart';

@@ -1,7 +1,7 @@
 import 'package:deepfake/core/utils/constants.dart';
 import 'package:deepfake/core/utils/styles.dart';
 import 'package:deepfake/core/widgets/custom_appbar.dart';
-import 'package:deepfake/features/games/presentation/views/widgets/custom_button.dart';
+import 'package:deepfake/core/widgets/custom_buttons.dart';
 import 'package:deepfake/features/games/presentation/views/widgets/custom_text.dart';
 import 'package:deepfake/features/games/presentation/views/widgets/sound_player.dart';
 import 'package:flutter/material.dart';
