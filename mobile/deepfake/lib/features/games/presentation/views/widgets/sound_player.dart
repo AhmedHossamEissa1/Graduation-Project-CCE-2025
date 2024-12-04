@@ -21,6 +21,8 @@ class SoundPlayer extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
+      width: MediaQuery.of(context).size.width * 0.41 *2 , // 37% of screen width
+      height: MediaQuery.of(context).size.height * 0.06, // 6% of screen height
       margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
       padding: const EdgeInsets.symmetric(horizontal: 12),
       decoration: BoxDecoration(

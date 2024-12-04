@@ -2,6 +2,7 @@ import 'package:deepfake/core/utils/constants.dart';
 import 'package:deepfake/core/utils/styles.dart';
 import 'package:deepfake/core/widgets/custom_appbar.dart';
 import 'package:deepfake/core/widgets/custom_buttons.dart';
+import 'package:deepfake/core/widgets/custom_text.dart';
 import 'package:deepfake/features/games/presentation/views/widgets/custom_text.dart';
 import 'package:deepfake/features/games/presentation/views/widgets/sound_player.dart';
 import 'package:flutter/material.dart';
@@ -16,9 +17,10 @@ class GameViewBody extends StatelessWidget {
       children: [
        const CustomAppbar(),
         kSizedBox73,
-       Padding(
+      const Padding(
          padding: const EdgeInsets.all(16.0),
-         child: const CustomHeaderGameViewText(text:
+         child:
+          CustomHeaderGameViewText(text:
           'Score: 4/5'
           ),
        ),
@@ -38,47 +40,26 @@ class GameViewBody extends StatelessWidget {
               const SizedBox(
                 height: 20,
               ),
-              Row(
+            const  Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Container(
-                    width: 152,
-                    height: 48 ,
-                    // Using a gradient for the button background
-                    decoration: BoxDecoration(
-                     color: Colors.green,
-                      borderRadius: BorderRadius.circular(10),
-                    ),
-                    child: ElevatedButton(
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: Colors.transparent, // Make button background transparent
-                        shadowColor: Colors.transparent, // Remove shadow
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(10),
-                        ),
-                      ),
-                      onPressed: (){
-                     //   GoRouter.of(context).go(AppRouter.kGameViewBody);
-                      },
-
-                      child: Text(
-                        'Real',
-                        style: TextStyle(
-                            fontFamily: 'Poppins',
-                            color: Colors.white,
-                            fontSize: 16,
-                            fontWeight: FontWeight.bold),
-                      ),),
-                  ),
-                  const SizedBox(
+                  CustomGameButton(
+                     text: 'Real',
+                     color: Colors.green),
+                   SizedBox(
                     width: 20,
                   ),
-                 const CustomGameButton(
+                  CustomGameButton(
                       text: 'Fake',
                       color: Colors.red
                   )
                 ],
               ),
+              // const SizedBox(
+              //   height: 10,
+              // ),
+
+
           // SoundPlayer Widget for testing
               Padding(
                 padding: EdgeInsets.symmetric(vertical: 10),

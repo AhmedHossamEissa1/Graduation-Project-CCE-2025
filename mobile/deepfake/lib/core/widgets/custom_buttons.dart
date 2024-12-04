@@ -1,5 +1,6 @@
 import 'package:deepfake/core/utils/constants.dart';
 import 'package:deepfake/core/utils/styles.dart';
+import 'package:deepfake/core/widgets/custom_text.dart';
 import 'package:deepfake/features/games/presentation/views/widgets/custom_text.dart';
 import 'package:flutter/material.dart';
 
@@ -52,9 +53,9 @@ class CustomGameButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return  Container(
-      width: 152,
-      height: 48 ,
-      // Using a gradient for the button background
+      width: MediaQuery.of(context).size.width * 0.37, // 37% of screen width
+      height: MediaQuery.of(context).size.height * 0.055, // 5.5% of screen height
+
       decoration: BoxDecoration(
         color: color,
         borderRadius: BorderRadius.circular(10),
