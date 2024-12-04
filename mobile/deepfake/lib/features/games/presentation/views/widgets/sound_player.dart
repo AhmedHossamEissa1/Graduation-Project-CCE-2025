@@ -1,25 +1,20 @@
+import 'package:deepfake/features/games/data/models/sound_player_model.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+
+import '../../manager/playing/sound_player_cubit.dart';
 
 class SoundPlayer extends StatelessWidget {
-  final String currentTime;
-  final String totalTime;
-  final double progress;
-  final VoidCallback onPlayPausePressed;
-  final VoidCallback onVolumePressed;
-  final bool isPlaying;
+ final SoundPlayerModel model;
 
   const SoundPlayer({
-    Key? key,
-    required this.currentTime,
-    required this.totalTime,
-    required this.progress,
-    required this.onPlayPausePressed,
-    required this.onVolumePressed,
-    this.isPlaying = false,
-  }) : super(key: key);
+    super.key,
+    required this.model,
+  });
 
   @override
   Widget build(BuildContext context) {
+    final cubit = context.read<SoundPlayerCubit>();
     return Container(
       width: MediaQuery.of(context).size.width * 0.41 *2 , // 37% of screen width
       height: MediaQuery.of(context).size.height * 0.06, // 6% of screen height
@@ -33,14 +28,14 @@ class SoundPlayer extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           IconButton(
-            onPressed: onPlayPausePressed,
+            onPressed: cubit.playPause ,
             icon: Icon(
-              isPlaying ? Icons.pause : Icons.play_arrow,
+              model.isPlaying ? Icons.pause : Icons.play_arrow,
               color: Colors.black,
             ),
           ),
           Text(
-            '$currentTime / $totalTime',
+            '${model.currentTime} / ${model.totalTime}',
             style: const TextStyle(
               color: Colors.black,
               fontSize: 14,
@@ -48,9 +43,9 @@ class SoundPlayer extends StatelessWidget {
           ),
           Expanded(
             child: Slider(
-              value: progress,
+              value: model.progress,
               onChanged: (value) {
-                // Add logic for updating audio progress
+                cubit.updateProgress(value); // Add logic for updating audio progress
               },
               min: 0.0,
               max: 1.0,
@@ -59,7 +54,7 @@ class SoundPlayer extends StatelessWidget {
             ),
           ),
           IconButton(
-            onPressed: onVolumePressed,
+            onPressed: cubit.updateVolume,
             icon: const Icon(
               Icons.volume_up,
               color: Colors.black,
