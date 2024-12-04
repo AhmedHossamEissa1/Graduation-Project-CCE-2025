@@ -61,6 +61,10 @@ class SoundPlayer extends StatelessWidget {
             ),
           ),
           PopupMenuButton(
+            onSelected: (value) {
+              // Add logic for updating audio speed
+
+            },
             itemBuilder: (context) => [
               const PopupMenuItem(child: Text("Speed 1x")),
               const PopupMenuItem(child: Text("Speed 1.5x")),
