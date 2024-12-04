@@ -2,6 +2,7 @@ import 'package:deepfake/core/routing/app_router.dart';
 import 'package:deepfake/core/utils/constants.dart';
 import 'package:deepfake/core/utils/styles.dart';
 import 'package:deepfake/core/widgets/custom_appbar.dart';
+import 'package:deepfake/features/games/presentation/views/widgets/test_soud_player.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -130,7 +131,9 @@ class InitialGameViewBody extends StatelessWidget {
               ),
             ),
             onPressed: (){
-              GoRouter.of(context).push(AppRouter.kGameViewBody);
+              //GoRouter.of(context).push(AppRouter.kGameViewBody);
+              Navigator.push(context,
+              MaterialPageRoute(builder: (context) => const Testing()));
               // GoRouter.of(context).go(AppRouter.kGameViewBody);
             },
 

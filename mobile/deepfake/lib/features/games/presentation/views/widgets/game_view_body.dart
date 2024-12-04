@@ -1,4 +1,3 @@
-import 'package:audioplayers/audioplayers.dart';
 import 'package:deepfake/core/utils/constants.dart';
 import 'package:deepfake/core/utils/styles.dart';
 import 'package:deepfake/core/widgets/custom_appbar.dart';
@@ -6,6 +5,7 @@ import 'package:deepfake/core/widgets/custom_buttons.dart';
 import 'package:deepfake/core/widgets/custom_text.dart';
 import 'package:deepfake/features/games/presentation/views/widgets/sound_player.dart';
 import 'package:flutter/material.dart';
+import 'package:just_audio/just_audio.dart';
 
 class GameViewBody extends StatefulWidget {
 
@@ -17,7 +17,7 @@ class GameViewBody extends StatefulWidget {
 
 class _GameViewBodyState extends State<GameViewBody> {
   final audioPlayer = AudioPlayer();
-
+ 
   bool isPlaying = false;
 
   Duration duration = Duration.zero;
