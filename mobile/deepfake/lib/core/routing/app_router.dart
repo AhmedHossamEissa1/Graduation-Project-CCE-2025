@@ -54,7 +54,7 @@ abstract class AppRouter {
         // path: kGameViewBody,
        // path: AppRouter.kGameViewBody,
         path:  kGameViewBody,
-        builder: (context, state) => const GameViewBody(),
+        builder: (context, state) =>  GameViewBody(),
       ),
 
       GoRoute(

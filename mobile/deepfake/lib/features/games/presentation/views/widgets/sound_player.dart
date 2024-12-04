@@ -1,20 +1,28 @@
-import 'package:deepfake/features/games/data/models/sound_player_model.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-
-import '../../manager/playing/sound_player_cubit.dart';
 
 class SoundPlayer extends StatelessWidget {
- final SoundPlayerModel model;
+  final String currentTime;
+  final String totalTime;
+  final double progress;
+  final VoidCallback onPlayPausePressed;
+  final VoidCallback onVolumePressed;
+  //final bool isPlaying;
+   bool isPlaying = false;
+  Duration duration = Duration.zero;
+  Duration position = Duration.zero;
 
-  const SoundPlayer({
+   SoundPlayer({
     super.key,
-    required this.model,
+    required this.currentTime,
+    required this.totalTime,
+    required this.progress,
+    required this.onPlayPausePressed,
+    required this.onVolumePressed,
+    this.isPlaying = false,
   });
 
   @override
   Widget build(BuildContext context) {
-    final cubit = context.read<SoundPlayerCubit>();
     return Container(
       width: MediaQuery.of(context).size.width * 0.41 *2 , // 37% of screen width
       height: MediaQuery.of(context).size.height * 0.06, // 6% of screen height
@@ -28,14 +36,14 @@ class SoundPlayer extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           IconButton(
-            onPressed: cubit.playPause ,
+            onPressed: onPlayPausePressed,
             icon: Icon(
-              model.isPlaying ? Icons.pause : Icons.play_arrow,
+              isPlaying ? Icons.pause : Icons.play_arrow,
               color: Colors.black,
             ),
           ),
           Text(
-            '${model.currentTime} / ${model.totalTime}',
+            '$currentTime / $totalTime',
             style: const TextStyle(
               color: Colors.black,
               fontSize: 14,
@@ -43,28 +51,24 @@ class SoundPlayer extends StatelessWidget {
           ),
           Expanded(
             child: Slider(
-              value: model.progress,
-              onChanged: (value) {
-                cubit.updateProgress(value); // Add logic for updating audio progress
+              value: position.inSeconds.toDouble(),
+              onChanged: (value) async{
+                // Add logic for updating audio progress
               },
               min: 0.0,
-              max: 1.0,
+              max: duration.inSeconds.toDouble(),
               activeColor: Colors.grey.shade700,
               inactiveColor: Colors.grey.shade400,
             ),
           ),
           IconButton(
-            onPressed: cubit.updateVolume,
+            onPressed: onVolumePressed,
             icon: const Icon(
               Icons.volume_up,
               color: Colors.black,
             ),
           ),
           PopupMenuButton(
-            onSelected: (value) {
-              // Add logic for updating audio speed
-
-            },
             itemBuilder: (context) => [
               const PopupMenuItem(child: Text("Speed 1x")),
               const PopupMenuItem(child: Text("Speed 1.5x")),

@@ -1,14 +1,12 @@
 
 class SoundPlayerModel {
-  final String currentTime;
-  final String totalTime;
-  final double progress;
-  final bool isPlaying;
+  bool isPlaying = false;
+  Duration duration = Duration.zero;
+  Duration currentposition = Duration.zero;
 
   SoundPlayerModel({
-    required this.currentTime,
-    required this.totalTime,
-    required this.progress,
-    required this.isPlaying,
+   required this.isPlaying,
+    required this.duration,
+    required this.currentposition,
   });
 }
