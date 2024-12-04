@@ -1,7 +1,6 @@
 import 'package:deepfake/core/routing/app_router.dart';
 import 'package:deepfake/core/utils/constants.dart';
 import 'package:deepfake/core/widgets/custom_appbar.dart';
-import 'package:deepfake/core/widgets/custom_buttons.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -117,46 +116,44 @@ class InitialGameViewBody extends StatelessWidget {
               ),
         ),
          kSizedBox16,
-         Container(
-            width: 226,
-           height: 46 ,
-           // Using a gradient for the button background
-           decoration: BoxDecoration(
-             gradient: LinearGradient(
-               colors: [
-                 Color(0xFFCB26E7),
-                 Color(0xFFE664A0),
-               ],
-               stops: [0.01, 0.59],
-               begin: Alignment.topLeft,
-               end: Alignment.bottomRight,
-             ),
-              borderRadius: BorderRadius.circular(10),
-           ),
-           child: ElevatedButton(
-             style: ElevatedButton.styleFrom(
-               backgroundColor: Colors.transparent, // Make button background transparent
-               shadowColor: Colors.transparent, // Remove shadow
-               shape: RoundedRectangleBorder(
-                 borderRadius: BorderRadius.circular(10),
-               ),
-             ),
-              onPressed: (){
-               GoRouter.of(context).push(AppRouter.kGameViewBody);
+        Container(
+          width: MediaQuery.sizeOf(context).width * 0.55,
+          height: MediaQuery.sizeOf(context).height * 0.055,
+          // Using a gradient for the button background
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              colors: [
+                Color(0xFFCB26E7),
+                Color(0xFFE664A0),
+              ],
+              stops: [0.01, 0.59],
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+            ),
+            borderRadius: BorderRadius.circular(10),
+          ),
+          child: ElevatedButton(
+            style: ElevatedButton.styleFrom(
+              backgroundColor: Colors.transparent, // Make button background transparent
+              shadowColor: Colors.transparent, // Remove shadow
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(10),
+              ),
+            ),
+            onPressed: (){
+              GoRouter.of(context).push(AppRouter.kGameViewBody);
               // GoRouter.of(context).go(AppRouter.kGameViewBody);
-                },
+            },
 
-              child: Text(
-                'Start the Challenge!',
-                style: TextStyle(
-                    fontFamily: 'Poppins',
-                    color: Colors.white,
-                    fontSize: 16,
-                    fontWeight: FontWeight.bold),
-              ),),
-         ),
-         kSizedBox16,
-         CustomButton(text: 'Start'),
+            child: Text(
+              'Start the Challenge!',
+              style: TextStyle(
+                  fontFamily: 'Poppins',
+                  color: Colors.white,
+                  fontSize: 16,
+                  fontWeight: FontWeight.bold),
+            ),),
+        ),
 
 
 
