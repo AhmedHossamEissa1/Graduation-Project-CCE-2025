@@ -63,10 +63,11 @@ class SoundPlayerCubit extends Cubit<SoundPlayerState> {
       }
 
       log('Attempting to set audio source: $url');
-      Source audioSource = AssetSource(url);
+      Source audioSource = AssetSource(url); // Remove 'assets/' prefix
 
+      log('Loading asset: $url');
       _currentAudioSource = url;
-      await _audioPlayer.setSource(audioSource);
+      await _audioPlayer.setSource(AssetSource(url));
       await _audioPlayer.play(audioSource);
 
       log('Audio source set and playing successfully');

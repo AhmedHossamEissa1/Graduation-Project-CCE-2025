@@ -27,7 +27,7 @@ class GameViewBody extends StatelessWidget {
           // Load audio after widget is built
           WidgetsBinding.instance.addPostFrameCallback((_) {
             // Ensure the path matches your project structure
-            context.read<SoundPlayerCubit>().setAudioSource('voices/test/test.ogg');
+            context.read<SoundPlayerCubit>().setAudioSource('assets/voices/test/test.ogg');
           });
 
           return BlocConsumer<SoundPlayerCubit, SoundPlayerState>(
