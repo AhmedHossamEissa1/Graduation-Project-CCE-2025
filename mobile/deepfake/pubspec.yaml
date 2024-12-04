@@ -39,6 +39,7 @@ dependencies:
   go_router: ^14.6.1
   just_audio: ^0.9.42
   open_file: ^3.5.10
+  audioplayers: ^6.1.0
 
 dev_dependencies:
   flutter_launcher_icons: "^0.14.1"
