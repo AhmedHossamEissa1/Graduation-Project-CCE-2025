@@ -15,7 +15,7 @@ class SoundPlayer extends StatefulWidget {
 
 class _SoundPlayerState extends State<SoundPlayer> {
   late AudioPlayer player;
-  Duration cuurentPosition = Duration.zero;
+  Duration currentPosition = Duration.zero;
   Duration duration = Duration.zero;
 
   @override
@@ -33,7 +33,7 @@ class _SoundPlayerState extends State<SoundPlayer> {
     // Listen to position updates
     player.positionStream.listen((p) {
       setState(() {
-        cuurentPosition = p;
+        currentPosition = p;
       });
     });
 
@@ -41,7 +41,7 @@ class _SoundPlayerState extends State<SoundPlayer> {
     player.playerStateStream.listen((state) {
       if (state.processingState == ProcessingState.completed) {
         setState(() {
-          cuurentPosition = Duration.zero;
+          currentPosition = Duration.zero;
         });
         player.seek(Duration.zero);
         player.pause(); // Ensures playback does not auto-repeat
@@ -91,7 +91,7 @@ class _SoundPlayerState extends State<SoundPlayer> {
             ),
           ),
           Text(
-            '${_formatDuration(cuurentPosition)} / ${_formatDuration(duration)}',
+            '${_formatDuration(currentPosition)} / ${_formatDuration(duration)}',
             style: const TextStyle(
               color: Colors.black,
               fontSize: 14,
@@ -99,12 +99,12 @@ class _SoundPlayerState extends State<SoundPlayer> {
           ),
           Expanded(
             child: Slider(
-              value: cuurentPosition.inSeconds.toDouble(),
+              value: currentPosition.inSeconds.toDouble(),
               onChanged: (value) {
                 player.seek(Duration(seconds: value.toInt()));
                 if (value == duration.inSeconds) {
                   player.pause();
-                  cuurentPosition = Duration.zero;
+                  currentPosition = Duration.zero;
                 }
               },
               min: 0.0,

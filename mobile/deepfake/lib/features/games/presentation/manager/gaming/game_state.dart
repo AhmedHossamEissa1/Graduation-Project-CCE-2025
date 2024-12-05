@@ -9,6 +9,7 @@ class GameState {
   final int currentRound;
   final int totalRounds;
   final String feedback;
+  final String audioUrl;
   final bool? isCorrect;
   final bool gameFinished;
 
@@ -17,6 +18,7 @@ class GameState {
     required this.currentRound,
     required this.totalRounds,
     required this.feedback,
+    required this.audioUrl,
     this.isCorrect,
     required this.gameFinished,
   });
@@ -25,9 +27,10 @@ class GameState {
     return const GameState(
       score: 0,
       currentRound: 0,
-      totalRounds: 5,
+      totalRounds: 5, // Setting total rounds
       feedback: '',
       isCorrect: null,
+      audioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3', // Set default valid URL
       gameFinished: false,
     );
   }
@@ -37,6 +40,7 @@ class GameState {
     int? currentRound,
     int? totalRounds,
     String? feedback,
+    String? audioUrl,
     bool? isCorrect,
     bool? gameFinished,
   }) {
@@ -46,6 +50,7 @@ class GameState {
       totalRounds: totalRounds ?? this.totalRounds,
       feedback: feedback ?? this.feedback,
       isCorrect: isCorrect ?? this.isCorrect,
+      audioUrl: audioUrl ?? this.audioUrl, // Update audio URL
       gameFinished: gameFinished ?? this.gameFinished,
     );
   }

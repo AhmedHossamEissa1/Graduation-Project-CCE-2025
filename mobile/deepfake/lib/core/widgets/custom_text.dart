@@ -6,9 +6,12 @@ class CustomHeaderGameViewText extends StatelessWidget {
   const CustomHeaderGameViewText({super.key , required this.text});
   @override
   Widget build(BuildContext context) {
-    return  Text(
-      text,
-      style: Styles.textStyle16
+    return  Material(
+      color: Colors.transparent,
+      child: Text(
+        text,
+        style: Styles.textStyle16
+      ),
     );
   }
 }
@@ -18,9 +21,12 @@ class CustomRegularGameViewText extends StatelessWidget {
   const CustomRegularGameViewText({super.key , required this.text});
   @override
   Widget build(BuildContext context) {
-    return  Text(
-      text,
-      style: Styles.textStyle14Regular
+    return  Material(
+      color: Colors.transparent,
+      child: Text(
+        text,
+        style: Styles.textStyle14Regular
+      ),
     );
   }
 }
