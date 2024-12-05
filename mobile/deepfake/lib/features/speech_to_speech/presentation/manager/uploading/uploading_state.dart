@@ -26,3 +26,6 @@ final class UploadingError extends UploadingState {
 
   const UploadingError(super.cardId, this.message);
 }
+final class UploadingComplete extends UploadingState {
+  const UploadingComplete(super.cardId);
+}

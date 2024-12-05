@@ -1,4 +1,5 @@
 import 'package:bloc/bloc.dart';
+import 'package:flutter/material.dart';
 import 'package:meta/meta.dart';
 
 part 'uploading_state.dart';
@@ -15,5 +16,8 @@ class UploadingCubit extends Cubit<UploadingState> {
     } catch (e) {
       emit(UploadingError(cardId, e.toString()));
     }
+  }
+    void completeUpload(String cardId) {
+    emit( UploadingComplete(cardId)); 
   }
 }
