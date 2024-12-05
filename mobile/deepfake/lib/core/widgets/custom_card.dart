@@ -1,7 +1,7 @@
 import 'package:deepfake/core/utils/constants.dart';
 import 'package:deepfake/core/utils/models/custom_card_model.dart';
 import 'package:deepfake/core/widgets/custom_bloc_consumer_uploading.dart';
-import 'package:deepfake/core/widgets/custom_button.dart';
+import 'package:deepfake/core/widgets/custom_buttons.dart';
 import 'package:flutter/material.dart';
 
 

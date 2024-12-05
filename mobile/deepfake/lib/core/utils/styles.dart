@@ -23,15 +23,35 @@ abstract class Styles {
 
   static TextStyle textStyle14 = const TextStyle(
     fontSize: 14,
-    fontWeight: FontWeight.w600,
+    fontWeight: FontWeight.w600, // Semi-bold
     color: kPrimaryTextColor,
     fontFamily: 'Poppins',
   );
 
+  static TextStyle textStyle14Regular = const TextStyle(
+    fontSize: 14,
+    fontWeight: FontWeight.w400, // Regular
+    color: kPrimaryTextColor,
+    fontFamily: 'Poppins',
+  );
 
   static TextStyle textStyle16 = const TextStyle(
     fontSize: 16,
-    fontWeight: FontWeight.w600,
+    fontWeight: FontWeight.w600, // semi-bold
+    color: kPrimaryTextColor,
+    fontFamily: 'Poppins',
+  );
+
+  static TextStyle textStyle16Bold = const TextStyle(
+    fontSize: 16,
+    fontWeight: FontWeight.bold, // Bold
+    color: kPrimaryTextColor,
+    fontFamily: 'Poppins',
+  );
+
+  static TextStyle textStyle16Regular = const TextStyle(
+    fontSize: 16,
+    fontWeight: FontWeight.w400, // Regular
     color: kPrimaryTextColor,
     fontFamily: 'Poppins',
   );
@@ -42,6 +62,20 @@ abstract class Styles {
       fontWeight: FontWeight.w400,
       color: kPrimaryTextColor,
       fontFamily: 'Bebas Neue');
+
+    static TextStyle textStyle18Game = const TextStyle(
+  fontFamily: 'Poppins',
+  color: Colors.white,
+  fontSize: 18,
+  fontWeight: FontWeight.w600, // Semi-bold
+                        );
+
+  static TextStyle textStyle18GameBold = const TextStyle(
+    fontFamily: 'Poppins',
+    color: Colors.white,
+    fontSize: 18,
+    fontWeight: FontWeight.bold, //bold
+  );
 
     static TextStyle textStyle19 = const TextStyle(
       fontSize: 19,

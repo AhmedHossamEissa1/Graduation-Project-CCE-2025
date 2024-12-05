@@ -1,6 +1,6 @@
 import 'package:deepfake/core/utils/constants.dart';
 import 'package:deepfake/core/utils/helper/pick_audio.dart';
-import 'package:deepfake/core/widgets/custom_button.dart';
+import 'package:deepfake/core/widgets/custom_buttons.dart';
 import 'package:deepfake/core/widgets/custom_card.dart';
 import 'package:deepfake/features/speech_to_speech/presentation/manager/uploading/uploading_cubit.dart';
 import 'package:deepfake/features/speech_to_speech/presentation/views/widgets/custom_controls.dart';

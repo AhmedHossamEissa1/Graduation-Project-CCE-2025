@@ -1,3 +1,4 @@
+import 'package:deepfake/core/utils/styles.dart';
 import 'package:flutter/material.dart';
 
 class CustomHeaderGameViewText extends StatelessWidget {
@@ -7,12 +8,7 @@ class CustomHeaderGameViewText extends StatelessWidget {
   Widget build(BuildContext context) {
     return  Text(
       text,
-      style: const TextStyle(
-        fontFamily: 'Poppins',
-        color: Colors.white,
-        fontSize: 16,
-        fontWeight: FontWeight.w600, // Semi-bold
-      ),
+      style: Styles.textStyle16
     );
   }
 }
@@ -24,12 +20,7 @@ class CustomRegularGameViewText extends StatelessWidget {
   Widget build(BuildContext context) {
     return  Text(
       text,
-      style: const TextStyle(
-        fontFamily: 'Poppins',
-        color: Colors.white,
-        fontSize: 14,
-        fontWeight: FontWeight.w400, // Regular
-      ),
+      style: Styles.textStyle14Regular
     );
   }
 }
