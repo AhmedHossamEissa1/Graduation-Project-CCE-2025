@@ -1,6 +1,7 @@
 import 'package:deepfake/core/utils/constants.dart';
 import 'package:deepfake/core/widgets/custom_appbar.dart';
 import 'package:deepfake/features/speech_to_speech/presentation/views/widgets/main_background.dart';
+import 'package:deepfake/features/speech_to_speech/presentation/views/widgets/main_cards.dart';
 import 'package:flutter/material.dart';
 
 class SpeechViewBody extends StatelessWidget {
@@ -14,7 +15,10 @@ class SpeechViewBody extends StatelessWidget {
         children: [
           CustomAppbar(),
           kSizedBox73,
-          MainBackground(),
+          MainBackground(
+            child: MainCards(),
+            
+          ),
           kSizedBox73,
         ],
       ),
