@@ -22,7 +22,7 @@ class GameViewBody extends StatelessWidget {
       child: BlocBuilder<GameCubit, GameState>(
         builder: (BuildContext context, GameState state) {
           final cubit = context.read<GameCubit>();
-          bool isLastRound = state.currentRound + 1 == state.totalRounds;
+          bool isGameOver = state.gameFinished;
 
           return Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -39,15 +39,15 @@ class GameViewBody extends StatelessWidget {
                 child: Column(
                   children: [
                     CustomHeaderGameViewText(
-                      text:
-                          'Round ${state.currentRound + 1} of ${state.totalRounds}',
+                      text: 'Round ${state.currentRound + 1} of ${state.totalRounds}',
                     ),
                     const SizedBox(height: 10),
                     const CustomRegularGameViewText(
                       text: "Can you identify if this audio is real or fake?",
                     ),
                     const SizedBox(height: 20),
-                    if (!isLastRound)
+                    // Display answer buttons if not game over
+                    if (!isGameOver)
                       Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
@@ -68,33 +68,28 @@ class GameViewBody extends StatelessWidget {
                           ),
                         ],
                       ),
-                    if (isLastRound)
+                    // SoundPlayer Widget only visible if game is not over
+                    if (!isGameOver)
                       Padding(
-                        padding: const EdgeInsets.only(top: 16),
-                        child: ElevatedButton(
-                          onPressed: () {
-                            cubit.resetGame();
-                          },
-                          child: const Text('Restart Game'),
+                        padding: const EdgeInsets.symmetric(vertical: 10),
+                        child: Material(
+                          color: Colors.transparent,
+                          child: SoundPlayer(
+                            audioUrl: state.audioUrl, // Pass the audio URL from state
+                          ),
                         ),
                       ),
-                    // SoundPlayer Widget
-                    // Pass the dynamic audio URL to SoundPlayer
-                     Padding(
-                      padding: EdgeInsets.symmetric(vertical: 10),
-                      child: Material(
-                        color: Colors.transparent,
-                        child: SoundPlayer(
-                          audioUrl: state.audioUrl, // Pass the audio URL from state
-                        ),
-                      ),
-                    ),
-                    const SizedBox(
-                      height: 3,
-                    ),
+                    const SizedBox(height: 3),
                     // Use the FeedbackWidget for feedback and game over handling
-                    FeedbackWidget(state: state,
-                        onRestart: ()=> cubit.resetGame()),
+                    FeedbackWidget(
+                      state: state,
+                      onRestart: cubit.resetGame,
+                      onNextRound: () {
+                        if (!state.gameFinished) {
+                          cubit.emit(state.copyWith(feedback: ''));
+                        }
+                      },
+                    ),
                   ],
                 ),
               ),

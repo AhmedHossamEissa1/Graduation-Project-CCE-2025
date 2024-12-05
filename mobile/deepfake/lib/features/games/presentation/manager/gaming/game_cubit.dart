@@ -13,46 +13,41 @@ class GameCubit extends Cubit<GameState> {
     'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3', // Example 2
     'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3', // Example 3
     'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3', // Example 4
-    'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3',
-    // Add more URLs as needed
+    'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3', // Example 5
+    // Add more URLs if needed
   ];
 
-  GameCubit() : super(GameState.initial());
+  GameCubit() : super(GameState.initial()) {
+    // Ensure initial audio URL is set
+    emit(state.copyWith(audioUrl: audioUrls.first));
+  }
 
   void guess(bool isReal) {
-   // print('Guess method called: $isReal'); // Using print for guaranteed console output
-
     final correctAnswer = _random.nextBool();
     final isCorrect = (isReal == correctAnswer);
 
-    // Get the current audio URL based on the current round
-    final currentAudioUrl = audioUrls[state.currentRound];
+    // Prepare for next round
+    final nextRound = state.currentRound + 1;
 
-  //  print('Correct Answer: $correctAnswer, User Guess: $isReal');
+    // Check if game is finished
+    bool gameFinished = nextRound >= state.totalRounds;
 
     final newState = state.copyWith(
       isCorrect: isCorrect,
-      feedback: isCorrect
-          ? "Correct ! "
-          : "Incorrect !",
-      // Update score and round
+      feedback: isCorrect ? "Correct!" : "Incorrect!",
       score: isCorrect ? state.score + 1 : state.score,
-      currentRound: state.currentRound + 1,
-      audioUrl: currentAudioUrl,
+      currentRound: nextRound,
+      audioUrl: !gameFinished && nextRound < audioUrls.length
+          ? audioUrls[nextRound]
+          : '', // Next audio URL or empty if finished
+      gameFinished: gameFinished,
     );
 
-    //print('New Score: ${newState.score}, Round: ${newState.currentRound}');
-
     emit(newState);
-
-    // Check for game finished after updating round
-    if (newState.currentRound >= state.totalRounds) {
-      emit(newState.copyWith(gameFinished: true));
-    }
   }
 
   void resetGame() {
     print('Game Reset');
-    emit(GameState.initial());
+    emit(GameState.initial().copyWith(audioUrl: audioUrls.first));
   }
 }
