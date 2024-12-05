@@ -1,31 +1,60 @@
 import 'package:flutter/material.dart';
+import 'package:just_audio/just_audio.dart';
 
-class SoundPlayer extends StatelessWidget {
-  final String currentTime;
-  final String totalTime;
-  final double progress;
-  final VoidCallback onPlayPausePressed;
-  final VoidCallback onVolumePressed;
-  //final bool isPlaying;
-   bool isPlaying = false;
-  Duration duration = Duration.zero;
-  Duration position = Duration.zero;
+class SoundPlayer extends StatefulWidget {
+  final String audioUrl;
 
-   SoundPlayer({
+  const SoundPlayer({
     super.key,
-    required this.currentTime,
-    required this.totalTime,
-    required this.progress,
-    required this.onPlayPausePressed,
-    required this.onVolumePressed,
-    this.isPlaying = false,
+    required this.audioUrl,
   });
+
+  @override
+  _SoundPlayerState createState() => _SoundPlayerState();
+}
+
+class _SoundPlayerState extends State<SoundPlayer> {
+  late AudioPlayer player;
+  Duration position = Duration.zero;
+  Duration duration = Duration.zero;
+
+  @override
+  void initState() {
+    super.initState();
+    player = AudioPlayer();
+
+    // Set up audio source
+    player.setUrl(widget.audioUrl).then((_) {
+      setState(() {
+        duration = player.duration ?? Duration.zero;
+      });
+    });
+
+    // Listen to position updates
+    player.positionStream.listen((p) {
+      setState(() {
+        position = p;
+      });
+    });
+  }
+
+  @override
+  void dispose() {
+    player.dispose();
+    super.dispose();
+  }
+
+  String _formatDuration(Duration d) {
+    return [d.inMinutes.remainder(60), d.inSeconds.remainder(60)]
+        .map((seg) => seg.toString().padLeft(2, '0'))
+        .join(':');
+  }
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: MediaQuery.of(context).size.width * 0.41 *2 , // 37% of screen width
-      height: MediaQuery.of(context).size.height * 0.06, // 6% of screen height
+      width: MediaQuery.of(context).size.width * 0.41 * 2,
+      height: MediaQuery.of(context).size.height * 0.06,
       margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
       padding: const EdgeInsets.symmetric(horizontal: 12),
       decoration: BoxDecoration(
@@ -36,14 +65,20 @@ class SoundPlayer extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           IconButton(
-            onPressed: onPlayPausePressed,
+            onPressed: () {
+              if (player.playing) {
+                player.pause();
+              } else {
+                player.play();
+              }
+            },
             icon: Icon(
-              isPlaying ? Icons.pause : Icons.play_arrow,
+              player.playing ? Icons.pause : Icons.play_arrow,
               color: Colors.black,
             ),
           ),
           Text(
-            '$currentTime / $totalTime',
+            '${_formatDuration(position)} / ${_formatDuration(duration)}',
             style: const TextStyle(
               color: Colors.black,
               fontSize: 14,
@@ -52,8 +87,8 @@ class SoundPlayer extends StatelessWidget {
           Expanded(
             child: Slider(
               value: position.inSeconds.toDouble(),
-              onChanged: (value) async{
-                // Add logic for updating audio progress
+              onChanged: (value) {
+                player.seek(Duration(seconds: value.toInt()));
               },
               min: 0.0,
               max: duration.inSeconds.toDouble(),
@@ -62,7 +97,9 @@ class SoundPlayer extends StatelessWidget {
             ),
           ),
           IconButton(
-            onPressed: onVolumePressed,
+            onPressed: () {
+              // TODO: Implement volume control
+            },
             icon: const Icon(
               Icons.volume_up,
               color: Colors.black,

@@ -7,22 +7,9 @@ import 'package:deepfake/features/games/presentation/views/widgets/sound_player.
 import 'package:flutter/material.dart';
 import 'package:just_audio/just_audio.dart';
 
-class GameViewBody extends StatefulWidget {
+class GameViewBody extends StatelessWidget {
 
    GameViewBody({super.key});
-
-  @override
-  State<GameViewBody> createState() => _GameViewBodyState();
-}
-
-class _GameViewBodyState extends State<GameViewBody> {
-  final audioPlayer = AudioPlayer();
- 
-  bool isPlaying = false;
-
-  Duration duration = Duration.zero;
-
-  Duration position = Duration.zero;
 
   @override
   Widget build(BuildContext context) {
@@ -75,43 +62,17 @@ class _GameViewBodyState extends State<GameViewBody> {
 
 
               // SoundPlayer Widget for testing
-              Padding(
+            const  Padding(
                 padding: EdgeInsets.symmetric(vertical: 10),
                 child: Material(
                   color: Colors.transparent,
-                  child: SoundPlayer(
-                    currentTime: '0:00',
-                    totalTime: '1:23',
-                    progress: 0.0,
-                    isPlaying: false,
-                    onPlayPausePressed: () {
-                      print('Play/Pause button pressed');
-                    },
-                    onVolumePressed: () {
-                      print('Volume button pressed');
-                    },
+                  child: const SoundPlayer(
+                      audioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3'
                   ),
                 ),
               ),
               kSizedBox16,
-              Padding(
-                padding: EdgeInsets.symmetric(vertical: 10),
-                child: Material(
-                  color: Colors.transparent,
-                  child: SoundPlayer(
-                    currentTime: '0:00',
-                    totalTime: '1:23',
-                    progress: 0.0,
-                    isPlaying: false,
-                    onPlayPausePressed: () {
-                      print('Play/Pause button pressed');
-                    },
-                    onVolumePressed: () {
-                      print('Volume button pressed');
-                    },
-                  ),
-                ),
-              ),
+
 
 
             ],
