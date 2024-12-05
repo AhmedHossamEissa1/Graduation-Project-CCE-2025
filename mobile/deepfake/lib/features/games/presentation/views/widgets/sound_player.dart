@@ -5,69 +5,88 @@ class SoundPlayer extends StatefulWidget {
   final String audioUrl;
 
   const SoundPlayer({
-    super.key,
+    Key? key,
     required this.audioUrl,
-  });
+  }) : super(key: key);
 
   @override
   _SoundPlayerState createState() => _SoundPlayerState();
 }
 
 class _SoundPlayerState extends State<SoundPlayer> {
-  late AudioPlayer player;
-  Duration cuurentPosition = Duration.zero;
-  Duration duration = Duration.zero;
+  late AudioPlayer _player;
+  Duration _currentPosition = Duration.zero;
+  Duration _duration = Duration.zero;
+  bool _isAudioLoaded = false;
 
   @override
   void initState() {
     super.initState();
-    player = AudioPlayer();
+    _player = AudioPlayer();
+    _loadAudio();
+  }
 
-    // Set up audio source
-    player.setUrl(widget.audioUrl).then((_) {
-      setState(() {
-        duration = player.duration ?? Duration.zero;
-      });
-    });
-
-    // Listen to position updates
-    player.positionStream.listen((p) {
-      setState(() {
-        cuurentPosition = p;
-      });
-    });
-
-    // Listen to duration updates for the end of playback
-    player.playerStateStream.listen((state) {
-      if (state.processingState == ProcessingState.completed) {
+  void _loadAudio() async {
+    try {
+      await _player.setUrl(widget.audioUrl);
+      _player.durationStream.listen((duration) {
         setState(() {
-          cuurentPosition = Duration.zero;
+          _duration = duration ?? Duration.zero;
+          _isAudioLoaded = true;
         });
-        player.seek(Duration.zero);
-        player.pause(); // Ensures playback does not auto-repeat
-      }
-    });
+      });
 
+      _player.positionStream.listen((position) {
+        setState(() {
+          _currentPosition = position;
+        });
+      });
+
+      _player.playerStateStream.listen((state) {
+        if (state.processingState == ProcessingState.completed) {
+          _player.seek(Duration.zero);
+          _player.pause();
+        }
+      });
+    } catch (e) {
+      print('Error loading audio: $e');
+    }
+  }
+
+  @override
+  void didUpdateWidget(covariant SoundPlayer oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.audioUrl != widget.audioUrl) {
+      _player.stop(); // Stop current audio playback
+      _loadAudio(); // Load new audio for the updated round
+    }
   }
 
   @override
   void dispose() {
-    player.dispose();
+    _player.dispose();
     super.dispose();
   }
 
-  String _formatDuration(Duration d) {
-    // Format duration as mm:ss
-    return [d.inMinutes.remainder(60), d.inSeconds.remainder(60)]
-        .map((seg) => seg.toString().padLeft(2, '0'))
+  String _formatDuration(Duration duration) {
+    return [duration.inMinutes, duration.inSeconds]
+        .map((seg) => seg.remainder(60).toString().padLeft(2, '0'))
         .join(':');
+  }
+
+  void _togglePlayPause() {
+    if (_player.playing) {
+      _player.pause();
+    } else {
+      _player.play();
+    }
   }
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: MediaQuery.of(context).size.width * 0.41 * 2, // double the width of the CustomGameButton
-      height: MediaQuery.of(context).size.height * 0.06,  // 6% of screen height
+      width: MediaQuery.of(context).size.width * 0.82,
+      height: MediaQuery.of(context).size.height * 0.06,
       margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
       padding: const EdgeInsets.symmetric(horizontal: 12),
       decoration: BoxDecoration(
@@ -78,20 +97,14 @@ class _SoundPlayerState extends State<SoundPlayer> {
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           IconButton(
-            onPressed: () {
-              if (player.playing) {
-                player.pause();
-              } else {
-                player.play();
-              }
-            },
+            onPressed: _isAudioLoaded ? _togglePlayPause : null,
             icon: Icon(
-              player.playing ? Icons.pause : Icons.play_arrow,
-              color: Colors.black,
+              _player.playing ? Icons.pause : Icons.play_arrow,
+              color: _isAudioLoaded ? Colors.black : Colors.grey,
             ),
           ),
           Text(
-            '${_formatDuration(cuurentPosition)} / ${_formatDuration(duration)}',
+            '${_formatDuration(_currentPosition)} / ${_formatDuration(_duration)}',
             style: const TextStyle(
               color: Colors.black,
               fontSize: 14,
@@ -99,16 +112,14 @@ class _SoundPlayerState extends State<SoundPlayer> {
           ),
           Expanded(
             child: Slider(
-              value: cuurentPosition.inSeconds.toDouble(),
-              onChanged: (value) {
-                player.seek(Duration(seconds: value.toInt()));
-                if (value == duration.inSeconds) {
-                  player.pause();
-                  cuurentPosition = Duration.zero;
-                }
-              },
+              value: _currentPosition.inSeconds.toDouble(),
               min: 0.0,
-              max: duration.inSeconds.toDouble(),
+              max: _duration.inSeconds.toDouble(),
+              onChanged: _isAudioLoaded
+                  ? (value) {
+                _player.seek(Duration(seconds: value.toInt()));
+              }
+                  : null,
               activeColor: Colors.grey.shade700,
               inactiveColor: Colors.grey.shade400,
             ),
@@ -124,10 +135,24 @@ class _SoundPlayerState extends State<SoundPlayer> {
           ),
           PopupMenuButton(
             itemBuilder: (context) => [
-              const PopupMenuItem(child: Text("Speed 1x")),
-              const PopupMenuItem(child: Text("Speed 1.5x")),
-              const PopupMenuItem(child: Text("Speed 2x")),
+              const PopupMenuItem(
+                value: 1.0,
+                child: Text("Speed 1x"),
+              ),
+              const PopupMenuItem(
+                value: 1.5,
+                child: Text("Speed 1.5x"),
+              ),
+              const PopupMenuItem(
+                value: 2.0,
+                child: Text("Speed 2x"),
+              ),
             ],
+            onSelected: _isAudioLoaded
+                ? (double speed) {
+              _player.setSpeed(speed);
+            }
+                : null,
             icon: const Icon(Icons.more_vert, color: Colors.black),
           ),
         ],

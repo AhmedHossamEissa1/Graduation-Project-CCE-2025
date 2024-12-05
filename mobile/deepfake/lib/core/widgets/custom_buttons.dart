@@ -47,8 +47,13 @@ class CustomButton extends StatelessWidget {
 class CustomGameButton extends StatelessWidget {
   final String text;
   final Color color;
-  final void Function()? onPressed;
-  const CustomGameButton({super.key, required this.text , required this.color, this.onPressed });
+  final VoidCallback? onPressed;
+   const CustomGameButton({
+     super.key,
+     required this.text ,
+     required this.color,
+     this.onPressed,
+   });
 
   @override
   Widget build(BuildContext context) {
@@ -68,9 +73,7 @@ class CustomGameButton extends StatelessWidget {
             borderRadius: BorderRadius.circular(10),
           ),
         ),
-        onPressed: (){
-          //   GoRouter.of(context).go(AppRouter.kGameViewBody);
-        },
+        onPressed: onPressed,
 
         child: CustomHeaderGameViewText(text: text),
       ),
