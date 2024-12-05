@@ -15,7 +15,7 @@ class SoundPlayer extends StatefulWidget {
 
 class _SoundPlayerState extends State<SoundPlayer> {
   late AudioPlayer player;
-  Duration position = Duration.zero;
+  Duration cuurentPosition = Duration.zero;
   Duration duration = Duration.zero;
 
   @override
@@ -33,7 +33,7 @@ class _SoundPlayerState extends State<SoundPlayer> {
     // Listen to position updates
     player.positionStream.listen((p) {
       setState(() {
-        position = p;
+        cuurentPosition = p;
       });
     });
   }
@@ -45,6 +45,7 @@ class _SoundPlayerState extends State<SoundPlayer> {
   }
 
   String _formatDuration(Duration d) {
+    // Format duration as mm:ss
     return [d.inMinutes.remainder(60), d.inSeconds.remainder(60)]
         .map((seg) => seg.toString().padLeft(2, '0'))
         .join(':');
@@ -53,8 +54,8 @@ class _SoundPlayerState extends State<SoundPlayer> {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: MediaQuery.of(context).size.width * 0.41 * 2,
-      height: MediaQuery.of(context).size.height * 0.06,
+      width: MediaQuery.of(context).size.width * 0.41 * 2, // double the width of the CustomGameButton
+      height: MediaQuery.of(context).size.height * 0.06,  // 6% of screen height
       margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
       padding: const EdgeInsets.symmetric(horizontal: 12),
       decoration: BoxDecoration(
@@ -78,7 +79,7 @@ class _SoundPlayerState extends State<SoundPlayer> {
             ),
           ),
           Text(
-            '${_formatDuration(position)} / ${_formatDuration(duration)}',
+            '${_formatDuration(cuurentPosition)} / ${_formatDuration(duration)}',
             style: const TextStyle(
               color: Colors.black,
               fontSize: 14,
@@ -86,9 +87,12 @@ class _SoundPlayerState extends State<SoundPlayer> {
           ),
           Expanded(
             child: Slider(
-              value: position.inSeconds.toDouble(),
+              value: cuurentPosition.inSeconds.toDouble(),
               onChanged: (value) {
                 player.seek(Duration(seconds: value.toInt()));
+                if (value == duration.inSeconds) {
+                  player.pause();
+                }
               },
               min: 0.0,
               max: duration.inSeconds.toDouble(),
