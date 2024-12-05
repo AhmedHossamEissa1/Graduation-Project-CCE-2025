@@ -24,6 +24,10 @@ class GameViewBody extends StatelessWidget {
           final cubit = context.read<GameCubit>();
           bool isGameOver = state.gameFinished;
 
+          // Adjust the displayed round to max 5
+          int displayedRound = state.currentRound + 1 <= state.totalRounds
+              ? state.currentRound + 1: state.totalRounds;
+
           return Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -39,7 +43,7 @@ class GameViewBody extends StatelessWidget {
                 child: Column(
                   children: [
                     CustomHeaderGameViewText(
-                      text: 'Round ${state.currentRound + 1} of ${state.totalRounds}',
+                      text: 'Round $displayedRound of ${state.totalRounds}',
                     ),
                     const SizedBox(height: 10),
                     const CustomRegularGameViewText(
@@ -86,7 +90,7 @@ class GameViewBody extends StatelessWidget {
                       onRestart: cubit.resetGame,
                       onNextRound: () {
                         if (!state.gameFinished) {
-                          cubit.emit(state.copyWith(feedback: ''));
+                          cubit.emit(state.copyWith(feedback: '')); // Clear feedback for the next round as it is the resetting of the game
                         }
                       },
                     ),
