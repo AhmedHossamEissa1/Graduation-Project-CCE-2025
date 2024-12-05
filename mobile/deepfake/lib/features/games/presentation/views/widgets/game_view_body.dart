@@ -56,7 +56,11 @@ class GameViewBody extends StatelessWidget {
                   ),
                   CustomGameButton(
                       text: 'Fake',
-                      color: Colors.red
+                      color: Colors.red,
+                    onPressed: () {
+                        print('Fake');
+                    },
+
                   )
                 ],
               ),
