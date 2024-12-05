@@ -47,8 +47,8 @@ class CustomButton extends StatelessWidget {
 class CustomGameButton extends StatelessWidget {
   final String text;
   final Color color;
-  final void Function()? onPressed;
-  const CustomGameButton({super.key, required this.text , required this.color, this.onPressed });
+  final VoidCallback? onPressed;
+   const CustomGameButton({super.key, required this.text , required this.color,  this.onPressed });
 
   @override
   Widget build(BuildContext context) {

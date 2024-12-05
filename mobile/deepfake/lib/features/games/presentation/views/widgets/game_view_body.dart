@@ -9,7 +9,7 @@ import 'package:just_audio/just_audio.dart';
 
 class GameViewBody extends StatelessWidget {
 
-   GameViewBody({super.key});
+  GameViewBody({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -41,12 +41,16 @@ class GameViewBody extends StatelessWidget {
               const SizedBox(
                 height: 20,
               ),
-              const  Row(
+                Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   CustomGameButton(
                       text: 'Real',
-                      color: Colors.green),
+                      color: Colors.green,
+                  onPressed: () {
+                        print('Real');
+        }
+                  ),
                   SizedBox(
                     width: 20,
                   ),
@@ -62,7 +66,7 @@ class GameViewBody extends StatelessWidget {
 
 
               // SoundPlayer Widget for testing
-            const  Padding(
+              const  Padding(
                 padding: EdgeInsets.symmetric(vertical: 10),
                 child: Material(
                   color: Colors.transparent,

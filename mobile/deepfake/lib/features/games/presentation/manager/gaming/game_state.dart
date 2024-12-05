@@ -1,29 +1,33 @@
-part of 'game_cubit.dart';
+import 'game_cubit.dart';
+import 'dart:math';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+
 
 class GameState {
   final int score;
   final int currentRound;
   final int totalRounds;
   final String feedback;
-  final bool isCorrect;
+  final bool? isCorrect;
   final bool gameFinished;
 
-  GameState({
+  const GameState({
     required this.score,
     required this.currentRound,
     required this.totalRounds,
     required this.feedback,
-    required this.isCorrect,
+    this.isCorrect,
     required this.gameFinished,
   });
 
   factory GameState.initial() {
-    return GameState(
+    return const GameState(
       score: 0,
       currentRound: 0,
       totalRounds: 5,
       feedback: '',
-      isCorrect: false,
+      isCorrect: null,
       gameFinished: false,
     );
   }
@@ -31,6 +35,7 @@ class GameState {
   GameState copyWith({
     int? score,
     int? currentRound,
+    int? totalRounds,
     String? feedback,
     bool? isCorrect,
     bool? gameFinished,
@@ -38,7 +43,7 @@ class GameState {
     return GameState(
       score: score ?? this.score,
       currentRound: currentRound ?? this.currentRound,
-      totalRounds: totalRounds,
+      totalRounds: totalRounds ?? this.totalRounds,
       feedback: feedback ?? this.feedback,
       isCorrect: isCorrect ?? this.isCorrect,
       gameFinished: gameFinished ?? this.gameFinished,
