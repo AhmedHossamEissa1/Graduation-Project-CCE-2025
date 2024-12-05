@@ -36,6 +36,18 @@ class _SoundPlayerState extends State<SoundPlayer> {
         cuurentPosition = p;
       });
     });
+
+    // Listen to duration updates for the end of playback
+    player.playerStateStream.listen((state) {
+      if (state.processingState == ProcessingState.completed) {
+        setState(() {
+          cuurentPosition = Duration.zero;
+        });
+        player.seek(Duration.zero);
+        player.pause(); // Ensures playback does not auto-repeat
+      }
+    });
+
   }
 
   @override
@@ -92,6 +104,7 @@ class _SoundPlayerState extends State<SoundPlayer> {
                 player.seek(Duration(seconds: value.toInt()));
                 if (value == duration.inSeconds) {
                   player.pause();
+                  cuurentPosition = Duration.zero;
                 }
               },
               min: 0.0,
