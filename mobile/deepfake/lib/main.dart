@@ -20,7 +20,6 @@ class DeepFake extends StatelessWidget {
         debugShowCheckedModeBanner: false,
         routerConfig: AppRouter.router,
         title: 'kHomeView',
-
       ),
     );
   }

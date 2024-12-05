@@ -3,6 +3,7 @@ import 'package:deepfake/features/about/presentation/views/about_view.dart';
 import 'package:deepfake/features/games/presentation/views/game_view.dart';
 import 'package:deepfake/features/games/presentation/views/widgets/game_view_body.dart';
 import 'package:deepfake/features/home/presentation/views/home_view.dart';
+import 'package:deepfake/features/signIn/presentation/views/signIn_view.dart';
 import 'package:deepfake/features/speech_to_speech/presentation/manager/uploading/uploading_cubit.dart';
 import 'package:deepfake/features/speech_to_speech/presentation/views/speech_view.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -15,6 +16,7 @@ abstract class AppRouter {
   static const kGameView = '/gameView';
   static const kGameViewBody = '/gameViewBody';
   static const kAboutView = '/aboutView';
+  static const kSignInView = '/signInView';
 
   static final router = GoRouter(
     initialLocation: kHomeView, // default start
@@ -60,6 +62,10 @@ abstract class AppRouter {
       GoRoute(
         path: kAboutView,
         builder: (context, state) => const AboutView(),
+      ),
+      GoRoute(
+        path: kSignInView,
+        builder: (context, state) => const SignInView(),
       ),
     ],
   );
