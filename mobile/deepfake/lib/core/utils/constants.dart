@@ -30,6 +30,15 @@ const kGradientCard = LinearGradient(
     Color(0xff783262),
   ],
 );
+const kGradientButton = LinearGradient(
+  colors: [
+    Color(0xff070F40),
+    Color(0xff111F46),
+    Color(0xff351444),
+    Color(0xff5C1C55),
+    Color(0xff7C2066),
+  ],
+);
 
 //card models
 final CustomCardModel kCardDetectionUploadModel = CustomCardModel(
