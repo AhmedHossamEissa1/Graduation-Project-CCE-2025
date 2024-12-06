@@ -7,7 +7,7 @@ class CustomTextFormfield extends StatefulWidget {
   bool? obSecureText;
   final IconData prefixIcon;
   final bool suffixIcon;
-
+final TextEditingController controller;
   CustomTextFormfield({
     Key? key,
     this.input,
@@ -15,7 +15,7 @@ class CustomTextFormfield extends StatefulWidget {
     this.id,
     this.obSecureText = false,
     required this.prefixIcon,
-    this.suffixIcon = false,
+    this.suffixIcon = false, required this.controller,
   }) : super(key: key);
 
   @override
@@ -28,6 +28,7 @@ class _CustomTextFormfieldState extends State<CustomTextFormfield> {
   @override
   Widget build(BuildContext context) {
     return TextFormField(
+controller: widget.controller,
       style: TextStyle(color: Colors.black),
       obscureText: widget.obSecureText!,
       onChanged: (value) {

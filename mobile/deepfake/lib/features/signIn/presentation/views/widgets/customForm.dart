@@ -16,7 +16,11 @@ import 'package:go_router/go_router.dart';
 import 'package:modal_progress_hud_nsn/modal_progress_hud_nsn.dart';
 
 class Customform extends StatelessWidget {
+  final TextEditingController emailController = TextEditingController();
+  final TextEditingController passwordController = TextEditingController();
   bool isLoading = false;
+  String? email;
+  String? passwrod;
   Customform({super.key});
 
   @override
@@ -51,11 +55,17 @@ class Customform extends StatelessWidget {
               children: [
                 Padding(
                   padding: const EdgeInsets.symmetric(vertical: 3),
-                  child: Emailform(),
+                  child: Emailform(
+                    controller: emailController,
+                    email: emailController.text,
+                  ),
                 ),
                 Padding(
                   padding: const EdgeInsets.symmetric(vertical: 15),
-                  child: Passwordform(),
+                  child: Passwordform(
+                    controller: passwordController,
+                    password: passwordController.text,
+                  ),
                 ),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -79,12 +89,16 @@ class Customform extends StatelessWidget {
                   height: screenheight * 0.05,
                 ),
                 GestureDetector(
-                  onTap: () {
-                    if (globalKey.currentState!.validate()) {}
+                  onTap: () async {
+                    
+                    if (globalKey.currentState!.validate()) {
+                      email = emailController.text;
+                      passwrod = passwordController.text;
+                    }
                   },
                   child: Continuebutton(
-                    email: 'a@gmail.com',
-                    password: '123',
+                    email: emailController.text,
+                    password: passwordController.text,
                   ),
                 ),
                 SizedBox(
