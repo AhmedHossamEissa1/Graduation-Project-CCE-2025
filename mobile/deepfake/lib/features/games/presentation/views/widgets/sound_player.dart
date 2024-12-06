@@ -17,26 +17,23 @@ class _SoundPlayerState extends State<SoundPlayer> {
   late AudioPlayer _player;
   Duration _currentPosition = Duration.zero;
   Duration _duration = Duration.zero;
-  bool _isAudioLoaded = false;
+  PlayerState? _playerState;
 
   @override
   void initState() {
     super.initState();
     _player = AudioPlayer();
-    _loadAudio();
+    _initializeAudio();
   }
 
-
-  // To fix the issue where setState was called after the widget was disposed
-  void _loadAudio() async {
+  void _initializeAudio() async {
     try {
       await _player.setUrl(widget.audioUrl);
+
       _player.durationStream.listen((duration) {
-        // Mounted means the widget is still active , so setState is only called if the widget is still mounted.
         if (mounted) {
           setState(() {
             _duration = duration ?? Duration.zero;
-            _isAudioLoaded = true;
           });
         }
       });
@@ -50,13 +47,24 @@ class _SoundPlayerState extends State<SoundPlayer> {
       });
 
       _player.playerStateStream.listen((state) {
-        if (state.processingState == ProcessingState.completed) {
-          _player.seek(Duration.zero);
-          _player.pause();
+        if (mounted) {
+          setState(() {
+            _playerState = state;
+          });
+
+          if (state.processingState == ProcessingState.completed) {
+            _player.seek(Duration.zero);
+            _player.pause();
+          }
         }
       });
     } catch (e) {
-      print('Error loading audio: $e');
+      print('Audio initialization error: $e');
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Error loading audio: $e')),
+        );
+      }
     }
   }
 
@@ -64,8 +72,8 @@ class _SoundPlayerState extends State<SoundPlayer> {
   void didUpdateWidget(covariant SoundPlayer oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.audioUrl != widget.audioUrl) {
-      _player.stop(); // Stop current audio playback
-      _loadAudio(); // Load new audio for the updated round
+      _player.stop();
+      _initializeAudio();
     }
   }
 
@@ -81,6 +89,14 @@ class _SoundPlayerState extends State<SoundPlayer> {
         .join(':');
   }
 
+  bool get _isLoading =>
+      _playerState == null ||
+          _playerState!.processingState == ProcessingState.loading;
+
+  bool get _isAudioLoaded =>
+      _playerState != null &&
+          _playerState!.processingState != ProcessingState.loading;
+
   void _togglePlayPause() {
     if (_player.playing) {
       _player.pause();
@@ -91,6 +107,14 @@ class _SoundPlayerState extends State<SoundPlayer> {
 
   @override
   Widget build(BuildContext context) {
+    if (_isLoading) {
+      return Center(
+        child: CircularProgressIndicator(
+          valueColor: AlwaysStoppedAnimation<Color>(Colors.grey.shade700),
+        ),
+      );
+    }
+
     return Container(
       width: MediaQuery.of(context).size.width * 0.82,
       height: MediaQuery.of(context).size.height * 0.06,
