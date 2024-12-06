@@ -19,6 +19,8 @@ class SignInViewBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    double screenWidth = MediaQuery.of(context).size.width;
+    double screenheight = MediaQuery.of(context).size.height;
     return GradientBackground(
         child: Center(
             child: Column(
@@ -30,11 +32,11 @@ class SignInViewBody extends StatelessWidget {
           style: Styles.textStyle22,
         ),
         SizedBox(
-          height: 20,
+          height: screenheight * 0.02,
         ),
         Container(
-          width: 350,
-          height: 420,
+          width: screenWidth * 0.9,
+          height: screenheight * 0.53,
           decoration: BoxDecoration(
             color: Color(0xffF8F8F8),
             borderRadius: BorderRadius.circular(
@@ -80,14 +82,14 @@ class SignInViewBody extends StatelessWidget {
                               Icons.check,
                               color: Colors.white,
                             ),
-                            width: 25,
-                            height: 25,
+                            width: screenWidth * 0.075,
+                            height: screenheight * 0.04,
                             decoration: BoxDecoration(
                                 gradient: kGradientButton,
                                 borderRadius: BorderRadius.circular(3)),
                           ),
                           SizedBox(
-                            width: 10,
+                            width: screenWidth * 0.02,
                           ),
                           Text(
                             "Remember Me",
@@ -102,7 +104,7 @@ class SignInViewBody extends StatelessWidget {
                     ],
                   ),
                   SizedBox(
-                    height: 40,
+                    height: screenheight * 0.05,
                   ),
                   GestureDetector(
                     onTap: () {
@@ -114,8 +116,8 @@ class SignInViewBody extends StatelessWidget {
                       child: Center(
                         child: Text("Continue", style: Styles.textStyle14),
                       ),
-                      width: 300,
-                      height: 50,
+                      width: screenWidth * 0.85,
+                      height: screenheight * 0.065,
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(6),
                         gradient: kGradientButton,
@@ -123,7 +125,7 @@ class SignInViewBody extends StatelessWidget {
                     ),
                   ),
                   SizedBox(
-                    height: 30,
+                    height: screenheight * 0.04,
                   ),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
