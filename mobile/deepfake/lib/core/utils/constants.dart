@@ -15,7 +15,7 @@ const kSizedBox16 = SizedBox(
 
 //colors
 const kPadding16 = EdgeInsets.all(16);
-const kPrimaryTextColor = Color(0xffF8F8F8);
+const kPrimaryColor = Color(0xffF8F8F8);
 const kBlackColor = Colors.black;
 const kGreenColor = Color(0xff3AC968);
 const kRedColor = Color(0xffFF4433);

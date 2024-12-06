@@ -39,7 +39,7 @@ class _CustomDropdownMenuState extends State<CustomDropdownMenu> {
           ),
           DropdownButton<String>(
             underline: const SizedBox(),
-            iconEnabledColor: kPrimaryTextColor,
+            iconEnabledColor: kPrimaryColor,
             dropdownColor: Colors.grey,
             value: selectedItem,
             items: items
