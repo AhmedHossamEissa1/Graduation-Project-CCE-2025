@@ -26,7 +26,8 @@ class _FeedbackWidgetState extends State<FeedbackWidget> {
     super.didUpdateWidget(oldWidget);
 
     // Reset feedback visibility when feedback changes
-    if (widget.state.feedback.isNotEmpty && oldWidget.state.feedback != widget.state.feedback) {
+    if (widget.state.feedback.isNotEmpty &&
+        oldWidget.state.feedback != widget.state.feedback) {
       setState(() {
         _showFeedback = true;
       });
@@ -53,7 +54,7 @@ class _FeedbackWidgetState extends State<FeedbackWidget> {
         // Show Restart button only when the game is finished
         if (widget.state.gameFinished)
           Container(
-            width: MediaQuery.sizeOf(context).width * 0.40,
+            width: MediaQuery.sizeOf(context).width * 0.42,
             height: MediaQuery.sizeOf(context).height * 0.055,
             // Using a gradient for the button background
             decoration: BoxDecoration(
@@ -70,20 +71,21 @@ class _FeedbackWidgetState extends State<FeedbackWidget> {
             ),
             child: ElevatedButton(
               style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.transparent, // Make button background transparent
+                backgroundColor:
+                    Colors.transparent, // Make button background transparent
                 shadowColor: Colors.transparent, // Remove shadow
                 // shape: RoundedRectangleBorder(
                 //   borderRadius: BorderRadius.circular(10),
                 // ),
               ),
-              onPressed: (){
+              onPressed: () {
                 widget.onRestart();
               },
-
               child: Text(
                 'Restart Game',
                 style: Styles.textStyle16Bold,
-              ),),
+              ),
+            ),
           ),
         const SizedBox(height: 8),
         if (_showFeedback && widget.state.feedback.isNotEmpty)
@@ -104,7 +106,8 @@ class _FeedbackWidgetState extends State<FeedbackWidget> {
                   child: Text(
                     widget.state.feedback,
                     style: TextStyle(
-                      color: widget.state.isCorrect! ? Colors.green : Colors.red,
+                      color:
+                          widget.state.isCorrect! ? Colors.green : Colors.red,
                       fontSize: 18,
                       fontWeight: FontWeight.bold,
                     ),
@@ -113,8 +116,6 @@ class _FeedbackWidgetState extends State<FeedbackWidget> {
               ],
             ),
           ),
-
-
       ],
     );
   }

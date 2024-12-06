@@ -56,17 +56,21 @@ class GameViewBody extends StatelessWidget {
                           CustomGameButton(
                             text: 'Real',
                             color: Colors.green,
-                            onPressed: state.isLoading ? null : () {
-                              cubit.guess(true);
-                            },
+                            onPressed: state.isLoading
+                                ? null
+                                : () {
+                                    cubit.guess(true);
+                                  },
                           ),
                           const SizedBox(width: 20),
                           CustomGameButton(
                             text: 'Fake',
                             color: Colors.red,
-                            onPressed: state.isLoading ? null : () {
-                              cubit.guess(false);
-                            },
+                            onPressed: state.isLoading
+                                ? null
+                                : () {
+                                    cubit.guess(false);
+                                  },
                           ),
                         ],
                       ),
@@ -83,7 +87,7 @@ class GameViewBody extends StatelessWidget {
                           ),
                         ),
                       ),
-                    const SizedBox(height: 3),
+                    const SizedBox(height: 6),
                     FeedbackWidget(
                       state: state,
                       onRestart: cubit.resetGame,

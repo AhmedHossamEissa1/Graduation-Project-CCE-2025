@@ -22,7 +22,6 @@ abstract class AppRouter {
   static const kSignUpView = '/signUpView';
   static const kResultView = '/resultView';
 
-
   static final router = GoRouter(
     initialLocation: kHomeView, // default start
     routes: [
