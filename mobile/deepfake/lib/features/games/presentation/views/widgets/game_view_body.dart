@@ -92,6 +92,9 @@ class GameViewBody extends StatelessWidget {
                         if (!state.gameFinished) {
                           cubit.emit(state.copyWith(feedback: '')); // Clear feedback for the next round as it is the resetting of the game
                         }
+                        if(state.gameFinished) {
+                          cubit.resetGame();
+                        }
                       },
                     ),
                   ],

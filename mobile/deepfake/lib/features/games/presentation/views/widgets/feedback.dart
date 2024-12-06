@@ -20,9 +20,9 @@ class FeedbackWidget extends StatelessWidget {
       if (state.gameFinished) {
         // For the last round, show feedback for 1 second and then clear feedback
         Future.delayed(const Duration(seconds: 1), () {
-          state.copyWith(feedback: '');
+          //state.copyWith(feedback: '');
           // Use the onRestart callback to trigger UI update and clear feedback
-          // onRestart();
+         //  onNextRound();
         });
       }
       else {
@@ -41,7 +41,7 @@ class FeedbackWidget extends StatelessWidget {
             padding: const EdgeInsets.only(top: 16),
             child: Column(
               children: [
-                ElevatedButton(
+                ElevatedButton (
                   onPressed: onRestart,
                   child: const Text('Restart Game'),
 
