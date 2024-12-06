@@ -3,10 +3,12 @@ import 'package:just_audio/just_audio.dart';
 
 class SoundPlayer extends StatefulWidget {
   final String audioUrl;
+  final ValueChanged<bool> onLoadingChanged;
 
   const SoundPlayer({
     Key? key,
     required this.audioUrl,
+    required this.onLoadingChanged,
   }) : super(key: key);
 
   @override
@@ -28,6 +30,7 @@ class _SoundPlayerState extends State<SoundPlayer> {
 
   void _initializeAudio() async {
     try {
+      widget.onLoadingChanged(true);
       await _player.setUrl(widget.audioUrl);
 
       _player.durationStream.listen((duration) {
@@ -58,8 +61,11 @@ class _SoundPlayerState extends State<SoundPlayer> {
           }
         }
       });
+
+      widget.onLoadingChanged(false);
     } catch (e) {
       print('Audio initialization error: $e');
+      widget.onLoadingChanged(false);
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(content: Text('Error loading audio: $e')),

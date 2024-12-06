@@ -1,9 +1,3 @@
-import 'game_cubit.dart';
-import 'dart:math';
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-
-
 class GameState {
   final int score;
   final int currentRound;
@@ -12,6 +6,7 @@ class GameState {
   final String audioUrl;
   final bool? isCorrect;
   final bool gameFinished;
+  final bool isLoading;
 
   const GameState({
     required this.score,
@@ -21,17 +16,19 @@ class GameState {
     required this.audioUrl,
     this.isCorrect,
     required this.gameFinished,
+    required this.isLoading,
   });
 
   factory GameState.initial() {
     return const GameState(
       score: 0,
       currentRound: 0,
-      totalRounds: 5, // Setting total rounds
+      totalRounds: 5,
       feedback: '',
       isCorrect: null,
-      audioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3', // Set default valid URL
+      audioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3',
       gameFinished: false,
+      isLoading: false,
     );
   }
 
@@ -43,6 +40,7 @@ class GameState {
     String? audioUrl,
     bool? isCorrect,
     bool? gameFinished,
+    bool? isLoading,
   }) {
     return GameState(
       score: score ?? this.score,
@@ -50,8 +48,9 @@ class GameState {
       totalRounds: totalRounds ?? this.totalRounds,
       feedback: feedback ?? this.feedback,
       isCorrect: isCorrect ?? this.isCorrect,
-      audioUrl: audioUrl ?? this.audioUrl, // Update audio URL
+      audioUrl: audioUrl ?? this.audioUrl,
       gameFinished: gameFinished ?? this.gameFinished,
+      isLoading: isLoading ?? this.isLoading,
     );
   }
 }
