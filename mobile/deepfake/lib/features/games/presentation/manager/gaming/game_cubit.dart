@@ -30,7 +30,7 @@ class GameCubit extends Cubit<GameState> {
     final nextRound = state.currentRound + 1;
 
     // Check if game is finished
-   // bool gameFinished = nextRound >= state.totalRounds;
+    // bool gameFinished = nextRound >= state.totalRounds;
     bool gameFinished = nextRound >= audioUrls.length;
 
     final newState = state.copyWith(
