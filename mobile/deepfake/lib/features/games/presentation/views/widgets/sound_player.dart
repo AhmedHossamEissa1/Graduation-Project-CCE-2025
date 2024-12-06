@@ -26,20 +26,27 @@ class _SoundPlayerState extends State<SoundPlayer> {
     _loadAudio();
   }
 
+
+  // To fix the issue where setState was called after the widget was disposed
   void _loadAudio() async {
     try {
       await _player.setUrl(widget.audioUrl);
       _player.durationStream.listen((duration) {
-        setState(() {
-          _duration = duration ?? Duration.zero;
-          _isAudioLoaded = true;
-        });
+        // Mounted means the widget is still active , so setState is only called if the widget is still mounted.
+        if (mounted) {
+          setState(() {
+            _duration = duration ?? Duration.zero;
+            _isAudioLoaded = true;
+          });
+        }
       });
 
       _player.positionStream.listen((position) {
-        setState(() {
-          _currentPosition = position;
-        });
+        if (mounted) {
+          setState(() {
+            _currentPosition = position;
+          });
+        }
       });
 
       _player.playerStateStream.listen((state) {
