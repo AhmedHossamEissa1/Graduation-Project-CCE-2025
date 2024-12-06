@@ -1,14 +1,13 @@
 import 'package:flutter/material.dart';
 
-class CustomTextFormfield extends StatelessWidget {
+class CustomTextFormfield extends StatefulWidget {
   final String? input; // Use 'final' for immutable fields
   Function(String)? onChanged;
   String? id;
   bool? obSecureText;
   final IconData prefixIcon;
-  IconData? suffixIcon;
+  final bool suffixIcon;
 
-  // Constructor with both input and onChanged parameters
   CustomTextFormfield({
     Key? key,
     this.input,
@@ -16,17 +15,23 @@ class CustomTextFormfield extends StatelessWidget {
     this.id,
     this.obSecureText = false,
     required this.prefixIcon,
-    this.suffixIcon,
+    this.suffixIcon = false,
   }) : super(key: key);
+
+  @override
+  State<CustomTextFormfield> createState() => _CustomTextFormfieldState();
+}
+
+class _CustomTextFormfieldState extends State<CustomTextFormfield> {
+  bool flag = true;
 
   @override
   Widget build(BuildContext context) {
     return TextFormField(
-      
-      style: TextStyle(color: Colors.amber),
-      obscureText: obSecureText!,
+      style: TextStyle(color: Colors.black),
+      obscureText: widget.obSecureText!,
       onChanged: (value) {
-        onChanged!(value);
+        widget.onChanged!(value);
       },
       validator: (value) {
         if (value == '') {
@@ -34,17 +39,29 @@ class CustomTextFormfield extends StatelessWidget {
         }
       },
       decoration: InputDecoration(
-        suffixIcon: Icon(
-          suffixIcon,
-          color: Color(0xffA8A8A8),
+        suffixIcon: GestureDetector(
+          onTap: () {
+            setState(() {
+              flag = !flag;
+              widget.obSecureText = !(widget.obSecureText!);
+            });
+          },
+          child: widget.suffixIcon
+              ? flag
+                  ? Icon(Icons.visibility_off)
+                  : Icon(
+                      Icons.visibility,
+                      color: Color(0xffA8A8A8),
+                    )
+              : SizedBox.shrink(),
         ),
         prefixIcon: Icon(
-          prefixIcon,
+          widget.prefixIcon,
           color: Color(0xffA8A8A8),
         ),
         floatingLabelBehavior: FloatingLabelBehavior.always,
-        labelText: input,
-        hintText: "Enter Your Email",
+        labelText: widget.input,
+        hintText: widget.input,
         hintStyle: TextStyle(color: Color(0xffA8A8A8)),
         labelStyle: const TextStyle(color: Color(0xff0F1D45)),
         enabledBorder: const OutlineInputBorder(
