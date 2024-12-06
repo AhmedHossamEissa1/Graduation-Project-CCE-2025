@@ -1,7 +1,4 @@
 import 'package:deepfake/core/routing/app_router.dart';
-import 'package:deepfake/core/utils/constants.dart';
-import 'package:deepfake/core/utils/styles.dart';
-import 'package:deepfake/core/widgets/gradient_text.dart';
 import 'package:deepfake/features/signIn/presentation/manager/signInCubit/signIn_cubit.dart';
 import 'package:deepfake/features/signIn/presentation/manager/signInCubit/signIn_states.dart';
 import 'package:deepfake/features/signIn/presentation/views/widgets/checkIcon.dart';
@@ -38,9 +35,12 @@ class Customform extends StatelessWidget {
           GoRouter.of(context).push(AppRouter.kHomeView);
         } else if (state is FailSignIn) {
           isLoading = false;
-          ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(
               backgroundColor: Colors.red,
-              content: Text("Wrong email or password")));
+              content: Text("Wrong email or password"),
+            ),
+          );
         }
       },
       builder: (context, state) {
@@ -72,39 +72,37 @@ class Customform extends StatelessWidget {
                   children: [
                     Row(
                       children: [
-                        CheckIcon(),
+                        const CheckIcon(),
                         SizedBox(
                           width: screenWidth * 0.02,
                         ),
-                        Text(
+                        const Text(
                           "Remember Me",
                           style: TextStyle(color: Color(0xff0F1D45)),
                         ),
                       ],
                     ),
-                    Forgetpasswordgesturedetector(),
+                    const Forgetpasswordgesturedetector(),
                   ],
                 ),
                 SizedBox(
                   height: screenheight * 0.05,
                 ),
                 GestureDetector(
-                  onTap: () async {
-                    
+                  onTap: () {
                     if (globalKey.currentState!.validate()) {
-                      email = emailController.text;
-                      passwrod = passwordController.text;
+                      final email = emailController.text.trim();
+                      final password = passwordController.text.trim();
+                      BlocProvider.of<SigninCubit>(context)
+                          .signInFun(email: email, password: password);
                     }
                   },
-                  child: Continuebutton(
-                    email: emailController.text,
-                    password: passwordController.text,
-                  ),
+                  child: const Continuebutton(),
                 ),
                 SizedBox(
                   height: screenheight * 0.04,
                 ),
-                Row(
+                const Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     Text(
