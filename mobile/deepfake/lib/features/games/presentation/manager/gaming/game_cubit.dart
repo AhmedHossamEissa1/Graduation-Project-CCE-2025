@@ -23,7 +23,9 @@ class GameCubit extends Cubit<GameState> {
   }
 
   void guess(bool isReal) {
-    final correctAnswer = _random.nextBool();
+    // Randomly determine if the audio is real or fake
+    //final correctAnswer = _random.nextBool();
+    final correctAnswer = true;
     final isCorrect = (isReal == correctAnswer);
 
     // Prepare for next round
