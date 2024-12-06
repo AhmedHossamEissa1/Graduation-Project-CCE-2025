@@ -13,6 +13,8 @@ const kSizedBox16 = SizedBox(
   height: 16,
 );
 
+const kEmail = "a@gmail.com";
+const kPassword = "123";
 //colors
 const kPadding16 = EdgeInsets.all(16);
 const kPrimaryColor = Color(0xffF8F8F8);

@@ -14,8 +14,9 @@ class Continuebutton extends StatelessWidget {
     double screenWidth = MediaQuery.of(context).size.width;
     double screenheight = MediaQuery.of(context).size.height;
     return GestureDetector(
-      onTap: () {
-        BlocProvider.of<SigninCubit>(context)
+      onTap: ()async {
+ 
+      await  BlocProvider.of<SigninCubit>(context)
             .signInFun(email: email, password: password);
       },
       child: Container(
