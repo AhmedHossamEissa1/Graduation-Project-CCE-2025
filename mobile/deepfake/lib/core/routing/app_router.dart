@@ -25,7 +25,7 @@ abstract class AppRouter {
     routes: [
       // GoRoute( //to add new Route (screen)
       //   path: '/',
-      //   builder: (context, state) => const SplashView(),  // defaulf for splash screen
+      //   builder: (context, state) => const SplashView(),  // default for splash screen
       // ),
 
       GoRoute(
