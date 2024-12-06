@@ -15,25 +15,71 @@ class FeedbackWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Show feedback for 1 second and then call onNextRound
-    if (state.feedback.isNotEmpty && !state.gameFinished) {
-      Future.delayed(const Duration(seconds: 1), () {
-        onNextRound();
-      });
+    // Show feedback for 1 second and then call onNextRound or show restart if game is finished
+    if (state.feedback.isNotEmpty) {
+      if (state.gameFinished) {
+        // For the last round, show feedback for 1 second and then clear feedback
+        Future.delayed(const Duration(seconds: 1), () {
+          state.copyWith(feedback: '');
+          // Use the onRestart callback to trigger UI update and clear feedback
+          // onRestart();
+        });
+      }
+      else {
+        // For other rounds, show feedback for 1 second before proceeding to the next round
+        Future.delayed(const Duration(seconds: 1), () {
+          onNextRound();
+        });
+      }
     }
 
     return Column(
       children: [
+        // Display Restart Game button only when the game is finished
         if (state.gameFinished)
           Padding(
             padding: const EdgeInsets.only(top: 16),
-            child: ElevatedButton(
-              onPressed: onRestart,
-              child: const Text('Restart Game'),
+            child: Column(
+              children: [
+                ElevatedButton(
+                  onPressed: onRestart,
+                  child: const Text('Restart Game'),
+
+                ),
+                const SizedBox(height: 8),
+                AnimatedOpacity(
+                  opacity: 1.0,
+                  duration: const Duration(seconds: 1),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Icon(
+                        state.isCorrect! ? Icons.check_circle : Icons.cancel,
+                        color: state.isCorrect! ? Colors.green : Colors.red,
+                        size: 38,
+                      ),
+                      const SizedBox(width: 8),
+                      Material(
+                        color: Colors.transparent,
+                        child: Text(
+                          state.feedback,
+                          style: TextStyle(
+                            color: state.isCorrect! ? Colors.green : Colors.red,
+                            fontSize: 18,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
             ),
           ),
         const SizedBox(height: 2),
-        if (state.feedback.isNotEmpty )
+
+        // Show feedback for all rounds
+        if (state.feedback.isNotEmpty && !state.gameFinished)
           AnimatedOpacity(
             opacity: 1.0,
             duration: const Duration(seconds: 1),
@@ -60,7 +106,6 @@ class FeedbackWidget extends StatelessWidget {
               ],
             ),
           ),
-
       ],
     );
   }
