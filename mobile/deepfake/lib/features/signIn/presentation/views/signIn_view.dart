@@ -1,5 +1,7 @@
+import 'package:deepfake/features/signIn/presentation/manager/signInCubit/signIn_cubit.dart';
 import 'package:deepfake/features/signIn/presentation/views/widgets/signIn_view_body.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 class SignInView extends StatelessWidget {
   const SignInView({super.key});
@@ -7,7 +9,10 @@ class SignInView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: SignInViewBody(),
+      body: BlocProvider(
+        create: (context) => SigninCubit(),
+        child: SignInViewBody(),
+      ),
     );
   }
 }
