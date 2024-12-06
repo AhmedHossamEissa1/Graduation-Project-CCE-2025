@@ -16,7 +16,7 @@ void audioPicker() async{
       return;
     }
     final file = result.files.first;
-    log(file.name);
     openFile(file);
+    log(file.name);
  }
 

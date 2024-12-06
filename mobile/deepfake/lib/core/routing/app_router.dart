@@ -53,7 +53,10 @@ abstract class AppRouter {
       ),
       GoRoute(
         path: kResultView,
-        builder: (context, state) => const ResultView(),
+        builder: (context, state) =>  ResultView(
+          filePath: state.extra as String,
+          
+        ),
       ),
 
       GoRoute(

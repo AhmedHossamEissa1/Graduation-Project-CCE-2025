@@ -3,14 +3,18 @@ import 'package:deepfake/features/speech_to_speech/presentation/views/widgets/re
 import 'package:flutter/material.dart';
 
 class ResultView extends StatelessWidget {
-  const ResultView({super.key});
+  final String filePath;
+
+  const ResultView({super.key, required this.filePath});
 
   @override
   Widget build(BuildContext context) {
-    return const Scaffold(
+    return Scaffold(
       body: GradientBackground(
         child: SafeArea(
-          child: ResultViewBody(),
+          child: ResultViewBody(
+            filePath: filePath,
+          ),
         ),
       ),
     );

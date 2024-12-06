@@ -6,31 +6,34 @@ import 'package:deepfake/features/speech_to_speech/presentation/views/widgets/ma
 import 'package:flutter/material.dart';
 
 class ResultViewBody extends StatelessWidget {
-  const ResultViewBody({super.key});
+  final String filePath;
+  const ResultViewBody({super.key, required this.filePath});
 
   @override
   Widget build(BuildContext context) {
-    return const SingleChildScrollView(
-      physics: BouncingScrollPhysics(),
+    return SingleChildScrollView(
+      physics: const BouncingScrollPhysics(),
       child: Column(
         children: [
-          CustomAppbar(),
+          const CustomAppbar(),
           kSizedBox73,
           MainBackground(
             child: Padding(
-              padding: EdgeInsets.all(8.0),
+              padding: const EdgeInsets.all(8.0),
               child: Column(
                 children: [
-                  SizedBox(
+                  const SizedBox(
                     height: 60,
                   ),
-                  AudioCard(),
-                  SizedBox(
+                  const AudioCard(),
+                  const SizedBox(
                     height: 96,
                   ),
-                  AudioControls(),
+                  AudioControls(
+                    filePath: filePath,
+                  ),
                   // CustomControls(),
-                  SizedBox(
+                  const SizedBox(
                     height: 50,
                   ),
                 ],

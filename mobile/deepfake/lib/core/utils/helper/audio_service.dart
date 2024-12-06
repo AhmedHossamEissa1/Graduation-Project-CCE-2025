@@ -1,4 +1,3 @@
-import 'package:deepfake/core/dependency_injection/service_locator.dart';
 import 'package:just_audio/just_audio.dart';
 
 class AudioService {

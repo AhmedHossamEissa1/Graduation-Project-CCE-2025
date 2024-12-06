@@ -1,31 +1,29 @@
 part of 'uploading_cubit.dart';
 
 @immutable
-sealed class UploadingState {
+abstract class UploadingState {
   final String cardId;
-
   const UploadingState(this.cardId);
 }
 
-final class UploadingInitial extends UploadingState {
+class UploadingInitial extends UploadingState {
   const UploadingInitial(super.cardId);
 }
 
-final class UploadingLoading extends UploadingState {
+class UploadingLoading extends UploadingState {
   const UploadingLoading(super.cardId);
 }
 
-final class UploadingSuccess extends UploadingState {
-  final String url;
-
-  const UploadingSuccess(super.cardId, this.url);
+class UploadingSuccess extends UploadingState {
+  final String filePath; // Path to the uploaded audio file
+  const UploadingSuccess(super.cardId, this.filePath);
 }
 
-final class UploadingError extends UploadingState {
-  final String message;
-
-  const UploadingError(super.cardId, this.message);
+class UploadingError extends UploadingState {
+  final String error;
+  const UploadingError(super.cardId, this.error);
 }
-final class UploadingComplete extends UploadingState {
+
+class UploadingComplete extends UploadingState {
   const UploadingComplete(super.cardId);
 }

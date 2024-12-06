@@ -7,7 +7,8 @@ import 'package:flutter/material.dart';
 import 'package:just_audio/just_audio.dart';
 
 class AudioControls extends StatefulWidget {
-  const AudioControls({super.key});
+  final String filePath;
+  const AudioControls({super.key, required this.filePath});
 
   @override
   State<AudioControls> createState() => _AudioControlsState();
@@ -32,7 +33,8 @@ class _AudioControlsState extends State<AudioControls> {
   void initializePlayer() async {
     player = AudioPlayer();
     audioService.setPlayer(player);
-    await player.setAsset("assets/voices/test.mp3");
+    // await player.setAsset("assets/voices/test.mp3");
+    await player.setUrl(widget.filePath);
 
     positionSubscription = player.positionStream.listen((p) {
       if (mounted) {
