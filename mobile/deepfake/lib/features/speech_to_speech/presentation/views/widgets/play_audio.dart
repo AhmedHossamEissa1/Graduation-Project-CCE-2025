@@ -1,7 +1,10 @@
 import 'package:deepfake/core/utils/app_images.dart';
+import 'package:deepfake/core/utils/constants.dart';
 import 'package:deepfake/core/utils/helper/audio_service.dart';
-import 'package:deepfake/core/utils/styles.dart';
 import 'package:deepfake/features/speech_to_speech/presentation/views/widgets/audio_play_pause.dart';
+import 'package:deepfake/features/speech_to_speech/presentation/views/widgets/download_audio.dart';
+import 'package:deepfake/features/speech_to_speech/presentation/views/widgets/sound_time.dart';
+import 'package:deepfake/features/speech_to_speech/presentation/views/widgets/speed_audio.dart';
 import 'package:flutter/material.dart';
 import 'package:just_audio/just_audio.dart';
 
@@ -48,29 +51,30 @@ class PlayAudio extends StatelessWidget {
                   ),
                 ),
               ),
-              Text(
-                audioService.formatDuration(position),
-                style: Styles.textStyle16Regular,
-              ),
-              Text(
-                "/",
-                style: Styles.textStyle16Regular.copyWith(color: Colors.grey),
-              ),
-              Text(
-                audioService.formatDuration(duration),
-                style: Styles.textStyle16Regular.copyWith(color: Colors.grey),
-              ),
+              SpeedAudio(player: player),
             ],
           ),
-          IconButton(
-            icon: (player.playing
-                ? const AudioPlayPause(
-                    icon: Assets.assetsImagesSpeechPause,
-                  )
-                : const AudioPlayPause(
-                    icon: Assets.assetsImagesSpeechPlayAudio,
-                  )),
-            onPressed: audioService.handlePlayPause,
+          SoundTime(
+              audioService: audioService,
+              position: position,
+              duration: duration),
+          kSizedBox16,
+          kSizedBox16,
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              IconButton(
+                icon: (player.playing
+                    ? const AudioPlayPause(
+                        icon: Assets.assetsImagesSpeechPause,
+                      )
+                    : const AudioPlayPause(
+                        icon: Assets.assetsImagesSpeechPlayAudio,
+                      )),
+                onPressed: audioService.handlePlayPause,
+              ),
+              const DownloadAudio()
+            ],
           ),
         ],
       ),
