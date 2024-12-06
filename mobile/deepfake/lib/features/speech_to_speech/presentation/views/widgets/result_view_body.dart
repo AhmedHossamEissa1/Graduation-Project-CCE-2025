@@ -1,7 +1,7 @@
 import 'package:deepfake/core/utils/constants.dart';
 import 'package:deepfake/core/widgets/custom_appbar.dart';
 import 'package:deepfake/features/speech_to_speech/presentation/views/widgets/audio_card.dart';
-import 'package:deepfake/features/speech_to_speech/presentation/views/widgets/custom_controls.dart';
+import 'package:deepfake/features/speech_to_speech/presentation/views/widgets/audio_controls.dart';
 import 'package:deepfake/features/speech_to_speech/presentation/views/widgets/main_background.dart';
 import 'package:flutter/material.dart';
 
@@ -28,7 +28,8 @@ class ResultViewBody extends StatelessWidget {
                   SizedBox(
                     height: 96,
                   ),
-                  CustomControls(),
+                  AudioControls(),
+                  // CustomControls(),
                   SizedBox(
                     height: 50,
                   ),

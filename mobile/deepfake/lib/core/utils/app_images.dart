@@ -2,6 +2,66 @@
 class Assets {
   Assets._();
   
+  /// Assets for assetsFontsBebasNeueRegular
+  /// assets/fonts/BebasNeue-Regular.ttf
+  static const String assetsFontsBebasNeueRegular = "assets/fonts/BebasNeue-Regular.ttf";
+
+  /// Assets for assetsFontsPoppinsBold
+  /// assets/fonts/Poppins-Bold.ttf
+  static const String assetsFontsPoppinsBold = "assets/fonts/Poppins-Bold.ttf";
+
+  /// Assets for assetsFontsPoppinsExtraBold
+  /// assets/fonts/Poppins-ExtraBold.ttf
+  static const String assetsFontsPoppinsExtraBold = "assets/fonts/Poppins-ExtraBold.ttf";
+
+  /// Assets for assetsFontsPoppinsExtraLight
+  /// assets/fonts/Poppins-ExtraLight.ttf
+  static const String assetsFontsPoppinsExtraLight = "assets/fonts/Poppins-ExtraLight.ttf";
+
+  /// Assets for assetsFontsPoppinsExtraLightItalic
+  /// assets/fonts/Poppins-ExtraLightItalic.ttf
+  static const String assetsFontsPoppinsExtraLightItalic = "assets/fonts/Poppins-ExtraLightItalic.ttf";
+
+  /// Assets for assetsFontsPoppinsItalic
+  /// assets/fonts/Poppins-Italic.ttf
+  static const String assetsFontsPoppinsItalic = "assets/fonts/Poppins-Italic.ttf";
+
+  /// Assets for assetsFontsPoppinsLight
+  /// assets/fonts/Poppins-Light.ttf
+  static const String assetsFontsPoppinsLight = "assets/fonts/Poppins-Light.ttf";
+
+  /// Assets for assetsFontsPoppinsLightItalic
+  /// assets/fonts/Poppins-LightItalic.ttf
+  static const String assetsFontsPoppinsLightItalic = "assets/fonts/Poppins-LightItalic.ttf";
+
+  /// Assets for assetsFontsPoppinsMedium
+  /// assets/fonts/Poppins-Medium.ttf
+  static const String assetsFontsPoppinsMedium = "assets/fonts/Poppins-Medium.ttf";
+
+  /// Assets for assetsFontsPoppinsMediumItalic
+  /// assets/fonts/Poppins-MediumItalic.ttf
+  static const String assetsFontsPoppinsMediumItalic = "assets/fonts/Poppins-MediumItalic.ttf";
+
+  /// Assets for assetsFontsPoppinsRegular
+  /// assets/fonts/Poppins-Regular.ttf
+  static const String assetsFontsPoppinsRegular = "assets/fonts/Poppins-Regular.ttf";
+
+  /// Assets for assetsFontsPoppinsSemiBold
+  /// assets/fonts/Poppins-SemiBold.ttf
+  static const String assetsFontsPoppinsSemiBold = "assets/fonts/Poppins-SemiBold.ttf";
+
+  /// Assets for assetsFontsPoppinsSemiBoldItalic
+  /// assets/fonts/Poppins-SemiBoldItalic.ttf
+  static const String assetsFontsPoppinsSemiBoldItalic = "assets/fonts/Poppins-SemiBoldItalic.ttf";
+
+  /// Assets for assetsFontsPoppinsThin
+  /// assets/fonts/Poppins-Thin.ttf
+  static const String assetsFontsPoppinsThin = "assets/fonts/Poppins-Thin.ttf";
+
+  /// Assets for assetsFontsPoppinsThinItalic
+  /// assets/fonts/Poppins-ThinItalic.ttf
+  static const String assetsFontsPoppinsThinItalic = "assets/fonts/Poppins-ThinItalic.ttf";
+
   /// Assets for assetsImagesAppIcon
   /// assets/images/app_icon.png
   static const String assetsImagesAppIcon = "assets/images/app_icon.png";
@@ -94,6 +154,10 @@ class Assets {
   /// assets/images/speech_mic_small.svg
   static const String assetsImagesSpeechMicSmall = "assets/images/speech_mic_small.svg";
 
+  /// Assets for assetsImagesSpeechPause
+  /// assets/images/speech_pause.svg
+  static const String assetsImagesSpeechPause = "assets/images/speech_pause.svg";
+
   /// Assets for assetsImagesSpeechPlayAudio
   /// assets/images/speech_play_audio.svg
   static const String assetsImagesSpeechPlayAudio = "assets/images/speech_play_audio.svg";
@@ -101,5 +165,13 @@ class Assets {
   /// Assets for assetsImagesSplash
   /// assets/images/Splash.png
   static const String assetsImagesSplash = "assets/images/Splash.png";
+
+  /// Assets for assetsVoicesTest
+  /// assets/voices/test.mp3
+  static const String assetsVoicesTest = "assets/voices/test.mp3";
+
+  /// Assets for assetsVoicesTestTest
+  /// assets/voices/test/test.ogg
+  static const String assetsVoicesTestTest = "assets/voices/test/test.ogg";
 }
 

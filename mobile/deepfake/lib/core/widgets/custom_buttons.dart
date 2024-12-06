@@ -6,7 +6,8 @@ import 'package:flutter/material.dart';
 class CustomButton extends StatelessWidget {
   const CustomButton({
     super.key,
-    this.onPressed, required this.text,
+    this.onPressed,
+    required this.text,
   });
 
   final VoidCallback? onPressed;
@@ -25,7 +26,7 @@ class CustomButton extends StatelessWidget {
             ),
           ),
           backgroundColor: const WidgetStatePropertyAll(
-            kPrimaryTextColor,
+            kPrimaryColor,
           ),
         ),
         onPressed: () {
@@ -48,18 +49,19 @@ class CustomGameButton extends StatelessWidget {
   final String text;
   final Color color;
   final VoidCallback? onPressed;
-   const CustomGameButton({
-     super.key,
-     required this.text ,
-     required this.color,
-     this.onPressed,
-   });
+  const CustomGameButton({
+    super.key,
+    required this.text,
+    required this.color,
+    this.onPressed,
+  });
 
   @override
   Widget build(BuildContext context) {
-    return  Container(
+    return Container(
       width: MediaQuery.of(context).size.width * 0.37, // 37% of screen width
-      height: MediaQuery.of(context).size.height * 0.055, // 5.5% of screen height
+      height:
+          MediaQuery.of(context).size.height * 0.055, // 5.5% of screen height
 
       decoration: BoxDecoration(
         color: color,
@@ -67,14 +69,14 @@ class CustomGameButton extends StatelessWidget {
       ),
       child: ElevatedButton(
         style: ElevatedButton.styleFrom(
-          backgroundColor: Colors.transparent, // Make button background transparent
+          backgroundColor:
+              Colors.transparent, // Make button background transparent
           shadowColor: Colors.transparent, // Remove shadow
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(10),
           ),
         ),
         onPressed: onPressed,
-
         child: CustomHeaderGameViewText(text: text),
       ),
     );
