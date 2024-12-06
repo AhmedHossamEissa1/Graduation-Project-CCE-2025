@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../../../core/utils/styles.dart';
 import '../../manager/gaming/game_state.dart';
 
 class FeedbackWidget extends StatefulWidget {
@@ -51,13 +52,38 @@ class _FeedbackWidgetState extends State<FeedbackWidget> {
       children: [
         // Show Restart button only when the game is finished
         if (widget.state.gameFinished)
-          Column(
-            children: [
-              ElevatedButton(
-                onPressed: widget.onRestart,
-                child: const Text('Restart Game'),
+          Container(
+            width: MediaQuery.sizeOf(context).width * 0.40,
+            height: MediaQuery.sizeOf(context).height * 0.055,
+            // Using a gradient for the button background
+            decoration: BoxDecoration(
+              gradient: const LinearGradient(
+                colors: [
+                  Color(0xFFCB26E7),
+                  Color(0xFFE664A0),
+                ],
+                stops: [0.01, 0.59],
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
               ),
-            ],
+              borderRadius: BorderRadius.circular(30),
+            ),
+            child: ElevatedButton(
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.transparent, // Make button background transparent
+                shadowColor: Colors.transparent, // Remove shadow
+                // shape: RoundedRectangleBorder(
+                //   borderRadius: BorderRadius.circular(10),
+                // ),
+              ),
+              onPressed: (){
+                widget.onRestart();
+              },
+
+              child: Text(
+                'Restart Game',
+                style: Styles.textStyle16Bold,
+              ),),
           ),
         const SizedBox(height: 8),
         if (_showFeedback && widget.state.feedback.isNotEmpty)
