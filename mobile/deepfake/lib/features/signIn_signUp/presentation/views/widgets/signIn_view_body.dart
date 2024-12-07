@@ -3,7 +3,7 @@ import 'package:deepfake/core/utils/styles.dart';
 import 'package:deepfake/core/widgets/gradient_background.dart';
 import 'package:deepfake/core/widgets/gradient_text.dart';
 import 'package:deepfake/features/signIn_signUp/presentation/views/widgets/checkIcon.dart';
-import 'package:deepfake/features/signIn_signUp/presentation/views/widgets/customForm.dart';
+import 'package:deepfake/features/signIn_signUp/presentation/views/widgets/customFormSignIn.dart';
 import 'package:deepfake/features/signIn_signUp/presentation/views/widgets/custom_textFormField.dart';
 import 'package:deepfake/features/signIn_signUp/presentation/views/widgets/emailForm.dart';
 import 'package:deepfake/features/signIn_signUp/presentation/views/widgets/forgetPasswordGestureDetector.dart';
@@ -42,7 +42,7 @@ class SignInViewBody extends StatelessWidget {
           ),
           child: Padding(
             padding: const EdgeInsets.only(right: 15, left: 15, top: 40),
-            child: Customform(),
+            child: Customformsignin(),
           ),
         )
       ],

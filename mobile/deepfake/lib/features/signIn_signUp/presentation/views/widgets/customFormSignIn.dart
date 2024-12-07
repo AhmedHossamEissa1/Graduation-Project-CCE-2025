@@ -12,13 +12,13 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:modal_progress_hud_nsn/modal_progress_hud_nsn.dart';
 
-class Customform extends StatelessWidget {
+class Customformsignin extends StatelessWidget {
   final TextEditingController emailController = TextEditingController();
   final TextEditingController passwordController = TextEditingController();
   bool isLoading = false;
   String? email;
   String? passwrod;
-  Customform({super.key});
+  Customformsignin({super.key});
 
   @override
   Widget build(BuildContext context) {
