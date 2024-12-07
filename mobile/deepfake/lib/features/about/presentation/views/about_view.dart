@@ -1,3 +1,5 @@
+import 'package:deepfake/core/widgets/gradient_background.dart';
+import 'package:deepfake/features/about/presentation/views/widgets/about_view_body.dart';
 import 'package:flutter/material.dart';
 
 class AboutView extends StatelessWidget {
@@ -5,9 +7,12 @@ class AboutView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: Center(
-        child: Text("About page"),
+    return const GradientBackground(
+      child: Scaffold(
+        backgroundColor: Colors.transparent,
+        body: SafeArea(
+          child: AboutViewBody(),
+        ),
       ),
     );
   }

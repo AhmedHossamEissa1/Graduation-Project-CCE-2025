@@ -62,6 +62,34 @@ class Assets {
   /// assets/fonts/Poppins-ThinItalic.ttf
   static const String assetsFontsPoppinsThinItalic = "assets/fonts/Poppins-ThinItalic.ttf";
 
+  /// Assets for assetsImagesAboutAhmedHossam
+  /// assets/images/about_ahmed_hossam.png
+  static const String assetsImagesAboutAhmedHossam = "assets/images/about_ahmed_hossam.png";
+
+  /// Assets for assetsImagesAboutAhmedYones
+  /// assets/images/about_ahmed_yones.png
+  static const String assetsImagesAboutAhmedYones = "assets/images/about_ahmed_yones.png";
+
+  /// Assets for assetsImagesAboutAliTaha
+  /// assets/images/about_ali_taha.png
+  static const String assetsImagesAboutAliTaha = "assets/images/about_ali_taha.png";
+
+  /// Assets for assetsImagesAboutDrMervat
+  /// assets/images/about_dr_mervat.png
+  static const String assetsImagesAboutDrMervat = "assets/images/about_dr_mervat.png";
+
+  /// Assets for assetsImagesAboutKirollosSaad
+  /// assets/images/about_kirollos_saad.png
+  static const String assetsImagesAboutKirollosSaad = "assets/images/about_kirollos_saad.png";
+
+  /// Assets for assetsImagesAboutMohamedEmad
+  /// assets/images/about_mohamed_emad.png
+  static const String assetsImagesAboutMohamedEmad = "assets/images/about_mohamed_emad.png";
+
+  /// Assets for assetsImagesAboutNourNafady
+  /// assets/images/about_nour_nafady.png
+  static const String assetsImagesAboutNourNafady = "assets/images/about_nour_nafady.png";
+
   /// Assets for assetsImagesAppIcon
   /// assets/images/app_icon.png
   static const String assetsImagesAppIcon = "assets/images/app_icon.png";
