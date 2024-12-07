@@ -34,7 +34,7 @@ class SignUpViewBody extends StatelessWidget {
         ),
         Container(
           width: screenWidth * 0.9,
-          height: screenheight * 0.53,
+          height: screenheight * 0.66,
           decoration: BoxDecoration(
             color: Color(0xffF8F8F8),
             borderRadius: BorderRadius.circular(

@@ -9,11 +9,12 @@ class SignUpCubit extends Cubit<SignUpStates> {
   Future<void> signUpFun({required email, required password}) async {
     emit(LoadingSignUp());
 
-   await Future.delayed(const Duration(seconds: 2));
-    if (email == kEmail && password == kPassword) {
-      emit(SuccessSignUp());
-    } else {
-      emit(FailSignUp());
-    }
+    await Future.delayed(const Duration(seconds: 2));
+    emit(SuccessSignUp());
+    // if (email == kEmail && password == kPassword) {
+    //   emit(SuccessSignUp());
+    // } else {
+    //   emit(FailSignUp());
+    // }
   }
 }

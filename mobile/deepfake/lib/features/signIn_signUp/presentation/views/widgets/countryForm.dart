@@ -8,7 +8,7 @@ class Countryform extends StatefulWidget {
 }
 
 class _CountryformState extends State<Countryform> {
-  String? selectedCountry;
+  String? selectedCountry = "Egypt";
   // Holds the selected country
   final List<String> countries = [
     "Egypt",
@@ -25,10 +25,16 @@ class _CountryformState extends State<Countryform> {
     return DropdownButtonFormField<String>(
       value: selectedCountry, // The currently selected value
       decoration: InputDecoration(
-        labelText: "Country of Residence",
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(8),
+        floatingLabelBehavior: FloatingLabelBehavior.always,
+        enabledBorder: const OutlineInputBorder(
+          gapPadding: 10,
+          borderSide: BorderSide(color: Color(0xff0F1D45)),
         ),
+        focusedBorder: const OutlineInputBorder(
+          gapPadding: 10,
+          borderSide: BorderSide(color: Color(0xff0F1D45)),
+        ),
+        labelText: "Country of Residence",
       ),
       items: countries.map((country) {
         return DropdownMenuItem<String>(

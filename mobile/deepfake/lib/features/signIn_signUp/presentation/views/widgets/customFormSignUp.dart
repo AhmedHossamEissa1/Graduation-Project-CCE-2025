@@ -19,16 +19,6 @@ class CustomformsignUp extends StatelessWidget {
   final TextEditingController emailController = TextEditingController();
   final TextEditingController passwordController = TextEditingController();
 
-  final List<String> countries = [
-    "Egypt",
-    "United States",
-    "Canada",
-    "India",
-    "Germany",
-    "France",
-    "Australia",
-  ]; // List of countries
-
   bool isLoading = false;
   String? email;
   String? passwrod;
@@ -82,7 +72,41 @@ class CustomformsignUp extends StatelessWidget {
                     password: passwordController.text,
                   ),
                 ),
-                Countryform()
+                SizedBox(
+                  height: 10,
+                ),
+                Countryform(),
+                SizedBox(
+                  height: 20,
+                ),
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    CheckIcon(),
+                    SizedBox(
+                      width: 30,
+                    ),
+                    SizedBox(
+                      width: 260,
+                      child: Text(
+                          '"I am 13 years of age or older and agree to the terms of the Steam Subscriber Agreement and the Valve Privacy Policy."'),
+                    )
+                  ],
+                ),
+                SizedBox(
+                  height: 40,
+                ),
+                GestureDetector(
+                  
+                     onTap: () {
+                    if (globalKey.currentState!.validate()) {
+                      final email = emailController.text.trim();
+                      final password = passwordController.text.trim();
+                      BlocProvider.of<SignUpCubit>(context)
+                          .signUpFun(email: email, password: password);
+                    }
+                  },
+                  child: Continuebutton()),
               ],
             ),
           ),
