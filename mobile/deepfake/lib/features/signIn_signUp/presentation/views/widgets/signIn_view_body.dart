@@ -2,12 +2,12 @@ import 'package:deepfake/core/utils/constants.dart';
 import 'package:deepfake/core/utils/styles.dart';
 import 'package:deepfake/core/widgets/gradient_background.dart';
 import 'package:deepfake/core/widgets/gradient_text.dart';
-import 'package:deepfake/features/signIn/presentation/views/widgets/checkIcon.dart';
-import 'package:deepfake/features/signIn/presentation/views/widgets/customForm.dart';
-import 'package:deepfake/features/signIn/presentation/views/widgets/custom_textFormField.dart';
-import 'package:deepfake/features/signIn/presentation/views/widgets/emailForm.dart';
-import 'package:deepfake/features/signIn/presentation/views/widgets/forgetPasswordGestureDetector.dart';
-import 'package:deepfake/features/signIn/presentation/views/widgets/passwordForm.dart';
+import 'package:deepfake/features/signIn_signUp/presentation/views/widgets/checkIcon.dart';
+import 'package:deepfake/features/signIn_signUp/presentation/views/widgets/customForm.dart';
+import 'package:deepfake/features/signIn_signUp/presentation/views/widgets/custom_textFormField.dart';
+import 'package:deepfake/features/signIn_signUp/presentation/views/widgets/emailForm.dart';
+import 'package:deepfake/features/signIn_signUp/presentation/views/widgets/forgetPasswordGestureDetector.dart';
+import 'package:deepfake/features/signIn_signUp/presentation/views/widgets/passwordForm.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 

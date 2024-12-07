@@ -1,4 +1,4 @@
-import 'package:deepfake/features/signIn/presentation/views/widgets/custom_textFormField.dart';
+import 'package:deepfake/features/signIn_signUp/presentation/views/widgets/custom_textFormField.dart';
 import 'package:flutter/material.dart';
 
 class Passwordform extends StatelessWidget {
@@ -8,6 +8,7 @@ final TextEditingController controller;
   @override
   Widget build(BuildContext context) {
     return CustomTextFormfield(
+      flag: true,
       controller: controller,
       obSecureText: true,
       onChanged: (value) {

@@ -1,12 +1,12 @@
 import 'package:deepfake/core/routing/app_router.dart';
-import 'package:deepfake/features/signIn/presentation/manager/signInCubit/signIn_cubit.dart';
-import 'package:deepfake/features/signIn/presentation/manager/signInCubit/signIn_states.dart';
-import 'package:deepfake/features/signIn/presentation/views/widgets/checkIcon.dart';
-import 'package:deepfake/features/signIn/presentation/views/widgets/continueButton.dart';
-import 'package:deepfake/features/signIn/presentation/views/widgets/emailForm.dart';
-import 'package:deepfake/features/signIn/presentation/views/widgets/forgetPasswordGestureDetector.dart';
-import 'package:deepfake/features/signIn/presentation/views/widgets/passwordForm.dart';
-import 'package:deepfake/features/signIn/presentation/views/widgets/signUpGestureDetecture.dart';
+import 'package:deepfake/features/signIn_signUp/presentation/manager/signInCubit/signIn_cubit.dart';
+import 'package:deepfake/features/signIn_signUp/presentation/manager/signInCubit/signIn_states.dart';
+import 'package:deepfake/features/signIn_signUp/presentation/views/widgets/checkIcon.dart';
+import 'package:deepfake/features/signIn_signUp/presentation/views/widgets/continueButton.dart';
+import 'package:deepfake/features/signIn_signUp/presentation/views/widgets/emailForm.dart';
+import 'package:deepfake/features/signIn_signUp/presentation/views/widgets/forgetPasswordGestureDetector.dart';
+import 'package:deepfake/features/signIn_signUp/presentation/views/widgets/passwordForm.dart';
+import 'package:deepfake/features/signIn_signUp/presentation/views/widgets/signUpGestureDetecture.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -56,6 +56,7 @@ class Customform extends StatelessWidget {
                 Padding(
                   padding: const EdgeInsets.symmetric(vertical: 3),
                   child: Emailform(
+                    
                     controller: emailController,
                     email: emailController.text,
                   ),
@@ -63,6 +64,7 @@ class Customform extends StatelessWidget {
                 Padding(
                   padding: const EdgeInsets.symmetric(vertical: 15),
                   child: Passwordform(
+                    
                     controller: passwordController,
                     password: passwordController.text,
                   ),

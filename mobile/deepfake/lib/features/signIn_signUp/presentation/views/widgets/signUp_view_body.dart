@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-class SignupViewBodey extends StatelessWidget {
-  const SignupViewBodey({super.key});
+class SignupViewBody extends StatelessWidget {
+  const SignupViewBody({super.key});
 
   @override
   Widget build(BuildContext context) {

@@ -1,5 +1,5 @@
 import 'package:deepfake/core/utils/constants.dart';
-import 'package:deepfake/features/signIn/presentation/manager/signInCubit/signIn_states.dart';
+import 'package:deepfake/features/signIn_signUp/presentation/manager/signInCubit/signIn_states.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class SigninCubit extends Cubit<SigninStates> {

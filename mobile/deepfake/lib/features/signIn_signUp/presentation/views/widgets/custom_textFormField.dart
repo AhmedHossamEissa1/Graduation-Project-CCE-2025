@@ -1,54 +1,72 @@
 import 'package:flutter/material.dart';
+import 'package:form_field_validator/form_field_validator.dart';
 
 class CustomTextFormfield extends StatefulWidget {
   final String? input; // Use 'final' for immutable fields
   Function(String)? onChanged;
   String? id;
+  bool? flag; // Flag to toggle between email and password validation
   bool? obSecureText;
   final IconData prefixIcon;
   final bool suffixIcon;
-final TextEditingController controller;
-  CustomTextFormfield({
-    Key? key,
-    this.input,
-    this.onChanged,
-    this.id,
-    this.obSecureText = false,
-    required this.prefixIcon,
-    this.suffixIcon = false, required this.controller,
-  }) : super(key: key);
+  final TextEditingController controller;
+  CustomTextFormfield(
+      {Key? key,
+      this.input,
+      this.onChanged,
+      this.id,
+      this.obSecureText = false,
+      required this.prefixIcon,
+      this.suffixIcon = false,
+      required this.controller,
+      this.flag = false})
+      : super(key: key);
 
   @override
   State<CustomTextFormfield> createState() => _CustomTextFormfieldState();
 }
 
 class _CustomTextFormfieldState extends State<CustomTextFormfield> {
-  bool flag = true;
-
   @override
   Widget build(BuildContext context) {
     return TextFormField(
-controller: widget.controller,
+      controller: widget.controller,
       style: TextStyle(color: Colors.black),
-      obscureText: widget.obSecureText!,
+      obscureText: widget.obSecureText!, // Obscure text only for password
       onChanged: (value) {
-        widget.onChanged!(value);
+        if (widget.onChanged != null) widget.onChanged!(value);
       },
       validator: (value) {
-        if (value == '') {
-          return 'Required field';
+        if (widget.flag! == true) {
+          // Password validation
+          return MultiValidator([
+            RequiredValidator(errorText: 'Password is required'),
+            MinLengthValidator(8,
+                errorText: 'Password must be at least 8 characters long'),
+            PatternValidator(r'(?=.*?[#?!@$%^&*-])',
+                errorText: 'Password must have at least one special character'),
+          ])(value);
+        } else if (widget.flag! == false) {
+          // Email validation
+          return MultiValidator([
+            RequiredValidator(errorText: 'Email is required'),
+            EmailValidator(errorText: 'Enter a valid email address'),
+          ])(value);
         }
       },
       decoration: InputDecoration(
         suffixIcon: GestureDetector(
           onTap: () {
             setState(() {
-              flag = !flag;
-              widget.obSecureText = !(widget.obSecureText!);
+              // Toggle between password and email validation
+              if (widget.flag!) {
+                widget.obSecureText =
+                    !(widget.obSecureText)!; // Obscure text for password
+              }
             });
           },
           child: widget.suffixIcon
-              ? flag
+              ? widget.obSecureText! // If flag is true, show password toggle
                   ? Icon(Icons.visibility_off)
                   : Icon(
                       Icons.visibility,

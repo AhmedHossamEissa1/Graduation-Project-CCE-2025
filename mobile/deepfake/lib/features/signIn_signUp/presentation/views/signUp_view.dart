@@ -1,4 +1,4 @@
-import 'package:deepfake/features/signUp/presentation/views/widgets/signUp_view_bodey.dart';
+import 'package:deepfake/features/signIn_signUp/presentation/views/widgets/signUp_view_body.dart';
 import 'package:flutter/material.dart';
 
 class SignupView extends StatelessWidget {
@@ -6,6 +6,8 @@ class SignupView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(body: SignupViewBodey(),);
+    return Scaffold(
+      body: SignupViewBody(),
+    );
   }
 }

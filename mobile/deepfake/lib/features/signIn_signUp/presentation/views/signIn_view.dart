@@ -1,5 +1,5 @@
-import 'package:deepfake/features/signIn/presentation/manager/signInCubit/signIn_cubit.dart';
-import 'package:deepfake/features/signIn/presentation/views/widgets/signIn_view_body.dart';
+import 'package:deepfake/features/signIn_signUp/presentation/manager/signInCubit/signIn_cubit.dart';
+import 'package:deepfake/features/signIn_signUp/presentation/views/widgets/signIn_view_body.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 

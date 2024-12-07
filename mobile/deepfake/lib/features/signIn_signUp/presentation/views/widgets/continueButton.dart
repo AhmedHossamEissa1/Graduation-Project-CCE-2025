@@ -2,7 +2,7 @@ import 'dart:developer';
 
 import 'package:deepfake/core/utils/constants.dart';
 import 'package:deepfake/core/utils/styles.dart';
-import 'package:deepfake/features/signIn/presentation/manager/signInCubit/signIn_cubit.dart';
+import 'package:deepfake/features/signIn_signUp/presentation/manager/signInCubit/signIn_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
