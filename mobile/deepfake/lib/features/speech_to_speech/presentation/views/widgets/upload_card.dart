@@ -22,7 +22,6 @@ class UploadCards extends StatelessWidget {
       children: [
         kSizedBox16,
         BlocBuilder<UploadingCubit, UploadingState>(
-          
           builder: (context, state) {
             return Column(
               children: [
@@ -62,7 +61,9 @@ class UploadCards extends StatelessWidget {
                 kSizedBox16,
                 CustomCard(
                   cardId: "card3",
-                  onPressed: () {},
+                  onPressed: () {
+                    GoRouter.of(context).push(AppRouter.kRecordView);
+                  },
                   cardModel: kCardUploadRecordModel,
                   customButton: CustomButton(
                     onPressed: () {
