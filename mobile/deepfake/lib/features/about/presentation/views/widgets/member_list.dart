@@ -1,9 +1,9 @@
 import 'package:deepfake/core/utils/app_images.dart';
 import 'package:deepfake/features/about/data/models/member_model.dart';
 
- final List<MemberModel> membersList =  [
-    MemberModel(
-    name: "Dr. Mervat",
+final List<MemberModel> membersList = [
+  MemberModel(
+    name: "Dr. Mervat Mikhail",
     image: Assets.assetsImagesAboutDrMervat,
   ),
   MemberModel(
@@ -11,22 +11,22 @@ import 'package:deepfake/features/about/data/models/member_model.dart';
     image: Assets.assetsImagesAboutMohamedEmad,
   ),
   MemberModel(
-    name: "Ahmed Yones",
+    name: "Ahmed Younis",
     image: Assets.assetsImagesAboutAhmedYones,
   ),
-    MemberModel(
+  MemberModel(
     name: "Ahmed Hossam",
     image: Assets.assetsImagesAboutAhmedHossam,
   ),
-    MemberModel(
+  MemberModel(
     name: "Ali Taha",
     image: Assets.assetsImagesAboutAliTaha,
   ),
-    MemberModel(
-    name: "Nour Nafady",
+  MemberModel(
+    name: "Nour Mahmoud",
     image: Assets.assetsImagesAboutNourNafady,
   ),
-    MemberModel(
+  MemberModel(
     name: "Kirollos Saad",
     image: Assets.assetsImagesAboutKirollosSaad,
   ),
