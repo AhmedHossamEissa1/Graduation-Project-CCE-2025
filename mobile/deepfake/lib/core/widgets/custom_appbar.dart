@@ -1,7 +1,9 @@
+import 'package:deepfake/core/routing/app_router.dart';
 import 'package:deepfake/core/utils/styles.dart';
 import 'package:deepfake/core/widgets/custom_popup_menu.dart';
 import 'package:deepfake/core/widgets/gradient_text.dart';
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 class CustomAppbar extends StatelessWidget {
   const CustomAppbar({super.key});
@@ -31,9 +33,9 @@ class CustomAppbar extends StatelessWidget {
               ),
             ],
           ),
-          const Row(
+          Row(
             children: [
-              Padding(
+              const Padding(
                 padding: EdgeInsets.only(right: 10),
                 child: Icon(
                   Icons.notifications_none,
@@ -41,13 +43,18 @@ class CustomAppbar extends StatelessWidget {
                 ),
               ),
               Padding(
-                padding: EdgeInsets.only(right: 10),
-                child: Icon(
-                  Icons.account_circle,
-                  color: Colors.white,
+                padding: const EdgeInsets.only(right: 10),
+                child: IconButton(
+                  onPressed: () {
+                    GoRouter.of(context).push(AppRouter.kProfileView);
+                  },
+                  icon: const Icon(
+                    Icons.account_circle,
+                    color: Colors.white,
+                  ),
                 ),
               ),
-              Padding(
+              const Padding(
                 padding: EdgeInsets.only(right: 5),
                 child: Icon(
                   Icons.arrow_drop_down,
@@ -61,7 +68,3 @@ class CustomAppbar extends StatelessWidget {
     );
   }
 }
-
-
-
-
