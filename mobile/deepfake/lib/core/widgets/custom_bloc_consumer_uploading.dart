@@ -53,10 +53,6 @@ class CustomBlocConsumerUploading extends StatelessWidget {
             const SizedBox(
               height: 12,
             ),
-            // Text(
-            //   cardModel.title,
-            //   style: Styles.textStyle16,
-            // ),
             const SizedBox(
               height: 16,
             ),

@@ -1,7 +1,11 @@
+import 'dart:developer';
+
+import 'package:awesome_snackbar_content/awesome_snackbar_content.dart';
 import 'package:deepfake/core/routing/app_router.dart';
 import 'package:deepfake/core/utils/constants.dart';
 import 'package:deepfake/core/widgets/custom_buttons.dart';
 import 'package:deepfake/core/widgets/custom_card.dart';
+import 'package:deepfake/core/widgets/custom_scaffold_massegnger.dart';
 import 'package:deepfake/features/speech_to_speech/presentation/manager/uploading/uploading_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -40,15 +44,13 @@ class UploadCards extends StatelessWidget {
                         );
                       } else if (state is UploadingError) {
                         // Show error message
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(content: Text("Error: ${state.error}")),
-                        );
+                        customScaffold(context,
+                            message:
+                                "Error Uploading Audio, ${state.error}, pleas try agian",
+                            contentType: ContentType.failure);
                       } else {
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          const SnackBar(
-                            content: Text("Please upload an audio file first!"),
-                          ),
-                        );
+                        log("failer");
+                        customScaffold(context, message: "Upload Audio First");
                       }
                     },
                     text: "Convert",
