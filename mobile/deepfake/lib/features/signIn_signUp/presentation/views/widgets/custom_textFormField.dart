@@ -1,3 +1,4 @@
+import 'package:deepfake/core/utils/constants.dart';
 import 'package:flutter/material.dart';
 import 'package:form_field_validator/form_field_validator.dart';
 
@@ -81,14 +82,14 @@ class _CustomTextFormfieldState extends State<CustomTextFormfield> {
         labelText: widget.input,
         hintText: widget.input,
         hintStyle:const TextStyle(color: Color(0xffA8A8A8)),
-        labelStyle: const TextStyle(color: Color(0xff0F1D45)),
+        labelStyle: const TextStyle(color: kedgesRegestration),
         enabledBorder: const OutlineInputBorder(
           gapPadding: 10,
-          borderSide: BorderSide(color: Color(0xff0F1D45)),
+          borderSide: BorderSide(color: kedgesRegestration),
         ),
         focusedBorder: const OutlineInputBorder(
           gapPadding: 10,
-          borderSide: BorderSide(color: Color(0xff0F1D45)),
+          borderSide: BorderSide(color: kedgesRegestration),
         ),
       ),
     );
