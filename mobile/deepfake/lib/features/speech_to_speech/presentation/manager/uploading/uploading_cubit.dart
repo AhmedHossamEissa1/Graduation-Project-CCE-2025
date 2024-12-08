@@ -41,4 +41,8 @@ class UploadingCubit extends Cubit<UploadingState> {
   void completeUpload(String cardId) {
     emit(UploadingComplete(cardId));
   }
+
+    void goToConvert(String cardId) {
+    emit(GoToConvert(cardId));
+  }
 }

@@ -27,6 +27,11 @@ class CustomBlocConsumerUploading extends StatelessWidget {
     return BlocBuilder<UploadingCubit, UploadingState>(
       builder: (context, state) {
         if (state.cardId == cardId) {
+          if (state is GoToConvert) {
+            if (cardId == "card2") {
+              cardModel.title = "From audio file";
+            }
+          }
           if (state is UploadingLoading) {
             cardModel.title = "Uploading...";
             contentWidget = const CircularProgressIndicator(

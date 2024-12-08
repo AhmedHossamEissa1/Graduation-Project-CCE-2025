@@ -22,6 +22,7 @@ class UploadCards extends StatelessWidget {
       children: [
         kSizedBox16,
         BlocBuilder<UploadingCubit, UploadingState>(
+          
           builder: (context, state) {
             return Column(
               children: [
@@ -36,12 +37,14 @@ class UploadCards extends StatelessWidget {
                       if (state is UploadingSuccess) {
                         // Ensure the file is uploaded
                         final filePath = state.filePath;
-
                         // Navigate to Result View with the file path
                         GoRouter.of(context).push(
                           AppRouter.kResultView,
                           extra: filePath,
                         );
+
+                        BlocProvider.of<UploadingCubit>(context)
+                            .goToConvert("card2");
                       } else if (state is UploadingError) {
                         // Show error message
                         customScaffold(context,

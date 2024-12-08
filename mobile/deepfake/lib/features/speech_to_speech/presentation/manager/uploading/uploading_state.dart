@@ -27,3 +27,7 @@ class UploadingError extends UploadingState {
 class UploadingComplete extends UploadingState {
   const UploadingComplete(super.cardId);
 }
+
+class GoToConvert extends UploadingState {
+  const GoToConvert(super.cardId);
+}

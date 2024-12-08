@@ -1,15 +1,25 @@
+import 'package:deepfake/features/speech_to_speech/presentation/manager/uploading/uploading_cubit.dart';
 import 'package:deepfake/features/speech_to_speech/presentation/views/widgets/speech_view_body.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 class SpeechView extends StatelessWidget {
   const SpeechView({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return const Scaffold(
-      backgroundColor: Colors.transparent,
-      body: SafeArea(
-        child: SpeechViewBody(),
+    return PopScope(
+      onPopInvokedWithResult: (didPop, result) {
+        if (didPop) {
+          BlocProvider.of<UploadingCubit>(context).goToConvert("card2");
+          BlocProvider.of<UploadingCubit>(context).goToConvert("card3");
+        }
+      },
+      child: const Scaffold(
+        backgroundColor: Colors.transparent,
+        body: SafeArea(
+          child: SpeechViewBody(),
+        ),
       ),
     );
   }
