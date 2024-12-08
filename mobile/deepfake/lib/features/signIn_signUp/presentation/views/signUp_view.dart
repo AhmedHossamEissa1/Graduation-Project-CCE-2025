@@ -11,7 +11,7 @@ class SignupView extends StatelessWidget {
     return Scaffold(
       body: BlocProvider(
         create: (context) => SignUpCubit(),
-        child: SignUpViewBody(),
+        child:const SignUpViewBody(),
       ),
     );
   }

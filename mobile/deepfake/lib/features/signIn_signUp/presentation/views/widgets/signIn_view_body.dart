@@ -1,18 +1,10 @@
-import 'package:deepfake/core/utils/constants.dart';
 import 'package:deepfake/core/utils/styles.dart';
 import 'package:deepfake/core/widgets/gradient_background.dart';
-import 'package:deepfake/core/widgets/gradient_text.dart';
-import 'package:deepfake/features/signIn_signUp/presentation/views/widgets/checkIcon.dart';
 import 'package:deepfake/features/signIn_signUp/presentation/views/widgets/customFormSignIn.dart';
-import 'package:deepfake/features/signIn_signUp/presentation/views/widgets/custom_textFormField.dart';
-import 'package:deepfake/features/signIn_signUp/presentation/views/widgets/emailForm.dart';
-import 'package:deepfake/features/signIn_signUp/presentation/views/widgets/forgetPasswordGestureDetector.dart';
-import 'package:deepfake/features/signIn_signUp/presentation/views/widgets/passwordForm.dart';
-import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 
 class SignInViewBody extends StatelessWidget {
-  SignInViewBody({super.key});
+  const SignInViewBody({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -35,7 +27,7 @@ class SignInViewBody extends StatelessWidget {
           width: screenWidth * 0.9,
           height: screenheight * 0.53,
           decoration: BoxDecoration(
-            color: Color(0xffF8F8F8),
+            color: const Color(0xffF8F8F8),
             borderRadius: BorderRadius.circular(
               8,
             ),
