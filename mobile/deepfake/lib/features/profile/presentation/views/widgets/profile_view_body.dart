@@ -1,3 +1,4 @@
+import 'package:deepfake/core/widgets/gradient_background.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
@@ -6,6 +7,9 @@ class ProfileViewBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Center(child: Text("profile"),);
+    return GradientBackground(
+        child: Center(
+      child: Text("profile"),
+    ));
   }
 }
