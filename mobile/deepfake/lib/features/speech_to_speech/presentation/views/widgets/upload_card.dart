@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:awesome_snackbar_content/awesome_snackbar_content.dart';
 import 'package:deepfake/core/routing/app_router.dart';
 import 'package:deepfake/core/utils/constants.dart';
@@ -51,7 +49,6 @@ class UploadCards extends StatelessWidget {
                                 "Error Uploading Audio, ${state.error}, pleas try agian",
                             contentType: ContentType.failure);
                       } else {
-                        log("failer");
                         customScaffold(context, message: "Upload Audio First");
                       }
                     },

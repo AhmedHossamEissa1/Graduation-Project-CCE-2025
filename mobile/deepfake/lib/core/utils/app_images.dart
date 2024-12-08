@@ -154,6 +154,14 @@ class Assets {
   /// assets/images/onboarding_image3.svg
   static const String assetsImagesOnboardingImage3 = "assets/images/onboarding_image3.svg";
 
+  /// Assets for assetsImagesRecordNewRecord
+  /// assets/images/record_new_record.svg
+  static const String assetsImagesRecordNewRecord = "assets/images/record_new_record.svg";
+
+  /// Assets for assetsImagesRecordPlaySound
+  /// assets/images/record_play_sound.svg
+  static const String assetsImagesRecordPlaySound = "assets/images/record_play_sound.svg";
+
   /// Assets for assetsImagesSpeak
   /// assets/images/speak.png
   static const String assetsImagesSpeak = "assets/images/speak.png";
@@ -177,6 +185,10 @@ class Assets {
   /// Assets for assetsImagesSpeechInActivePlaySound
   /// assets/images/speech_in_active_play_sound.svg
   static const String assetsImagesSpeechInActivePlaySound = "assets/images/speech_in_active_play_sound.svg";
+
+  /// Assets for assetsImagesSpeechLiveRecord
+  /// assets/images/speech_live_record.svg
+  static const String assetsImagesSpeechLiveRecord = "assets/images/speech_live_record.svg";
 
   /// Assets for assetsImagesSpeechMicSmall
   /// assets/images/speech_mic_small.svg
