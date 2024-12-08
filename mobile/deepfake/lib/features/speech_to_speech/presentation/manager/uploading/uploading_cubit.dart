@@ -1,7 +1,8 @@
 import 'dart:developer';
 
 import 'package:bloc/bloc.dart';
-import 'package:file_picker/file_picker.dart';
+import 'package:deepfake/core/utils/helper/open_file.dart';
+import 'package:deepfake/core/utils/helper/pick_audio.dart';
 import 'package:meta/meta.dart';
 
 part 'uploading_state.dart';
@@ -14,9 +15,7 @@ class UploadingCubit extends Cubit<UploadingState> {
 
     try {
       log("Opening file picker...");
-      FilePickerResult? result = await FilePicker.platform.pickFiles(
-        type: FileType.audio, // Restrict to audio files
-      );
+      var result = await audioPicker();
 
       if (result == null) {
         log("No file selected");
@@ -33,6 +32,7 @@ class UploadingCubit extends Cubit<UploadingState> {
       }
 
       emit(UploadingSuccess(cardId, file.path!));
+      openFile(file);
     } catch (e) {
       emit(UploadingError(cardId, e.toString()));
     }
@@ -42,7 +42,7 @@ class UploadingCubit extends Cubit<UploadingState> {
     emit(UploadingComplete(cardId));
   }
 
-    void goToConvert(String cardId) {
+  void goToConvert(String cardId) async {
     emit(GoToConvert(cardId));
   }
 }

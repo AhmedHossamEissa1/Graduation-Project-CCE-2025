@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:deepfake/core/utils/models/custom_card_model.dart';
 import 'package:deepfake/core/utils/styles.dart';
 import 'package:deepfake/features/speech_to_speech/presentation/manager/uploading/uploading_cubit.dart';
@@ -28,7 +30,9 @@ class CustomBlocConsumerUploading extends StatelessWidget {
       builder: (context, state) {
         if (state.cardId == cardId) {
           if (state is GoToConvert) {
+            log("GoToConvert state for cardId: $cardId");
             if (cardId == "card2") {
+              log("change card title");
               cardModel.title = "From audio file";
             }
           }
