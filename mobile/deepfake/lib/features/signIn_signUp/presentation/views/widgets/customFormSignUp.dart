@@ -1,15 +1,11 @@
 import 'package:deepfake/core/routing/app_router.dart';
-import 'package:deepfake/features/signIn_signUp/presentation/manager/signInCubit/signIn_cubit.dart';
-import 'package:deepfake/features/signIn_signUp/presentation/manager/signInCubit/signIn_states.dart';
 import 'package:deepfake/features/signIn_signUp/presentation/manager/signUpCubit/signUp_cubit.dart';
 import 'package:deepfake/features/signIn_signUp/presentation/manager/signUpCubit/signUp_states.dart';
 import 'package:deepfake/features/signIn_signUp/presentation/views/widgets/checkIcon.dart';
 import 'package:deepfake/features/signIn_signUp/presentation/views/widgets/continueButton.dart';
 import 'package:deepfake/features/signIn_signUp/presentation/views/widgets/countryForm.dart';
 import 'package:deepfake/features/signIn_signUp/presentation/views/widgets/emailForm.dart';
-import 'package:deepfake/features/signIn_signUp/presentation/views/widgets/forgetPasswordGestureDetector.dart';
 import 'package:deepfake/features/signIn_signUp/presentation/views/widgets/passwordForm.dart';
-import 'package:deepfake/features/signIn_signUp/presentation/views/widgets/signUpGestureDetecture.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -27,7 +23,6 @@ class CustomformsignUp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    double screenWidth = MediaQuery.of(context).size.width;
     double screenheight = MediaQuery.of(context).size.height;
     GlobalKey<FormState> globalKey = GlobalKey();
     return BlocConsumer<SignUpCubit, SignUpStates>(
@@ -73,13 +68,13 @@ class CustomformsignUp extends StatelessWidget {
                   ),
                 ),
                 SizedBox(
-                  height: 10,
+                  height: screenheight * 0.015,
                 ),
-                Countryform(),
+                const Countryform(),
                 SizedBox(
-                  height: 20,
+                  height: screenheight * 0.025,
                 ),
-                Row(
+                const Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     CheckIcon(),
@@ -94,19 +89,18 @@ class CustomformsignUp extends StatelessWidget {
                   ],
                 ),
                 SizedBox(
-                  height: 40,
+                  height: screenheight * 0.05,
                 ),
                 GestureDetector(
-                  
-                     onTap: () {
-                    if (globalKey.currentState!.validate()) {
-                      final email = emailController.text.trim();
-                      final password = passwordController.text.trim();
-                      BlocProvider.of<SignUpCubit>(context)
-                          .signUpFun(email: email, password: password);
-                    }
-                  },
-                  child: Continuebutton()),
+                    onTap: () {
+                      if (globalKey.currentState!.validate()) {
+                        final email = emailController.text.trim();
+                        final password = passwordController.text.trim();
+                        BlocProvider.of<SignUpCubit>(context)
+                            .signUpFun(email: email, password: password);
+                      }
+                    },
+                    child:const Continuebutton()),
               ],
             ),
           ),

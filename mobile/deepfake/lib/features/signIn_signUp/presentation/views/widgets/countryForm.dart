@@ -1,7 +1,8 @@
+import 'package:deepfake/features/signIn_signUp/presentation/views/widgets/countryListConstants.dart';
 import 'package:flutter/material.dart';
 
 class Countryform extends StatefulWidget {
-  Countryform({super.key});
+  const Countryform({super.key});
 
   @override
   State<Countryform> createState() => _CountryformState();
@@ -10,27 +11,18 @@ class Countryform extends StatefulWidget {
 class _CountryformState extends State<Countryform> {
   String? selectedCountry = "Egypt";
   // Holds the selected country
-  final List<String> countries = [
-    "Egypt",
-    "United States",
-    "Canada",
-    "India",
-    "Germany",
-    "France",
-    "Australia",
-  ];
-  // List of countries
+
   @override
   Widget build(BuildContext context) {
     return DropdownButtonFormField<String>(
       value: selectedCountry, // The currently selected value
-      decoration: InputDecoration(
+      decoration:const InputDecoration(
         floatingLabelBehavior: FloatingLabelBehavior.always,
-        enabledBorder: const OutlineInputBorder(
+        enabledBorder:  OutlineInputBorder(
           gapPadding: 10,
           borderSide: BorderSide(color: Color(0xff0F1D45)),
         ),
-        focusedBorder: const OutlineInputBorder(
+        focusedBorder:  OutlineInputBorder(
           gapPadding: 10,
           borderSide: BorderSide(color: Color(0xff0F1D45)),
         ),

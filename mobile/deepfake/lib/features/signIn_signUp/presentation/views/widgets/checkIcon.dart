@@ -2,7 +2,7 @@ import 'package:deepfake/core/utils/constants.dart';
 import 'package:flutter/material.dart';
 
 class CheckIcon extends StatefulWidget {
-  const CheckIcon({Key? key}) : super(key: key);
+  const CheckIcon({super.key});
 
   @override
   State<CheckIcon> createState() => _CheckIconState();

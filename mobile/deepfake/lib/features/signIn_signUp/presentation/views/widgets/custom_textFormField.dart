@@ -11,7 +11,7 @@ class CustomTextFormfield extends StatefulWidget {
   final bool suffixIcon;
   final TextEditingController controller;
   CustomTextFormfield(
-      {Key? key,
+      {super.key,
       this.input,
       this.onChanged,
       this.id,
@@ -19,8 +19,7 @@ class CustomTextFormfield extends StatefulWidget {
       required this.prefixIcon,
       this.suffixIcon = false,
       required this.controller,
-      this.flag = false})
-      : super(key: key);
+      this.flag = false});
 
   @override
   State<CustomTextFormfield> createState() => _CustomTextFormfieldState();
@@ -31,7 +30,7 @@ class _CustomTextFormfieldState extends State<CustomTextFormfield> {
   Widget build(BuildContext context) {
     return TextFormField(
       controller: widget.controller,
-      style: TextStyle(color: Colors.black),
+      style:const TextStyle(color: Colors.black),
       obscureText: widget.obSecureText!, // Obscure text only for password
       onChanged: (value) {
         if (widget.onChanged != null) widget.onChanged!(value);
@@ -67,21 +66,21 @@ class _CustomTextFormfieldState extends State<CustomTextFormfield> {
           },
           child: widget.suffixIcon
               ? widget.obSecureText! // If flag is true, show password toggle
-                  ? Icon(Icons.visibility_off)
-                  : Icon(
+                  ?const Icon(Icons.visibility_off)
+                  :const Icon(
                       Icons.visibility,
                       color: Color(0xffA8A8A8),
                     )
-              : SizedBox.shrink(),
+              :const SizedBox.shrink(),
         ),
         prefixIcon: Icon(
           widget.prefixIcon,
-          color: Color(0xffA8A8A8),
+          color:const Color(0xffA8A8A8),
         ),
         floatingLabelBehavior: FloatingLabelBehavior.always,
         labelText: widget.input,
         hintText: widget.input,
-        hintStyle: TextStyle(color: Color(0xffA8A8A8)),
+        hintStyle:const TextStyle(color: Color(0xffA8A8A8)),
         labelStyle: const TextStyle(color: Color(0xff0F1D45)),
         enabledBorder: const OutlineInputBorder(
           gapPadding: 10,
