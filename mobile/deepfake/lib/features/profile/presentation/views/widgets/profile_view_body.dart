@@ -44,7 +44,10 @@ class ProfileViewBody extends StatelessWidget {
                       child: CircleAvatar(
                         radius: 14, // Adjust size for the icon container
                         backgroundColor: Colors.white,
-                        child: SvgPicture.asset(Assets.assetsImagesEdit),
+                        child: GestureDetector(
+                          onTap: () {},
+                          child: SvgPicture.asset(Assets.assetsImagesEdit),
+                        ),
                       )),
                 ],
               ),
@@ -70,10 +73,13 @@ class ProfileViewBody extends StatelessWidget {
               SizedBox(
                 width: screenWidth * 0.25,
               ),
-              Icon(
-                size: 30,
-                Icons.settings,
-                color: Colors.white,
+              GestureDetector(
+                onTap: () {},
+                child: Icon(
+                  size: 30,
+                  Icons.settings,
+                  color: Colors.white,
+                ),
               ),
             ],
           ),
@@ -115,6 +121,11 @@ class ProfileViewBody extends StatelessWidget {
           ProfileItem(
             txt: "Contact Us",
             icon: Icons.contact_support,
+            onTap: () {},
+          ),
+          ProfileItem(
+            txt: "Log Out",
+            icon: Icons.logout_outlined,
             onTap: () {},
           ),
         ],
