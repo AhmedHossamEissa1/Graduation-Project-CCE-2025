@@ -102,6 +102,10 @@ class Assets {
   /// assets/images/detection_upload.svg
   static const String assetsImagesDetectionUpload = "assets/images/detection_upload.svg";
 
+  /// Assets for assetsImagesEdit
+  /// assets/images/edit.svg
+  static const String assetsImagesEdit = "assets/images/edit.svg";
+
   /// Assets for assetsImagesGame
   /// assets/images/game.png
   static const String assetsImagesGame = "assets/images/game.png";

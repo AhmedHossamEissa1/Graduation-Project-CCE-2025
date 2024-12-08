@@ -27,7 +27,7 @@ abstract class AppRouter {
   static const kRecordView = '/recordView';
 
   static final router = GoRouter(
-    initialLocation: kHomeView, // default start
+    initialLocation: kProfileView, // default start
     routes: [
       // GoRoute( //to add new Route (screen)
       //   path: '/',
