@@ -50,6 +50,8 @@
 		<string>We need access to your photo library for file picking.</string>
 		<key>UIFileSharingEnabled</key>
 		<true/>
+		<key>NSMicrophoneUsageDescription</key>
+		<string>Some message to describe why you need this permission</string>
 
 		<false/>
 	</dict>

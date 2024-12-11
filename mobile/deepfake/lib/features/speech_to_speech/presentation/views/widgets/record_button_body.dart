@@ -5,9 +5,9 @@ import 'package:flutter_svg/svg.dart';
 
 class RecordButtonBody extends StatelessWidget {
   const RecordButtonBody({
-    super.key,
+    super.key, required this.text,
   });
-
+  final String text;
   @override
   Widget build(BuildContext context) {
     return Row(
@@ -18,7 +18,7 @@ class RecordButtonBody extends StatelessWidget {
           width: 8,
         ),
         Text(
-          "Record",
+          text,
           style: Styles.textStyle16.copyWith(
             color: const Color(0xff0F1D45),
           ),

@@ -6,6 +6,7 @@ import 'package:deepfake/features/home/presentation/views/home_view.dart';
 import 'package:deepfake/features/profile/presentation/views/profile_view.dart';
 import 'package:deepfake/features/signIn_signUp/presentation/views/signIn_view.dart';
 import 'package:deepfake/features/signIn_signUp/presentation/views/signUp_view.dart';
+import 'package:deepfake/features/speech_to_speech/presentation/manager/recording/recording_cubit.dart';
 import 'package:deepfake/features/speech_to_speech/presentation/manager/uploading/uploading_cubit.dart';
 import 'package:deepfake/features/speech_to_speech/presentation/views/record_view.dart';
 import 'package:deepfake/features/speech_to_speech/presentation/views/result_view.dart';
@@ -56,7 +57,10 @@ abstract class AppRouter {
       ),
       GoRoute(
         path: kRecordView,
-        builder: (context, state) => const RecordView(),
+        builder: (context, state) => BlocProvider(
+          create: (context) => RecordingCubit(),
+          child: const RecordView(),
+        ),
       ),
       GoRoute(
         path: kResultView,

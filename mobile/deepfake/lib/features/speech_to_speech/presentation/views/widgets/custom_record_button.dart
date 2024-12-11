@@ -1,5 +1,8 @@
 import 'package:deepfake/core/utils/constants.dart';
+import 'package:deepfake/features/speech_to_speech/presentation/manager/recording/recording_cubit.dart';
+import 'package:deepfake/features/speech_to_speech/presentation/views/widgets/record_button_body.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 class CustomRecordButton extends StatelessWidget {
   const CustomRecordButton({
@@ -13,13 +16,42 @@ class CustomRecordButton extends StatelessWidget {
     ],
     this.color = kPrimaryColor,
     required this.onPressed,
-    required this.child,
   });
 
   final List<BoxShadow>? shadows;
   final Color? color;
   final void Function()? onPressed;
-  final Widget child;
+  @override
+  Widget build(BuildContext context) {
+    return BlocBuilder<RecordingCubit, RecordingState>(
+      builder: (context, state) {
+        return ButtonBody(
+          shadows: shadows,
+          color: color,
+          onPressed: state is RecordingInProgress ? BlocProvider.of<RecordingCubit>(context).stopRecording : onPressed,
+          childWidget: RecordButtonBody(
+            text: state is RecordingInProgress ? "Stop" : "Record",
+          ),
+        );
+      },
+    );
+  }
+}
+
+class ButtonBody extends StatelessWidget {
+  const ButtonBody({
+    super.key,
+    required this.shadows,
+    required this.color,
+    required this.onPressed,
+    required this.childWidget,
+  });
+
+  final List<BoxShadow>? shadows;
+  final Color? color;
+  final void Function()? onPressed;
+  final Widget childWidget;
+
   @override
   Widget build(BuildContext context) {
     return FittedBox(
@@ -37,8 +69,8 @@ class CustomRecordButton extends StatelessWidget {
               borderRadius: BorderRadius.circular(8),
             ),
           ),
-          onPressed: () {},
-          child: child,
+          onPressed: onPressed ?? () {},
+          child: childWidget,
         ),
       ),
     );

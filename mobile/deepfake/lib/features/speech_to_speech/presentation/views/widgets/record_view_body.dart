@@ -24,7 +24,7 @@ class RecordViewBody extends StatelessWidget {
                 child: CustomDropdownMenu(),
               ),
               kSizedBox16,
-              RecordFrom(),
+              RecordForm(),
               kSizedBox73,
             ],
           ),

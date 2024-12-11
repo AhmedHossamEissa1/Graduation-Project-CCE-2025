@@ -1,0 +1,76 @@
+import 'package:deepfake/core/utils/constants.dart';
+import 'package:deepfake/features/speech_to_speech/presentation/manager/recording/recording_cubit.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+
+class CustomSubmitButtonRecording extends StatelessWidget {
+  const CustomSubmitButtonRecording({
+    super.key,
+    this.shadows = const [
+      BoxShadow(
+        color: Color.fromARGB(255, 212, 212, 212),
+        blurRadius: 10,
+        offset: Offset(0, 0),
+      ),
+    ],
+    this.color = kPrimaryColor,
+    required this.onPressed,
+    required this.childWidget,
+  });
+
+  final List<BoxShadow>? shadows;
+  final Color? color;
+  final void Function()? onPressed;
+  final Widget childWidget;
+  @override
+  Widget build(BuildContext context) {
+    return BlocBuilder<RecordingCubit, RecordingState>(
+      builder: (context, state) {
+        if (state is RecordingComplete) {
+          return FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Container(
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(8),
+                boxShadow: shadows,
+              ),
+              child: ElevatedButton(
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: color, // Set the background color
+                  elevation:
+                      0, // Disable default elevation to avoid stacking shadows
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                ),
+                onPressed: onPressed ?? () {},
+                child: childWidget,
+              ),
+            ),
+          );
+        }
+        return FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Container(
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(8),
+              boxShadow: shadows,
+            ),
+            child: ElevatedButton(
+              style: ElevatedButton.styleFrom(
+                backgroundColor: color, // Set the background color
+                elevation:
+                    0, // Disable default elevation to avoid stacking shadows
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(8),
+                ),
+              ),
+              onPressed: onPressed ?? () {},
+              child: childWidget,
+            ),
+          ),
+        );
+      },
+    );
+  }
+}
