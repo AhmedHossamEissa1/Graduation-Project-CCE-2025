@@ -50,10 +50,16 @@ abstract class AppRouter {
 
       GoRoute(
         path: kSpeechView,
-        builder: (context, state) => BlocProvider(
-          create: (context) => UploadingCubit(),
-          child: const SpeechView(),
-        ),
+        builder: (context, state) {
+          final recordPath = state.extra as String? ??
+              ""; // Use a default value if `state.extra` is null
+          return BlocProvider(
+            create: (context) => UploadingCubit(),
+            child: SpeechView(
+              recordPath: recordPath, // Safely pass the value
+            ),
+          );
+        },
       ),
       GoRoute(
         path: kRecordView,

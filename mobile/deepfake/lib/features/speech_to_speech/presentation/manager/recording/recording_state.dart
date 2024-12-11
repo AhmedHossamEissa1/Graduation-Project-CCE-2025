@@ -24,3 +24,9 @@ class RecordingError extends RecordingState {
 
   RecordingError(this.message);
 }
+
+class RecordingPaused extends RecordingState {
+  final String? filePath;
+
+  RecordingPaused({this.filePath});
+}

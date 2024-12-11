@@ -6,8 +6,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class SpeechView extends StatelessWidget {
-  const SpeechView({super.key});
-
+  const SpeechView({super.key, this.recordPath});
+  final String? recordPath;
   @override
   Widget build(BuildContext context) {
     return PopScope(
@@ -18,10 +18,12 @@ class SpeechView extends StatelessWidget {
           log("message: $result");
         }
       },
-      child: const Scaffold(
+      child:  Scaffold(
         backgroundColor: Colors.transparent,
         body: SafeArea(
-          child: SpeechViewBody(),
+          child: SpeechViewBody(
+            recordPath: recordPath,
+          ),
         ),
       ),
     );

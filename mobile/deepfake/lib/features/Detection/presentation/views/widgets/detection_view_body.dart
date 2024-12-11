@@ -61,8 +61,9 @@ class DetectionViewBody extends StatelessWidget {
                 child: Column(
                   children: [
                     CustomCard(
-                      cardId:"card1",
+                      cardId: "card1",
                       onPressed: () {
+                        // log("card id 1");
                         BlocProvider.of<UploadingCubit>(context)
                             .upload("card1");
                         audioPicker();

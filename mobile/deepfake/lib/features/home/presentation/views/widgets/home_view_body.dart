@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:deepfake/core/routing/app_router.dart';
 import 'package:deepfake/core/utils/app_images.dart';
 import 'package:deepfake/core/widgets/custom_appbar.dart';
@@ -18,12 +16,12 @@ class HomeViewBody extends StatelessWidget {
       scrollDirection: Axis.vertical,
       children: [
         const CustomAppbar(),
-        SizedBox(
+        const SizedBox(
           height: 20,
         ),
         CustomHomecard(
           onTap: () {
-            log("click");
+            // log("click");
             GoRouter.of(context).push(AppRouter.kDetectionView);
           },
           img: Assets.assetsImagesLamb,
@@ -33,7 +31,7 @@ class HomeViewBody extends StatelessWidget {
         ),
         CustomHomecard(
           onTap: () {
-            log("click");
+            // log("click");
             GoRouter.of(context).push(AppRouter.kSpeechView);
           },
           img: Assets.assetsImagesSpeak,

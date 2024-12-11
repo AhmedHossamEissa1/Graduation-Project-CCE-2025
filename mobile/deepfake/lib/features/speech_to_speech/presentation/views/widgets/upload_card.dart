@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:awesome_snackbar_content/awesome_snackbar_content.dart';
 import 'package:deepfake/core/routing/app_router.dart';
 import 'package:deepfake/core/utils/constants.dart';
@@ -10,8 +12,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 class UploadCards extends StatelessWidget {
-  const UploadCards({super.key});
+  const UploadCards({super.key, this.recordPath});
 
+  final String? recordPath;
   @override
   Widget build(BuildContext context) {
     return Column(
@@ -26,6 +29,7 @@ class UploadCards extends StatelessWidget {
                 CustomCard(
                   cardId: "card2",
                   onPressed: () {
+                    log("card id 2");
                     BlocProvider.of<UploadingCubit>(context).upload("card2");
                   },
                   cardModel: kCardSpeechUploadModel,
@@ -59,12 +63,33 @@ class UploadCards extends StatelessWidget {
                 CustomCard(
                   cardId: "card3",
                   onPressed: () {
-                    GoRouter.of(context).push(AppRouter.kRecordView);
+                    GoRouter.of(context).pushReplacement(AppRouter.kRecordView);
                   },
                   cardModel: kCardUploadRecordModel,
                   customButton: CustomButton(
                     onPressed: () {
-                      // Placeholder function for additional logic
+                      // BlocProvider.of<UploadingCubit>(context)
+                      //       .upload("card3");
+                      if (recordPath != null) {
+                        // Ensure the file is uploaded
+                        final filePath = recordPath;
+                        // Navigate to Result View with the file path
+                        GoRouter.of(context).push(
+                          AppRouter.kResultView,
+                          extra: filePath,
+                        );
+
+                        // BlocProvider.of<UploadingCubit>(context)
+                        //     .goToConvert("card3");
+                      } else if (state is UploadingError) {
+                        // Show error message
+                        customScaffold(context,
+                            message:
+                                "Error Recording Audio, ${state.error}, pleas try agian",
+                            contentType: ContentType.failure);
+                      } else {
+                        customScaffold(context, message: "Record Audio First");
+                      }
                     },
                     text: "Convert",
                   ),
