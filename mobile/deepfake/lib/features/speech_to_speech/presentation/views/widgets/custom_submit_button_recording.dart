@@ -26,6 +26,7 @@ class CustomSubmitButtonRecording extends StatelessWidget {
   final Color? color;
   final void Function()? onPressed;
   final Widget childWidget;
+
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<RecordingCubit, RecordingState>(
@@ -44,21 +45,47 @@ class CustomSubmitButtonRecording extends StatelessWidget {
               shadows: shadows,
               color: color,
               onPressed: () async {
-               onPressed?.call();
-                await GoRouter.of(context)
-                    .pushReplacement(AppRouter.kSpeechView, extra: filePath);
+                final cubit = context.read<RecordingCubit>();
+
+                try {
+                  // Stop ongoing operations
+                  if (state is RecordingPlaying) {
+                    await cubit.stopPlayback();
+                  }
+                  if (state is RecordingInProgress) {
+                    await cubit.stopRecording();
+                  }
+
+                  // Double-check to ensure everything is stopped
+                  if (cubit.state is RecordingPlaying ||
+                      cubit.state is RecordingInProgress) {}
+
+                  // Close the cubit to prevent further emissions
+                  await cubit.audioPlayer.stop(); //this one
+                  await cubit.close(); //and this one
+
+                  // Navigate to the next screen
+                  if (context.mounted) {
+                    context.pushReplacement(AppRouter.kSpeechView,
+                        extra: filePath);
+                  }
+                } catch (e) {
+                  customScaffold(context, message: "Error processing audio");
+                  print('Error during navigation: $e');
+                }
               },
             );
           } else {
-            customScaffold(context, message: "Record Audio Fisrt");
+            customScaffold(context, message: "Record Audio First");
           }
         }
         return SubmitButtonBody(
-            shadows: shadows,
-            color: color,
-            onPressed: () {
-              customScaffold(context, message: "Record Audio Fisrt");
-            });
+          shadows: shadows,
+          color: color,
+          onPressed: () {
+            customScaffold(context, message: "Record Audio First");
+          },
+        );
       },
     );
   }
@@ -87,8 +114,8 @@ class SubmitButtonBody extends StatelessWidget {
         ),
         child: ElevatedButton(
           style: ElevatedButton.styleFrom(
-            backgroundColor: color, // Set the background color
-            elevation: 0, // Disable default elevation to avoid stacking shadows
+            backgroundColor: color,
+            elevation: 0,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(8),
             ),
