@@ -43,8 +43,9 @@ class CustomSubmitButtonRecording extends StatelessWidget {
             return SubmitButtonBody(
               shadows: shadows,
               color: color,
-              onPressed: () {
-                GoRouter.of(context)
+              onPressed: () async {
+               onPressed?.call();
+                await GoRouter.of(context)
                     .pushReplacement(AppRouter.kSpeechView, extra: filePath);
               },
             );

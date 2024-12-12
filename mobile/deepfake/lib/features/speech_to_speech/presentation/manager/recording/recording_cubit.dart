@@ -49,38 +49,27 @@ class RecordingCubit extends Cubit<RecordingState> {
   }
 
   Future<void> playRecording(String? filePath) async {
+    log("filePath in playing: $filePath");
     try {
       filePath ??= _currentFilePath;
 
-      if (filePath == null) {
-        emit(RecordingError("No recording available to play"));
+      if (filePath == null || !File(filePath).existsSync()) {
+        emit(RecordingError("No valid recording available to play"));
         return;
       }
 
-      // If already playing, pause
-      if (state is RecordingPlaying) {
-        await _audioPlayer.pause();
-        emit(RecordingPaused(filePath: filePath));
-        return;
-      }
+      // Use a fresh instance of AudioPlayer for playback
+      final newAudioPlayer = AudioPlayer();
+      await newAudioPlayer.setFilePath(filePath);
+      await newAudioPlayer.play();
 
-      // If paused, resume playing
-      if (state is RecordingPaused || state is RecordingComplete) {
-        // Reset audio player to ensure it can replay from the beginning
-        await _audioPlayer.stop();
-        await _audioPlayer.setFilePath(filePath);
-
-        _audioPlayer.play();
-        emit(RecordingPlaying(filePath));
-
-        // Listen for playback completion
-        _audioPlayer.playerStateStream.listen((playerState) {
-          if (playerState.processingState == ProcessingState.completed) {
-            emit(RecordingComplete(filePath!));
-          }
-        });
-        return;
-      }
+      emit(RecordingPlaying(filePath));
+      newAudioPlayer.playerStateStream.listen((playerState) {
+        if (playerState.processingState == ProcessingState.completed) {
+          emit(RecordingComplete(filePath!));
+          newAudioPlayer.dispose();
+        }
+      });
     } catch (e) {
       emit(RecordingError("Failed to play recording: ${e.toString()}"));
     }

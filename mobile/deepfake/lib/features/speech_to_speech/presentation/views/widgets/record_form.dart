@@ -56,8 +56,10 @@ class RecordForm extends StatelessWidget {
               children: [
                 const RecordPlayControls(),
                 CustomSubmitButtonRecording(
-                  onPressed: () {
-                    BlocProvider.of<RecordingCubit>(context).stopRecording();
+                  onPressed: () async{
+                    await BlocProvider.of<RecordingCubit>(context).stopRecording();
+                    //  await BlocProvider.of<RecordingCubit>(context).close();
+
                   },
                   color: const Color(0xff61335D),
                   childWidget: Text(
