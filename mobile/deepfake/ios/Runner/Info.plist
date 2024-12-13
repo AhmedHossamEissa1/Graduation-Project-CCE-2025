@@ -54,5 +54,11 @@
 		<string>Some message to describe why you need this permission</string>
 
 		<false/>
+
+		<key>CFBundleLocalizations</key>
+<array>
+    <string>en</string>
+    <string>ar</string>
+</array>
 	</dict>
 </plist>

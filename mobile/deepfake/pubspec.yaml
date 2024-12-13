@@ -47,6 +47,8 @@ dependencies:
   path: ^1.9.0
   path_provider: ^2.1.5
   record: ^5.2.0
+  flutter_localizations:
+    sdk: flutter
 
 dev_dependencies:
   flutter_launcher_icons: "^0.14.1"
@@ -109,3 +111,5 @@ flutter_launcher_icons:
   image_path: "assets/images/app_icon.png"
   adaptive_icon_background: "#FFFFFF"
   adaptive_icon_foreground: "assets/images/app_icon.png"
+flutter_intl:
+  enabled: true

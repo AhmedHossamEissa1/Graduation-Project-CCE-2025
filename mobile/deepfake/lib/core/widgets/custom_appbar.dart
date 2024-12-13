@@ -2,6 +2,7 @@ import 'package:deepfake/core/routing/app_router.dart';
 import 'package:deepfake/core/utils/styles.dart';
 import 'package:deepfake/core/widgets/custom_popup_menu.dart';
 import 'package:deepfake/core/widgets/gradient_text.dart';
+import 'package:deepfake/generated/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -23,7 +24,7 @@ class CustomAppbar extends StatelessWidget {
               const SizedBox(width: 12),
               GradientText(
                 style: Styles.textStyle19,
-                text: 'AUDIO DEEP FAKE',
+                text: S.of(context).AppName, //localization
                 gradient: const LinearGradient(
                   colors: [
                     Color(0XFF36CCBB),
