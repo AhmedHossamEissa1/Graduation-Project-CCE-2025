@@ -68,28 +68,18 @@ class UploadCards extends StatelessWidget {
                   cardModel: kCardUploadRecordModel,
                   customButton: CustomButton(
                     onPressed: () {
-                      // BlocProvider.of<UploadingCubit>(context)
-                      //       .upload("card3");
-                      if (recordPath != null) {
-                        // Ensure the file is uploaded
-                        final filePath = recordPath;
-                        // Navigate to Result View with the file path
-                        GoRouter.of(context).push(
-                          AppRouter.kResultView,
-                          extra: filePath,
-                        );
-
-                        // BlocProvider.of<UploadingCubit>(context)
-                        //     .goToConvert("card3");
-                      } else if (state is UploadingError) {
-                        // Show error message
-                        customScaffold(context,
-                            message:
-                                "Error Recording Audio, ${state.error}, pleas try agian",
-                            contentType: ContentType.failure);
-                      } else {
+                      log("recordPath: $recordPath");
+                      if (recordPath == null || recordPath == "") {
                         customScaffold(context, message: "Record Audio First");
+                        return; // Exit the function to prevent further execution
                       }
+
+                      // If recordPath is not null, proceed with the navigation
+                      final filePath = recordPath;
+                      GoRouter.of(context).push(
+                        AppRouter.kResultView,
+                        extra: filePath,
+                      );
                     },
                     text: "Convert",
                   ),

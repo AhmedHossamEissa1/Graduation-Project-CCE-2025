@@ -14,7 +14,7 @@ class AudioControls extends StatefulWidget {
   State<AudioControls> createState() => _AudioControlsState();
 }
 
-class _AudioControlsState extends State<AudioControls> {
+class _AudioControlsState extends State<AudioControls> with WidgetsBindingObserver  {
   late AudioPlayer player;
   AudioService audioService = getIt.get<AudioService>();
   Duration position = Duration.zero;
@@ -27,11 +27,12 @@ class _AudioControlsState extends State<AudioControls> {
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     initializePlayer();
   }
 
   void initializePlayer() async {
-    player = AudioPlayer();
+    player = getIt.get<AudioPlayer>();
     audioService.setPlayer(player);
     // await player.setAsset("assets/voices/test.mp3");
     await player.setUrl(widget.filePath);
@@ -65,13 +66,23 @@ class _AudioControlsState extends State<AudioControls> {
     });
   }
 
+    @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.paused) {
+      player.pause(); // Pause or stop the player
+    } else if (state == AppLifecycleState.resumed) {
+      // Optionally, resume playback when the app is brought back to the foreground
+    }
+  }
+
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     // Cancel all subscriptions to avoid setState being called after dispose
     positionSubscription?.cancel();
     durationSubscription?.cancel();
     playerStateSubscription?.cancel();
-    player.dispose(); // Dispose of the player
+    // player.dispose(); // Dispose of the player
     super.dispose();
   }
 

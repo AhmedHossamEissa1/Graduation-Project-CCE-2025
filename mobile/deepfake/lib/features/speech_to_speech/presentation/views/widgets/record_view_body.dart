@@ -10,26 +10,28 @@ class RecordViewBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Column(
-      children: [
-        CustomAppbar(),
-        kSizedBox73,
-        MainBackground(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              kSizedBox16,
-              Padding(
-                padding: EdgeInsets.only(left: 16),
-                child: CustomDropdownMenu(),
-              ),
-              kSizedBox16,
-              RecordForm(),
-              kSizedBox73,
-            ],
+    return const SingleChildScrollView(
+      child: Column(
+        children: [
+          CustomAppbar(),
+          kSizedBox73,
+          MainBackground(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                kSizedBox16,
+                Padding(
+                  padding: EdgeInsets.only(left: 16),
+                  child: CustomDropdownMenu(),
+                ),
+                kSizedBox16,
+                RecordForm(),
+                kSizedBox73,
+              ],
+            ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }
