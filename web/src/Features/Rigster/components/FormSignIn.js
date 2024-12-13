@@ -15,6 +15,11 @@ export default function FromSignIn()
           const handleSignUp = () => {
             navigate("/sign-up");
           };
+
+          const handleSubmit = (e) => {
+            e.preventDefault();
+            // Add form validation or additional logic here
+          };
     
   const [showPassword, setShowPassword] = useState(false);
 
@@ -26,7 +31,7 @@ export default function FromSignIn()
   return (
     <div className="signup">
       <div className="qr-and-signin">
-        <form action="" className="signin-form">
+        <form onSubmit={handleSubmit} action="http://localhost:4000/signin" className="signin-form">
           <div className="signup-container">
             <div class="input-container">
               <label for="email" class="floating-label">
@@ -38,6 +43,7 @@ export default function FromSignIn()
                 </span>
                 <input
                   type="email"
+                  name="email"
                   id="email"
                   placeholder="Enter your Email"
                 ></input>
@@ -55,6 +61,7 @@ export default function FromSignIn()
                 <input
                   type={showPassword ? "text" : "password"}
                   id="password"
+                  name="password"
                   placeholder="Enter your password"
                   style={{ border: "none" }}
                 />

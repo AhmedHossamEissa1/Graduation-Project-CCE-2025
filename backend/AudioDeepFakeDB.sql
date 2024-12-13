@@ -1,0 +1,54 @@
+-- Creation --
+CREATE TABLE users (
+	id SERIAL PRIMARY KEY,
+	first_name VARCHAR(45) NOT NULL,
+	last_name VARCHAR(45) NOT NULL,
+	email TEXT NOT NULL UNIQUE,
+	password TEXT NOT NULL,
+	phone_number TEXT,
+	country VARCHAR(45)
+);
+
+CREATE TYPE real_fake AS ENUM('Real', 'Fake');
+
+CREATE TABLE detected_audios (
+	id SERIAL PRIMARY KEY,
+	file_name TEXT NOT NULL,
+	file_path TEXT NOT NULL,
+	audio_type CHAR(5),
+	detection_value real_fake NOT NULL,
+	date TIMESTAMPTZ,
+	user_id INTEGER REFERENCES users(id)
+);
+
+CREATE TABLE converted_audios (
+	id SERIAL PRIMARY KEY,
+	uploaded_audio_name TEXT NOT NULL,
+	uploaded_audio_path TEXT NOT NULL,
+	audio_type CHAR(5),
+	conveted_audio_name TEXT,
+	converted_audio_path TEXT,
+	user_id INTEGER REFERENCES users(id)
+);
+
+CREATE TABLE game_audios (
+	id SERIAL PRIMARY KEY,
+	file_name TEXT NOT NULL UNIQUE,
+	file_path TEXT NOT NULL UNIQUE,
+	bestScore INTEGER NOT NULL,
+	typeOfAudio real_fake NOT NULL 
+);
+
+CREATE TABLE interactive_game (
+	user_id INTEGER REFERENCES users(id),
+	game_audio_id INTEGER REFERENCES game_audios(id),
+	PRIMARY KEY (user_id, game_audio_id)
+);
+
+
+CREATE TABLE admin_contact_detail (
+	id SERIAL PRIMARY KEY,
+	admin_name VARCHAR(60),
+	phone_number TEXT,
+	email TEXT
+);
