@@ -22,7 +22,7 @@ class DeepFake extends StatelessWidget {
   Widget build(BuildContext context) {
     return GradientBackground(
       child: MaterialApp.router(
-        locale: const Locale('en'),
+        locale: const Locale('ar'),
         localizationsDelegates: const [
           S.delegate,
           GlobalMaterialLocalizations.delegate,

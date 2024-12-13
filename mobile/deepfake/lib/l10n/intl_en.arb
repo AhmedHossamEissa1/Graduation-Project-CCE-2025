@@ -1,3 +1,23 @@
 {
-    "AppName": "AUDIO DEEP FAKE"
+    "AppName": "AUDIO DEEP FAKE",
+    "CardSpeechDescription": "Upload an audio file (Max file size: 50MB) (wav). The AI will mimic your speaking style.",
+    "CardSpeechTitle": "From Audio file",
+    "CardDetectionDescription": "Upload an audio file (Max file size: 50MB) (wav). The AI will mimic your speaking style.",
+    "CardDetectionhTitle": "From Audio file",
+    "CardRecordDescription": "Record yourself directly from your browser. The AI voice you select will imitate your speaking style, including cadence, vocal range, speed, and intonation.",
+    "CradRecordTitle": "From Live Adio Recording",
+    "RecordViewTitle":"Live Audio Recording",
+    "Submit" : "Submit",
+    "RecordControl" : "Audio Recording",
+    "Stop" : "Stop",
+    "Record" : "Record",
+    "Convert" : "Convert",
+    "Download" : "Download",
+    "Warning":  "Oh no!",
+    "RecordWarining": "Record Audio First",
+    "UploadWarning": "Upload Audio First",
+    "PlayOriginalAudio": "Play Original Audio",
+    "UploadingSuccess": "Uploading Success",
+    "Uploading": "Uploading..."
+
 }

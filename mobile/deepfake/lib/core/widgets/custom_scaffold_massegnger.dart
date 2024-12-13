@@ -1,5 +1,6 @@
 import 'package:awesome_snackbar_content/awesome_snackbar_content.dart';
 import 'package:deepfake/core/utils/styles.dart';
+import 'package:deepfake/generated/l10n.dart';
 import 'package:flutter/material.dart';
 
 void customScaffold(BuildContext context,
@@ -11,7 +12,7 @@ void customScaffold(BuildContext context,
     behavior: SnackBarBehavior.floating,
     backgroundColor: Colors.transparent,
     content: AwesomeSnackbarContent(
-      title: "Oh no!",
+      title: S.of(context).Warning,
       message: message,
       contentType: ContentType.warning,
       titleTextStyle: Styles.textStyle20,

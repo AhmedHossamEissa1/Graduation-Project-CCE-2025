@@ -59,6 +59,196 @@ class S {
       args: [],
     );
   }
+
+  /// `Upload an audio file (Max file size: 50MB) (wav). The AI will mimic your speaking style.`
+  String get CardSpeechDescription {
+    return Intl.message(
+      'Upload an audio file (Max file size: 50MB) (wav). The AI will mimic your speaking style.',
+      name: 'CardSpeechDescription',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `From Audio file`
+  String get CardSpeechTitle {
+    return Intl.message(
+      'From Audio file',
+      name: 'CardSpeechTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Upload an audio file (Max file size: 50MB) (wav). The AI will mimic your speaking style.`
+  String get CardDetectionDescription {
+    return Intl.message(
+      'Upload an audio file (Max file size: 50MB) (wav). The AI will mimic your speaking style.',
+      name: 'CardDetectionDescription',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `From Audio file`
+  String get CardDetectionhTitle {
+    return Intl.message(
+      'From Audio file',
+      name: 'CardDetectionhTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Record yourself directly from your browser. The AI voice you select will imitate your speaking style, including cadence, vocal range, speed, and intonation.`
+  String get CardRecordDescription {
+    return Intl.message(
+      'Record yourself directly from your browser. The AI voice you select will imitate your speaking style, including cadence, vocal range, speed, and intonation.',
+      name: 'CardRecordDescription',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `From Live Adio Recording`
+  String get CradRecordTitle {
+    return Intl.message(
+      'From Live Adio Recording',
+      name: 'CradRecordTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Live Audio Recording`
+  String get RecordViewTitle {
+    return Intl.message(
+      'Live Audio Recording',
+      name: 'RecordViewTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Submit`
+  String get Submit {
+    return Intl.message(
+      'Submit',
+      name: 'Submit',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Audio Recording`
+  String get RecordControl {
+    return Intl.message(
+      'Audio Recording',
+      name: 'RecordControl',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Stop`
+  String get Stop {
+    return Intl.message(
+      'Stop',
+      name: 'Stop',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Record`
+  String get Record {
+    return Intl.message(
+      'Record',
+      name: 'Record',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Convert`
+  String get Convert {
+    return Intl.message(
+      'Convert',
+      name: 'Convert',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Download`
+  String get Download {
+    return Intl.message(
+      'Download',
+      name: 'Download',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Oh no!`
+  String get Warning {
+    return Intl.message(
+      'Oh no!',
+      name: 'Warning',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Record Audio First`
+  String get RecordWarining {
+    return Intl.message(
+      'Record Audio First',
+      name: 'RecordWarining',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Upload Audio First`
+  String get UploadWarning {
+    return Intl.message(
+      'Upload Audio First',
+      name: 'UploadWarning',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Play Original Audio`
+  String get PlayOriginalAudio {
+    return Intl.message(
+      'Play Original Audio',
+      name: 'PlayOriginalAudio',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Uploading Success`
+  String get UploadingSuccess {
+    return Intl.message(
+      'Uploading Success',
+      name: 'UploadingSuccess',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Uploading...`
+  String get Uploading {
+    return Intl.message(
+      'Uploading...',
+      name: 'Uploading',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

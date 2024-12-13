@@ -1,6 +1,7 @@
 import 'package:deepfake/core/utils/app_images.dart';
 import 'package:deepfake/core/utils/styles.dart';
 import 'package:deepfake/features/speech_to_speech/presentation/manager/recording/recording_cubit.dart';
+import 'package:deepfake/generated/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
@@ -15,7 +16,7 @@ class RecordPlayControls extends StatelessWidget {
         return Column(
           children: [
             Text(
-              "Audio Recording",
+              S.of(context).RecordControl,
               style: Styles.textStyle14.copyWith(
                 color: const Color(0xff0F1D45),
               ),

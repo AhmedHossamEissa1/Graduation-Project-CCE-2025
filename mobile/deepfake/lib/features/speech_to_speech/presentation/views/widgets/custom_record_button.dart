@@ -1,6 +1,7 @@
 import 'package:deepfake/core/utils/constants.dart';
 import 'package:deepfake/features/speech_to_speech/presentation/manager/recording/recording_cubit.dart';
 import 'package:deepfake/features/speech_to_speech/presentation/views/widgets/record_button_body.dart';
+import 'package:deepfake/generated/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -28,9 +29,13 @@ class CustomRecordButton extends StatelessWidget {
         return ButtonBody(
           shadows: shadows,
           color: color,
-          onPressed: state is RecordingInProgress ? BlocProvider.of<RecordingCubit>(context).stopRecording : onPressed,
+          onPressed: state is RecordingInProgress
+              ? BlocProvider.of<RecordingCubit>(context).stopRecording
+              : onPressed,
           childWidget: RecordButtonBody(
-            text: state is RecordingInProgress ? "Stop" : "Record",
+            text: state is RecordingInProgress
+                ? S.of(context).Stop
+                : S.of(context).Record,
           ),
         );
       },

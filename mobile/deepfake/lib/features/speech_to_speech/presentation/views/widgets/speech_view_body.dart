@@ -22,7 +22,7 @@ class SpeechViewBody extends StatelessWidget {
               children: [
                 kSizedBox16,
                 const Padding(
-                  padding: EdgeInsets.only(left: 8),
+                  padding: EdgeInsets.only(left: 8, right: 8),
                   child: CustomDropdownMenu(),
                 ),
                 MainCards(

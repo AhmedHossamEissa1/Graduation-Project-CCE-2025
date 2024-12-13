@@ -1,4 +1,5 @@
 import 'package:deepfake/core/utils/styles.dart';
+import 'package:deepfake/generated/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 
@@ -25,7 +26,7 @@ class AudioInnerCard extends StatelessWidget {
             icon: SvgPicture.asset(Assets.assetsImagesSpeechPlayAudio),
           ),
           Text(
-            "Play Original Audio",
+            S.of(context).PlayOriginalAudio,
             style: Styles.textStyle12,
           ),
           const SizedBox(

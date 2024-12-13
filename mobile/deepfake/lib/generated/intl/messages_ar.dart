@@ -22,6 +22,36 @@ class MessageLookup extends MessageLookupByLibrary {
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
-        "AppName": MessageLookupByLibrary.simpleMessage("التزييف الصوتي العميق")
+        "AppName":
+            MessageLookupByLibrary.simpleMessage("التزييف الصوتي العميق"),
+        "CardDetectionDescription": MessageLookupByLibrary.simpleMessage(
+            "قم برفع ملف صوتي (الحد الأقصى لحجم الملف: 50 ميجابايت) (wav). سيقوم الذكاء الاصطناعي بتقليد أسلوبك في التحدث."),
+        "CardDetectionhTitle":
+            MessageLookupByLibrary.simpleMessage("من ملف صوتي"),
+        "CardRecordDescription": MessageLookupByLibrary.simpleMessage(
+            "قم بتسجيل نفسك مباشرة . الصوت الاصطناعي الذي تختاره سيحاكي أسلوب حديثك، بما في ذلك الإيقاع، النطاق الصوتي، السرعة، والتنغيم."),
+        "CardSpeechDescription": MessageLookupByLibrary.simpleMessage(
+            "قم برفع ملف صوتي (الحد الأقصى لحجم الملف: 50 ميجابايت) (wav). سيقوم الذكاء الاصطناعي بتقليد أسلوبك في التحدث."),
+        "CardSpeechTitle": MessageLookupByLibrary.simpleMessage("من ملف صوتي"),
+        "Convert": MessageLookupByLibrary.simpleMessage("تحويل"),
+        "CradRecordTitle":
+            MessageLookupByLibrary.simpleMessage("من تسجيل صوتي مباشر"),
+        "Download": MessageLookupByLibrary.simpleMessage("تنزيل"),
+        "PlayOriginalAudio":
+            MessageLookupByLibrary.simpleMessage("تشغيل الصوت الأصلي"),
+        "Record": MessageLookupByLibrary.simpleMessage("تسجيل"),
+        "RecordControl": MessageLookupByLibrary.simpleMessage("تسجيل صوتي"),
+        "RecordViewTitle":
+            MessageLookupByLibrary.simpleMessage("تسجيل صوتي مباشر"),
+        "RecordWarining":
+            MessageLookupByLibrary.simpleMessage("قم بتسجيل الصوت أولاً"),
+        "Stop": MessageLookupByLibrary.simpleMessage("إيقاف التسجيل"),
+        "Submit": MessageLookupByLibrary.simpleMessage("إرسال"),
+        "UploadWarning":
+            MessageLookupByLibrary.simpleMessage("قم برفع الصوت أولاً"),
+        "Uploading": MessageLookupByLibrary.simpleMessage("جاري الرفع..."),
+        "UploadingSuccess":
+            MessageLookupByLibrary.simpleMessage("تم الرفع بنجاح"),
+        "Warning": MessageLookupByLibrary.simpleMessage(" تحذير !")
       };
 }

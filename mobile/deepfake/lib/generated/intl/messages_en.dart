@@ -22,6 +22,37 @@ class MessageLookup extends MessageLookupByLibrary {
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
-        "AppName": MessageLookupByLibrary.simpleMessage("AUDIO DEEP FAKE")
+        "AppName": MessageLookupByLibrary.simpleMessage("AUDIO DEEP FAKE"),
+        "CardDetectionDescription": MessageLookupByLibrary.simpleMessage(
+            "Upload an audio file (Max file size: 50MB) (wav). The AI will mimic your speaking style."),
+        "CardDetectionhTitle":
+            MessageLookupByLibrary.simpleMessage("From Audio file"),
+        "CardRecordDescription": MessageLookupByLibrary.simpleMessage(
+            "Record yourself directly from your browser. The AI voice you select will imitate your speaking style, including cadence, vocal range, speed, and intonation."),
+        "CardSpeechDescription": MessageLookupByLibrary.simpleMessage(
+            "Upload an audio file (Max file size: 50MB) (wav). The AI will mimic your speaking style."),
+        "CardSpeechTitle":
+            MessageLookupByLibrary.simpleMessage("From Audio file"),
+        "Convert": MessageLookupByLibrary.simpleMessage("Convert"),
+        "CradRecordTitle":
+            MessageLookupByLibrary.simpleMessage("From Live Adio Recording"),
+        "Download": MessageLookupByLibrary.simpleMessage("Download"),
+        "PlayOriginalAudio":
+            MessageLookupByLibrary.simpleMessage("Play Original Audio"),
+        "Record": MessageLookupByLibrary.simpleMessage("Record"),
+        "RecordControl":
+            MessageLookupByLibrary.simpleMessage("Audio Recording"),
+        "RecordViewTitle":
+            MessageLookupByLibrary.simpleMessage("Live Audio Recording"),
+        "RecordWarining":
+            MessageLookupByLibrary.simpleMessage("Record Audio First"),
+        "Stop": MessageLookupByLibrary.simpleMessage("Stop"),
+        "Submit": MessageLookupByLibrary.simpleMessage("Submit"),
+        "UploadWarning":
+            MessageLookupByLibrary.simpleMessage("Upload Audio First"),
+        "Uploading": MessageLookupByLibrary.simpleMessage("Uploading..."),
+        "UploadingSuccess":
+            MessageLookupByLibrary.simpleMessage("Uploading Success"),
+        "Warning": MessageLookupByLibrary.simpleMessage("Oh no!")
       };
 }

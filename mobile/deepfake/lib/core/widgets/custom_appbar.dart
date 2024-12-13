@@ -21,7 +21,7 @@ class CustomAppbar extends StatelessWidget {
           Row(
             children: [
               const CustomPopupMenu(),
-              const SizedBox(width: 12),
+              // const SizedBox(width: 12),
               GradientText(
                 style: Styles.textStyle19,
                 text: S.of(context).AppName, //localization

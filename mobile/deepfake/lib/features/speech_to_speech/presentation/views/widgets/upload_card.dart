@@ -3,10 +3,12 @@ import 'dart:developer';
 import 'package:awesome_snackbar_content/awesome_snackbar_content.dart';
 import 'package:deepfake/core/routing/app_router.dart';
 import 'package:deepfake/core/utils/constants.dart';
+import 'package:deepfake/core/utils/helper/get_cards.dart';
 import 'package:deepfake/core/widgets/custom_buttons.dart';
 import 'package:deepfake/core/widgets/custom_card.dart';
 import 'package:deepfake/core/widgets/custom_scaffold_massegnger.dart';
 import 'package:deepfake/features/speech_to_speech/presentation/manager/uploading/uploading_cubit.dart';
+import 'package:deepfake/generated/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -32,7 +34,7 @@ class UploadCards extends StatelessWidget {
                     log("card id 2");
                     BlocProvider.of<UploadingCubit>(context).upload("card2");
                   },
-                  cardModel: kCardSpeechUploadModel,
+                  cardModel: getCardSpeechUploadModel(context),
                   customButton: CustomButton(
                     onPressed: () {
                       if (state is UploadingSuccess) {
@@ -53,10 +55,10 @@ class UploadCards extends StatelessWidget {
                                 "Error Uploading Audio, ${state.error}, pleas try agian",
                             contentType: ContentType.failure);
                       } else {
-                        customScaffold(context, message: "Upload Audio First");
+                        customScaffold(context, message: S.of(context).UploadWarning);
                       }
                     },
-                    text: "Convert",
+                    text: S.of(context).Convert,
                   ),
                 ),
                 kSizedBox16,
@@ -65,12 +67,12 @@ class UploadCards extends StatelessWidget {
                   onPressed: () {
                     GoRouter.of(context).pushReplacement(AppRouter.kRecordView);
                   },
-                  cardModel: kCardUploadRecordModel,
+                  cardModel: getCardRecordUploadModel(context),
                   customButton: CustomButton(
                     onPressed: () {
                       log("recordPath: $recordPath");
                       if (recordPath == null || recordPath == "") {
-                        customScaffold(context, message: "Record Audio First");
+                        customScaffold(context, message: S.of(context).RecordWarining);
                         return; // Exit the function to prevent further execution
                       }
 
@@ -81,7 +83,7 @@ class UploadCards extends StatelessWidget {
                         extra: filePath,
                       );
                     },
-                    text: "Convert",
+                    text: S.of(context).Convert,
                   ),
                 )
               ],

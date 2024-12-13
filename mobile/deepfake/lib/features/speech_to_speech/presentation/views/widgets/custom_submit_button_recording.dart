@@ -3,6 +3,7 @@ import 'package:deepfake/core/utils/constants.dart';
 import 'package:deepfake/core/utils/styles.dart';
 import 'package:deepfake/core/widgets/custom_scaffold_massegnger.dart';
 import 'package:deepfake/features/speech_to_speech/presentation/manager/recording/recording_cubit.dart';
+import 'package:deepfake/generated/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -19,13 +20,11 @@ class CustomSubmitButtonRecording extends StatelessWidget {
     ],
     this.color = kPrimaryColor,
     required this.onPressed,
-    required this.childWidget,
   });
 
   final List<BoxShadow>? shadows;
   final Color? color;
   final void Function()? onPressed;
-  final Widget childWidget;
 
   @override
   Widget build(BuildContext context) {
@@ -121,7 +120,7 @@ class SubmitButtonBody extends StatelessWidget {
             ),
           ),
           onPressed: onPressed ?? () {},
-          child: Text("Submit", style: Styles.textStyle16),
+          child: Text(S.of(context).Submit, style: Styles.textStyle16),
         ),
       ),
     );

@@ -4,6 +4,7 @@ import 'package:deepfake/features/speech_to_speech/presentation/manager/recordin
 import 'package:deepfake/features/speech_to_speech/presentation/views/widgets/custom_record_button.dart';
 import 'package:deepfake/features/speech_to_speech/presentation/views/widgets/custom_submit_button_recording.dart';
 import 'package:deepfake/features/speech_to_speech/presentation/views/widgets/record_play_controls.dart';
+import 'package:deepfake/generated/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -29,7 +30,7 @@ class RecordForm extends StatelessWidget {
             Align(
               alignment: Alignment.topLeft,
               child: Text(
-                "Live Audio Recording",
+                S.of(context).RecordViewTitle,
                 style: Styles.textStyle16Bold.copyWith(
                   color: const Color(0xff0F1D45),
                 ),
@@ -56,16 +57,12 @@ class RecordForm extends StatelessWidget {
               children: [
                 const RecordPlayControls(),
                 CustomSubmitButtonRecording(
-                  onPressed: () async{
-                    await BlocProvider.of<RecordingCubit>(context).stopRecording();
+                  onPressed: () async {
+                    await BlocProvider.of<RecordingCubit>(context)
+                        .stopRecording();
                     //  await BlocProvider.of<RecordingCubit>(context).close();
-
                   },
                   color: const Color(0xff61335D),
-                  childWidget: Text(
-                    "Submit",
-                    style: Styles.textStyle16,
-                  ),
                 )
               ],
             ),
