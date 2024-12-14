@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useRef } from "react";
 import "../styles/sign_in.css";
 import email from "../../../assets/images/email.svg";
 import lock from "../../../assets/images/lock.svg";
@@ -11,15 +11,45 @@ import QRCode from '../../../assets/images/qr.png'
 export default function FromSignIn()
 {
     const navigate = useNavigate();
+    const emailRef = useRef(null);
+    const passwordRef = useRef(null);
 
           const handleSignUp = () => {
             navigate("/sign-up");
           };
 
-          const handleSubmit = (e) => {
+          const handleSubmit = async (e) => {
             e.preventDefault();
-            // Add form validation or additional logic here
-          };
+            const formData = new FormData(e.target);
+        
+            const response = await fetch("http://localhost:4000/signin", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/x-www-form-urlencoded",
+                },
+                body: new URLSearchParams(formData),
+            });
+        
+            // const result = await response.text();
+            // console.log(result);
+                    // Check the status code
+        if (response.ok) { 
+          // Status code is in the range 200–299
+          const result = await response.text();
+          console.log("Success:", result);
+          navigate("/");
+      } else {
+          // Handle errors (status code outside 200–299)
+          console.error("Error:", response.status, response.statusText);
+          const errorMessage = await response.text();
+          console.error("Server Message:", errorMessage);
+          alert(errorMessage);
+          
+          // Clear the input fields
+          if (emailRef.current) emailRef.current.value = "";
+          if (passwordRef.current) passwordRef.current.value = "";
+      }
+        };
     
   const [showPassword, setShowPassword] = useState(false);
 
@@ -31,7 +61,7 @@ export default function FromSignIn()
   return (
     <div className="signup">
       <div className="qr-and-signin">
-        <form onSubmit={handleSubmit} action="http://localhost:4000/signin" className="signin-form">
+        <form onSubmit={handleSubmit} className="signin-form">
           <div className="signup-container">
             <div class="input-container">
               <label for="email" class="floating-label">
@@ -46,6 +76,7 @@ export default function FromSignIn()
                   name="email"
                   id="email"
                   placeholder="Enter your Email"
+                  ref={emailRef}
                 ></input>
               </div>
             </div>
@@ -64,6 +95,7 @@ export default function FromSignIn()
                   name="password"
                   placeholder="Enter your password"
                   style={{ border: "none" }}
+                  ref={passwordRef}
                 />
                 <span
                   className="icon show-hide-icon"

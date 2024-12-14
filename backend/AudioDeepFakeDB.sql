@@ -46,9 +46,13 @@ CREATE TABLE interactive_game (
 );
 
 
-CREATE TABLE admin_contact_detail (
-	id SERIAL PRIMARY KEY,
-	admin_name VARCHAR(60),
-	phone_number TEXT,
-	email TEXT
-);
+-- CREATE TABLE admin_contact_detail (
+-- 	id SERIAL PRIMARY KEY,
+-- 	admin_name VARCHAR(60),
+-- 	phone_number TEXT,
+-- 	email TEXT
+-- );
+
+-- Insertion Value to Test SingIn -- 
+INSERT INTO users (first_name, last_name, email, password)
+VALUES ('Nour', 'Nafady', 'nour@gmail.com', 12345);
