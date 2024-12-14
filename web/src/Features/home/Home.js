@@ -6,7 +6,8 @@ import playIcon from "../../assets/images/play.svg";
 import NavBar from "../../components/nav_bar";
 import "./styles/home.css";
 
-export default function Home() {
+export default function Home()
+{
   return (
     <div>
       <NavBar />

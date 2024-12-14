@@ -3,26 +3,29 @@ import talkingImage from "../../../assets/images/talking.svg";
 import "../styles/body.css"
 import arrow from "../../../assets/images/arrow.svg";
 import lines from "../../../assets/images/test.svg";
+import { useTranslation } from "react-i18next";
 
-export default function Body() {
+export default function Body()
+{
+  const { t, i18n } = useTranslation();
   return (
     <div className="body">
       {console.log(window.innerWidth)}
       <img className="lines" src={lines} alt="" />
       <div className="text">
         <h3>
-          Experience the
-          <br /> Future of <span>Audio</span>
+          {t('experience')}
+          <br /> {t('future')} <span>{t('audio')}</span>
           <br />
-          <span>Technology</span>
+          <span>{t('technology')}</span>
         </h3>
 
         <p>
-          With advanced AI, Audio Deep fake allows you to explore
-          <br /> digital audio's potential. Identify AI-generated voices, create
+          {t('with')}
+          <br /> {t('digital')}
           <br />
-          new ones, or play interactive games—endless possibilities
-          <br /> await!
+          {t('new')}
+          <br /> {t('await')}
         </p>
 
         <button className="working custom-button">
