@@ -5,9 +5,12 @@ CREATE TABLE users (
 	last_name VARCHAR(45) NOT NULL,
 	email TEXT NOT NULL UNIQUE,
 	password TEXT NOT NULL,
-	phone_number TEXT,
 	country VARCHAR(45)
 );
+
+-- If table user Table use the following --
+ALTER TABLE users
+DROP COLUMN phone_number;
 
 CREATE TYPE real_fake AS ENUM('Real', 'Fake');
 

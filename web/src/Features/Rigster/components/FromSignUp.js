@@ -1,13 +1,62 @@
-import React, { useState } from "react";
+import React, { useState, useRef } from "react";
 import email from "../../../assets/images/email.svg";
 import hide from "../../../assets/images/hide.svg";
 import lock from "../../../assets/images/lock.svg";
 import unhide from "../../../assets/images/unhide.png";
 import "../styles/sign_up.css";
+import { useNavigate } from "react-router-dom";
 import countries from "./countries";
 
 export default function FormSignUp() {
+  
+  const navigate = useNavigate();
+  const firstNameRef = useRef(null);
+  const lastNameRef = useRef(null);
+  const emailRef = useRef(null);
+  const passwordRef = useRef(null);
   const [showPassword, setShowPassword] = useState(false);
+
+  const handleSignIn = () => {
+    navigate("/sign-in");
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    const formData = new FormData(e.target);
+
+    const response = await fetch("http://localhost:4000/signup", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/x-www-form-urlencoded",
+        },
+        body: new URLSearchParams(formData),
+    });
+
+    // const result = await response.text();
+    // console.log(result);
+
+    // Check the status code
+    if (response.ok) { 
+      // Status code is in the range 200–299
+      const result = await response.text();
+      console.log("Success:", result);
+      navigate("/");
+    } else {
+      // Handle errors (status code outside 200–299)
+      console.error("Error:", response.status, response.statusText);
+      const errorMessage = await response.text();
+      console.error("Server Message:", errorMessage);
+      alert(errorMessage);
+      
+      // Clear the input fields
+      if (firstNameRef.current) firstNameRef.current.value= "";
+      if (lastNameRef.current) lastNameRef.current.value= "";
+      if (emailRef.current) emailRef.current.value = "";
+      if (passwordRef.current) passwordRef.current.value = "";
+    }
+  };
+
+
 
   // Toggle password visibility
   const togglePasswordVisibility = () => {
@@ -16,20 +65,53 @@ export default function FormSignUp() {
 
   return (
     <div className="signup">
-      <form action="" className="signup-form">
+      <form onSubmit={handleSubmit} className="signup-form">
         <div className="signup-container">
-          <div class="input-container">
-            <label for="email" class="floating-label">
+        
+            <div className="input-container">
+            <label htmlFor="first-name" className="floating-label">
+              First Name<span>*</span>
+            </label>
+            <div className="input-with-icon">
+              <input
+                type="text"
+                id="first-name"
+                name="first-name"
+                placeholder="Enter your First Name"
+                ref={firstNameRef}
+              />
+            </div>
+          </div>
+
+          <div className="input-container">
+          <label htmlFor="Last-name" className="floating-label">
+            Last Name<span>*</span>
+          </label>
+          <div className="input-with-icon">
+            <input
+              type="text"
+              id="last-name"
+              name="last-name"
+              placeholder="Enter your Last Name"
+              ref={lastNameRef}
+            />
+          </div>
+        </div>
+
+          <div className="input-container">
+            <label htmlFor="email" className="floating-label">
               Email Address<span>*</span>
             </label>
-            <div class="input-with-icon">
-              <span class="icon">
+            <div className="input-with-icon">
+              <span className="icon">
                 <img src={email} alt="email" />
               </span>
               <input
                 type="email"
                 id="email"
+                name="email"
                 placeholder="Enter your Email"
+                ref={emailRef}
               ></input>
             </div>
           </div>
@@ -45,8 +127,10 @@ export default function FormSignUp() {
               <input
                 type={showPassword ? "text" : "password"}
                 id="password"
+                name="password"
                 placeholder="Enter your password"
                 style={{ border: "none" }}
+                ref={passwordRef}
               />
               <span
                 className="icon show-hide-icon"
@@ -62,11 +146,14 @@ export default function FormSignUp() {
             </div>
           </div>
 
-          <div class="input-container">
-            <label for="country" class="floating-label">
+          <div className="input-container">
+            <label htmlFor="country" className="floating-label">
               Country of Residence
             </label>
-            <select id="country">
+            <select id="country" name="country" defaultValue="">
+              <option value="" disabled>
+              Select your country
+              </option>
               {countries.map((country) => (
                 <option key={country} value={country}>
                   {country}
@@ -75,15 +162,21 @@ export default function FormSignUp() {
             </select>
           </div>
 
-          <div class="checkbox-container">
-            <input type="checkbox" id="terms"></input>
-            <label for="terms">
+          <div className="checkbox-container">
+            <input type="checkbox" id="terms" name="check" value="accepted"></input>
+            <label htmlFor="terms">
               "I Am 13 Years Of Age Or Older And Agree To The Terms Of The Steam
               Subscriber Agreement And The Valve Privacy Policy."
             </label>
           </div>
 
-          <button class="submit-button">Continue</button>
+          <button className="submit-button">Continue</button>
+          <div className="goto-signup">
+              Already Have an account?{" "}
+              <span onClick={handleSignIn} style={{ cursor: "pointer" }}>
+                Sign In
+              </span>
+            </div>
         </div>
       </form>
     </div>

@@ -37,6 +37,7 @@ export default function FromSignIn()
           // Status code is in the range 200–299
           const result = await response.text();
           console.log("Success:", result);
+          alert(result);
           navigate("/");
       } else {
           // Handle errors (status code outside 200–299)
