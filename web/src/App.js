@@ -1,9 +1,9 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 
 // Import i18n and components
-import "./i18n"; // Add this line to import the i18n configuration
+import "./i18n";
 import Home from "./Features/home/Home";
 import About from "./Features/about_us/About";
 import Detection from "./Features/detection/Detection";
@@ -11,23 +11,20 @@ import Speech from "./Features/speech_to_speeach/Speech";
 import InteractiveGames from "./Features/Interactive_Games/InteractiveGames";
 import SignUp from "./Features/Rigster/SignUp";
 import SignIn from "./Features/Rigster/SignIn";
+import Setting from "./Features/settings/Setting";
 
 function App() {
-  const { t, i18n } = useTranslation();
+  const { i18n } = useTranslation();
+  const [direction, setDirection] = useState("ltr");
 
-  // Language switcher
-  const changeLanguage = (lang) => {
-    i18n.changeLanguage(lang); // Change language dynamically
-  };
+useEffect(() => {
+  const dir = i18n.language === "ar" ? "rtl" : "ltr";
+  setDirection(dir);
+  document.body.setAttribute("dir", dir);
+}, [i18n.language]);
 
   return (
     <Router>
-      <div>
-        {/* Language Switcher */}
-        <button onClick={() => changeLanguage("en")}>English</button>
-        <button onClick={() => changeLanguage("ar")}>Arabic</button>
-      </div>
-
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/about" element={<About />} />
@@ -36,6 +33,8 @@ function App() {
         <Route path="/interactive-games" element={<InteractiveGames />} />
         <Route path="/sign-up" element={<SignUp />} />
         <Route path="/sign-in" element={<SignIn />} />
+        <Route path="/settings" element={<Setting />} />{" "}
+        {/* Add the Setting route */}
       </Routes>
     </Router>
   );
