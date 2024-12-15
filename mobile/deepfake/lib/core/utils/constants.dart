@@ -3,6 +3,7 @@
 
 import 'package:deepfake/core/utils/app_images.dart';
 import 'package:deepfake/core/utils/models/custom_card_model.dart';
+import 'package:deepfake/features/Detection/Data/Models/sound_card_model.dart';
 import 'package:flutter/material.dart';
 
 //padding and sizedbox
@@ -64,3 +65,6 @@ final CustomCardModel kCardUploadRecordModel = CustomCardModel(
       "Record yourself directly from your browser. The AI voice you select will imitate your speaking style, including cadence, vocal range, speed, and intonation.",
   title: "From live audio recording",
 );
+
+
+

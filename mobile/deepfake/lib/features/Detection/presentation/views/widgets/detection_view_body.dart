@@ -17,25 +17,25 @@ class DetectionViewBody extends StatelessWidget {
     SoundCardModel(
       color: Colors.red,
       title: 'مشريبتش من نيلها طب جربت تغنيلها',
-      fakeOrReal: 'Fake!',
+      fakeOrReal: 'Fake',
       date: 'December 04,2023 11:27 AM',
     ),
     SoundCardModel(
       color: Colors.green,
       title: 'osidf ssdndsigisngs nsg ng  gueu  euer u eru eveu eru g nerugner',
-      fakeOrReal: 'Real!',
+      fakeOrReal: 'Real',
       date: 'December 04,2023 11:27 AM',
     ),
     SoundCardModel(
       color: Colors.red,
       title: 'adasd  afbad fdf ef e fef be feft7wftew f wf b',
-      fakeOrReal: 'Fake!',
+      fakeOrReal: 'Fake',
       date: 'December 04,2023 11:27 AM',
     ),
     SoundCardModel(
       color: Colors.green,
       title: 'مشريبتش من نيلها طب جربت تغنيلها',
-      fakeOrReal: 'Real!',
+      fakeOrReal: 'Real',
       date: 'December 04,2023 11:27 AM',
     ),
   ];
@@ -99,25 +99,33 @@ class DetectionViewBody extends StatelessWidget {
                         SizedBox(
                           height: screenheight * 0.03,
                         ),
-                        SoundCard(
+                        getsoundCard(
+                          context,
+                          soundCards[0].fakeOrReal,
                           soundCardModel: soundCards[0],
                         ),
                         SizedBox(
                           height: screenheight * 0.025,
                         ),
-                        SoundCard(
+                        getsoundCard(
+                          context,
+                          soundCards[1].fakeOrReal,
                           soundCardModel: soundCards[1],
                         ),
                         SizedBox(
                           height: screenheight * 0.025,
                         ),
-                        SoundCard(
+                        getsoundCard(
+                          context,
+                          soundCards[2].fakeOrReal,
                           soundCardModel: soundCards[2],
                         ),
                         SizedBox(
                           height: screenheight * 0.025,
                         ),
-                        SoundCard(
+                        getsoundCard(
+                          context,
+                          soundCards[3].fakeOrReal,
                           soundCardModel: soundCards[3],
                         ),
                       ],

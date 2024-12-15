@@ -13,6 +13,7 @@ class SoundCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    bool isArabic = Localizations.localeOf(context).languageCode == 'en';
     double screenWidth = MediaQuery.sizeOf(context).width;
     double screenheight = MediaQuery.sizeOf(context).height;
     return Container(
@@ -27,9 +28,13 @@ class SoundCard extends StatelessWidget {
             Container(
               decoration: BoxDecoration(
                   color: soundCardModel.color,
-                  borderRadius: const BorderRadius.only(
-                      topLeft: Radius.circular(10),
-                      bottomLeft: Radius.circular(10))),
+                  borderRadius: isArabic
+                      ? BorderRadius.only(
+                          topLeft: Radius.circular(10),
+                          bottomLeft: Radius.circular(10))
+                      : BorderRadius.only(
+                          topRight: Radius.circular(10),
+                          bottomRight: Radius.circular(10))),
               width: screenWidth * 0.05,
             ),
             IconButton(
