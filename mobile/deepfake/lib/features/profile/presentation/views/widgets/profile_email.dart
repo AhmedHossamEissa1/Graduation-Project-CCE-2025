@@ -1,4 +1,5 @@
 import 'package:deepfake/features/profile/presentation/views/widgets/profile_item.dart';
+import 'package:deepfake/generated/l10n.dart';
 import 'package:flutter/material.dart';
 
 class ProfileEmail extends StatelessWidget {
@@ -7,7 +8,7 @@ class ProfileEmail extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ProfileItem(
-            txt: "Email",
+            txt: S.of(context).email,
             icon: Icons.email_outlined,
             onTap: () {},
           );

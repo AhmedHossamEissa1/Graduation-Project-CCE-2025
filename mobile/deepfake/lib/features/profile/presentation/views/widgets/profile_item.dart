@@ -10,6 +10,7 @@ class ProfileItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    bool isEnglish = Localizations.localeOf(context).languageCode == 'en';
     double screenWidth = MediaQuery.of(context).size.width;
 
     return Padding(
@@ -39,11 +40,17 @@ class ProfileItem extends StatelessWidget {
             padding: const EdgeInsets.only(right: 10),
             child: GestureDetector(
               onTap: onTap,
-              child:const Icon(
-                Icons.keyboard_arrow_right,
-                size: 30,
-                color: Colors.white,
-              ),
+              child: isEnglish
+                  ? Icon(
+                      Icons.keyboard_arrow_right,
+                      size: 30,
+                      color: Colors.white,
+                    )
+                  : Icon(
+                      Icons.keyboard_arrow_left,
+                      size: 30,
+                      color: Colors.white,
+                    ),
             ),
           ),
         ],

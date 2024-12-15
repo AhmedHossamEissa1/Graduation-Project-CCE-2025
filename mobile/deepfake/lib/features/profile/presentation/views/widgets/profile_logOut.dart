@@ -1,5 +1,6 @@
 import 'package:deepfake/core/routing/app_router.dart';
 import 'package:deepfake/features/profile/presentation/views/widgets/profile_item.dart';
+import 'package:deepfake/generated/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -9,9 +10,10 @@ class ProfileLogout extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ProfileItem(
-      txt: "Log Out",
+      txt: S.of(context).logOut,
       icon: Icons.logout_outlined,
-      onTap: () => _showLogoutDialog(context), // Fixed: Correct function reference
+      onTap: () =>
+          _showLogoutDialog(context), // Fixed: Correct function reference
     );
   }
 
@@ -20,21 +22,21 @@ class ProfileLogout extends StatelessWidget {
       context: context,
       builder: (BuildContext context) {
         return AlertDialog(
-          title: const Text('Confirm Logout'),
-          content: const Text('Are you sure you want to log out?'),
+          title: Text(S.of(context).confirmLogout),
+          content: Text(S.of(context).sureLogout),
           actions: [
             TextButton(
               onPressed: () {
                 Navigator.of(context).pop(); // Close the dialog
               },
-              child: const Text('No'),
+              child: Text(S.of(context).yes),
             ),
             TextButton(
               onPressed: () {
                 Navigator.of(context).pop(); // Close the dialog
-                 GoRouter.of(context).go(AppRouter.kSignInView);
+                GoRouter.of(context).go(AppRouter.kSignInView);
               },
-              child: const Text('Yes'),
+              child: Text(S.of(context).no),
             ),
           ],
         );

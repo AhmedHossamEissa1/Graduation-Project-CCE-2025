@@ -1,5 +1,6 @@
 import 'package:deepfake/core/utils/app_images.dart';
 import 'package:deepfake/core/utils/styles.dart';
+import 'package:deepfake/generated/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 
@@ -45,7 +46,7 @@ class ProfileDataRow extends StatelessWidget {
               style: Styles.textStyle16.copyWith(fontWeight: FontWeight.w400),
             ),
             Text(
-              "Egypt",
+              S.of(context).egypt,
               style: Styles.textStyle16.copyWith(
                 fontWeight: FontWeight.w400,
               ),

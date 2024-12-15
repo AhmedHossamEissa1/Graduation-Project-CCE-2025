@@ -1,4 +1,5 @@
 import 'package:deepfake/features/profile/presentation/views/widgets/profile_item.dart';
+import 'package:deepfake/generated/l10n.dart';
 import 'package:flutter/material.dart';
 
 class ProfileContactus extends StatelessWidget {
@@ -7,7 +8,7 @@ class ProfileContactus extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ProfileItem(
-      txt: "Contact Us",
+      txt: S.of(context).contactUs,
       icon: Icons.contact_support,
       onTap: () {},
     );

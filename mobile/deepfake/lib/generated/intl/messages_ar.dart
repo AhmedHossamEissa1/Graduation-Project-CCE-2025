@@ -66,11 +66,27 @@ class MessageLookup extends MessageLookupByLibrary {
         "Warning": MessageLookupByLibrary.simpleMessage(" تحذير !"),
         "about": MessageLookupByLibrary.simpleMessage("وصف التطبيق"),
         "clearAll": MessageLookupByLibrary.simpleMessage("مسح الكل"),
+        "confirmLogout":
+            MessageLookupByLibrary.simpleMessage("تاكيد تسجيل الخروج"),
+        "contactUs": MessageLookupByLibrary.simpleMessage("تواصل معنا"),
+        "darkMode": MessageLookupByLibrary.simpleMessage("الوضع الداكن"),
         "detect": MessageLookupByLibrary.simpleMessage("فحص"),
+        "egypt": MessageLookupByLibrary.simpleMessage("مصر"),
+        "email": MessageLookupByLibrary.simpleMessage("البريد الالكتورني"),
         "fake": MessageLookupByLibrary.simpleMessage("مزور!"),
+        "helpCentre": MessageLookupByLibrary.simpleMessage("خدمة العملاء"),
+        "language": MessageLookupByLibrary.simpleMessage("اللغة"),
+        "logOut": MessageLookupByLibrary.simpleMessage("تسجيل خروج"),
+        "no": MessageLookupByLibrary.simpleMessage("لا"),
+        "paymentMethods": MessageLookupByLibrary.simpleMessage("طرق الدفع"),
+        "phoneNumber": MessageLookupByLibrary.simpleMessage("الهاتف المحمول"),
+        "profile": MessageLookupByLibrary.simpleMessage("الحساب"),
         "reel": MessageLookupByLibrary.simpleMessage("حقيقي!"),
         "results": MessageLookupByLibrary.simpleMessage("النتائج"),
+        "sureLogout": MessageLookupByLibrary.simpleMessage(
+            "هل انت متاكد من انك تريد تسجيل خروج؟"),
         "watchVideo": MessageLookupByLibrary.simpleMessage(
-            "تعرف على كيفية استخدام التطبيق هنا")
+            "تعرف على كيفية استخدام التطبيق هنا"),
+        "yes": MessageLookupByLibrary.simpleMessage("نعم")
       };
 }

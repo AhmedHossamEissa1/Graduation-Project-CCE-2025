@@ -1,4 +1,5 @@
 import 'package:deepfake/features/profile/presentation/views/widgets/profile_item.dart';
+import 'package:deepfake/generated/l10n.dart';
 import 'package:flutter/material.dart';
 
 class ProfilePhone extends StatelessWidget {
@@ -7,7 +8,7 @@ class ProfilePhone extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ProfileItem(
-            txt: "Phone Number",
+            txt: S.of(context).phoneNumber,
             icon: Icons.phone_outlined,
             onTap: () {},
           );

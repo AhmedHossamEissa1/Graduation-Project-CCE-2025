@@ -31,5 +31,19 @@
     "reel": "Reel!",
     "results": "Results",
     "clearAll": "Clear All",
-    "detect": "Detect"
+    "detect": "Detect",
+    "email": "Email",
+    "phoneNumber": "Phone Number",
+    "paymentMethods": "Payment Methods",
+    "helpCentre": "Help Centre",
+    "contactUs": "Contact Us",
+    "logOut": "Log Out",
+    "language": "Language",
+    "darkMode": "Dark Mode",
+    "profile": "Profile",
+    "egypt": "Egypt",
+    "confirmLogout": "Confirm Logout",
+    "sureLogout": "Are you sure you want to log out?",
+    "yes": "Yes",
+    "no": "No"
 }

@@ -1,4 +1,5 @@
 import 'package:deepfake/features/profile/presentation/views/widgets/profile_item.dart';
+import 'package:deepfake/generated/l10n.dart';
 import 'package:flutter/material.dart';
 
 class ProfilePayment extends StatelessWidget {
@@ -7,7 +8,7 @@ class ProfilePayment extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ProfileItem(
-            txt: "Payment Methods",
+            txt: S.of(context).paymentMethods,
             icon: Icons.payment_outlined,
             onTap: () {},
           );

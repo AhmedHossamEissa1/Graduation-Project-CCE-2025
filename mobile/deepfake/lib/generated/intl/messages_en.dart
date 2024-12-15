@@ -68,11 +68,27 @@ class MessageLookup extends MessageLookupByLibrary {
         "Warning": MessageLookupByLibrary.simpleMessage("Oh no!"),
         "about": MessageLookupByLibrary.simpleMessage("About"),
         "clearAll": MessageLookupByLibrary.simpleMessage("Clear All"),
+        "confirmLogout": MessageLookupByLibrary.simpleMessage("Confirm Logout"),
+        "contactUs": MessageLookupByLibrary.simpleMessage("Contact Us"),
+        "darkMode": MessageLookupByLibrary.simpleMessage("Dark Mode"),
         "detect": MessageLookupByLibrary.simpleMessage("Detect"),
+        "egypt": MessageLookupByLibrary.simpleMessage("Egypt"),
+        "email": MessageLookupByLibrary.simpleMessage("Email"),
         "fake": MessageLookupByLibrary.simpleMessage("Fake!"),
+        "helpCentre": MessageLookupByLibrary.simpleMessage("Help Centre"),
+        "language": MessageLookupByLibrary.simpleMessage("Language"),
+        "logOut": MessageLookupByLibrary.simpleMessage("Log Out"),
+        "no": MessageLookupByLibrary.simpleMessage("No"),
+        "paymentMethods":
+            MessageLookupByLibrary.simpleMessage("Payment Methods"),
+        "phoneNumber": MessageLookupByLibrary.simpleMessage("Phone Number"),
+        "profile": MessageLookupByLibrary.simpleMessage("Profile"),
         "reel": MessageLookupByLibrary.simpleMessage("Reel!"),
         "results": MessageLookupByLibrary.simpleMessage("Results"),
+        "sureLogout": MessageLookupByLibrary.simpleMessage(
+            "Are you sure you want to log out?"),
         "watchVideo": MessageLookupByLibrary.simpleMessage(
-            "Learn how to use the app here")
+            "Learn how to use the app here"),
+        "yes": MessageLookupByLibrary.simpleMessage("Yes")
       };
 }

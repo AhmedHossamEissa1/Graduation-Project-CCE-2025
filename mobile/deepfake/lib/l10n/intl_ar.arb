@@ -31,5 +31,19 @@
     "reel": "حقيقي!",
     "results": "النتائج",
     "clearAll": "مسح الكل",
-    "detect": "فحص"
+    "detect": "فحص",
+    "email": "البريد الالكتورني",
+    "phoneNumber": "الهاتف المحمول",
+    "paymentMethods": "طرق الدفع",
+    "helpCentre": "خدمة العملاء",
+    "contactUs": "تواصل معنا",
+    "logOut": "تسجيل خروج",
+    "language": "اللغة",
+    "darkMode": "الوضع الداكن",
+    "profile": "الحساب",
+    "egypt": "مصر",
+    "confirmLogout": "تاكيد تسجيل الخروج",
+    "sureLogout": "هل انت متاكد من انك تريد تسجيل خروج؟",
+    "yes": "نعم",
+    "no": "لا"
 }
