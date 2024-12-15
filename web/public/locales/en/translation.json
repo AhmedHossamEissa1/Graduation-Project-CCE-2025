@@ -68,7 +68,10 @@
   "identify": "Can You Identify If This Audio Is Real Or Fake?",
   "real": "Real",
   "fake": "Fake",
-  "cancel": "Cancel"
+  "cancel": "Cancel",
+  "setting": "Settings",
+    "switchToEnglish": "Switch to English",
+  "switchToArabic": "Switch to Arabic"
 
 
 }

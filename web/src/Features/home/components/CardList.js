@@ -14,7 +14,7 @@ import { useTranslation } from "react-i18next";
 export default function CardList()
 
 {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   const featuresList = [
     {
       icon: lampIcon,

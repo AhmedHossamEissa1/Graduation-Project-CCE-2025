@@ -23,7 +23,7 @@ export default function NavBar()
   return (
     <div className="app_bar">
       <div className="deef-fake">
-        <h3>{t('appName') }</h3>
+        <h3>{t("appName")}</h3>
         <img src={voiceNav} alt="voice" />
       </div>
       <ul>
@@ -41,10 +41,10 @@ export default function NavBar()
             {t("about")}
           </NavLink>
           <NavLink
-            to="/contact"
+            to="/settings"
             className={({ isActive }) => (isActive ? "active-link" : "")}
           >
-            {t("contactUS")}
+            {t("setting")}
           </NavLink>
         </li>
       </ul>
