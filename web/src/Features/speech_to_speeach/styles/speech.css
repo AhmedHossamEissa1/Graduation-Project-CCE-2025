@@ -79,6 +79,10 @@ padding-bottom: 5px;
     gap: 15px;
 }
 
+.form-speech-submited{
+    min-width: 400px;
+    min-height: 400px;
+}
 
 @media (max-width: 480px) {
     .cards{
@@ -87,6 +91,10 @@ padding-bottom: 5px;
     .speech-from {
         width: 100%;
     }
+    .form-speech-submited{
+    min-width: 100px;
+    min-height: 300px;
+}
 
 }
 @media (max-width: 768px) {
@@ -96,5 +104,9 @@ padding-bottom: 5px;
     .speech-from {
         width: 70%;
     }
+    .form-speech-submited{
+    min-width: 300px;
+    min-height: 300px;
+}
 
 }

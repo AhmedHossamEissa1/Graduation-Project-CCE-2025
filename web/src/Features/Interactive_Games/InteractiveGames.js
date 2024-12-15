@@ -2,8 +2,11 @@ import React, { useState } from "react";
 import DetectionNavBar from "../detection/components/DetectionNavBar";
 import "./styles/interactive_games.css";
 import Questions from "./components/Questions";
+import { useTranslation } from "react-i18next";
 
-export default function InteractiveGames() {
+export default function InteractiveGames()
+{
+  const { t } = useTranslation();
   // State to track if the challenge has started
   const [isChallengeStarted, setIsChallengeStarted] = useState(false);
 
@@ -22,11 +25,11 @@ export default function InteractiveGames() {
           className="challenge"
           style={{ display: isChallengeStarted ? "none" : "block" }}
         >
-          <h2>Can You Detect the Audio Deepfake?</h2>
-          <p>"Challenge the AI and test your skills!"</p>
+          <h2>{t("canYou")}</h2>
+          <p>"{t('challenge')}"</p>
 
           <button className="custom-button" onClick={startChallenge}>
-            Start the Challenge!
+            {t("startChallenge")}
           </button>
           <div className="challenge-seperator"></div>
         </div>
@@ -39,13 +42,10 @@ export default function InteractiveGames() {
         </div>
 
         <div className="info">
-          <h5>Welcome to the Audio Deepfake Challenge!</h5>
+          <h5>{ t("welcomeTo")}</h5>
           <p>
-            In this exciting game, you will put your skills to the test by
-            determining whether audio recordings are real or deep fakes. <br />
-            Are you ready to challenge the AI? <br /> Click the "Next" button to
-            listen, then decide if the audio is authentic or fake. Each round
-            counts towards your score.
+            {t("excitingGame")}<br />
+            {t("ready")}<br /> {t("clickGame")}
           </p>
         </div>
       </div>

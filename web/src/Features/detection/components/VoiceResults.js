@@ -2,28 +2,31 @@ import React from "react";
 import "../styles/voice_results.css";
 import trash from "../../../assets/images/trash.svg";
 import play from "../../../assets/images/play_detection.svg";
+import { useTranslation } from "react-i18next";
 
-export default function VoiceResults({ result }) {
+export default function VoiceResults({ result })
+{
+  const { t } = useTranslation();
   const handleClearResults = () => {
     // Logic to clear results
     console.log("Clear all results");
   };
 
   if (!result) {
-    return <div>No result yet</div>;
+    return <div className="no-results">{t("NoResults")}</div>;
   }
 
   return (
     <div className="results-total">
       <div className="outer">
-        <h4>Results</h4>
+        <h4>{t("Results")}</h4>
         <h4 onClick={handleClearResults} className="clear-all">Clear All</h4>
       </div>
       <div className="inner">
         <div className="first">
           <img src={play} alt="play" />
           <div className="voice-data">
-            <p>Audio File</p>
+            <p>{t('Audio File')}</p>
             <p>{new Date().toLocaleDateString()}</p>
           </div>
         </div>

@@ -6,8 +6,11 @@ import Record from "../../assets/images/record.svg";
 import Upload from "../../assets/images/upload.svg";
 import FileInput from "./components/FileUnput"; // Ensure you have this component
 import Recorder from "./components/RecordModal"; // Import the Recorder component
+import { useTranslation } from "react-i18next";
 
-export default function Speech() {
+export default function Speech()
+{
+  const { t } = useTranslation();
   const [isRecording, setIsRecording] = useState(false); // For controlling recording state
   const [isUploading, setIsUploading] = useState(false); // For handling audio file upload
 
@@ -44,8 +47,8 @@ export default function Speech() {
               {/* Only show "From live audio recording" card if not recording or uploading */}
               {!isRecording && !isUploading && (
                 <FileInput
-                  title={"From live audio recording"}
-                  description={`"Record yourself directly from your browser. The AI voice you select will imitate your speaking style, including cadence, vocal range, speed, and intonation."`}
+                  title={t("CradRecordTitle")}
+                  description={t("CardRecordDescription")}
                   icon={Record}
                   onRecordClick={handleStartRecording} // Trigger the Recorder component
                 />
@@ -54,8 +57,8 @@ export default function Speech() {
               {/* Always show "From audio file" card, but control its state (uploading or not) */}
               {!isRecording && (
                 <FileInput
-                  title={"From audio file"}
-                  description={`"Upload an audio file. The AI will mimic your speaking style." (Max file size: 50MB) (wav, mp3, flac & ogg supported).`}
+                  title={t("CardDetectionhTitle")}
+                  description={t("CardDetectionDescription")}
                   icon={Upload}
                   onUploadStart={handleFileUploadStart} // Correctly pass the function to handle upload start
                   //   isUploading={isUploading} // Pass upload state

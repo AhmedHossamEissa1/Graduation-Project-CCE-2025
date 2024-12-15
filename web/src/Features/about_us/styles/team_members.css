@@ -21,7 +21,7 @@
 }
 .team :nth-child(3n+1):nth-last-child(1)::before{
     position: absolute;
-    content: "Supervisor";
+    content: attr(data-content);;
     text-align: center;
 font-family: Roboto;
 font-size: 48px;

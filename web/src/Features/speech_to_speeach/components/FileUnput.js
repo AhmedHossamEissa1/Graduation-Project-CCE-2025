@@ -1,6 +1,7 @@
 import React, { useRef, useState } from "react";
 import loadingIndicator from "../../../assets/images/loading.svg";
 import Card from "../../detection/components/CardDetect";
+import { t } from "i18next";
 
 export default function FileInput({
   title,
@@ -34,7 +35,7 @@ export default function FileInput({
       // Simulate a file upload delay of 2 seconds (replace this with real upload logic)
       setTimeout(() => {
         setIsLoading(false);
-        alert("File upload completed") // TODO: replace setTimeout in real upload logic
+        alert(t("complete")) // TODO: replace setTimeout in real upload logic
       }, 2000);
     }
   };
@@ -52,7 +53,7 @@ export default function FileInput({
         type="file"
         ref={fileInputRef}
         style={{ display: "none" }}
-        accept=".mp3,.wav,.flac,.ogg"
+        accept=".wav"
         onChange={handleFileChange}
       />
     </div>

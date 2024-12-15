@@ -1,6 +1,9 @@
 import React, { useState, useRef, useEffect } from "react";
+import { useTranslation } from "react-i18next";
 
-function Recorder() {
+function Recorder()
+{
+  const { t } = useTranslation();
   const [stateIndex, setStateIndex] = useState(0);
   const [audioURL, setAudioURL] = useState("");
   const mediaRecorderRef = useRef(null);
@@ -51,7 +54,7 @@ function Recorder() {
   const downloadAudio = () => {
     const downloadLink = document.createElement("a");
     downloadLink.href = audioURL;
-    downloadLink.setAttribute("download", "audio");
+    downloadLink.setAttribute(t("Download"), t("Audio"));
     downloadLink.click();
   };
 
@@ -61,7 +64,7 @@ function Recorder() {
         return (
           <div>
             <button className="custom-button" onClick={record}>
-              Start Recording
+              {t("startRecord")}
             </button>
           </div>
         );
@@ -69,9 +72,9 @@ function Recorder() {
       case "Record":
         return (
           <div>
-            <p style={{ color: "#f8f8f8" }}>Recording...</p>
+            <p style={{ color: "#f8f8f8" }}>{t("recording")}</p>
             <button className="custom-button" onClick={stopRecording}>
-              Stop Recording
+              {t("stopRecord")}
             </button>
           </div>
         );
@@ -85,14 +88,14 @@ function Recorder() {
               onClick={record}
               style={{ marginLeft: "10px", marginTop: "10px" }}
             >
-              Record Again
+              {t("recordAgain")}
             </button>
             <button
               className="custom-button"
               onClick={downloadAudio}
               style={{ marginLeft: "10px", marginTop: "10px" }}
             >
-              Download Audio
+              {t("downloadAudio")}
             </button>
           </div>
         );
