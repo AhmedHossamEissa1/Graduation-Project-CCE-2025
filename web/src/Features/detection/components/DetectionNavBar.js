@@ -2,12 +2,15 @@ import React from "react";
 import { NavLink } from "react-router-dom";
 import voiceNav from "../../../assets/images/voice_nav.svg";
 import "../styles/nav_styles.css";
+import { useTranslation } from "react-i18next";
 
-export default function DetectionNavBar() {
+export default function DetectionNavBar()
+{
+  const { t } = useTranslation();
   return (
     <div className="app_bar">
       <div className="deef-fake">
-        <h3>Audio Deep Fake</h3>
+        <h3>{t("appName")}</h3>
         <img src={voiceNav} alt="voice" />
       </div>
 
@@ -17,19 +20,19 @@ export default function DetectionNavBar() {
             to="/detect-audio"
             className={({ isActive }) => (isActive ? "active-link" : "")}
           >
-            Detection
+            {t("detectionCardTitle")}
           </NavLink>
           <NavLink
             to="/speech-to-speech"
             className={({ isActive }) => (isActive ? "active-link" : "")}
           >
-            Speech to speech
+            {t("speechCardTitle")}
           </NavLink>
           <NavLink
             to="/interactive-games"
             className={({ isActive }) => (isActive ? "active-link" : "")}
           >
-            Interactive Games
+            {t("gamesCardTitle")}
           </NavLink>
         </li>
       </ul>

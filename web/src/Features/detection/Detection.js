@@ -6,8 +6,11 @@ import DetectionNavBar from "./components/DetectionNavBar";
 import VoiceResults from "./components/VoiceResults";
 import "./styles/body.css";
 import "./styles/card.css";
+import { useTranslation } from "react-i18next";
 
-export default function Detection() {
+export default function Detection()
+{
+  const { t } = useTranslation();
   const [isLoading, setIsLoading] = useState(false);
   const [result, setResult] = useState(null); // To store the result from the model
   const fileInputRef = useRef(null);
@@ -65,8 +68,8 @@ export default function Detection() {
         <Card
           isloading={isLoading}
           icon={isLoading ? loadingIndicator : upload}
-          title="From audio file"
-          description="Upload an audio file (Max file size: 50MB) (wav, mp3, flac & ogg supported). The AI will mimic your speaking style."
+          title={t("CardDetectionhTitle")}
+          description={t("CardDetectionDescription")}
           clickHandler={handleIconClick}
           display={"block"}
         />
@@ -77,7 +80,7 @@ export default function Detection() {
           type="file"
           ref={fileInputRef}
           style={{ display: "none" }}
-          accept=".mp3,.wav,.flac,.ogg"
+          accept=".wav"
           onChange={handleFileChange}
         />
       </div>

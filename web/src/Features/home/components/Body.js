@@ -29,7 +29,7 @@ export default function Body()
         </p>
 
         <button className="working custom-button">
-          How it work <img src={arrow} alt="" />
+          {t('howItWorks')} <img src={arrow} alt="" />
         </button>
       </div>
 

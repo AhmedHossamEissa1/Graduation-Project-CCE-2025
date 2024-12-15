@@ -81,6 +81,12 @@ color: #f8f8f8;
 color: #f8f8f8;
 
 }
+.no-results{
+  margin-left: 50px;
+  color: #f8f8f8;
+  font-size: 24px;
+  font-weight: bold;
+}
 
 .last{
     display: flex;

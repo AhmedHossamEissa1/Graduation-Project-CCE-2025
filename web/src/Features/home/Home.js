@@ -5,9 +5,11 @@ import { Link } from "react-router-dom";
 import playIcon from "../../assets/images/play.svg";
 import NavBar from "../../components/nav_bar";
 import "./styles/home.css";
+import { useTranslation } from "react-i18next";
 
 export default function Home()
 {
+  const { t, i18n } = useTranslation();
   return (
     <div>
       <NavBar />
@@ -15,7 +17,7 @@ export default function Home()
       <CardList />
       <div className="play">
         <img src={playIcon} alt="" />
-        <Link>Watch how detect works</Link>
+        <Link>{ t('watch')}</Link>
       </div>
     </div>
   );
