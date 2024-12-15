@@ -22,8 +22,7 @@ class MessageLookup extends MessageLookupByLibrary {
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
-        "AppName":
-            MessageLookupByLibrary.simpleMessage("التزييف الصوتي العميق"),
+        "AppName": MessageLookupByLibrary.simpleMessage("محول وكاشف الاصوات"),
         "CardDetectionDescription": MessageLookupByLibrary.simpleMessage(
             "قم برفع ملف صوتي (الحد الأقصى لحجم الملف: 50 ميجابايت) (wav). سيقوم الذكاء الاصطناعي بتقليد أسلوبك في التحدث."),
         "CardDetectionhTitle":
@@ -36,7 +35,15 @@ class MessageLookup extends MessageLookupByLibrary {
         "Convert": MessageLookupByLibrary.simpleMessage("تحويل"),
         "CradRecordTitle":
             MessageLookupByLibrary.simpleMessage("من تسجيل صوتي مباشر"),
+        "DetectionHomeCardDescription": MessageLookupByLibrary.simpleMessage(
+            "قم بتحليل ما إذا كان الصوت حقيقيًا أم تم إنشاؤه بواسطة الذكاء الاصطناعي في ثوانٍ. مثالي لضمان المصداقية في الوسائط أو للمتعة فقط."),
+        "DetectionHomeCardTitle":
+            MessageLookupByLibrary.simpleMessage("اكتشاف الصوت"),
         "Download": MessageLookupByLibrary.simpleMessage("تنزيل"),
+        "GameHomeCardDescription": MessageLookupByLibrary.simpleMessage(
+            "تحدى نفسك باستخدام وضع اللعبة الممتع لدينا لتخمين ما إذا كان الصوت بشريًا أم مولدًا بواسطة الذكاء الاصطناعي، وحسّن مهاراتك أثناء الاستمتاع."),
+        "GameHomeCardTitle":
+            MessageLookupByLibrary.simpleMessage("ألعاب تفاعلية"),
         "PlayOriginalAudio":
             MessageLookupByLibrary.simpleMessage("تشغيل الصوت الأصلي"),
         "Record": MessageLookupByLibrary.simpleMessage("تسجيل"),
@@ -45,6 +52,10 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("تسجيل صوتي مباشر"),
         "RecordWarining":
             MessageLookupByLibrary.simpleMessage("قم بتسجيل الصوت أولاً"),
+        "SpeechToSpeechHomeCardDescription": MessageLookupByLibrary.simpleMessage(
+            "تتيح تقنية الذكاء الاصطناعي تحويلات صوتية واقعية للغاية، مما يفتح آفاقًا جديدة في الترفيه وصناعة المحتوى وغيرهما."),
+        "SpeechToSpeechHomeCardTitle":
+            MessageLookupByLibrary.simpleMessage("تحويل الصوت إلى صوت"),
         "Stop": MessageLookupByLibrary.simpleMessage("إيقاف التسجيل"),
         "Submit": MessageLookupByLibrary.simpleMessage("إرسال"),
         "UploadWarning":
@@ -52,6 +63,14 @@ class MessageLookup extends MessageLookupByLibrary {
         "Uploading": MessageLookupByLibrary.simpleMessage("جاري الرفع..."),
         "UploadingSuccess":
             MessageLookupByLibrary.simpleMessage("تم الرفع بنجاح"),
-        "Warning": MessageLookupByLibrary.simpleMessage(" تحذير !")
+        "Warning": MessageLookupByLibrary.simpleMessage(" تحذير !"),
+        "about": MessageLookupByLibrary.simpleMessage("وصف التطبيق"),
+        "clearAll": MessageLookupByLibrary.simpleMessage("مسح الكل"),
+        "detect": MessageLookupByLibrary.simpleMessage("فحص"),
+        "fake": MessageLookupByLibrary.simpleMessage("مزور!"),
+        "reel": MessageLookupByLibrary.simpleMessage("حقيقي!"),
+        "results": MessageLookupByLibrary.simpleMessage("النتائج"),
+        "watchVideo": MessageLookupByLibrary.simpleMessage(
+            "تعرف على كيفية استخدام التطبيق هنا")
       };
 }

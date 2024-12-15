@@ -249,6 +249,136 @@ class S {
       args: [],
     );
   }
+
+  /// `Detection Audio`
+  String get DetectionHomeCardTitle {
+    return Intl.message(
+      'Detection Audio',
+      name: 'DetectionHomeCardTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Analyze whether the audio is real or AI-generated in seconds. Perfect for ensuring authenticity in media or just for fun.`
+  String get DetectionHomeCardDescription {
+    return Intl.message(
+      'Analyze whether the audio is real or AI-generated in seconds. Perfect for ensuring authenticity in media or just for fun.',
+      name: 'DetectionHomeCardDescription',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Speech To Speech`
+  String get SpeechToSpeechHomeCardTitle {
+    return Intl.message(
+      'Speech To Speech',
+      name: 'SpeechToSpeechHomeCardTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `AI technology allows for highly realistic voice conversions, opening up new possibilities in entertainment, content creation, and beyond.`
+  String get SpeechToSpeechHomeCardDescription {
+    return Intl.message(
+      'AI technology allows for highly realistic voice conversions, opening up new possibilities in entertainment, content creation, and beyond.',
+      name: 'SpeechToSpeechHomeCardDescription',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Interactive Games`
+  String get GameHomeCardTitle {
+    return Intl.message(
+      'Interactive Games',
+      name: 'GameHomeCardTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Challenge yourself with our fun game mode to guess if the audio is human or AI-made, and improve your skills while having fun.`
+  String get GameHomeCardDescription {
+    return Intl.message(
+      'Challenge yourself with our fun game mode to guess if the audio is human or AI-made, and improve your skills while having fun.',
+      name: 'GameHomeCardDescription',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Learn how to use the app here`
+  String get watchVideo {
+    return Intl.message(
+      'Learn how to use the app here',
+      name: 'watchVideo',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `About`
+  String get about {
+    return Intl.message(
+      'About',
+      name: 'about',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Fake!`
+  String get fake {
+    return Intl.message(
+      'Fake!',
+      name: 'fake',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Reel!`
+  String get reel {
+    return Intl.message(
+      'Reel!',
+      name: 'reel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Results`
+  String get results {
+    return Intl.message(
+      'Results',
+      name: 'results',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Clear All`
+  String get clearAll {
+    return Intl.message(
+      'Clear All',
+      name: 'clearAll',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Detect`
+  String get detect {
+    return Intl.message(
+      'Detect',
+      name: 'detect',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

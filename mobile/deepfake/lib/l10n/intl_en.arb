@@ -18,6 +18,18 @@
     "UploadWarning": "Upload Audio First",
     "PlayOriginalAudio": "Play Original Audio",
     "UploadingSuccess": "Uploading Success",
-    "Uploading": "Uploading..."
-
+    "Uploading": "Uploading...",
+    "DetectionHomeCardTitle": "Detection Audio",
+    "DetectionHomeCardDescription": "Analyze whether the audio is real or AI-generated in seconds. Perfect for ensuring authenticity in media or just for fun.",
+    "SpeechToSpeechHomeCardTitle": "Speech To Speech",
+    "SpeechToSpeechHomeCardDescription": "AI technology allows for highly realistic voice conversions, opening up new possibilities in entertainment, content creation, and beyond.",
+    "GameHomeCardTitle": "Interactive Games",
+    "GameHomeCardDescription": "Challenge yourself with our fun game mode to guess if the audio is human or AI-made, and improve your skills while having fun.",
+    "watchVideo": "Learn how to use the app here",
+    "about": "About",
+    "fake": "Fake!",
+    "reel": "Reel!",
+    "results": "Results",
+    "clearAll": "Clear All",
+    "detect": "Detect"
 }

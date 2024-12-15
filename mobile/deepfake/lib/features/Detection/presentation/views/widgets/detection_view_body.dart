@@ -1,4 +1,5 @@
 import 'package:deepfake/core/utils/constants.dart';
+import 'package:deepfake/core/utils/helper/get_cards.dart';
 import 'package:deepfake/core/utils/helper/pick_audio.dart';
 import 'package:deepfake/core/utils/styles.dart';
 import 'package:deepfake/core/widgets/custom_appbar.dart';
@@ -7,6 +8,7 @@ import 'package:deepfake/core/widgets/custom_card.dart';
 import 'package:deepfake/features/Detection/Data/Models/sound_card_model.dart';
 import 'package:deepfake/features/Detection/presentation/views/widgets/sound_card.dart';
 import 'package:deepfake/features/speech_to_speech/presentation/manager/uploading/uploading_cubit.dart';
+import 'package:deepfake/generated/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -68,9 +70,9 @@ class DetectionViewBody extends StatelessWidget {
                             .upload("card1");
                         audioPicker();
                       },
-                      cardModel: kCardDetectionUploadModel,
-                      customButton: const CustomButton(
-                        text: "Detect",
+                      cardModel: getCardDetectionUploadModel(context),
+                      customButton: CustomButton(
+                        text: S.of(context).detect,
                       ),
                     ),
                     SizedBox(
@@ -82,12 +84,12 @@ class DetectionViewBody extends StatelessWidget {
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             Text(
-                              "Results",
+                              S.of(context).results,
                               style: Styles.textStyle16
                                   .copyWith(fontWeight: FontWeight.w700),
                             ),
                             Text(
-                              "Clear All",
+                              S.of(context).clearAll,
                               style: Styles.textStyle16.copyWith(
                                   decoration: TextDecoration.underline,
                                   decorationColor: Colors.white),

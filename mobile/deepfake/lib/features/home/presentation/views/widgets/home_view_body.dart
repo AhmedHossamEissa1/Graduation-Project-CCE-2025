@@ -2,6 +2,7 @@ import 'package:deepfake/core/routing/app_router.dart';
 import 'package:deepfake/core/utils/app_images.dart';
 import 'package:deepfake/core/widgets/custom_appbar.dart';
 import 'package:deepfake/features/home/presentation/views/widgets/custom_home_card.dart';
+import 'package:deepfake/generated/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
@@ -25,9 +26,8 @@ class HomeViewBody extends StatelessWidget {
             GoRouter.of(context).push(AppRouter.kDetectionView);
           },
           img: Assets.assetsImagesLamb,
-          title: 'Detection Audio',
-          description:
-              'Analyze whether the audio is real or AI-generated in seconds. Perfect for ensuring authenticity in media or just for fun.',
+          title: S.of(context).DetectionHomeCardTitle,
+          description: S.of(context).DetectionHomeCardDescription,
         ),
         CustomHomecard(
           onTap: () {
@@ -35,18 +35,16 @@ class HomeViewBody extends StatelessWidget {
             GoRouter.of(context).push(AppRouter.kSpeechView);
           },
           img: Assets.assetsImagesSpeak,
-          title: 'Speech To Speech',
-          description:
-              'AI Technology allows for highly realistic voice conversions, opening up new possibilities in entertainment, content creation, and beyond',
+          title: S.of(context).SpeechToSpeechHomeCardTitle,
+          description: S.of(context).SpeechToSpeechHomeCardDescription,
         ),
         CustomHomecard(
           onTap: () {
             GoRouter.of(context).push(AppRouter.kGameView);
           },
           img: Assets.assetsImagesGame,
-          title: 'Interactive Games',
-          description:
-              'Challenge yourself with our fun game mode to guess if the audio is human or AI-made, and improve your skills while having fun.',
+          title: S.of(context).GameHomeCardTitle,
+          description: S.of(context).GameHomeCardDescription,
         ),
         Padding(
           padding: const EdgeInsets.only(bottom: 30, top: 20),
@@ -60,8 +58,8 @@ class HomeViewBody extends StatelessWidget {
               const SizedBox(
                 width: 20,
               ),
-              const Text(
-                "watch how detect works",
+              Text(
+                S.of(context).watchVideo,
                 style: TextStyle(
                     color: Color(0xffE974D0),
                     fontSize: 20,

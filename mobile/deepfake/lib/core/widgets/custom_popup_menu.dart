@@ -1,4 +1,5 @@
 import 'package:deepfake/core/routing/app_router.dart';
+import 'package:deepfake/generated/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -21,32 +22,32 @@ class CustomPopupMenu extends StatelessWidget {
         selectPage(value, context);
       },
       itemBuilder: (context) => [
-        const PopupMenuItem(
+         PopupMenuItem(
           value: 0,
           child: ListTile(
-            leading: Icon(Icons.music_note, color: Colors.black),
-            title: Text('Detect Audio'),
+            leading:const Icon(Icons.music_note, color: Colors.black),
+            title: Text("${S.of(context).DetectionHomeCardTitle}"),
           ),
         ),
-        const PopupMenuItem(
+         PopupMenuItem(
           value: 1,
           child: ListTile(
-            leading: Icon(Icons.record_voice_over, color: Colors.black),
-            title: Text('Speech to Speech'),
+            leading:const Icon(Icons.record_voice_over, color: Colors.black),
+            title: Text("${S.of(context).SpeechToSpeechHomeCardTitle}"),
           ),
         ),
-        const PopupMenuItem(
+         PopupMenuItem(
           value: 2,
           child: ListTile(
-            leading: Icon(Icons.videogame_asset, color: Colors.black),
-            title: Text('Interactive Games'),
+            leading:const Icon(Icons.videogame_asset, color: Colors.black),
+             title: Text("${S.of(context).GameHomeCardTitle}"),
           ),
         ),
-        const PopupMenuItem(
+         PopupMenuItem(
           value: 3,
           child: ListTile(
-            leading: Icon(Icons.info, color: Colors.black),
-            title: Text('About'),
+            leading:const Icon(Icons.info, color: Colors.black),
+            title: Text("${S.of(context).about}"),
           ),
         ),
       ],

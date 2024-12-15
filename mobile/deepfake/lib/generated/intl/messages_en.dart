@@ -36,7 +36,15 @@ class MessageLookup extends MessageLookupByLibrary {
         "Convert": MessageLookupByLibrary.simpleMessage("Convert"),
         "CradRecordTitle":
             MessageLookupByLibrary.simpleMessage("From Live Adio Recording"),
+        "DetectionHomeCardDescription": MessageLookupByLibrary.simpleMessage(
+            "Analyze whether the audio is real or AI-generated in seconds. Perfect for ensuring authenticity in media or just for fun."),
+        "DetectionHomeCardTitle":
+            MessageLookupByLibrary.simpleMessage("Detection Audio"),
         "Download": MessageLookupByLibrary.simpleMessage("Download"),
+        "GameHomeCardDescription": MessageLookupByLibrary.simpleMessage(
+            "Challenge yourself with our fun game mode to guess if the audio is human or AI-made, and improve your skills while having fun."),
+        "GameHomeCardTitle":
+            MessageLookupByLibrary.simpleMessage("Interactive Games"),
         "PlayOriginalAudio":
             MessageLookupByLibrary.simpleMessage("Play Original Audio"),
         "Record": MessageLookupByLibrary.simpleMessage("Record"),
@@ -46,6 +54,10 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Live Audio Recording"),
         "RecordWarining":
             MessageLookupByLibrary.simpleMessage("Record Audio First"),
+        "SpeechToSpeechHomeCardDescription": MessageLookupByLibrary.simpleMessage(
+            "AI technology allows for highly realistic voice conversions, opening up new possibilities in entertainment, content creation, and beyond."),
+        "SpeechToSpeechHomeCardTitle":
+            MessageLookupByLibrary.simpleMessage("Speech To Speech"),
         "Stop": MessageLookupByLibrary.simpleMessage("Stop"),
         "Submit": MessageLookupByLibrary.simpleMessage("Submit"),
         "UploadWarning":
@@ -53,6 +65,14 @@ class MessageLookup extends MessageLookupByLibrary {
         "Uploading": MessageLookupByLibrary.simpleMessage("Uploading..."),
         "UploadingSuccess":
             MessageLookupByLibrary.simpleMessage("Uploading Success"),
-        "Warning": MessageLookupByLibrary.simpleMessage("Oh no!")
+        "Warning": MessageLookupByLibrary.simpleMessage("Oh no!"),
+        "about": MessageLookupByLibrary.simpleMessage("About"),
+        "clearAll": MessageLookupByLibrary.simpleMessage("Clear All"),
+        "detect": MessageLookupByLibrary.simpleMessage("Detect"),
+        "fake": MessageLookupByLibrary.simpleMessage("Fake!"),
+        "reel": MessageLookupByLibrary.simpleMessage("Reel!"),
+        "results": MessageLookupByLibrary.simpleMessage("Results"),
+        "watchVideo": MessageLookupByLibrary.simpleMessage(
+            "Learn how to use the app here")
       };
 }
