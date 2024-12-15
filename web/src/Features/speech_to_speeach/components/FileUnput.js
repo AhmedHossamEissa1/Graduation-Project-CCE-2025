@@ -11,14 +11,12 @@ export default function FileInput({
   onUploadStart,
 }) {
   const [isLoading, setIsLoading] = useState(false);
-  const fileInputRef = useRef(null); // Create a reference to the file input
+  const fileInputRef = useRef(null);
 
   const handleIconClick = () => {
     if (onRecordClick) {
-      // Handle the case for live recording
       onRecordClick();
-    } else {
-      // Handle file upload
+    } else if (fileInputRef.current) {
       fileInputRef.current.click();
     }
   };
@@ -28,14 +26,12 @@ export default function FileInput({
     if (file) {
       console.log("Selected file:", file);
 
-      // Start the loading state and notify the parent to hide the other card
       setIsLoading(true);
-      onUploadStart(); // Notify the parent component that upload started
+      onUploadStart?.();
 
-      // Simulate a file upload delay of 2 seconds (replace this with real upload logic)
       setTimeout(() => {
         setIsLoading(false);
-        alert(t("complete")) // TODO: replace setTimeout in real upload logic
+        alert(t("complete"));
       }, 2000);
     }
   };
@@ -43,8 +39,8 @@ export default function FileInput({
   return (
     <div>
       <Card
-        isloading={isLoading} // Show loading when either local or parent loading state is true
-        icon={isLoading ? loadingIndicator : icon} // Show loading indicator when uploading
+        isloading={isLoading}
+        icon={isLoading ? loadingIndicator : icon}
         title={title}
         description={description}
         clickHandler={handleIconClick}

@@ -46,7 +46,7 @@
   "CardDetectionDescription": "Upload an audio file (Max file size: 50MB) (wav). The AI will mimic your speaking style.",
   "CardDetectionhTitle": "From Audio file",
   "CardRecordDescription": "Record yourself directly from your browser. The AI voice you select will imitate your speaking style, including cadence, vocal range, speed, and intonation.",
-  "CradRecordTitle": "From Live Adio Recording",
+  "CardRecordTitle": "From Live Adio Recording",
   "RecordViewTitle":"Live Audio Recording",
   "Submit" : "Submit",
   "RecordControl" : "Audio Recording",
@@ -67,7 +67,8 @@
   "clickGame" :"Click the \"Next\" button to listen, then decide if the audio is authentic or fake. Each round counts towards your score.",
   "identify": "Can You Identify If This Audio Is Real Or Fake?",
   "real": "Real",
-  "fake": "Fake"
+  "fake": "Fake",
+  "cancel": "Cancel"
 
 
 }

@@ -4,38 +4,34 @@ import DetectionNavBar from "../detection/components/DetectionNavBar";
 import Mike from "../../assets/images/mike.svg";
 import Record from "../../assets/images/record.svg";
 import Upload from "../../assets/images/upload.svg";
-import FileInput from "./components/FileUnput"; // Ensure you have this component
-import Recorder from "./components/RecordModal"; // Import the Recorder component
+import FileInput from "./components/FileUnput";
+import Recorder from "./components/RecordModal";
 import { useTranslation } from "react-i18next";
 
-export default function Speech()
-{
+export default function Speech() {
   const { t } = useTranslation();
-  const [isRecording, setIsRecording] = useState(false); // For controlling recording state
-  const [isUploading, setIsUploading] = useState(false); // For handling audio file upload
+  const [isRecording, setIsRecording] = useState(false);
+  const [audioURL, setAudioURL] = useState("");
 
-  // Handle the start of recording
   const handleStartRecording = () => {
-    setIsRecording(true); // Start recording when the "From live audio recording" icon is clicked
+    setIsRecording(true);
+    setAudioURL("");
   };
 
-  const handleFileUploadStart = () => {
-    setIsUploading(true); // Set uploading state to true when audio file upload starts
+  const handleRecordingComplete = (url) => {
+    setIsRecording(false); // Do not reset the UI yet
+    setAudioURL(url); // Store the recording URL for playback
   };
-
-//   const handleFileUploadComplete = () => {
-//     setIsUploading(false); // Reset the uploading state when upload completes
-//   };
 
   return (
     <div className="container">
       <DetectionNavBar />
       <div className="speech-body">
         <div className="background">
-          <form action="" className="form-speech-submited">
+          <form className="form-speech-submited">
             <div className="speech-from">
               <img src={Mike} alt="mike" />
-              <select name="" id="">
+              <select name="speaker" id="speaker">
                 <option value="will smith">Will Smith</option>
                 <option value="Anwar El Sadat">Anwar El Sadat</option>
                 <option value="Medhat Shalaby">Medhat Shalaby</option>
@@ -43,31 +39,42 @@ export default function Speech()
               </select>
             </div>
 
-            <div className="cards">
-              {/* Only show "From live audio recording" card if not recording or uploading */}
-              {!isRecording && !isUploading && (
+            {!isRecording && !audioURL && (
+              <div className="cards">
                 <FileInput
-                  title={t("CradRecordTitle")}
+                  title={t("CardRecordTitle")}
                   description={t("CardRecordDescription")}
                   icon={Record}
-                  onRecordClick={handleStartRecording} // Trigger the Recorder component
+                  onRecordClick={handleStartRecording}
                 />
-              )}
-
-              {/* Always show "From audio file" card, but control its state (uploading or not) */}
-              {!isRecording && (
                 <FileInput
                   title={t("CardDetectionhTitle")}
                   description={t("CardDetectionDescription")}
                   icon={Upload}
-                  onUploadStart={handleFileUploadStart} // Correctly pass the function to handle upload start
-                  //   isUploading={isUploading} // Pass upload state
+                  onUploadStart={() => console.log("File upload started")}
                 />
-              )}
-            </div>
+              </div>
+            )}
 
-            {/* Show Recorder component when recording is active */}
-            {isRecording && <Recorder />}
+            {isRecording && (
+              <Recorder
+                onComplete={handleRecordingComplete}
+                onCancel={() => setIsRecording(false)} // Allow canceling the recording
+              />
+            )}
+
+            {audioURL && (
+              <div className="audio-playback">
+                <h2>{t("playbackTitle")}</h2>
+                <audio controls src={audioURL} />
+                <button
+                  className="custom-button"
+                  onClick={() => setAudioURL("")}
+                >
+                  {t("recordAgain")}
+                </button>
+              </div>
+            )}
           </form>
         </div>
       </div>
