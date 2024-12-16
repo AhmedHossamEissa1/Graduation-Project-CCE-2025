@@ -10,8 +10,11 @@ class LanguageCubit extends Cubit<LanguageStates> {
     if (state is EnglishStates) {
       log(state.toString());
       emit(ArabicStates());
-    } else {
+    } else if (state is ArabicStates) {
       log(state.toString());
+      emit(EnglishStates());
+    }
+    else{
       emit(EnglishStates());
     }
   }

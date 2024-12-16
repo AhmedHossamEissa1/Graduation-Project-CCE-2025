@@ -12,54 +12,61 @@ class ProfileDataRow extends StatelessWidget {
     double screenWidth = MediaQuery.of(context).size.width;
 
     return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        SizedBox(
-          width: screenWidth * 0.06,
-        ),
-        Stack(
+        Row(
+          mainAxisAlignment: MainAxisAlignment.start,
           children: [
+            const SizedBox(
+              width: 12,
+            ),
+            Stack(
+              children: [
+                SizedBox(
+                  width: 70,
+                  child: Image.asset(Assets.assetsImagesAboutAhmedHossam),
+                ),
+                Positioned(
+                    bottom: 0, // Adjust positioning
+                    right: 0, // Adjust positioning
+                    child: CircleAvatar(
+                      radius: 14, // Adjust size for the icon container
+                      backgroundColor: Colors.white,
+                      child: GestureDetector(
+                        onTap: () {},
+                        child: SvgPicture.asset(Assets.assetsImagesEdit),
+                      ),
+                    )),
+              ],
+            ),
             SizedBox(
-              width: 70,
-              child: Image.asset(Assets.assetsImagesAboutAhmedHossam),
+              width: screenWidth * 0.06,
             ),
-            Positioned(
-                bottom: 0, // Adjust positioning
-                right: 0, // Adjust positioning
-                child: CircleAvatar(
-                  radius: 14, // Adjust size for the icon container
-                  backgroundColor: Colors.white,
-                  child: GestureDetector(
-                    onTap: () {},
-                    child: SvgPicture.asset(Assets.assetsImagesEdit),
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  "Ahmed Hossam",
+                  style:
+                      Styles.textStyle16.copyWith(fontWeight: FontWeight.w400),
+                ),
+                Text(
+                  S.of(context).egypt,
+                  style: Styles.textStyle16.copyWith(
+                    fontWeight: FontWeight.w400,
                   ),
-                )),
-          ],
-        ),
-        SizedBox(
-          width: screenWidth * 0.06,
-        ),
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              "Ahmed Hossam",
-              style: Styles.textStyle16.copyWith(fontWeight: FontWeight.w400),
-            ),
-            Text(
-              S.of(context).egypt,
-              style: Styles.textStyle16.copyWith(
-                fontWeight: FontWeight.w400,
-              ),
+                ),
+              ],
             ),
           ],
         ),
-        SizedBox(
-          width: screenWidth * 0.2,
-        ),
+        // SizedBox(
+        //   width: screenWidth * 0.2,
+        // ),
         GestureDetector(
           onTap: () {},
           child: IconButton(
-            icon: Icon(Icons.settings),
+            icon: const Icon(Icons.settings),
             iconSize: 30,
             color: Colors.white,
             onPressed: () {},
