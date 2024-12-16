@@ -28,12 +28,26 @@ const kTextSoundColor = Color(0xff464646);
 const kedgesRegestration = Color(0xff0F1D45);
 
 //gradients
-const kGradientCard = LinearGradient(
+const kGradientCardLightMode = LinearGradient(
   colors: [
     Color(0xff502075),
     Color(0xff783262),
   ],
 );
+
+
+ const kGradientCardDarkMode = LinearGradient(    colors: [
+                  Color(0xFF000000), // Adjusted for dark mode
+                  Color(0xFF1A1A1A),
+                  Color(0xFF333333),
+                  Color(0xFF4D4D4D),
+                  Color(0xFF666666),
+                ],
+                begin: Alignment(-3.6, 0),
+                end: Alignment.topRight,
+             );
+
+
 const kGradientButton = LinearGradient(
   colors: [
     Color(0xff070F40),

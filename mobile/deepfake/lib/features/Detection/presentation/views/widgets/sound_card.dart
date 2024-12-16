@@ -47,6 +47,7 @@ class SoundCard extends StatelessWidget {
                 SizedBox(
                   width: screenWidth * 0.35,
                   child: AutoSizeText(
+                    style: TextStyle(color: Colors.black),
                     soundCardModel.title,
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,

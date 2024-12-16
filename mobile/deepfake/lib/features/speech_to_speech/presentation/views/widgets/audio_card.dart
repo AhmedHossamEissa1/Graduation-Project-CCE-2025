@@ -10,12 +10,13 @@ class AudioCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isDarkMode = Theme.of(context).brightness == Brightness.dark;
     return Container(
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         borderRadius: BorderRadius.all(
           Radius.circular(16),
         ),
-        gradient: kGradientCard,
+        gradient: isDarkMode ? kGradientCardDarkMode : kGradientCardLightMode,
       ),
       child: Column(
         children: [
@@ -44,4 +45,3 @@ class AudioCard extends StatelessWidget {
     );
   }
 }
-

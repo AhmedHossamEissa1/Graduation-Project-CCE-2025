@@ -1,5 +1,6 @@
 import 'dart:developer';
 
+import 'package:deepfake/core/widgets/gradient_background.dart';
 import 'package:deepfake/features/speech_to_speech/presentation/manager/uploading/uploading_cubit.dart';
 import 'package:deepfake/features/speech_to_speech/presentation/views/widgets/speech_view_body.dart';
 import 'package:flutter/material.dart';
@@ -18,14 +19,15 @@ class SpeechView extends StatelessWidget {
           log("message: $result");
         }
       },
-      child:  Scaffold(
-        backgroundColor: Colors.transparent,
-        body: SafeArea(
-          child: SpeechViewBody(
-            recordPath: recordPath,
-          ),
-        ),
-      ),
+      child: Scaffold(
+          backgroundColor: Colors.transparent,
+          body: GradientBackground(
+            child: SafeArea(
+              child: SpeechViewBody(
+                recordPath: recordPath,
+              ),
+            ),
+          )),
     );
   }
 }

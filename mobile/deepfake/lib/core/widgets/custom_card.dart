@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 
 
 class CustomCard extends StatelessWidget {
+  
   const CustomCard(
       {super.key,
       required this.cardModel,
@@ -22,12 +23,13 @@ class CustomCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isDarkMode = Theme.of(context).brightness == Brightness.dark;
     return Column(
       children: [
         Container(
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(10),
-            gradient: kGradientCard,
+            gradient:isDarkMode? kGradientCardDarkMode:kGradientCardLightMode,
           ),
           child: Column(
             children: [
