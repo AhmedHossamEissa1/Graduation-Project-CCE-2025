@@ -3,6 +3,7 @@ import 'package:deepfake/features/about/presentation/views/about_view.dart';
 import 'package:deepfake/features/games/presentation/views/game_view.dart';
 import 'package:deepfake/features/games/presentation/views/widgets/game_view_body.dart';
 import 'package:deepfake/features/home/presentation/views/home_view.dart';
+import 'package:deepfake/features/onBoarding/presentation/views/onBoarding_view.dart';
 import 'package:deepfake/features/profile/presentation/views/profile_view.dart';
 import 'package:deepfake/features/signIn_signUp/presentation/views/signIn_view.dart';
 import 'package:deepfake/features/signIn_signUp/presentation/views/signUp_view.dart';
@@ -21,6 +22,7 @@ abstract class AppRouter {
   static const kGameView = '/gameView';
   static const kGameViewBody = '/gameViewBody';
   static const kAboutView = '/aboutView';
+  static const kOnBoardingView = '/onBoardingView';
   static const kSignInView = '/signInView';
   static const kSignUpView = '/signUpView';
   static const kResultView = '/resultView';
@@ -28,7 +30,7 @@ abstract class AppRouter {
   static const kRecordView = '/recordView';
 
   static final router = GoRouter(
-    initialLocation: kHomeView, // default start
+    initialLocation: kOnBoardingView, // default start
     routes: [
       // GoRoute( //to add new Route (screen)
       //   path: '/',
@@ -90,6 +92,10 @@ abstract class AppRouter {
       GoRoute(
         path: kAboutView,
         builder: (context, state) => const AboutView(),
+      ),
+      GoRoute(
+          path: kOnBoardingView,
+        builder: (context, state) => const OnBoardingView(),
       ),
       GoRoute(
         path: kSignInView,
