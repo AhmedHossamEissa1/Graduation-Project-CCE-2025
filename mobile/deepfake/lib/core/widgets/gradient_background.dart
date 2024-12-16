@@ -7,24 +7,38 @@ class GradientBackground extends StatelessWidget {
   });
 
   final Widget child;
+
   @override
   Widget build(BuildContext context) {
+    final isDarkMode = Theme.of(context).brightness == Brightness.dark;
+
     return Container(
       width: double.infinity,
       height: double.infinity,
-      decoration: const BoxDecoration(
-        gradient: LinearGradient(
-          colors: [
-            Color(0xFF070F40),
-            Color(0xFF111F46),
-            Color(0xFF351444),
-            Color(0xFF5C1C55),
-            Color(0xFF7C2066),
-          ],
-          stops: [0.0475, 0.3569, 0.7141, 0.9018, 1.0189], // Match Figma stops
-          begin: Alignment(-3.6, 0),
-          end: Alignment.topRight,
-        ),
+      decoration: BoxDecoration(
+        gradient: isDarkMode
+            ? const LinearGradient(
+                colors: [
+                  Color(0xFF000000), // Adjusted for dark mode
+                  Color(0xFF1A1A1A),
+                  Color(0xFF333333),
+                  Color(0xFF4D4D4D),
+                  Color(0xFF666666),
+                ],
+                begin: Alignment(-3.6, 0),
+                end: Alignment.topRight,
+              )
+            : const LinearGradient(
+                colors: [
+                  Color(0xFF070F40),
+                  Color(0xFF111F46),
+                  Color(0xFF351444),
+                  Color(0xFF5C1C55),
+                  Color(0xFF7C2066),
+                ],
+                begin: Alignment(-3.6, 0),
+                end: Alignment.topRight,
+              ),
       ),
       child: child,
     );

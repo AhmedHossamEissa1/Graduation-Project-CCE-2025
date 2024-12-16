@@ -1,5 +1,7 @@
 import 'package:deepfake/core/dependency_injection/service_locator.dart';
 import 'package:deepfake/core/routing/app_router.dart';
+import 'package:deepfake/core/utils/cubits/dark_cubit/dark_cubit.dart';
+import 'package:deepfake/core/utils/cubits/dark_cubit/dark_stataes.dart';
 import 'package:deepfake/core/utils/cubits/language_cubit/language_cubit.dart';
 import 'package:deepfake/core/utils/cubits/language_cubit/language_states.dart';
 import 'package:deepfake/core/utils/simple_bloc_observer.dart';
@@ -21,28 +23,40 @@ class DeepFake extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (context) => LanguageCubit(),
-      child: BlocBuilder<LanguageCubit, LanguageStates>(
-        builder: (context, state) {
-        final  Locale locale = (state is EnglishStates)
-              ?  Locale('en')
-              :  Locale('ar');
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider(create: (context) => LanguageCubit()),
+        BlocProvider(create: (context) => ThemeCubit()),
+      ],
+      child: BlocBuilder<ThemeCubit, ThemeModeStates>(
+        builder: (context, themeState) {
+          // Ensure themeState is properly mapped to ThemeMode
+          final ThemeData themee =
+              (themeState is DarktMode) ? ThemeData.dark() : ThemeData.light();
 
-          return GradientBackground(
-            child: MaterialApp.router(
-              locale: locale,
-              localizationsDelegates: const [
-                S.delegate,
-                GlobalMaterialLocalizations.delegate,
-                GlobalWidgetsLocalizations.delegate,
-                GlobalCupertinoLocalizations.delegate,
-              ],
-              supportedLocales: S.delegate.supportedLocales,
-              debugShowCheckedModeBanner: false,
-              routerConfig: AppRouter.router,
-              title: 'kHomeView',
-            ),
+          return BlocBuilder<LanguageCubit, LanguageStates>(
+            builder: (context, langState) {
+              final Locale locale = (langState is EnglishStates)
+                  ? const Locale('en')
+                  : const Locale('ar');
+
+              return GradientBackground(
+                child: MaterialApp.router(
+                  locale: locale,
+                  localizationsDelegates: const [
+                    S.delegate,
+                    GlobalMaterialLocalizations.delegate,
+                    GlobalWidgetsLocalizations.delegate,
+                    GlobalCupertinoLocalizations.delegate,
+                  ],
+                  supportedLocales: S.delegate.supportedLocales,
+                  debugShowCheckedModeBanner: false,
+                  routerConfig: AppRouter.router,
+                  title: 'DeepFake App',
+                  theme: themee,
+                ),
+              );
+            },
           );
         },
       ),
