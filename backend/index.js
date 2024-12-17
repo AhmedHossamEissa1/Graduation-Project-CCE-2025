@@ -4,11 +4,16 @@ import cors from "cors";
 import pg from "pg";
 import bcrypt from "bcrypt";
 import env from "dotenv";
+import passport from "passport";
+import { Strategy } from "passport-local";
+import GoogleStrategy from  "passport-google-oauth2";
+import session from "express-session";
 
 
 const app = express();
 const port = 4000;
 const saltRounds = 10;
+
 env.config();
 
 const db = new pg.Client({
@@ -21,8 +26,24 @@ const db = new pg.Client({
 
 db.connect();
 
-app.use(cors());
+app.use(session({
+    secret : process.env.SESSION_SECRET,
+    resave : false,
+    saveUninitialized : true,
+    cookie:{
+        maxAge: 1000* 60* 60* 24 * 20,
+    }
+}));
+
+app.use(cors({
+    origin: "http://localhost:3000", // Allow your frontend domain
+    methods: ["POST", "GET"],
+    credentials: true, // Allow cookies if using sessions
+}));
 app.use(bodyParser.urlencoded({extended: true}));
+app.use(passport.initialize());
+app.use(passport.session());
+
 
 
 app.get("/", (req, res) => {
@@ -31,44 +52,25 @@ app.get("/", (req, res) => {
 
 
 
-app.post("/signin", async(req, res) => {
-    console.log(req.body);
-    // res.status(200).json({message: "Successfully Signin"});
-    try {
-        const emailFromSignIn = req.body.email
-        const result = await db.query("SELECT * FROM users WHERE email = $1;", [emailFromSignIn]);
-        console.log(result.rows[0]);
-        if (result.rows.length > 0){
-            const passwordFromDB = result.rows[0].password;
-            const passwordFromSignIn = req.body.password;
-            // if (passwordFromDB === passwordFromSignIn){
-            //     res.status(200).send("Password Matching Successfully SingIn");
-            // } else{
-            //     console.error("Password Doesn't match");
-            //     res.status(401).send("Wrong Email or Password ");
-            // }
-            bcrypt.compare(passwordFromSignIn, passwordFromDB, (err, valid) => {
-                if(err){
-                    console.error("Error in comparing password");
-                    return res.status(500).send("Internal Server Error");
-                } 
-                if (valid){
-                        return res.status(200).send("Password Matching Successfully SignIn");
-                    }
-                console.error("Password Doesn't match");
-                return res.status(401).send("Wrong Email or Password");
-                    });
-        } else {
-            console.error("Email Not Exist");
-            return res.status(404).send("Wrong Email Or Password");
-
+app.post("/signin", (req, res, next) => {
+    passport.authenticate("local", (err, user, info) => {
+        if (err) {
+            console.error(err);
+            return res.status(500).send("Internal Server Error");
         }
-    }
-    catch (err) {
-        console.log(err);
-        return res.status(500).send("Internal Server Error");
-    
-}});
+        if (!user) {
+            return res.status(401).send(info.message || "Wrong Email or Password");
+        }
+        req.logIn(user, (loginErr) => {
+            if (loginErr) {
+                console.error(loginErr);
+                return res.status(500).send("Login Failed");
+            }
+            return res.status(200).send("Successfully Signed In");
+        });
+    })(req, res, next);
+});
+
 
 
 app.post("/signup", async(req, res) => {
@@ -97,7 +99,13 @@ app.post("/signup", async(req, res) => {
             
             const checkDB = await db.query("INSERT INTO users(first_name, last_name, email, password, country) VALUES($1, $2, $3, $4, $5) RETURNING *;", [firstName, lastName, email, hash, country]);
             console.log(checkDB.rows[0]);
-            return res.status(200).send("SignUp Successfully");
+            const user = checkDB.rows[0];
+            req.login(user, (err) => {
+                console.log("Successfully SignUp");
+                return res.status(200).send("SignUp Successfully");
+            })
+            // return res.status(200).send("SignUp Successfully");
+
                     });
         }
     catch (err) {
@@ -106,6 +114,55 @@ app.post("/signup", async(req, res) => {
     }
 
 });
+
+
+passport.use("local", new Strategy({usernameField: "email"},async function verify(email, password, cb) {
+    console.log(email);
+        // res.status(200).json({message: "Successfully Signin"});
+        try {
+            // const emailFromSignIn = req.body.email
+            const result = await db.query("SELECT * FROM users WHERE email = $1;", [email]);
+            console.log(result.rows[0]);
+            if (result.rows.length > 0){
+                const user = result.rows[0];
+                const passwordFromDB = result.rows[0].password;
+                bcrypt.compare(password, passwordFromDB, (err, valid) => {
+                    if(err){
+                        console.error("Error in comparing password");
+                        // return res.status(500).send("Internal Server Error");
+                        return cb (err);
+                    } 
+                    if (valid){
+                            // return res.status(200).send("Password Matching Successfully SignIn");
+                            return cb(null, user);
+                        }
+                    console.error("Password Doesn't match");
+                    // return res.status(401).send("Wrong Email or Password");
+                    return cb(null, false, {message: "Wrong Email or Password"});
+                        });
+            } else {
+                console.error("Email Not Exist");
+                // return res.status(404).send("Wrong Email Or Password");
+                return cb("User Not Found");
+    
+            }
+        }
+        catch (err) {
+            console.log(err);
+            // return res.status(500).send("Internal Server Error");
+        
+    }
+}));
+
+
+passport.serializeUser((user, cb) => {
+    cb(null, user);
+});
+
+passport.deserializeUser((user, cb) => {
+    cb(null, user);
+});
+
 
 app.listen(port , () => {
     console.log(`Server is running at http://localhost:${port}/`);
