@@ -40,6 +40,8 @@ app.use(cors({
     methods: ["POST", "GET"],
     credentials: true, // Allow cookies if using sessions
 }));
+
+
 app.use(bodyParser.urlencoded({extended: true}));
 app.use(passport.initialize());
 app.use(passport.session());
