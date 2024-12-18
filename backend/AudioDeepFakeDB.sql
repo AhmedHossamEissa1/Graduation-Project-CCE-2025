@@ -17,28 +17,27 @@ CREATE TYPE real_fake AS ENUM('Real', 'Fake');
 CREATE TABLE detected_audios (
 	id SERIAL PRIMARY KEY,
 	file_name TEXT NOT NULL,
-	file_path TEXT NOT NULL,
+	audio_data BYTEA NOT NULL, -- Storing the actual audio file
 	audio_type CHAR(5),
 	detection_value real_fake NOT NULL,
-	date TIMESTAMPTZ,
-	user_id INTEGER REFERENCES users(id)
+	date TIMESTAMPTZ NOT NULL,
+	user_id INTEGER REFERENCES users(id) NOT NULL
 );
 
 CREATE TABLE converted_audios (
 	id SERIAL PRIMARY KEY,
 	uploaded_audio_name TEXT NOT NULL,
-	uploaded_audio_path TEXT NOT NULL,
-	audio_type CHAR(5),
+    uploaded_audio_data BYTEA NOT NULL, -- Storing the original uploaded audio	audio_type CHAR(5),
 	conveted_audio_name TEXT,
-	converted_audio_path TEXT,
-	user_id INTEGER REFERENCES users(id)
+    converted_audio_data BYTEA, -- Storing the converted audio
+	date TIMESTAMPTZ NOT NULL,
+	user_id INTEGER REFERENCES users(id) NOT NULL
 );
 
 CREATE TABLE game_audios (
 	id SERIAL PRIMARY KEY,
 	file_name TEXT NOT NULL UNIQUE,
-	file_path TEXT NOT NULL UNIQUE,
-	bestScore INTEGER NOT NULL,
+    audio_data BYTEA NOT NULL, -- Storing the actual audio file	bestScore INTEGER NOT NULL,
 	typeOfAudio real_fake NOT NULL 
 );
 
