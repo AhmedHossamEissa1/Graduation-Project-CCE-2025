@@ -54,6 +54,14 @@ app.get("/", (req, res) => {
 
 
 
+app.get("/checkAuth", (req, res)=> {
+    if (req.isAuthenticated()){
+        return res.status(200).json({message: "Authorized", user: req.user});
+    }
+        return res.status(401).json({message: "Unauthorized"});
+})
+
+
 app.post("/signin", (req, res, next) => {
     passport.authenticate("local", (err, user, info) => {
         if (err) {

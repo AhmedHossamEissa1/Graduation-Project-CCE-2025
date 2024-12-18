@@ -1,4 +1,4 @@
-import React, { useRef, useState } from "react";
+import React, { useRef, useState, useEffect } from "react";
 import loadingIndicator from "../../assets/images/loading.svg";
 import upload from "../../assets/images/upload.svg";
 import Card from "./components/CardDetect";
@@ -7,13 +7,48 @@ import VoiceResults from "./components/VoiceResults";
 import "./styles/body.css";
 import "./styles/card.css";
 import { useTranslation } from "react-i18next";
+import { useNavigate } from "react-router-dom";
 
 export default function Detection()
 {
   const { t } = useTranslation();
   const [isLoading, setIsLoading] = useState(false);
   const [result, setResult] = useState(null); // To store the result from the model
+  const [isAuthorized, setIsAuthorized] = useState(null); // Authorization state
   const fileInputRef = useRef(null);
+  const navigate = useNavigate();
+
+  useEffect(()=> {
+    const checkAuth = async ()=>{
+      try {
+        const response = await fetch("http://localhost:4000/checkAuth", {
+          method: "GET",
+          credentials: "include"
+        });
+
+
+        if (!response.ok){
+          throw new Error("Unauthorized");
+        }
+
+        const data = await response.json();
+        console.log("Authorized User:", data.user);
+        setIsAuthorized(true);
+      } catch (error) {
+        console.error("Authorization error:", error);
+        setIsAuthorized(false);
+        navigate("/sign-in");
+      }
+    };
+      checkAuth();
+
+  }, [navigate]);
+
+
+if (isAuthorized === null){
+  return <div>Loading......</div>
+}
+
 
   const handleIconClick = () => {
     fileInputRef.current.click();
