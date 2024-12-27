@@ -68,32 +68,35 @@ if (isAuthorized === null){
       const formData = new FormData();
       formData.append("audio", file);
 
-      // Send the file to backend for prediction
-      fetch("http://localhost:5000/predict", {
-        method: "POST",
-        body: formData,
+       // Send the file to backend for prediction
+    fetch("http://localhost:4000/predict", {
+      method: "POST",
+      body: formData,
+    })
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error("Prediction request failed");
+        }
+        return response.json();
       })
-        .then((response) => {
-          if (!response.ok) {
-            throw new Error("Prediction request failed");
-          }
-          return response.json();
-        })
-        .then((data) => {
-          // Set the prediction result
-          setResult({
-            prediction: data.prediction, // Fake or Real
-            confidence: data.confidence_score, // Confidence score
-          });
-        })
-        .catch((error) => {
-          console.error("Error fetching prediction:", error);
-          setResult({ error: "Failed to fetch prediction" });
-        })
-        .finally(() => {
-          setIsLoading(false);
+      .then((data) => {
+        console.log("Response from backend:", data);
+
+        // Display success message
+        setResult({
+          prediction: data.prediction, // Fake or Real
+          confidence: data.confidence_score, // Confidence score
+          fileName: file.name
         });
-    }
+      })
+      .catch((error) => {
+        console.error("Error uploading audio:", error);
+        setResult({ error: "Failed to upload audio" });
+      })
+      .finally(() => {
+        setIsLoading(false);
+      });
+  }
   };
 
   return (

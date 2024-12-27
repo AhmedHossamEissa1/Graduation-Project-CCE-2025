@@ -8,11 +8,18 @@ import passport from "passport";
 import { Strategy } from "passport-local";
 import GoogleStrategy from  "passport-google-oauth2";
 import session from "express-session";
+import axios from "axios";
+import fs from "fs";
+import multer from "multer";
+import FormData from "form-data";
 
 
 const app = express();
 const port = 4000;
 const saltRounds = 10;
+
+// Middleware for file uploads
+const upload = multer({ dest: 'uploads/' });
 
 env.config();
 
@@ -29,7 +36,7 @@ db.connect();
 app.use(session({
     secret : process.env.SESSION_SECRET,
     resave : false,
-    saveUninitialized : true,
+    saveUninitialized : false,
     cookie:{
         maxAge: 1000* 60* 60* 24 * 20,
     }
@@ -45,7 +52,10 @@ app.use(cors({
 app.use(bodyParser.urlencoded({extended: true}));
 app.use(passport.initialize());
 app.use(passport.session());
-
+app.use((req, res, next) => {
+    console.log("User in session:", req.user);
+    next();
+});
 
 
 app.get("/", (req, res) => {
@@ -61,6 +71,47 @@ app.get("/checkAuth", (req, res)=> {
         return res.status(401).json({message: "Unauthorized"});
 })
 
+
+
+app.post("/predict",upload.single('audio') ,async(req, res) => {
+    try {
+        console.log(req.file);
+        if (!req.file) {
+            return res.status(400).json({ message: "No audio file uploaded" });
+        }
+    
+        const filePath = req.file.path;
+    
+        // Placeholder: Process the audio file as needed
+        console.log("Audio file uploaded:", filePath);
+    
+        // Read the uploaded file
+        const fileStream = fs.createReadStream(filePath);
+
+        // Create a FormData object to send to the Python API
+        const formData = new FormData();
+        formData.append("audio", fileStream, req.file.originalname);
+
+
+        const response = await axios.post("http://localhost:5000/predict", formData, {
+            headers: formData.getHeaders(), // Include headers from FormData
+        });
+
+        // Clean up the uploaded file if not needed after processing
+        fs.unlinkSync(filePath);
+        if(req.isAuthenticated()){
+            console.log("From predict.....");
+            console.log(req.user);
+
+        }
+    
+        // Send a success message back to the frontend
+        res.status(200).json(response.data);
+        } catch (error) {
+            console.error("Error handling audio file:", error);
+            res.status(500).json({ message: "Internal Server Error" });
+        }
+});
 
 app.post("/signin", (req, res, next) => {
     passport.authenticate("local", (err, user, info) => {
