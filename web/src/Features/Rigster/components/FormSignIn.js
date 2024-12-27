@@ -3,9 +3,10 @@ import "../styles/sign_in.css";
 import email from "../../../assets/images/email.svg";
 import lock from "../../../assets/images/lock.svg";
 import hide from "../../../assets/images/hide.svg";
-import unhide from "../../../assets/images/unhide.png";
 import { useNavigate } from "react-router-dom";
 import QRCode from '../../../assets/images/qr.png'
+import eyeShow from "../../../assets/images/eye_close_up_svgrepo.svg";
+// eye - close - up - svgrepo - com;
 
 
 export default function FromSignIn()
@@ -105,9 +106,10 @@ export default function FromSignIn()
                   style={{ cursor: "pointer" }}
                 >
                   <img
-                    src={showPassword ? unhide : hide}
+                    src={showPassword ? eyeShow : hide}
                     alt="toggle visibility"
                     className="eye-icon"
+                    style={{ width: "20px", height: "20px" }}
                   />
                 </span>
               </div>
@@ -127,7 +129,11 @@ export default function FromSignIn()
           <p>QR sign in with QR</p>
           <img src={QRCode} alt="qr" />
           <p>
-            Use The <span style={{ borderBottom: "1px solid black" }}>Steam Mobile</span> App To Sign In Via QR Code
+            Use The{" "}
+            <span style={{ borderBottom: "1px solid black" }}>
+              Steam Mobile
+            </span>{" "}
+            App To Sign In Via QR Code
           </p>
         </div>
       </div>
