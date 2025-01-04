@@ -204,7 +204,7 @@ passport.use("local", new Strategy({usernameField: "email"},async function verif
             } else {
                 console.error("Email Not Exist");
                 // return res.status(404).send("Wrong Email Or Password");
-                return cb("User Not Found");
+                return cb(null, false, {message: "User Not Found"});
     
             }
         }
