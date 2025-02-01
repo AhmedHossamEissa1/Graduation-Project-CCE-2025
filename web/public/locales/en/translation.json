@@ -71,7 +71,10 @@
   "cancel": "Cancel",
   "setting": "Settings",
     "switchToEnglish": "Switch to English",
-  "switchToArabic": "Switch to Arabic"
+  "switchToArabic": "Switch to Arabic",
+  "round": "Round",
+  "score": "Score",
+  "of": "of"
 
 
 }

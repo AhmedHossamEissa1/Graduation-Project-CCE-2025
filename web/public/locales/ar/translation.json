@@ -69,5 +69,8 @@
   "cancel": "إلغاء",
   "setting": "الاعدادات",
     "switchToEnglish": "التبديل إلى الإنجليزية",
-  "switchToArabic": "التبديل إلى العربية"
+  "switchToArabic": "التبديل إلى العربية",
+  "round": "جولة",
+  "score": "نقاط",
+  "of" : "من"
 }
