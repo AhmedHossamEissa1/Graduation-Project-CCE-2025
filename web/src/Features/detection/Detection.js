@@ -72,6 +72,7 @@ if (isAuthorized === null){
     fetch("http://localhost:4000/predict", {
       method: "POST",
       body: formData,
+      credentials: "include",
     })
       .then((response) => {
         if (!response.ok) {
@@ -82,11 +83,13 @@ if (isAuthorized === null){
       .then((data) => {
         console.log("Response from backend:", data);
 
+        const uploadDateTime = new Date().toLocaleString();
         // Display success message
         setResult({
           prediction: data.prediction, // Fake or Real
           confidence: data.confidence_score, // Confidence score
-          fileName: file.name
+          fileName: file.name,
+          date: uploadDateTime,
         });
       })
       .catch((error) => {

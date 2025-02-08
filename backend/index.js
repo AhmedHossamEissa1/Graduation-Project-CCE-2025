@@ -39,6 +39,7 @@ app.use(session({
     saveUninitialized : false,
     cookie:{
         maxAge: 1000* 60* 60* 24 * 20,
+        // secure: false,
     }
 }));
 
@@ -49,13 +50,15 @@ app.use(cors({
 }));
 
 
-app.use(bodyParser.urlencoded({extended: true}));
 app.use(passport.initialize());
 app.use(passport.session());
 app.use((req, res, next) => {
-    console.log("User in session:", req.user);
+    console.log("Session User:", req.user); // Debugging
+    res.locals.currentUser = req.user;
     next();
 });
+app.use(bodyParser.urlencoded({extended: true}));
+
 
 
 app.get("/", (req, res) => {
@@ -69,22 +72,26 @@ app.get("/checkAuth", (req, res)=> {
         return res.status(200).json({message: "Authorized", user: req.user});
     }
         return res.status(401).json({message: "Unauthorized"});
-})
+});
 
 
 
-app.post("/predict",upload.single('audio') ,async(req, res) => {
+app.post("/predict", upload.single('audio') ,async(req, res) => {
     try {
         console.log(req.file);
         if (!req.file) {
             return res.status(400).json({ message: "No audio file uploaded" });
         }
-    
+        
+
+        console.log("From Predict......",req.user);
         const filePath = req.file.path;
     
         // Placeholder: Process the audio file as needed
         console.log("Audio file uploaded:", filePath);
-    
+
+        // console.log(res);
+
         // Read the uploaded file
         const fileStream = fs.createReadStream(filePath);
 
@@ -99,12 +106,8 @@ app.post("/predict",upload.single('audio') ,async(req, res) => {
 
         // Clean up the uploaded file if not needed after processing
         fs.unlinkSync(filePath);
-        if(req.isAuthenticated()){
-            console.log("From predict.....");
-            console.log(req.user);
-
-        }
     
+        console.log(response.data);
         // Send a success message back to the frontend
         res.status(200).json(response.data);
         } catch (error) {

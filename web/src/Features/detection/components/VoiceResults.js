@@ -27,7 +27,7 @@ export default function VoiceResults({ result })
           <img src={play} alt="play" />
           <div className="voice-data">
             <p>{result.fileName || t('Audio File')}</p>
-            <p>{new Date().toLocaleDateString()}</p>
+            <p>{result.date || new Date().toLocaleString()}</p>
           </div>
         </div>
 
