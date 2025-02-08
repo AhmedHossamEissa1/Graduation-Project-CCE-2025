@@ -62,11 +62,14 @@ if (isAuthorized === null){
       // Set initial loading state
       setIsLoading(true);
 
-      // Clear previous result before uploading new file
-      setResult(null);
+      // // Clear previous result before uploading new file
+      // setResult(null);
 
       const formData = new FormData();
       formData.append("audio", file);
+
+      const uploadDateTime = new Date().toLocaleString(); 
+      formData.append("uploadTime", uploadDateTime);
 
        // Send the file to backend for prediction
     fetch("http://localhost:4000/predict", {
@@ -83,7 +86,6 @@ if (isAuthorized === null){
       .then((data) => {
         console.log("Response from backend:", data);
 
-        const uploadDateTime = new Date().toLocaleString();
         // Display success message
         setResult({
           prediction: data.prediction, // Fake or Real

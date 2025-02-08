@@ -86,11 +86,18 @@ app.post("/predict", upload.single('audio') ,async(req, res) => {
 
         console.log("From Predict......",req.user);
         const filePath = req.file.path;
+
+        const file = req.file.originalname.split(".");
+
+        const fileName = file[0]
+        const audioType = file[1]
+        const uploadTime = req.body.uploadTime;
+        const id = req.user.id;
     
         // Placeholder: Process the audio file as needed
         console.log("Audio file uploaded:", filePath);
 
-        // console.log(res);
+        const audioData = fs.readFileSync(filePath);
 
         // Read the uploaded file
         const fileStream = fs.createReadStream(filePath);
@@ -106,7 +113,10 @@ app.post("/predict", upload.single('audio') ,async(req, res) => {
 
         // Clean up the uploaded file if not needed after processing
         fs.unlinkSync(filePath);
-    
+        
+        const database = await db.query("INSERT INTO detected_audios(file_name, audio_data, audio_type, detection_value, date, user_id) VALUES($1, $2, $3, $4, $5, $6)", [fileName, audioData, audioType, response.data.prediction, uploadTime, id] );
+
+
         console.log(response.data);
         // Send a success message back to the frontend
         res.status(200).json(response.data);
