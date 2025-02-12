@@ -75,6 +75,13 @@ app.get("/checkAuth", (req, res)=> {
 });
 
 
+app.post("/logout", (req, res)=> {
+    req.logout((err) => {
+        if(err){ return next(err) }
+        res.redirect("/")
+    })
+});
+
 
 app.post("/predict", upload.single('audio') ,async(req, res) => {
     try {
