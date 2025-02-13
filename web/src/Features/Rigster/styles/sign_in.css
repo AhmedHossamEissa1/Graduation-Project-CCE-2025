@@ -131,8 +131,9 @@ input[type="password"]{
 
 /* Submit Button Styling */
 .submit-button {
+  margin-top: 10px; /* added By Nour*/
   width: 100%;
-  padding: 12px;
+  padding: 12px 10px; /* added By Nour*/
   font-size: 16px;
   color: white;
   background-color: #4a00e0; /* Use a gradient or change the color */
@@ -182,4 +183,12 @@ input[type="password"]{
     width: 200px;
     height: 200px;
 }
+}
+
+
+/* added By Nour*/
+.icon {
+  width: 20px;  /* Set width */
+  height: 20px; /* Set height */
+  margin-right: 8px; /* Add spacing between icon and text */
 }

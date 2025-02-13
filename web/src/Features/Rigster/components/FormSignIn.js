@@ -5,6 +5,7 @@ import lock from "../../../assets/images/lock.svg";
 import hide from "../../../assets/images/hide.svg";
 import { useNavigate } from "react-router-dom";
 import QRCode from '../../../assets/images/qr.png'
+import GoogleIcon from '../../../assets/images/google.png' // added by "Nour"
 import eyeShow from "../../../assets/images/eye_close_up_svgrepo.svg";
 // eye - close - up - svgrepo - com;
 
@@ -17,6 +18,11 @@ export default function FromSignIn()
 
           const handleSignUp = () => {
             navigate("/sign-up");
+          };
+
+
+          const handleGoogleLogin = () => {
+            window.location.href = "http://localhost:4000/google"; // Redirect to backend OAuth route
           };
 
           const handleSubmit = async (e) => {
@@ -60,6 +66,10 @@ export default function FromSignIn()
   const togglePasswordVisibility = () => {
     setShowPassword(!showPassword);
   };
+
+
+
+
 
   return (
     <div className="signup">
@@ -116,6 +126,10 @@ export default function FromSignIn()
             </div>
 
             <button class="submit-button">Continue</button>
+            <button class="submit-button" onClick={handleGoogleLogin}> 
+              <img src={GoogleIcon} alt="Google Icon" class="icon" />
+              Login With Google
+            </button>
 
             <div className="goto-signup">
               Don’t have an Account?{" "}

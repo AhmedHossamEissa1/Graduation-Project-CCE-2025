@@ -3,6 +3,7 @@ import email from "../../../assets/images/email.svg";
 import hide from "../../../assets/images/hide.svg";
 import lock from "../../../assets/images/lock.svg";
 import unhide from "../../../assets/images/unhide.png";
+import GoogleIcon from '../../../assets/images/google.png' // added by "Nour"
 import "../styles/sign_up.css";
 import { useNavigate } from "react-router-dom";
 import countries from "./countries";
@@ -18,6 +19,10 @@ export default function FormSignUp() {
 
   const handleSignIn = () => {
     navigate("/sign-in");
+  };
+
+  const handleGoogleSingUp = () => {
+    window.location.href = "http://localhost:4000/google"; // Redirect to backend OAuth route
   };
 
   const handleSubmit = async (e) => {
@@ -171,6 +176,12 @@ export default function FormSignUp() {
           </div>
 
           <button className="submit-button">Continue</button>
+          <button class="submit-button" onClick={handleGoogleSingUp}> 
+            <img src={GoogleIcon} alt="Google Icon" class="icon" />
+              Sign Up With Google
+          </button>
+
+
           <div className="goto-signup">
               Already Have an account?{" "}
               <span onClick={handleSignIn} style={{ cursor: "pointer" }}>

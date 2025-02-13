@@ -12,6 +12,7 @@ import axios from "axios";
 import fs from "fs";
 import multer from "multer";
 import FormData from "form-data";
+import { profile } from "console";
 
 
 const app = express();
@@ -64,6 +65,15 @@ app.use(bodyParser.urlencoded({extended: true}));
 app.get("/", (req, res) => {
     res.send("Hello From BackEnd");
 });
+
+
+// Google Strategy
+app.get("/google", passport.authenticate("google", { scope: ["profile", "email"] }));
+
+app.get("/auth/google", passport.authenticate("google", {
+    failureRedirect: "http://localhost:3000/sign-in",
+    successRedirect: "http://localhost:3000/",
+}))
 
 
 
@@ -120,8 +130,14 @@ app.post("/predict", upload.single('audio') ,async(req, res) => {
 
         // Clean up the uploaded file if not needed after processing
         fs.unlinkSync(filePath);
+
+        const result = await db.query("SELECT * FROM detected_audios WHERE file_name = $1 AND user_id = $2;",[fileName, id] );
+        if (result.rows.length == 0){
+
+            const database = await db.query("INSERT INTO detected_audios(file_name, audio_data, audio_type, detection_value, date, user_id) VALUES($1, $2, $3, $4, $5, $6)", [fileName, audioData, audioType, response.data.prediction, uploadTime, id] );
+        }
+
         
-        const database = await db.query("INSERT INTO detected_audios(file_name, audio_data, audio_type, detection_value, date, user_id) VALUES($1, $2, $3, $4, $5, $6)", [fileName, audioData, audioType, response.data.prediction, uploadTime, id] );
 
 
         console.log(response.data);
@@ -234,6 +250,38 @@ passport.use("local", new Strategy({usernameField: "email"},async function verif
         
     }
 }));
+
+
+passport.use("google", new GoogleStrategy({
+    clientID: process.env.GOOGLE_CLIENT_ID,
+    clientSecret: process.env.GOOGLE_CLIENT_SECRET,
+    callbackURL: "http://localhost:4000/auth/google"
+} , async(accessToken, refreshToken, profile, cb) => {
+    try {
+        console.log(profile);
+        const result = await db.query("SELECT * FROM users WHERE email = $1;", [profile.email]);
+        if (result.rows.length === 0){
+            const newUser = await db.query ("INSERT INTO users (first_name, last_name, email, password) VALUES ($1, $2, $3, $4);", [profile.given_name, profile.family_name ,profile.email, "google"]);
+            return cb(null, newUser.rows[0]);
+        }else {
+            // Already Exist
+            return cb(null, result.rows[0]);
+        }
+    } catch (err) {
+        return cb(err);
+    }
+}
+));
+
+
+
+
+
+
+
+
+
+
 
 
 passport.serializeUser((user, cb) => {
