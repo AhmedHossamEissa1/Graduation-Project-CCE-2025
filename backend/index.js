@@ -18,18 +18,18 @@ import { WebSocketServer } from "ws";
 
 
 
-const wss = new WebSocketServer({ port: 8080 });
+// const wss = new WebSocketServer({ port: 8080 });
 
-wss.on('connection', function connection(ws) {
-    ws.on('message', function incoming(message) {
-        console.log('received: %s', message);
-      // Echo the message back to the client
-        ws.send(`Hello, you sent -> ${message}`);
-    });
-        ws.send('Hello! Connection established.');
-});
+// wss.on('connection', function connection(ws) {
+//     ws.on('message', function incoming(message) {
+//         console.log('received: %s', message);
+//       // Echo the message back to the client
+//         ws.send(`Hello, you sent -> ${message}`);
+//     });
+//         ws.send('Hello! Connection established.');
+// });
 
-console.log('WebSocket server is running on ws://localhost:8080');
+// console.log('WebSocket server is running on ws://localhost:8080');
 
 
 
@@ -71,6 +71,7 @@ app.use(cors({
 
 app.use(passport.initialize());
 app.use(passport.session());
+app.use(express.json());
 app.use((req, res, next) => {
     console.log("Session User:", req.user); // Debugging
     res.locals.currentUser = req.user;
@@ -82,6 +83,13 @@ app.use(bodyParser.urlencoded({extended: true}));
 
 app.get("/", (req, res) => {
     res.send("Hello From BackEnd");
+});
+//////////////////////////////////////
+app.post("/sendMessage", (req, res) => {
+  const { message } = req.body;
+  console.log("Received via HTTP:", message);
+  // Process message, and send a response
+  res.status(200).json({ reply: `Hello, you sent -> ${message}` });
 });
 
 
