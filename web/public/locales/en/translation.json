@@ -76,7 +76,8 @@
   "score": "Score",
   "of": "of",
   "textToSpeechCardTitle":"Text to Speech",
-  "textToSpeechCardDescription":"AI technology that Converts text to speech, allowing for new possibilities in entertainment, content creation, and beyond."
+  "textToSpeechCardDescription":"AI technology that Converts text to speech, allowing for new possibilities in entertainment, content creation, and beyond.",
+  "enterYourText": "Enter Your Text"
 
 
 }
