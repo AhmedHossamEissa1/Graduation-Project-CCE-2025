@@ -1,6 +1,8 @@
 import 'package:deepfake/core/widgets/gradient_background.dart';
+import 'package:deepfake/features/Detection/presentation/manager/detection_cubit/detection_cubit.dart';
 import 'package:deepfake/features/Detection/presentation/views/widgets/detection_view_body.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 class DetectionView extends StatelessWidget {
   const DetectionView({super.key});
@@ -8,10 +10,12 @@ class DetectionView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      
       body: GradientBackground(
           child: SafeArea(
-        child: DetectionViewBody(),
+        child: BlocProvider(
+          create: (context) => DetectionCubit(),
+          child: DetectionViewBody(),
+        ),
       )),
     );
   }
