@@ -34,6 +34,14 @@ export default function DetectionNavBar()
           >
             {t("gamesCardTitle")}
           </NavLink>
+
+          <NavLink
+            to="/text-to-speech"
+            className={({ isActive }) => (isActive ? "active-link" : "")}
+          >
+            {t("textToSpeechCardTitle")}
+          </NavLink>
+
         </li>
       </ul>
     </div>

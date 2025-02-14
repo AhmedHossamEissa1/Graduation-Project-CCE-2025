@@ -55,7 +55,7 @@
     margin-right: 16px;
 }
 
-ul li a {
+ul li a { 
   text-decoration: none;
   color: black;
   transition: all 0.3s ease;
@@ -63,6 +63,11 @@ ul li a {
   -moz-transition: all 0.3s ease;
   -ms-transition: all 0.3s ease;
   -o-transition: all 0.3s ease;
+}
+
+.app_bar ul li a:last-child{
+        margin-left: 56px;
+        margin-right: 56px;
 }
 
 

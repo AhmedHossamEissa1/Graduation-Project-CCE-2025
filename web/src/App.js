@@ -12,6 +12,7 @@ import InteractiveGames from "./Features/Interactive_Games/InteractiveGames";
 import SignUp from "./Features/Rigster/SignUp";
 import SignIn from "./Features/Rigster/SignIn";
 import Setting from "./Features/settings/Setting";
+import TextToSpeech from "./Features/text_to_speech/TextToSpeech";
 
 function App() {
   const { i18n } = useTranslation();
@@ -34,6 +35,7 @@ useEffect(() => {
         <Route path="/sign-up" element={<SignUp />} />
         <Route path="/sign-in" element={<SignIn />} />
         <Route path="/settings" element={<Setting />} />{" "}
+        <Route path="/text-to-speech" element={<TextToSpeech />} />
         {/* Add the Setting route */}
       </Routes>
     </Router>

@@ -74,7 +74,9 @@
   "switchToArabic": "Switch to Arabic",
   "round": "Round",
   "score": "Score",
-  "of": "of"
+  "of": "of",
+  "textToSpeechCardTitle":"Text to Speech",
+  "textToSpeechCardDescription":"AI technology that Converts text to speech, allowing for new possibilities in entertainment, content creation, and beyond."
 
 
 }
