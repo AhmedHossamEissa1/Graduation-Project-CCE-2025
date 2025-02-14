@@ -60,6 +60,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Speech To Speech"),
         "Stop": MessageLookupByLibrary.simpleMessage("Stop"),
         "Submit": MessageLookupByLibrary.simpleMessage("Submit"),
+        
         "UploadWarning":
             MessageLookupByLibrary.simpleMessage("Upload Audio First"),
         "Uploading": MessageLookupByLibrary.simpleMessage("Uploading..."),
