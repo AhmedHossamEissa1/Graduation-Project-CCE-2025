@@ -10,8 +10,11 @@ class DetectionCubit extends Cubit<DetectionStates> {
     final List<AudioModel> currentAudios =
         state is AudioLoaded ? List.from((state as AudioLoaded).audios) : [];
 
-    currentAudios
-        .add(AudioModel(filePath: filePath, timestamp: ReturnDateNow()));
+    currentAudios.add(AudioModel(filePath: filePath, timestamp: ReturnDateNow()));
     emit(AudioLoaded(audios: currentAudios));
+  }
+
+  void clearAudios() {
+    emit(AudioLoaded(audios: [])); // Clear the list
   }
 }

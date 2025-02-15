@@ -74,6 +74,9 @@ class DetectionViewBody extends StatelessWidget {
                         );
                       },
                     ),
+
+                    // --------------- results //------------
+
                     SizedBox(height: screenHeight * 0.025),
                     Column(
                       children: [
@@ -87,7 +90,7 @@ class DetectionViewBody extends StatelessWidget {
                             ),
                             GestureDetector(
                               onTap: () {
-                                BlocProvider.of<DetectionCubit>(context);
+                                BlocProvider.of<DetectionCubit>(context).clearAudios();
                               },
                               child: Text(
                                 S.of(context).clearAll,

@@ -7,6 +7,8 @@ abstract class DetectionStates {
 
 class AudioInitial extends DetectionStates {}
 
+class LoadingButton extends DetectionStates {}
+
 class AudioLoaded extends DetectionStates {
   final List<AudioModel> audios;
 
