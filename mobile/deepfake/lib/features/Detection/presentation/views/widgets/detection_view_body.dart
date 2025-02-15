@@ -51,12 +51,11 @@ class DetectionViewBody extends StatelessWidget {
 
                         return CustomCard(
                           cardId: "card1",
-                          onPressed: () async {
-                            final pickedFilePath = '';
-                            if (pickedFilePath != null) {
-                              BlocProvider.of<UploadingCubit>(context)
-                                  .upload(pickedFilePath.toString());
-                            }
+                          onPressed: () {
+                            // log("card id 1");
+                            BlocProvider.of<UploadingCubit>(context)
+                                .upload("card1");
+                            audioPicker();
                           },
                           cardModel: getCardDetectionUploadModel(context),
                           customButton: CustomButton(
