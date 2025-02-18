@@ -12,6 +12,7 @@ import 'package:deepfake/features/speech_to_speech/presentation/manager/uploadin
 import 'package:deepfake/features/speech_to_speech/presentation/views/record_view.dart';
 import 'package:deepfake/features/speech_to_speech/presentation/views/result_view.dart';
 import 'package:deepfake/features/speech_to_speech/presentation/views/speech_view.dart';
+import 'package:deepfake/features/text_to_speech/views/text_to_speech_view.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
@@ -28,6 +29,7 @@ abstract class AppRouter {
   static const kResultView = '/resultView';
   static const kProfileView = '/profileView';
   static const kRecordView = '/recordView';
+  static const kTextToSpeech= '/textToSpeech';
 
   static final router = GoRouter(
     initialLocation: kHomeView, // default start
@@ -80,6 +82,10 @@ abstract class AppRouter {
       GoRoute(
         path: kGameView,
         builder: (context, state) => const GameView(),
+      ),
+      GoRoute(
+        path: kTextToSpeech,
+        builder: (context, state) => const TextToSpeechView(),
       ),
 
       GoRoute(

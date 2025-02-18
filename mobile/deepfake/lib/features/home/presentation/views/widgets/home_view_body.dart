@@ -41,11 +41,11 @@ class HomeViewBody extends StatelessWidget {
         CustomHomecard(
           onTap: () {
             // log("click");
-            GoRouter.of(context).push(AppRouter.kDetectionView);
+            GoRouter.of(context).push(AppRouter.kTextToSpeech);
           },
-          img: Assets.assetsImagesLamb,
-          title: S.of(context).DetectionHomeCardTitle,
-          description: S.of(context).DetectionHomeCardDescription,
+          img: Assets.assetsTextToSpeech,
+          title: S.of(context).TextToSpeechHomeCardTitle,
+          description: S.of(context).TextToSpeechHomeCardDescription,
         ),
         CustomHomecard(
           onTap: () {
