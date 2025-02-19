@@ -7,11 +7,13 @@ import 'package:deepfake/core/widgets/custom_buttons.dart';
 import 'package:deepfake/core/widgets/custom_card.dart';
 import 'package:deepfake/core/widgets/custom_scaffold_massegnger.dart';
 import 'package:deepfake/features/Detection/Data/Models/sound_card_model.dart';
+import 'package:deepfake/features/Detection/Data/services/detection_service.dart';
 import 'package:deepfake/features/Detection/presentation/manager/detection_cubit/detection_cubit.dart';
 import 'package:deepfake/features/Detection/presentation/manager/detection_cubit/detection_states.dart';
 import 'package:deepfake/features/Detection/presentation/views/widgets/sound_card.dart';
 import 'package:deepfake/features/speech_to_speech/presentation/manager/uploading/uploading_cubit.dart';
 import 'package:deepfake/generated/l10n.dart';
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:path/path.dart' as p; // Import this
@@ -59,16 +61,40 @@ class DetectionViewBody extends StatelessWidget {
                           },
                           cardModel: getCardDetectionUploadModel(context),
                           customButton: CustomButton(
-                            onPressed: () {
-                              if (filePath != null) {
-                                // Only add audio, don't pick again
-                                BlocProvider.of<DetectionCubit>(context)
-                                    .addAudio(filePath);
-                              } else {
-                                customScaffold(context,
-                                    message: S.of(context).UploadWarning);
-                              }
-                            },
+                            onPressed: () async {
+  if (filePath != null) {
+    try {
+      // Convert file to FormData
+      FormData formData = FormData.fromMap({
+        "audio": await MultipartFile.fromFile(filePath, filename: p.basename(filePath)),
+      });
+
+      // Send the request using Dio
+      Response response = await Dio().post(
+        "http://10.0.2.2:4000/predict", // Replace with actual backend endpoint
+        data: formData,
+        options: Options(
+          headers: {"Content-Type": "multipart/form-data"},
+        ),
+      );
+
+      // Handle JSON response
+      if (response.statusCode == 200) {
+        var jsonResponse = response.data;
+        
+        // Dispatch response to the cubit
+        BlocProvider.of<DetectionCubit>(context).uploadAndDetectAudio(jsonResponse);
+      } else {
+        customScaffold(context, message: "Error: ${response.statusCode}");
+      }
+    } catch (e) {
+      customScaffold(context, message: "Upload failed: $e");
+    }
+  } else {
+    customScaffold(context, message: S.of(context).UploadWarning);
+  }
+},
+
                             text: S.of(context).detect,
                           ),
                         );
@@ -90,7 +116,8 @@ class DetectionViewBody extends StatelessWidget {
                             ),
                             GestureDetector(
                               onTap: () {
-                                BlocProvider.of<DetectionCubit>(context).clearAudios();
+                                BlocProvider.of<DetectionCubit>(context)
+                                    .clearAudios();
                               },
                               child: Text(
                                 S.of(context).clearAll,

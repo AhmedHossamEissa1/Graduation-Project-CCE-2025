@@ -11,8 +11,8 @@ class DetectionService {
     try {
       // Replace with your actual endpoint. For Android emulator use 10.0.2.2.
       final response = await dio.post(
-        'http://10.0.2.2:4000/sendMessage',
-        data: {'message': text},
+        'http://10.0.2.2:4000/predict',
+        data: {'audio': 'text'},
       );
       log("Response from HTTP: ${response.data}");
     } catch (e) {
