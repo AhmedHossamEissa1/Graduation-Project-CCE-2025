@@ -195,9 +195,9 @@ app.post("/predict", upload.single('audio') ,async(req, res) => {
         // const id = req.user.id;
     
         // Placeholder: Process the audio file as needed
-        // console.log("Audio file uploaded:", filePath);
+        console.log("Audio file uploaded:", filePath);
 
-        // const audioData = fs.readFileSync(filePath);
+        const audioData = fs.readFileSync(filePath);
 
         // Read the uploaded file
         const fileStream = fs.createReadStream(filePath);
