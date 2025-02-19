@@ -23,10 +23,10 @@ processor = Wav2Vec2Processor.from_pretrained("facebook/wav2vec2-base-960h", use
 wav2vec_model = Wav2Vec2ForSequenceClassification.from_pretrained(
     "facebook/wav2vec2-base", num_labels=2, attention_dropout=0.1, hidden_dropout=0.1
 )
-wav2vec_model.load_state_dict(torch.load("D:\\Graduation Project AI models\\Detection model\\best_wav2vec_model (1).pth", map_location=device))
+wav2vec_model.load_state_dict(torch.load("D:\\Detection model\\Detection model\\best_wav2vec_model (1).pth", map_location=device))
 wav2vec_model.to(device)
 wav2vec_model.eval()
-
+# "D:\Detection model\Detection model\best_cnn_model (1).pth"
 # Define CNN model class
 class SEBlock(torch.nn.Module):
     def __init__(self, channels, reduction=16):
@@ -81,7 +81,7 @@ class CNNModel(torch.nn.Module):
 
 # Load CNN model
 cnn_model = CNNModel(num_classes=2)
-cnn_model.load_state_dict(torch.load("D:\\Graduation Project AI models\\Detection model\\best_cnn_model (1).pth", map_location=device))
+cnn_model.load_state_dict(torch.load("D:\\Detection model\\Detection model\\best_cnn_model (1).pth", map_location=device))
 cnn_model.to(device)
 cnn_model.eval()
 

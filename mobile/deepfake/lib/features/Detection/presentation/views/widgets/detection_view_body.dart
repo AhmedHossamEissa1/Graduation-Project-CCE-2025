@@ -62,39 +62,47 @@ class DetectionViewBody extends StatelessWidget {
                           cardModel: getCardDetectionUploadModel(context),
                           customButton: CustomButton(
                             onPressed: () async {
-  if (filePath != null) {
-    try {
-      // Convert file to FormData
-      FormData formData = FormData.fromMap({
-        "audio": await MultipartFile.fromFile(filePath, filename: p.basename(filePath)),
-      });
+                              if (filePath != null) {
+                                try {
+                                  // Convert file to FormData
+                                  FormData formData = FormData.fromMap({
+                                    "audio": await MultipartFile.fromFile(
+                                        filePath,
+                                        filename: p.basename(filePath)),
+                                  });
 
-      // Send the request using Dio
-      Response response = await Dio().post(
-        "http://10.0.2.2:4000/predict", // Replace with actual backend endpoint
-        data: formData,
-        options: Options(
-          headers: {"Content-Type": "multipart/form-data"},
-        ),
-      );
+                                  // Send the request using Dio
+                                  Response response = await Dio().post(
+                                    "http://10.0.2.2:4000/predict", // Replace with actual backend endpoint
+                                    data: formData,
+                                    options: Options(
+                                      headers: {
+                                        "Content-Type": "multipart/form-data"
+                                      },
+                                    ),
+                                  );
 
-      // Handle JSON response
-      if (response.statusCode == 200) {
-        var jsonResponse = response.data;
-        
-        // Dispatch response to the cubit
-        BlocProvider.of<DetectionCubit>(context).uploadAndDetectAudio(jsonResponse);
-      } else {
-        customScaffold(context, message: "Error: ${response.statusCode}");
-      }
-    } catch (e) {
-      customScaffold(context, message: "Upload failed: $e");
-    }
-  } else {
-    customScaffold(context, message: S.of(context).UploadWarning);
-  }
-},
+                                  // Handle JSON response
+                                  if (response.statusCode == 200) {
+                                    var jsonResponse = response.data;
 
+                                    // Dispatch response to the cubit
+                                    BlocProvider.of<DetectionCubit>(context)
+                                        .uploadAndDetectAudio(jsonResponse);
+                                  } else {
+                                    customScaffold(context,
+                                        message:
+                                            "Error: ${response.statusCode}");
+                                  }
+                                } catch (e) {
+                                  customScaffold(context,
+                                      message: "Upload failed: $e");
+                                }
+                              } else {
+                                customScaffold(context,
+                                    message: S.of(context).UploadWarning);
+                              }
+                            },
                             text: S.of(context).detect,
                           ),
                         );
