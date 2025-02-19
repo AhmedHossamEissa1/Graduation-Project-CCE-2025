@@ -82,25 +82,18 @@ class DetectionViewBody extends StatelessWidget {
                                     ),
                                   );
 
-                                  // Handle JSON response
-                                  if (response.statusCode == 200) {
-                                    var jsonResponse = response.data;
+                                  // Assuming the backend response contains prediction and confidence_score in JSON format
+                                  var prediction = response.data[
+                                      'prediction']; // Extract prediction from response
+                                  var confidenceScore = response.data[
+                                      'confidence_score']; // Extract confidence score
 
-                                    // Dispatch response to the cubit
-                                    BlocProvider.of<DetectionCubit>(context)
-                                        .uploadAndDetectAudio(jsonResponse);
-                                  } else {
-                                    customScaffold(context,
-                                        message:
-                                            "Error: ${response.statusCode}");
-                                  }
+                                  // Update the UI with the prediction result
+                                  BlocProvider.of<DetectionCubit>(context)
+                                      .addAudio(filePath, prediction);
                                 } catch (e) {
-                                  customScaffold(context,
-                                      message: "Upload failed: $e");
+                                  // Handle error
                                 }
-                              } else {
-                                customScaffold(context,
-                                    message: S.of(context).UploadWarning);
                               }
                             },
                             text: S.of(context).detect,
@@ -142,6 +135,9 @@ class DetectionViewBody extends StatelessWidget {
                           height: screenHeight * 0.4, // Prevents layout issues
                           child: BlocBuilder<DetectionCubit, DetectionStates>(
                             builder: (context, state) {
+                              if (state is DetectionLoading) {
+                                return CircularProgressIndicator();
+                              }
                               if (state is AudioLoaded &&
                                   state.audios.isNotEmpty) {
                                 return ListView.builder(
@@ -152,16 +148,29 @@ class DetectionViewBody extends StatelessWidget {
                                         p.basenameWithoutExtension(audio
                                             .filePath); // Extract file name
 
-                                    return ListTile(
-                                      title: Text(
-                                        fileName, // Display only the music name
-                                        style: Styles.textStyle10,
-                                      ),
-                                      subtitle: Text(
-                                        audio.timestamp.toString(),
-                                        style: Styles.textStyle10
-                                            .copyWith(color: Colors.red),
-                                      ),
+                                    return Column(
+                                      children: [
+                                        Text(fileName,
+                                            style:
+                                                TextStyle(color: Colors.white)),
+                                        Text(
+                                          audio.timestamp.toString(),
+                                          style: Styles.textStyle18
+                                              .copyWith(color: Colors.red),
+                                        ), // Display timestamp
+                                        Text(
+                                            audio.prediction ??
+                                                'No prediction available',
+                                            style: TextStyle(
+                                                color:
+                                                    audio.prediction == 'Real'
+                                                        ? Colors.green
+                                                        : Colors.red)),
+                                        SizedBox(
+                                          height: 50,
+                                        ), // Display prediction
+                                        // Display confidence score
+                                      ],
                                     );
                                   },
                                 );
