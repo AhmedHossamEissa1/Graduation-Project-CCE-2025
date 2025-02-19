@@ -12,6 +12,7 @@ import axios from "axios";
 import fs from "fs";
 import multer from "multer";
 import FormData from "form-data";
+
 // import { profile } from "console";
 // import { WebSocketServer } from "ws";
 
@@ -220,7 +221,6 @@ app.post("/predict", upload.single('audio') ,async(req, res) => {
         //     const database = await db.query("INSERT INTO detected_audios(file_name, audio_data, audio_type, detection_value, date, user_id) VALUES($1, $2, $3, $4, $5, $6)", [fileName, audioData, audioType, response.data.prediction, uploadTime, id] );
         // }
 
-        
 
 
         console.log(response.data);

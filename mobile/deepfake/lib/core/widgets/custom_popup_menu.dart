@@ -71,9 +71,12 @@ void selectPage(int value, BuildContext context) {
       GoRouter.of(context).push(AppRouter.kSpeechView);
       break;
     case 2:
-      GoRouter.of(context).push(AppRouter.kGameView);
+      GoRouter.of(context).push(AppRouter.kTextToSpeech);
       break;
     case 3:
+      GoRouter.of(context).push(AppRouter.kGameView);
+      break;
+    case 4:
       GoRouter.of(context).push(AppRouter.kAboutView);
       break;
   }
