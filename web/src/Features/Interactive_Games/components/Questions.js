@@ -52,6 +52,7 @@ export default function Questions() {
       if (!response.ok) {
         throw new Error("Failed to fetch audio");
       }
+      // console.log(response);
       const audioBlob = await response.blob();
       const audioUrl = URL.createObjectURL(audioBlob);
       setAudioSrc(audioUrl);
