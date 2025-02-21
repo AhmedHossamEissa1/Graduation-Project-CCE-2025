@@ -44,8 +44,8 @@ class HomeViewBody extends StatelessWidget {
             GoRouter.of(context).push(AppRouter.kTextToSpeech);
           },
           img: Assets.assetsTextToSpeech,
-          title: S.of(context).TextToSpeechHomeCardTitle,
-          description: S.of(context).TextToSpeechHomeCardDescription,
+          title: S.of(context).CardSpeechTitle,
+          description: S.of(context).CardSpeechDescription,
         ),
         CustomHomecard(
           onTap: () {
@@ -69,7 +69,7 @@ class HomeViewBody extends StatelessWidget {
               ),
               Text(
                 S.of(context).watchVideo,
-                style: TextStyle(
+                style: const TextStyle(
                     color: Color(0xffE974D0),
                     fontSize: 20,
                     decoration: TextDecoration.underline,

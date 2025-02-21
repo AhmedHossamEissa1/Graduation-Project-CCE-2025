@@ -289,25 +289,6 @@ class S {
       args: [],
     );
   }
-  /// `Speech To Speech`
-  String get TextToSpeechHomeCardTitle {
-    return Intl.message(
-      'Text To Speech',
-      name: 'TextToSpeechHomeCardTitle',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `AI technology allows for highly realistic voice conversions, opening up new possibilities in entertainment, content creation, and beyond.`
-  String get TextToSpeechHomeCardDescription {
-    return Intl.message(
-      'converts text into spoken audio using AI. It enhances user interaction, accessibility, and automation in applications like virtual assistants and learning tools.',
-      name: 'TextToSpeechHomeCardDescription',
-      desc: '',
-      args: [],
-    );
-  }
 
   /// `Interactive Games`
   String get GameHomeCardTitle {

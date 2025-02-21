@@ -26,35 +26,35 @@ class CustomPopupMenu extends StatelessWidget {
           value: 0,
           child: ListTile(
             leading: const Icon(Icons.music_note, color: Colors.black),
-            title: Text("${S.of(context).DetectionHomeCardTitle}"),
+            title: Text(S.of(context).DetectionHomeCardTitle),
           ),
         ),
         PopupMenuItem(
           value: 1,
           child: ListTile(
             leading: const Icon(Icons.record_voice_over, color: Colors.black),
-            title: Text("${S.of(context).SpeechToSpeechHomeCardTitle}"),
+            title: Text(S.of(context).SpeechToSpeechHomeCardTitle),
           ),
         ),
         PopupMenuItem(
           value: 2,
           child: ListTile(
             leading: const Icon(Icons.menu_book, color: Colors.black),
-            title: Text("${S.of(context).TextToSpeechHomeCardTitle}"),
+            title: Text(S.of(context).CardSpeechTitle),
           ),
         ),
         PopupMenuItem(
           value: 3,
           child: ListTile(
             leading: const Icon(Icons.videogame_asset, color: Colors.black),
-            title: Text("${S.of(context).GameHomeCardTitle}"),
+            title: Text(S.of(context).GameHomeCardTitle),
           ),
         ),
         PopupMenuItem(
           value: 4,
           child: ListTile(
             leading: const Icon(Icons.info, color: Colors.black),
-            title: Text("${S.of(context).about}"),
+            title: Text(S.of(context).about),
           ),
         ),
       ],

@@ -1,3 +1,5 @@
+import 'package:deepfake/core/services/shared_prefrences_single_tone.dart';
+import 'package:deepfake/core/utils/constants.dart';
 import 'package:deepfake/core/utils/cubits/dark_cubit/dark_cubit.dart';
 import 'package:deepfake/core/utils/cubits/dark_cubit/dark_stataes.dart';
 import 'package:deepfake/features/profile/presentation/views/widgets/profile_item_toggle.dart';
@@ -13,7 +15,7 @@ class ProfileDarkmode extends StatelessWidget {
     return BlocBuilder<ThemeCubit, ThemeModeStates>(
       builder: (context, state) {
         return ProfileItemToggle(
-            switcherValue: false,
+            switcherValue: SharedPreferencesSingleton.getBool(kisDarkmode),
             txt: S.of(context).darkMode,
             icon: Icons.dark_mode_outlined,
             onTap: () {
