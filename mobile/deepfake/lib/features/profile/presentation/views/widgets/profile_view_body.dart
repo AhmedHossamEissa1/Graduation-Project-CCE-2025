@@ -21,40 +21,43 @@ class ProfileViewBody extends StatelessWidget {
     return GradientBackground(
         child: Center(
       child: SingleChildScrollView(
-        child: Column(
-          children: [
-            SizedBox(
-              height: screenheight * 0.08,
-            ),
-            Text(
-              S.of(context).profile,
-              style: Styles.textStyle24.copyWith(fontWeight: FontWeight.w300),
-            ),
-            SizedBox(
-              height: screenheight * 0.05,
-            ),
-            const ProfileDataRow(),
-            SizedBox(
-              height: screenheight * 0.03,
-            ),
-            const Divider(
-              color: Colors.white,
-              thickness: 2,
-            ),
-            SizedBox(
-              height: screenheight * 0.03,
-            ),
-            const ProfileLanguage(
-              
-            ),
-            const ProfileDarkmode(),
-            const ProfileEmail(),
-            const ProfilePhone(),
-            const ProfilePayment(),
-            const ProfileHelpcentre(),
-            const ProfileContactus(),
-            const ProfileLogout(),
-          ],
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          child: Column(
+            children: [
+              SizedBox(
+                height: screenheight * 0.08,
+              ),
+              Text(
+                S.of(context).profile,
+                style: Styles.textStyle24.copyWith(fontWeight: FontWeight.w300),
+              ),
+              SizedBox(
+                height: screenheight * 0.05,
+              ),
+              const ProfileDataRow(),
+              SizedBox(
+                height: screenheight * 0.03,
+              ),
+              const Divider(
+                color: Colors.white,
+                thickness: 2,
+              ),
+              SizedBox(
+                height: screenheight * 0.03,
+              ),
+              const ProfileLanguage(
+                
+              ),
+              const ProfileDarkmode(),
+              const ProfileEmail(),
+              const ProfilePhone(),
+              const ProfilePayment(),
+              const ProfileHelpcentre(),
+              const ProfileContactus(),
+              const ProfileLogout(),
+            ],
+          ),
         ),
       ),
     ));

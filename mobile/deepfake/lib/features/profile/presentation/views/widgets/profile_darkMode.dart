@@ -1,4 +1,5 @@
 import 'package:deepfake/core/utils/cubits/dark_cubit/dark_cubit.dart';
+import 'package:deepfake/core/utils/cubits/dark_cubit/dark_stataes.dart';
 import 'package:deepfake/features/profile/presentation/views/widgets/profile_item_toggle.dart';
 import 'package:deepfake/generated/l10n.dart';
 import 'package:flutter/material.dart';
@@ -9,11 +10,16 @@ class ProfileDarkmode extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ProfileItemToggle(
-        txt: S.of(context).darkMode,
-        icon: Icons.dark_mode_outlined,
-        onTap: () {
-          BlocProvider.of<ThemeCubit>(context).toggleDarkMode();
-        });
+    return BlocBuilder<ThemeCubit, ThemeModeStates>(
+      builder: (context, state) {
+        return ProfileItemToggle(
+            switcherValue: false,
+            txt: S.of(context).darkMode,
+            icon: Icons.dark_mode_outlined,
+            onTap: () {
+              BlocProvider.of<ThemeCubit>(context).toggleDarkMode();
+            });
+      },
+    );
   }
 }

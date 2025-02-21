@@ -22,7 +22,8 @@ class MessageLookup extends MessageLookupByLibrary {
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
-        "AppName": MessageLookupByLibrary.simpleMessage("محول وكاشف الاصوات"),
+        "AppName":
+            MessageLookupByLibrary.simpleMessage("التزييف الصوتي العميق"),
         "CardDetectionDescription": MessageLookupByLibrary.simpleMessage(
             "قم برفع ملف صوتي (الحد الأقصى لحجم الملف: 50 ميجابايت) (wav). سيقوم الذكاء الاصطناعي بتقليد أسلوبك في التحدث."),
         "CardDetectionhTitle":

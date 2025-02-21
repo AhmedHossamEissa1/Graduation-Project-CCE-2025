@@ -1,5 +1,6 @@
 import 'package:deepfake/core/dependency_injection/service_locator.dart';
 import 'package:deepfake/core/routing/app_router.dart';
+import 'package:deepfake/core/services/shared_prefrences_single_tone.dart';
 import 'package:deepfake/core/utils/cubits/dark_cubit/dark_cubit.dart';
 import 'package:deepfake/core/utils/cubits/dark_cubit/dark_stataes.dart';
 import 'package:deepfake/core/utils/cubits/language_cubit/language_cubit.dart';
@@ -11,13 +12,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 
-void main() {
-
-
-
+void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   setUpServiceLocator();
   Bloc.observer = SimpleBlocObserver();
+  await SharedPreferencesSingleton.init();
   runApp(const DeepFake());
 }
 
@@ -28,8 +27,8 @@ class DeepFake extends StatelessWidget {
   Widget build(BuildContext context) {
     return MultiBlocProvider(
       providers: [
-        BlocProvider(create: (context) => LanguageCubit()),
-        BlocProvider(create: (context) => ThemeCubit()),
+        BlocProvider(create: (context) => LanguageCubit(),),
+        BlocProvider(create: (context) => ThemeCubit(),),
       ],
       child: BlocBuilder<ThemeCubit, ThemeModeStates>(
         builder: (context, themeState) {

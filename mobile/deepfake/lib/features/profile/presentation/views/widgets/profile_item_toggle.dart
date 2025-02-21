@@ -7,9 +7,14 @@ class ProfileItemToggle extends StatefulWidget {
   final String txt;
   final IconData icon;
   final void Function()? onTap;
+  final bool switcherValue;
 
   const ProfileItemToggle(
-      {super.key, required this.txt, required this.icon, required this.onTap});
+      {super.key,
+      required this.txt,
+      required this.icon,
+      required this.onTap,
+      required this.switcherValue});
 
   @override
   State<ProfileItemToggle> createState() => _ProfileItemToggleState();
@@ -51,18 +56,14 @@ class _ProfileItemToggleState extends State<ProfileItemToggle> {
             child: Transform.scale(
               scale: 1, // Adjust the size of the switch
               child: Switch(
-                value: isSwitched,
+                value: widget.switcherValue,
                 onChanged: (value) {
-                  setState(() {
-                    isSwitched = value;
-                  });
                   log("press language changer in the profile item");
                   if (widget.onTap != null) {
                     widget.onTap!();
                   }
                 },
-                activeTrackColor:
-                    Colors.purple.shade700, // Background when ON
+                activeTrackColor: Colors.purple.shade700, // Background when ON
                 activeColor: Colors.white, // Thumb color when ON
                 inactiveTrackColor: Colors.grey, // Background when OFF
                 inactiveThumbColor: Colors.white, // Thumb color when OFF

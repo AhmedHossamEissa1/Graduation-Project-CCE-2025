@@ -3,7 +3,6 @@
 
 import 'package:deepfake/core/utils/app_images.dart';
 import 'package:deepfake/core/utils/models/custom_card_model.dart';
-import 'package:deepfake/features/Detection/Data/Models/sound_card_model.dart';
 import 'package:flutter/material.dart';
 
 //padding and sizedbox
@@ -16,6 +15,7 @@ const kSizedBox16 = SizedBox(
 
 const kEmail = "a@gmail.com";
 const kPassword = "123456789@";
+const kIsArabicLanguage = "isArabic";
 //colors
 const kPadding16 = EdgeInsets.all(16);
 const kPrimaryColor = Color(0xffF8F8F8);
@@ -35,18 +35,17 @@ const kGradientCardLightMode = LinearGradient(
   ],
 );
 
-
- const kGradientCardDarkMode = LinearGradient(    colors: [
-                  Color(0xFF000000), // Adjusted for dark mode
-                  Color(0xFF1A1A1A),
-                  Color(0xFF333333),
-                  Color(0xFF4D4D4D),
-                  Color(0xFF666666),
-                ],
-                begin: Alignment(-3.6, 0),
-                end: Alignment.topRight,
-             );
-
+const kGradientCardDarkMode = LinearGradient(
+  colors: [
+    Color(0xFF000000), // Adjusted for dark mode
+    Color(0xFF1A1A1A),
+    Color(0xFF333333),
+    Color(0xFF4D4D4D),
+    Color(0xFF666666),
+  ],
+  begin: Alignment(-3.6, 0),
+  end: Alignment.topRight,
+);
 
 const kGradientButton = LinearGradient(
   colors: [
@@ -79,6 +78,3 @@ final CustomCardModel kCardUploadRecordModel = CustomCardModel(
       "Record yourself directly from your browser. The AI voice you select will imitate your speaking style, including cadence, vocal range, speed, and intonation.",
   title: "From live audio recording",
 );
-
-
-
