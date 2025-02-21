@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:deepfake/core/utils/helper/get_cards.dart';
 import 'package:deepfake/core/utils/helper/pick_audio.dart';
 import 'package:deepfake/core/utils/styles.dart';
@@ -8,6 +10,8 @@ import 'package:deepfake/features/Detection/presentation/manager/detection_cubit
 import 'package:deepfake/features/Detection/presentation/manager/detection_cubit/detection_states.dart';
 import 'package:deepfake/features/Detection/presentation/manager/load_page_cubit/load_page_cubit.dart';
 import 'package:deepfake/features/Detection/presentation/manager/load_page_cubit/load_page_states.dart';
+import 'package:deepfake/features/Detection/presentation/views/widgets/sound_player_detection.dart';
+import 'package:deepfake/features/games/presentation/views/widgets/sound_player.dart';
 import 'package:deepfake/features/speech_to_speech/presentation/manager/uploading/uploading_cubit.dart';
 import 'package:deepfake/generated/l10n.dart';
 import 'package:dio/dio.dart';
@@ -114,6 +118,17 @@ class DetectionViewBody extends StatelessWidget {
                         );
                       },
                     ),
+                    SizedBox(
+                      height: 40,
+                    ),
+                    SoundPlayerDetection(
+                      audioUrl:
+                          '/data/user/0/com.example.deepfake/cache/file_picker/1740156949510/Hello my name is Ast.wav'
+                              .replaceAll('\\', '/'),
+                    ),
+                    SizedBox(
+                      height: 50,
+                    ),
                     SizedBox(height: screenHeight * 0.025),
                     Column(
                       children: [
@@ -152,6 +167,7 @@ class DetectionViewBody extends StatelessWidget {
                                 children: state.audios.map((audio) {
                                   final String fileName = p
                                       .basenameWithoutExtension(audio.filePath);
+                                  print(p.Style.url);
 
                                   return Column(
                                     children: [
