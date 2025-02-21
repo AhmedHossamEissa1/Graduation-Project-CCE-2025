@@ -2,7 +2,9 @@ import 'package:deepfake/features/signIn_signUp/presentation/views/widgets/count
 import 'package:flutter/material.dart';
 
 class Countryform extends StatefulWidget {
-  const Countryform({super.key});
+  final TextEditingController controller; // Controller to hold selected country
+
+  const Countryform({super.key, required this.controller});
 
   @override
   State<Countryform> createState() => _CountryformState();
@@ -10,19 +12,24 @@ class Countryform extends StatefulWidget {
 
 class _CountryformState extends State<Countryform> {
   String? selectedCountry = "Egypt";
-  // Holds the selected country
+
+  @override
+  void initState() {
+    super.initState();
+    widget.controller.text = selectedCountry!; // Initialize controller
+  }
 
   @override
   Widget build(BuildContext context) {
     return DropdownButtonFormField<String>(
-      value: selectedCountry, // The currently selected value
-      decoration:const InputDecoration(
+      value: selectedCountry,
+      decoration: const InputDecoration(
         floatingLabelBehavior: FloatingLabelBehavior.always,
-        enabledBorder:  OutlineInputBorder(
+        enabledBorder: OutlineInputBorder(
           gapPadding: 10,
           borderSide: BorderSide(color: Color(0xff0F1D45)),
         ),
-        focusedBorder:  OutlineInputBorder(
+        focusedBorder: OutlineInputBorder(
           gapPadding: 10,
           borderSide: BorderSide(color: Color(0xff0F1D45)),
         ),
@@ -36,7 +43,8 @@ class _CountryformState extends State<Countryform> {
       }).toList(),
       onChanged: (value) {
         setState(() {
-          selectedCountry = value; // Update the selected country
+          selectedCountry = value;
+          widget.controller.text = value!; // Update controller value
         });
       },
     );

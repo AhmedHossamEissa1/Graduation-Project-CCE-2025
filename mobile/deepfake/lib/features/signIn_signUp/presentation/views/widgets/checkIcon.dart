@@ -2,15 +2,15 @@ import 'package:deepfake/core/utils/constants.dart';
 import 'package:flutter/material.dart';
 
 class CheckIcon extends StatefulWidget {
-  const CheckIcon({super.key});
+  final ValueNotifier<bool> controller; // Required controller
+
+  CheckIcon({super.key, required this.controller});
 
   @override
   State<CheckIcon> createState() => _CheckIconState();
 }
 
 class _CheckIconState extends State<CheckIcon> {
-  bool flag = true;
-
   @override
   Widget build(BuildContext context) {
     double screenWidth = MediaQuery.of(context).size.width;
@@ -18,25 +18,25 @@ class _CheckIconState extends State<CheckIcon> {
 
     return GestureDetector(
       onTap: () {
-        setState(() {
-          flag = !flag; // Toggle the flag value
-        });
+        widget.controller.value = !widget.controller.value; // Toggle value
       },
-      child: Container(
-        width: screenWidth * 0.075,
-        height: screenHeight * 0.04,
-        decoration: BoxDecoration(
-          gradient: kGradientButton,
-          borderRadius: BorderRadius.circular(3),
-        ),
-        child: Center(
-          child: flag
-              ? const SizedBox.shrink() // Empty space
-              : const Icon(
-                  Icons.check,
-                  color: Colors.white,
-                ),
-        ),
+      child: ValueListenableBuilder<bool>(
+        valueListenable: widget.controller,
+        builder: (context, isChecked, child) {
+          return Container(
+            width: screenWidth * 0.075,
+            height: screenHeight * 0.04,
+            decoration: BoxDecoration(
+              gradient: kGradientButton,
+              borderRadius: BorderRadius.circular(3),
+            ),
+            child: Center(
+              child: isChecked
+                  ? const Icon(Icons.check, color: Colors.white) // Show checkmark
+                  : const SizedBox.shrink(), // Empty when unchecked
+            ),
+          );
+        },
       ),
     );
   }

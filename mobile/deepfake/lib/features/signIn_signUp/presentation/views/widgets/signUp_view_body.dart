@@ -15,6 +15,9 @@ class SignUpViewBody extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.center,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          SizedBox(
+            height: screenheight * 0.03,
+          ),
           Text(
             "Create Your Account",
             style: Styles.textStyle22,
@@ -24,7 +27,6 @@ class SignUpViewBody extends StatelessWidget {
           ),
           Container(
             width: screenWidth * 0.9,
-            height: screenheight * 0.66,
             decoration: BoxDecoration(
               color: const Color(0xffF8F8F8),
               borderRadius: BorderRadius.circular(
@@ -35,7 +37,8 @@ class SignUpViewBody extends StatelessWidget {
               padding: const EdgeInsets.only(right: 15, left: 15, top: 40),
               child: CustomformsignUp(),
             ),
-          )
+          ),
+          
         ],
       )),
     );

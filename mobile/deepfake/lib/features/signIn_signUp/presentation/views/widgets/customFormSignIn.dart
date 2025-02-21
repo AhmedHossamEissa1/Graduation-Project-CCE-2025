@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:deepfake/core/routing/app_router.dart';
 import 'package:deepfake/features/signIn_signUp/presentation/manager/signInCubit/signIn_cubit.dart';
 import 'package:deepfake/features/signIn_signUp/presentation/manager/signInCubit/signIn_states.dart';
@@ -15,6 +17,7 @@ import 'package:modal_progress_hud_nsn/modal_progress_hud_nsn.dart';
 class Customformsignin extends StatelessWidget {
   final TextEditingController emailController = TextEditingController();
   final TextEditingController passwordController = TextEditingController();
+    final ValueNotifier<bool> checkController = ValueNotifier(false);
   bool isLoading = false;
   String? email;
   String? passwrod;
@@ -74,7 +77,7 @@ class Customformsignin extends StatelessWidget {
                   children: [
                     Row(
                       children: [
-                        const CheckIcon(),
+                         CheckIcon(controller: checkController,),
                         SizedBox(
                           width: screenWidth * 0.02,
                         ),
