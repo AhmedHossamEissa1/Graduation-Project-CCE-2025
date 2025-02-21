@@ -3,15 +3,19 @@ import 'package:deepfake/core/utils/styles.dart';
 import 'package:deepfake/core/widgets/custom_text.dart';
 import 'package:flutter/material.dart';
 
+import 'package:flutter/material.dart';
+
 class CustomButton extends StatelessWidget {
   const CustomButton({
     super.key,
     this.onPressed,
-    required this.text,
+    this.text,
+    this.child,
   });
 
   final VoidCallback? onPressed;
-  final String text;
+  final String? text;
+  final Widget? child; // New property to allow loading indicator or custom content
 
   @override
   Widget build(BuildContext context) {
@@ -29,13 +33,9 @@ class CustomButton extends StatelessWidget {
             kPrimaryColor,
           ),
         ),
-        onPressed: () {
-          if (onPressed != null) {
-            onPressed!();
-          }
-        },
-        child: Text(
-          text,
+        onPressed: onPressed,
+        child: child ?? Text( // Show child if provided, otherwise text
+          text ?? "",
           style: Styles.textStyle14.copyWith(
             color: const Color(0xff502075),
           ),
@@ -44,6 +44,7 @@ class CustomButton extends StatelessWidget {
     );
   }
 }
+
 
 class CustomGameButton extends StatelessWidget {
   final String text;
