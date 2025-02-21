@@ -1,5 +1,4 @@
 import 'package:deepfake/core/utils/styles.dart';
-import 'package:deepfake/core/widgets/gradient_background.dart';
 import 'package:deepfake/features/signIn_signUp/presentation/views/widgets/customFormSignIn.dart';
 import 'package:flutter/material.dart';
 
@@ -10,9 +9,8 @@ class SignInViewBody extends StatelessWidget {
   Widget build(BuildContext context) {
     double screenWidth = MediaQuery.of(context).size.width;
     double screenheight = MediaQuery.of(context).size.height;
-    return GradientBackground(
-        child: Center(
-            child: Column(
+    return Center(
+        child: Column(
       mainAxisAlignment: MainAxisAlignment.center,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -38,6 +36,6 @@ class SignInViewBody extends StatelessWidget {
           ),
         )
       ],
-    )));
+    ));
   }
 }

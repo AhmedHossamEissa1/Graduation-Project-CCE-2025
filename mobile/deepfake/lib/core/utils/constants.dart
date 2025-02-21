@@ -17,6 +17,7 @@ const kEmail = "a@gmail.com";
 const kPassword = "123456789@";
 const kIsArabicLanguage = "isArabic";
 const kisDarkmode = "isDarkmode";
+const kisOnBoardingView = "isOnBoardingView";
 //colors
 const kPadding16 = EdgeInsets.all(16);
 const kPrimaryColor = Color(0xffF8F8F8);

@@ -1,5 +1,4 @@
 import 'package:deepfake/core/utils/styles.dart';
-import 'package:deepfake/core/widgets/gradient_background.dart';
 import 'package:deepfake/features/signIn_signUp/presentation/views/widgets/customFormSignUp.dart';
 import 'package:flutter/material.dart';
 
@@ -10,34 +9,35 @@ class SignUpViewBody extends StatelessWidget {
   Widget build(BuildContext context) {
     double screenWidth = MediaQuery.of(context).size.width;
     double screenheight = MediaQuery.of(context).size.height;
-    return GradientBackground(
-        child: Center(
-            child: Column(
-      mainAxisAlignment: MainAxisAlignment.center,
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          "Create Your Account",
-          style: Styles.textStyle22,
-        ),
-        SizedBox(
-          height: screenheight * 0.02,
-        ),
-        Container(
-          width: screenWidth * 0.9,
-          height: screenheight * 0.66,
-          decoration: BoxDecoration(
-            color: const Color(0xffF8F8F8),
-            borderRadius: BorderRadius.circular(
-              8,
+    return SingleChildScrollView(
+      child: Center(
+          child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            "Create Your Account",
+            style: Styles.textStyle22,
+          ),
+          SizedBox(
+            height: screenheight * 0.02,
+          ),
+          Container(
+            width: screenWidth * 0.9,
+            height: screenheight * 0.66,
+            decoration: BoxDecoration(
+              color: const Color(0xffF8F8F8),
+              borderRadius: BorderRadius.circular(
+                8,
+              ),
             ),
-          ),
-          child: Padding(
-            padding: const EdgeInsets.only(right: 15, left: 15, top: 40),
-            child: CustomformsignUp(),
-          ),
-        )
-      ],
-    )));
+            child: Padding(
+              padding: const EdgeInsets.only(right: 15, left: 15, top: 40),
+              child: CustomformsignUp(),
+            ),
+          )
+        ],
+      )),
+    );
   }
 }

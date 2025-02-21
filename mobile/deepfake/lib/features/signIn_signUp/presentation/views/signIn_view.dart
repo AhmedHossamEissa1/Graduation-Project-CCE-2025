@@ -9,9 +9,12 @@ class SignInView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: Colors.transparent,
       body: BlocProvider(
         create: (context) => SigninCubit(),
-        child: const SignInViewBody(),
+        child: const SafeArea(
+          child: SignInViewBody(),
+        ),
       ),
     );
   }
