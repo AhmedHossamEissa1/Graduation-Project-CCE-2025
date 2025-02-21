@@ -34,7 +34,7 @@ abstract class AppRouter {
   static const kSplashView = '/splashView';
 
   static final router = GoRouter(
-    initialLocation: kSplashView, // default start
+    initialLocation: kSignInView, // default start
     routes: [
       GoRoute(
         //to add new Route (screen)

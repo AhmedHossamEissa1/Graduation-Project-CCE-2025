@@ -23,7 +23,7 @@ class SignInViewBody extends StatelessWidget {
         ),
         Container(
           width: screenWidth * 0.9,
-          height: screenheight * 0.53,
+          height: screenheight * 0.7,
           decoration: BoxDecoration(
             color: const Color(0xffF8F8F8),
             borderRadius: BorderRadius.circular(
