@@ -1,22 +1,24 @@
-import 'package:deepfake/core/utils/constants.dart';
+import 'dart:developer';
+import 'dart:io';
+
 import 'package:deepfake/core/utils/helper/get_cards.dart';
 import 'package:deepfake/core/utils/helper/pick_audio.dart';
 import 'package:deepfake/core/utils/styles.dart';
 import 'package:deepfake/core/widgets/custom_appbar.dart';
 import 'package:deepfake/core/widgets/custom_buttons.dart';
 import 'package:deepfake/core/widgets/custom_card.dart';
-import 'package:deepfake/core/widgets/custom_scaffold_massegnger.dart';
-import 'package:deepfake/features/Detection/Data/Models/sound_card_model.dart';
-import 'package:deepfake/features/Detection/Data/services/detection_service.dart';
 import 'package:deepfake/features/Detection/presentation/manager/detection_cubit/detection_cubit.dart';
 import 'package:deepfake/features/Detection/presentation/manager/detection_cubit/detection_states.dart';
-import 'package:deepfake/features/Detection/presentation/views/widgets/sound_card.dart';
+import 'package:deepfake/features/Detection/presentation/manager/load_page_cubit/load_page_cubit.dart';
+import 'package:deepfake/features/Detection/presentation/manager/load_page_cubit/load_page_states.dart';
+import 'package:deepfake/features/Detection/presentation/views/widgets/audio_file_widget.dart';
+import 'package:deepfake/features/games/presentation/views/widgets/sound_player.dart';
 import 'package:deepfake/features/speech_to_speech/presentation/manager/uploading/uploading_cubit.dart';
 import 'package:deepfake/generated/l10n.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:path/path.dart' as p; // Import this
+import 'package:path/path.dart' as p;
 
 class DetectionViewBody extends StatelessWidget {
   const DetectionViewBody({super.key});
@@ -26,139 +28,184 @@ class DetectionViewBody extends StatelessWidget {
     double screenWidth = MediaQuery.of(context).size.width;
     double screenHeight = MediaQuery.of(context).size.height;
 
-    return  SingleChildScrollView(
-  child: Column(
-    children: [
-      const CustomAppbar(),
-      Padding(
-        padding: const EdgeInsets.only(top: 20, left: 10, right: 10, bottom: 30),
-        child: Container(
-          decoration: BoxDecoration(
-            color: const Color(0xff18183A).withOpacity(0.3),
-            borderRadius: BorderRadius.circular(30),
-          ),
-          child: Padding(
-            padding: const EdgeInsets.only(top: 20, left: 20, right: 20),
-            child: Column(
-              children: [
-                BlocBuilder<UploadingCubit, UploadingState>(
-                  builder: (context, state) {
-                    String? filePath;
-
-                    if (state is UploadingSuccess) {
-                      filePath = state.filePath;
-                    }
-
-                    return CustomCard(
-                      cardId: "card1",
-                      onPressed: () {
-                        BlocProvider.of<UploadingCubit>(context).upload("card1");
-                        audioPicker();
-                      },
-                      cardModel: getCardDetectionUploadModel(context),
-                      customButton: CustomButton(
-                        onPressed: () async {
-                          if (filePath != null) {
-                            try {
-                              FormData formData = FormData.fromMap({
-                                "audio": await MultipartFile.fromFile(
-                                  filePath,
-                                  filename: p.basename(filePath),
-                                ),
-                              });
-
-                              Response response = await Dio().post(
-                                "http://10.0.2.2:4000/predict",
-                                data: formData,
-                                options: Options(
-                                  headers: {"Content-Type": "multipart/form-data"},
-                                ),
-                              );
-
-                              var prediction = response.data['prediction'];
-                              BlocProvider.of<DetectionCubit>(context).addAudio(filePath, prediction);
-                            } catch (e) {
-                              // Handle error
-                            }
-                          }
-                        },
-                        text: S.of(context).detect,
-                      ),
-                    );
-                  },
-                ),
-
-                SizedBox(height: screenHeight * 0.025),
-
-                Column(
+    return SingleChildScrollView(
+      child: Column(
+        children: [
+          const CustomAppbar(),
+          Padding(
+            padding:
+                const EdgeInsets.only(top: 20, left: 10, right: 10, bottom: 30),
+            child: Container(
+              decoration: BoxDecoration(
+                color: const Color(0xff18183A).withOpacity(0.3),
+                borderRadius: BorderRadius.circular(30),
+              ),
+              child: Padding(
+                padding: const EdgeInsets.only(top: 20, left: 20, right: 20),
+                child: Column(
                   children: [
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text(
-                          S.of(context).results,
-                          style: Styles.textStyle16.copyWith(fontWeight: FontWeight.w700),
-                        ),
-                        GestureDetector(
-                          onTap: () {
-                            BlocProvider.of<DetectionCubit>(context).clearAudios();
-                          },
-                          child: Text(
-                            S.of(context).clearAll,
-                            style: Styles.textStyle16.copyWith(
-                              decoration: TextDecoration.underline,
-                              decorationColor: Colors.white,
-                            ),
+                    BlocBuilder<UploadingCubit, UploadingState>(
+                      builder: (context, uploadState) {
+                        final filePath = uploadState is UploadingSuccess
+                            ? uploadState.filePath
+                            : null;
+
+                        return BlocProvider(
+                          create: (context) => LoadPageCubit(),
+                          child: BlocBuilder<LoadPageCubit, LoadPageStates>(
+                            builder: (context, loadState) {
+                              return CustomCard(
+                                cardId: "card1",
+                                onPressed: () {
+                                  BlocProvider.of<UploadingCubit>(context)
+                                      .upload("card1");
+                                  audioPicker();
+                                },
+                                cardModel: getCardDetectionUploadModel(context),
+                                customButton: loadState is Loading
+                                    ? CustomButton(
+                                        child: CircularProgressIndicator(
+                                            color: Colors.black))
+                                    : CustomButton(
+                                        onPressed: () async {
+                                          if (filePath != null) {
+                                            BlocProvider.of<LoadPageCubit>(
+                                                    context)
+                                                .setLoading(true);
+
+                                            try {
+                                              FormData formData =
+                                                  FormData.fromMap({
+                                                "audio": await MultipartFile
+                                                    .fromFile(
+                                                  filePath,
+                                                  filename:
+                                                      p.basename(filePath),
+                                                ),
+                                              });
+
+                                              Response response =
+                                                  await Dio().post(
+                                                "http://10.0.2.2:4000/predict",
+                                                data: formData,
+                                                options: Options(
+                                                  headers: {
+                                                    "Content-Type":
+                                                        "multipart/form-data"
+                                                  },
+                                                ),
+                                              );
+
+                                              var prediction =
+                                                  response.data['prediction'];
+                                              BlocProvider.of<DetectionCubit>(
+                                                      context)
+                                                  .addAudio(
+                                                      filePath, prediction);
+                                            } catch (e) {
+                                              // Handle error
+                                            }
+
+                                            BlocProvider.of<LoadPageCubit>(
+                                                    context)
+                                                .setLoading(false);
+                                          }
+                                        },
+                                        text: S.of(context).detect,
+                                      ),
+                              );
+                            },
                           ),
+                        );
+                      },
+                    ),
+
+                    // AudioFileWidget(
+                    //   audioUrl:
+                    //       '/data/user/0/com.example.deepfake/cache/file_picker/1740156949510/Hello my name is Ast.wav'
+                    //           .replaceAll('\\', '/'),
+                    //   audioName: 'name',
+                    //   timestamp: '43242',
+                    //   isFake: false,
+                    // ),
+
+                    SizedBox(height: screenHeight * 0.025),
+                    Column(
+                      children: [
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Text(
+                              S.of(context).results,
+                              style: Styles.textStyle16
+                                  .copyWith(fontWeight: FontWeight.w700),
+                            ),
+                            GestureDetector(
+                              onTap: () {
+                                BlocProvider.of<DetectionCubit>(context)
+                                    .clearAudios();
+                              },
+                              child: Text(
+                                S.of(context).clearAll,
+                                style: Styles.textStyle16.copyWith(
+                                  decoration: TextDecoration.underline,
+                                  decorationColor: Colors.white,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                        // url :    p.Style.url
+                        // name:   fileName
+                        // real or fake: true or false
+                        // time :audio.timestamp.toString()
+                        SizedBox(height: screenHeight * 0.03),
+                        BlocBuilder<DetectionCubit, DetectionStates>(
+                          builder: (context, state) {
+                            if (state is DetectionLoading) {
+                              return CircularProgressIndicator();
+                            }
+                            if (state is AudioLoaded &&
+                                state.audios.isNotEmpty) {
+                              return Column(
+                                children: state.audios.map((audio) {
+                                  final String fileName = p
+                                      .basenameWithoutExtension(audio.filePath);
+
+                                  return Column(
+                                    children: [
+                                      AudioFileWidget(
+                                        audioName: fileName,
+                                        timestamp: audio.timestamp.toString(),
+                                        isFake: audio.prediction == 'Fake',
+                                        audioUrl: audio.filePath,
+                                        onPressed: () {
+                                          BlocProvider.of<DetectionCubit>(
+                                                  context)
+                                              .removeAudio(audio.filePath);
+                                        },
+                                      ),
+                                      SizedBox(height: 20),
+                                    ],
+                                  );
+                                }).toList(),
+                              );
+                            }
+                            return Center(
+                              child: Text("No audio detected yet.",
+                                  style: TextStyle(color: Colors.white)),
+                            );
+                          },
                         ),
                       ],
                     ),
-                    SizedBox(height: screenHeight * 0.03),
-
-                    SingleChildScrollView(
-                      child: BlocBuilder<DetectionCubit, DetectionStates>(
-                        builder: (context, state) {
-                          if (state is DetectionLoading) {
-                            return CircularProgressIndicator();
-                          }
-                          if (state is AudioLoaded && state.audios.isNotEmpty) {
-                            return Column(
-                              children: state.audios.map((audio) {
-                                final String fileName = p.basenameWithoutExtension(audio.filePath);
-
-                                return Column(
-                                  children: [
-                                    Text(fileName, style: TextStyle(color: Colors.white)),
-                                    Text(
-                                      audio.timestamp.toString(),
-                                      style: Styles.textStyle18.copyWith(color: Colors.red),
-                                    ),
-                                    Text(
-                                      audio.prediction ?? 'No prediction available',
-                                      style: TextStyle(
-                                        color: audio.prediction == 'Real' ? Colors.green : Colors.red,
-                                      ),
-                                    ),
-                                    SizedBox(height: 50),
-                                  ],
-                                );
-                              }).toList(),
-                            );
-                          }
-                          return Center(child: Text("No audio detected yet."));
-                        },
-                      ),
-                    ),
                   ],
                 ),
-              ],
+              ),
             ),
           ),
-        ),
+        ],
       ),
-    ],
-  ),
-);
-
+    );
   }
 }

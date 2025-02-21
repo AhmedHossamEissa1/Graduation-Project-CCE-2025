@@ -10,15 +10,19 @@ class DetectionCubit extends Cubit<DetectionStates> {
   bool isLoading = false;
   DetectionCubit() : super(AudioInitial());
 
-  void addAudio(String filePath,String prediction) {
-     isLoading = false;
+  void addAudio(String filePath, String prediction) {
+    isLoading = false;
     final List<AudioModel> currentAudios =
         state is AudioLoaded ? List.from((state as AudioLoaded).audios) : [];
 
-    currentAudios.add(AudioModel( filePath: filePath, timestamp: ReturnDateNow(), prediction: prediction));
+    currentAudios.add(AudioModel(
+        filePath: filePath,
+        timestamp: ReturnDateNow(),
+        prediction: prediction));
     emit(AudioLoaded(audios: currentAudios));
   }
-   void startLoading() {
+
+  void startLoading() {
     isLoading = true;
     emit(DetectionLoading()); // Add a loading state if needed
   }
@@ -26,28 +30,13 @@ class DetectionCubit extends Cubit<DetectionStates> {
   void clearAudios() {
     emit(AudioLoaded(audios: [])); // Clear the list
   }
+  void removeAudio(String filePath) {
+  if (state is AudioLoaded) {
+    final List<AudioModel> updatedAudios =
+        (state as AudioLoaded).audios.where((audio) => audio.filePath != filePath).toList();
 
-  Future<void> uploadAndDetectAudio(String filePath) async {
-    emit(LoadingButton());
-
-    try {
-      FormData formData = FormData.fromMap({
-        "audio": await MultipartFile.fromFile(filePath, filename: p.basename(filePath)),
-      });
-
-      Response response = await Dio().post(
-        "YOUR_BACKEND_URL_HERE", // Replace with actual backend endpoint
-        data: formData,
-        options: Options(headers: {"Content-Type": "multipart/form-data"}),
-      );
-
-      if (response.statusCode == 200) {
-        emit(DetectionSuccess(jsonResponse: response.data));
-      } else {
-        emit(DetectionError("Error: ${response.statusCode}"));
-      }
-    } catch (e) {
-      emit(DetectionError("Upload failed: $e"));
-    }
+    emit(AudioLoaded(audios: updatedAudios));
   }
+}
+
 }
