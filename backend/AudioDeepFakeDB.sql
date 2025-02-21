@@ -9,8 +9,6 @@ CREATE TABLE users (
 );
 
 -- If table user Table use the following --
-ALTER TABLE users
-DROP COLUMN phone_number;
 
 CREATE TYPE real_fake AS ENUM('Real', 'Fake');
 

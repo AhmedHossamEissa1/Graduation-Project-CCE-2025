@@ -2,43 +2,45 @@ import React, { useState, useEffect } from "react";
 import "../styles/questions.css";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
-
+import Reset from "./Reset";
 
 export default function Questions() {
   const [score, setScore] = useState(0);
   const [round, setRound] = useState(0);
-  const [audioSrc, setAudioSrc] = useState(null); 
+  const [audioSrc, setAudioSrc] = useState(null);
   const [isAuthorized, setIsAuthorized] = useState(null);
-  const [correctType, setCorrectType] = useState("")
+  const [correctType, setCorrectType] = useState("");
+  const [gameOver, setGameOver] = useState(false);
   const { t } = useTranslation();
   const navigate = useNavigate();
 
-  useEffect(()=> {
-    const checkAuth = async ()=>{
+  useEffect(() => {
+    const checkAuth = async () => {
       try {
         const response = await fetch("http://localhost:4000/checkAuth", {
           method: "GET",
-          credentials: "include"
+          credentials: "include",
         });
 
-
-        if (!response.ok){
+        if (!response.ok) {
           throw new Error("Unauthorized");
         }
 
         const data = await response.json();
-        console.log("Authorized User:", data.user);
         setIsAuthorized(true);
       } catch (error) {
-        console.error("Authorization error:", error);
         setIsAuthorized(false);
         navigate("/sign-in");
       }
     };
-      checkAuth();
-
+    checkAuth();
   }, [navigate]);
 
+  useEffect(() => {
+    if (round === 5) {
+      setGameOver(true);
+    }
+  }, [round]);
 
   useEffect(() => {
     fetchAudio();
@@ -47,68 +49,81 @@ export default function Questions() {
   const fetchAudio = async () => {
     try {
       const response = await fetch("http://localhost:4000/game", {
-        credentials: "include"
+        credentials: "include",
       });
-      if (!response.ok) {
-        throw new Error("Failed to fetch audio");
-      }
-      // console.log(response);
       const audioBlob = await response.blob();
       const audioUrl = URL.createObjectURL(audioBlob);
       setAudioSrc(audioUrl);
-
-      const detectedType = response.headers.get("X-Audio-Type");
-      // console.log(detectedType) 
-      setCorrectType(detectedType);
+      setCorrectType(response.headers.get("X-Audio-Type"));
     } catch (error) {
       console.error("Error fetching audio:", error);
     }
   };
 
-  if (isAuthorized === null){
-    return <div>Loading......</div>
-  }
+  const handleReset = () => {
+    setGameOver(false);
+    setScore(0);
+    setRound(0);
+    fetchAudio();
+  };
 
   const handleChoice = (userChoice) => {
-
     setRound((prevRound) => prevRound + 1);
-
     if (userChoice === correctType) {
-      setScore((prevScore) => prevScore + 1); 
-    }
-
-    if (round + 1 === 5) {
-      setTimeout(() => {
-        setScore(0);
-        setRound(0);
-      }, 10000); 
+      setScore((prevScore) => prevScore + 1);
     }
   };
 
+  if (isAuthorized === null) {
+    return <div>Loading......</div>;
+  }
 
   return (
-    <div className="questions">
-      <div className="title">
-        <div className="questions-score">
-          {t("score")} : {score} / 5
-        </div>
-        <div className="questions-title">
-          <h2>{t("round")}  {round}  {t("of")} 5</h2>
-          <p>"{t("identify")}"</p>
-        </div>
-      </div>
+    <div>
+      {!gameOver ? (
+        <div className="questions">
+          <div className="title">
+            <div className="questions-score">
+              {t("score")} : {score} / 5
+            </div>
+            <div className="questions-title">
+              <h2>
+                {t("round")} {round} {t("of")} 5
+              </h2>
+              <p>"{t("identify")}"</p>
+            </div>
+          </div>
 
-      <div className="choices">
-        <button className="real-button" onClick={() => handleChoice("Real")}>
-          {t("real")}
-        </button>
-        <button className="fake-button" onClick={() => handleChoice("Fake")}>
-          {t("fake")}
-        </button>
-      </div>
-      <div className="audio" style={{ textAlign: "center" }}>
-        {audioSrc ? <audio controls src={audioSrc}></audio> : <p>Loading audio...</p>}
-      </div>
+          <div className="choices">
+            <button
+              className="real-button"
+              onClick={() => handleChoice("Real")}
+            >
+              {t("real")}
+            </button>
+            <button
+              className="fake-button"
+              onClick={() => handleChoice("Fake")}
+            >
+              {t("fake")}
+            </button>
+          </div>
+          <div className="audio" style={{ textAlign: "center" }}>
+            {audioSrc ? (
+              <audio controls src={audioSrc}></audio>
+            ) : (
+              <p>Loading audio...</p>
+            )}
+          </div>
+          <div className="reset">
+            <Reset onReset={() => window.location.reload()} />
+          </div>
+        </div>
+      ) : (
+        <div className="reset" style={{ display: "flex" }}>
+          <Reset onReset={() => window.location.reload()} score={score} />
+        </div>
+      )}
     </div>
   );
 }

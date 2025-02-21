@@ -82,7 +82,13 @@
   "medhatShalaby": "Medhat Shalaby",
   "aboTreka": "Abo Treka",
   "elSadat": "Anwar El Sadat",
-  "ibrahim": "Ibrahim Fayeq"
+  "ibrahim": "Ibrahim Fayeq",
+  "excellent": "Excellent, You got all questions right",
+  "great": "Great, You Were close enough",
+  "good": "good, Try Again",
+  "bad": "GameOver, Try Again",
+  "finalScore": "Final Score",
+  "reset": "Reset"
 
 
 }

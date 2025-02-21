@@ -1,0 +1,15 @@
+.reset-button .questions-score {
+    font-family: Poppins;
+    font-size: 32px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 100%; /* 32px */
+    text-transform: capitalize;
+    color: #f8f8f8;
+}
+.reset-button:first-child{
+    margin-top: 15px;
+    margin-bottom: 20px;
+    justify-content: center;
+    text-align: center;
+}
