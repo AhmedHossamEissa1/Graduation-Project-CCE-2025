@@ -121,10 +121,13 @@ class DetectionViewBody extends StatelessWidget {
                     SizedBox(
                       height: 40,
                     ),
-                    SoundPlayerDetection(
+                    AudioFileWidget(
                       audioUrl:
                           '/data/user/0/com.example.deepfake/cache/file_picker/1740156949510/Hello my name is Ast.wav'
                               .replaceAll('\\', '/'),
+                      audioName: 'name',
+                      timestamp: '43242',
+                      isFake: true,
                     ),
                     SizedBox(
                       height: 50,

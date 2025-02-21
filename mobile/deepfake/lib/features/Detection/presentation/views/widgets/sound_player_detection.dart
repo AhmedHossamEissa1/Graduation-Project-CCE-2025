@@ -1,20 +1,29 @@
 import 'package:flutter/material.dart';
 import 'package:just_audio/just_audio.dart';
 
-class SoundPlayerDetection extends StatefulWidget {
-  final String audioUrl;
+class AudioFileWidget extends StatefulWidget {
+  final String audioName;
+  final String timestamp;
+  final bool isFake;
+  final String audioUrl; // File path for the audio
 
-  const SoundPlayerDetection({Key? key, required this.audioUrl}) : super(key: key);
+  const AudioFileWidget({
+    Key? key,
+    required this.audioName,
+    required this.timestamp,
+    required this.isFake,
+    required this.audioUrl,
+  }) : super(key: key);
 
   @override
-  _SoundPlayerState createState() => _SoundPlayerState();
+  _AudioFileWidgetState createState() => _AudioFileWidgetState();
 }
 
-class _SoundPlayerState extends State<SoundPlayerDetection> {
+class _AudioFileWidgetState extends State<AudioFileWidget> {
   late AudioPlayer _player;
+  bool _isPlaying = false;
   Duration _currentPosition = Duration.zero;
   Duration _duration = Duration.zero;
-  bool _isPlaying = false;
   bool _isInitialized = false;
 
   @override
@@ -81,40 +90,83 @@ class _SoundPlayerState extends State<SoundPlayerDetection> {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: MediaQuery.of(context).size.width * 0.82,
-      height: MediaQuery.of(context).size.height * 0.06,
-      margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-      padding: const EdgeInsets.symmetric(horizontal: 12),
+      width: double.infinity,
+      padding: const EdgeInsets.all(16),
+      margin: const EdgeInsets.symmetric(vertical: 8, horizontal: 12),
       decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(30),
+        color: widget.isFake ? Colors.red.shade100 : Colors.green.shade100,
+        borderRadius: BorderRadius.circular(12),
       ),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          IconButton(
-            onPressed: _togglePlayPause,
-            icon: Icon(
-              _isPlaying ? Icons.pause : Icons.play_arrow,
-              color: Colors.black,
-            ),
+          Row(
+            children: [
+              IconButton(
+                onPressed: _togglePlayPause,
+                icon: Icon(
+                  _isPlaying ? Icons.pause_circle_filled : Icons.play_circle_fill,
+                  size: 32,
+                  color: Colors.grey.shade700,
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Text(
+                  widget.audioName,
+                  style: const TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w500,
+                    color: Colors.black,
+                  ),
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+              const SizedBox(width: 8),
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                decoration: BoxDecoration(
+                  color: widget.isFake ? Colors.red : Colors.green,
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                child: Text(
+                  widget.isFake ? 'Fake!' : 'Real',
+                  style: const TextStyle(color: Colors.white, fontSize: 14, fontWeight: FontWeight.bold),
+                ),
+              ),
+              const SizedBox(width: 10),
+              Icon(Icons.delete, color: Colors.black54),
+            ],
           ),
+          const SizedBox(height: 10),
+          Row(
+            children: [
+              Expanded(
+                child: Slider(
+                  value: _currentPosition.inSeconds.toDouble(),
+                  min: 0.0,
+                  max: _duration.inSeconds.toDouble(),
+                  onChanged: _isInitialized
+                      ? (value) {
+                          _player.seek(Duration(seconds: value.toInt()));
+                        }
+                      : null,
+                  activeColor: Colors.grey.shade700,
+                  inactiveColor: Colors.grey.shade400,
+                ),
+              ),
+              Text(
+                '${_formatDuration(_currentPosition)} / ${_formatDuration(_duration)}',
+                style: const TextStyle(fontSize: 14, color: Colors.black54),
+              ),
+            ],
+          ),
+          const SizedBox(height: 5),
           Text(
-            '${_formatDuration(_currentPosition)} / ${_formatDuration(_duration)}',
-            style: const TextStyle(color: Colors.black, fontSize: 14),
-          ),
-          Expanded(
-            child: Slider(
-              value: _currentPosition.inSeconds.toDouble(),
-              min: 0.0,
-              max: _duration.inSeconds.toDouble(),
-              onChanged: _isInitialized
-                  ? (value) {
-                      _player.seek(Duration(seconds: value.toInt()));
-                    }
-                  : null,
-              activeColor: Colors.grey.shade700,
-              inactiveColor: Colors.grey.shade400,
+            widget.timestamp,
+            style: const TextStyle(
+              fontSize: 14,
+              color: Colors.black54,
             ),
           ),
         ],
