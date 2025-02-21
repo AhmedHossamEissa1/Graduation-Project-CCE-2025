@@ -27,8 +27,12 @@ class DeepFake extends StatelessWidget {
   Widget build(BuildContext context) {
     return MultiBlocProvider(
       providers: [
-        BlocProvider(create: (context) => LanguageCubit(),),
-        BlocProvider(create: (context) => ThemeCubit(),),
+        BlocProvider(
+          create: (context) => LanguageCubit(),
+        ),
+        BlocProvider(
+          create: (context) => ThemeCubit(),
+        ),
       ],
       child: BlocBuilder<ThemeCubit, ThemeModeStates>(
         builder: (context, themeState) {

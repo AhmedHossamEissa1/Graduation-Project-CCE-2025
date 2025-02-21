@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:just_audio/just_audio.dart';
 
+// A default no-op callback
+void _defaultOnLoadingChanged(bool _) {}
+
 class SoundPlayer extends StatefulWidget {
   final String audioUrl;
   final ValueChanged<bool> onLoadingChanged;
@@ -8,7 +11,7 @@ class SoundPlayer extends StatefulWidget {
   const SoundPlayer({
     Key? key,
     required this.audioUrl,
-    required this.onLoadingChanged,
+    this.onLoadingChanged = _defaultOnLoadingChanged,
   }) : super(key: key);
 
   @override
@@ -20,6 +23,9 @@ class _SoundPlayerState extends State<SoundPlayer> {
   Duration _currentPosition = Duration.zero;
   Duration _duration = Duration.zero;
   PlayerState? _playerState;
+
+  // Volume variable from 0.0 (mute) to 1.0 (max)
+  double _volume = 1.0;
 
   @override
   void initState() {
@@ -111,6 +117,37 @@ class _SoundPlayerState extends State<SoundPlayer> {
     }
   }
 
+  void _showVolumeDialog() {
+    showDialog(
+      context: context,
+      builder: (context) {
+        return AlertDialog(
+          // Remove title and actions for a minimal look.
+          contentPadding: const EdgeInsets.symmetric(vertical: 16.0, horizontal: 24.0),
+          content: StatefulBuilder(
+            builder: (context, setStateDialog) {
+              return SizedBox(
+                height: 50, // Adjust the height as needed.
+                child: Slider(
+                  value: _volume,
+                  min: 0.0,
+                  max: 1.0,
+                  onChanged: (newVolume) {
+                    setStateDialog(() {
+                      _volume = newVolume;
+                    });
+                    _player.setVolume(newVolume);
+                  },
+                ),
+              );
+            },
+          ),
+        );
+      },
+    );
+  }
+
+
   @override
   Widget build(BuildContext context) {
     if (_isLoading) {
@@ -162,36 +199,36 @@ class _SoundPlayerState extends State<SoundPlayer> {
             ),
           ),
           IconButton(
-            onPressed: () {
-              // TODO: Implement volume control
-            },
+            onPressed: _showVolumeDialog,
             icon: const Icon(
               Icons.volume_up,
               color: Colors.black,
             ),
           ),
-          PopupMenuButton(
-            itemBuilder: (context) => [
-              const PopupMenuItem(
-                value: 1.0,
-                child: Text("Speed 1x"),
-              ),
-              const PopupMenuItem(
-                value: 1.5,
-                child: Text("Speed 1.5x"),
-              ),
-              const PopupMenuItem(
-                value: 2.0,
-                child: Text("Speed 2x"),
-              ),
-            ],
-            onSelected: _isAudioLoaded
-                ? (double speed) {
-              _player.setSpeed(speed);
-            }
-                : null,
-            icon: const Icon(Icons.more_vert, color: Colors.black),
-          ),
+          // The speed control popup is commented out here.
+          // Uncomment and use if needed.
+          // PopupMenuButton<double>(
+          //   itemBuilder: (context) => [
+          //     const PopupMenuItem(
+          //       value: 1.0,
+          //       child: Text("Speed 1x"),
+          //     ),
+          //     const PopupMenuItem(
+          //       value: 1.5,
+          //       child: Text("Speed 1.5x"),
+          //     ),
+          //     const PopupMenuItem(
+          //       value: 2.0,
+          //       child: Text("Speed 2x"),
+          //     ),
+          //   ],
+          //   onSelected: _isAudioLoaded
+          //       ? (double speed) {
+          //           _player.setSpeed(speed);
+          //         }
+          //       : null,
+          //   icon: const Icon(Icons.more_vert, color: Colors.black),
+          // ),
         ],
       ),
     );
