@@ -6,13 +6,16 @@ class AudioFileWidget extends StatefulWidget {
   final String timestamp;
   final bool isFake;
   final String audioUrl; // File path for the audio
+ final void Function()? onPressed;
 
   const AudioFileWidget({
     Key? key,
     required this.audioName,
     required this.timestamp,
     required this.isFake,
-    required this.audioUrl,
+    required this.audioUrl, this.onPressed,
+    
+    
   }) : super(key: key);
 
   @override
@@ -25,6 +28,7 @@ class _AudioFileWidgetState extends State<AudioFileWidget> {
   Duration _currentPosition = Duration.zero;
   Duration _duration = Duration.zero;
   bool _isInitialized = false;
+  
 
   @override
   void initState() {
@@ -89,6 +93,11 @@ class _AudioFileWidgetState extends State<AudioFileWidget> {
 
   @override
   Widget build(BuildContext context) {
+    var iconButton = IconButton(
+      color: Colors.black54,
+      onPressed: widget.onPressed,
+      icon: Icon(Icons.delete),
+    );
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(16),
@@ -105,7 +114,9 @@ class _AudioFileWidgetState extends State<AudioFileWidget> {
               IconButton(
                 onPressed: _togglePlayPause,
                 icon: Icon(
-                  _isPlaying ? Icons.pause_circle_filled : Icons.play_circle_fill,
+                  _isPlaying
+                      ? Icons.pause_circle_filled
+                      : Icons.play_circle_fill,
                   size: 32,
                   color: Colors.grey.shade700,
                 ),
@@ -124,18 +135,22 @@ class _AudioFileWidgetState extends State<AudioFileWidget> {
               ),
               const SizedBox(width: 8),
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
                 decoration: BoxDecoration(
                   color: widget.isFake ? Colors.red : Colors.green,
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: Text(
                   widget.isFake ? 'Fake!' : 'Real',
-                  style: const TextStyle(color: Colors.white, fontSize: 14, fontWeight: FontWeight.bold),
+                  style: const TextStyle(
+                      color: Colors.white,
+                      fontSize: 14,
+                      fontWeight: FontWeight.bold),
                 ),
               ),
               const SizedBox(width: 10),
-              Icon(Icons.delete, color: Colors.black54),
+              iconButton,
             ],
           ),
           const SizedBox(height: 10),

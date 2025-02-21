@@ -30,4 +30,13 @@ class DetectionCubit extends Cubit<DetectionStates> {
   void clearAudios() {
     emit(AudioLoaded(audios: [])); // Clear the list
   }
+  void removeAudio(String filePath) {
+  if (state is AudioLoaded) {
+    final List<AudioModel> updatedAudios =
+        (state as AudioLoaded).audios.where((audio) => audio.filePath != filePath).toList();
+
+    emit(AudioLoaded(audios: updatedAudios));
+  }
+}
+
 }

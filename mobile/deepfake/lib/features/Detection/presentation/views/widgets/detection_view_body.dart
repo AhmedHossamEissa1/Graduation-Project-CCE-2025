@@ -171,15 +171,20 @@ class DetectionViewBody extends StatelessWidget {
                                 children: state.audios.map((audio) {
                                   final String fileName = p
                                       .basenameWithoutExtension(audio.filePath);
-                             
 
                                   return Column(
                                     children: [
                                       AudioFileWidget(
-                                          audioName: fileName,
-                                          timestamp: audio.timestamp.toString(),
-                                          isFake: audio.prediction == 'Fake',
-                                          audioUrl: audio.filePath),
+                                        audioName: fileName,
+                                        timestamp: audio.timestamp.toString(),
+                                        isFake: audio.prediction == 'Fake',
+                                        audioUrl: audio.filePath,
+                                        onPressed: () {
+                                          BlocProvider.of<DetectionCubit>(
+                                                  context)
+                                              .removeAudio(audio.filePath);
+                                        },
+                                      ),
                                       SizedBox(height: 20),
                                     ],
                                   );
@@ -187,8 +192,9 @@ class DetectionViewBody extends StatelessWidget {
                               );
                             }
                             return Center(
-                                child: Text("No audio detected yet.",
-                                    style: TextStyle(color: Colors.white)));
+                              child: Text("No audio detected yet.",
+                                  style: TextStyle(color: Colors.white)),
+                            );
                           },
                         ),
                       ],
