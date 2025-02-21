@@ -1,3 +1,4 @@
+import 'dart:developer';
 import 'dart:io';
 
 import 'package:deepfake/core/utils/helper/get_cards.dart';
@@ -10,7 +11,7 @@ import 'package:deepfake/features/Detection/presentation/manager/detection_cubit
 import 'package:deepfake/features/Detection/presentation/manager/detection_cubit/detection_states.dart';
 import 'package:deepfake/features/Detection/presentation/manager/load_page_cubit/load_page_cubit.dart';
 import 'package:deepfake/features/Detection/presentation/manager/load_page_cubit/load_page_states.dart';
-import 'package:deepfake/features/Detection/presentation/views/widgets/sound_player_detection.dart';
+import 'package:deepfake/features/Detection/presentation/views/widgets/audio_file_widget.dart';
 import 'package:deepfake/features/games/presentation/views/widgets/sound_player.dart';
 import 'package:deepfake/features/speech_to_speech/presentation/manager/uploading/uploading_cubit.dart';
 import 'package:deepfake/generated/l10n.dart';
@@ -118,20 +119,16 @@ class DetectionViewBody extends StatelessWidget {
                         );
                       },
                     ),
-                    SizedBox(
-                      height: 40,
-                    ),
-                    AudioFileWidget(
-                      audioUrl:
-                          '/data/user/0/com.example.deepfake/cache/file_picker/1740156949510/Hello my name is Ast.wav'
-                              .replaceAll('\\', '/'),
-                      audioName: 'name',
-                      timestamp: '43242',
-                      isFake: true,
-                    ),
-                    SizedBox(
-                      height: 50,
-                    ),
+
+                    // AudioFileWidget(
+                    //   audioUrl:
+                    //       '/data/user/0/com.example.deepfake/cache/file_picker/1740156949510/Hello my name is Ast.wav'
+                    //           .replaceAll('\\', '/'),
+                    //   audioName: 'name',
+                    //   timestamp: '43242',
+                    //   isFake: false,
+                    // ),
+
                     SizedBox(height: screenHeight * 0.025),
                     Column(
                       children: [
@@ -158,6 +155,10 @@ class DetectionViewBody extends StatelessWidget {
                             ),
                           ],
                         ),
+                        // url :    p.Style.url
+                        // name:   fileName
+                        // real or fake: true or false
+                        // time :audio.timestamp.toString()
                         SizedBox(height: screenHeight * 0.03),
                         BlocBuilder<DetectionCubit, DetectionStates>(
                           builder: (context, state) {
@@ -170,26 +171,16 @@ class DetectionViewBody extends StatelessWidget {
                                 children: state.audios.map((audio) {
                                   final String fileName = p
                                       .basenameWithoutExtension(audio.filePath);
-                                  print(p.Style.url);
+                             
 
                                   return Column(
                                     children: [
-                                      Text(fileName,
-                                          style:
-                                              TextStyle(color: Colors.white)),
-                                      Text(audio.timestamp.toString(),
-                                          style: Styles.textStyle18
-                                              .copyWith(color: Colors.red)),
-                                      Text(
-                                        audio.prediction ??
-                                            'No prediction available',
-                                        style: TextStyle(
-                                          color: audio.prediction == 'Real'
-                                              ? Colors.green
-                                              : Colors.red,
-                                        ),
-                                      ),
-                                      SizedBox(height: 50),
+                                      AudioFileWidget(
+                                          audioName: fileName,
+                                          timestamp: audio.timestamp.toString(),
+                                          isFake: audio.prediction == 'Fake',
+                                          audioUrl: audio.filePath),
+                                      SizedBox(height: 20),
                                     ],
                                   );
                                 }).toList(),
