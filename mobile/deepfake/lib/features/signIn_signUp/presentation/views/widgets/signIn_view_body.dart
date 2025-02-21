@@ -10,32 +10,34 @@ class SignInViewBody extends StatelessWidget {
     double screenWidth = MediaQuery.of(context).size.width;
     double screenheight = MediaQuery.of(context).size.height;
     return Center(
-        child: Column(
-      mainAxisAlignment: MainAxisAlignment.center,
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          "Sign IN",
-          style: Styles.textStyle22,
-        ),
-        SizedBox(
-          height: screenheight * 0.02,
-        ),
-        Container(
-          width: screenWidth * 0.9,
-          height: screenheight * 0.7,
-          decoration: BoxDecoration(
-            color: const Color(0xffF8F8F8),
-            borderRadius: BorderRadius.circular(
-              8,
+        child: SingleChildScrollView(
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            "Sign IN",
+            style: Styles.textStyle22,
+          ),
+          SizedBox(
+            height: screenheight * 0.02,
+          ),
+          Container(
+            width: screenWidth * 0.9,
+            height: screenheight * 0.7,
+            decoration: BoxDecoration(
+              color: const Color(0xffF8F8F8),
+              borderRadius: BorderRadius.circular(
+                8,
+              ),
             ),
-          ),
-          child: Padding(
-            padding: const EdgeInsets.only(right: 15, left: 15, top: 40),
-            child: Customformsignin(),
-          ),
-        )
-      ],
+            child: Padding(
+              padding: const EdgeInsets.only(right: 15, left: 15, top: 40),
+              child: Customformsignin(),
+            ),
+          )
+        ],
+      ),
     ));
   }
 }
