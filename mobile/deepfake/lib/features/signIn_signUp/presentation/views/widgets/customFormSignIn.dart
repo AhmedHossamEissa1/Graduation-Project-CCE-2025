@@ -17,7 +17,7 @@ import 'package:modal_progress_hud_nsn/modal_progress_hud_nsn.dart';
 class Customformsignin extends StatelessWidget {
   final TextEditingController emailController = TextEditingController();
   final TextEditingController passwordController = TextEditingController();
-    final ValueNotifier<bool> checkController = ValueNotifier(false);
+  final ValueNotifier<bool> checkController = ValueNotifier(false);
   bool isLoading = false;
   String? email;
   String? passwrod;
@@ -59,7 +59,6 @@ class Customformsignin extends StatelessWidget {
                 Padding(
                   padding: const EdgeInsets.symmetric(vertical: 3),
                   child: Emailform(
-                    
                     controller: emailController,
                     email: emailController.text,
                   ),
@@ -67,7 +66,6 @@ class Customformsignin extends StatelessWidget {
                 Padding(
                   padding: const EdgeInsets.symmetric(vertical: 15),
                   child: Passwordform(
-                    
                     controller: passwordController,
                     password: passwordController.text,
                   ),
@@ -77,7 +75,9 @@ class Customformsignin extends StatelessWidget {
                   children: [
                     Row(
                       children: [
-                         CheckIcon(controller: checkController,),
+                        CheckIcon(
+                          controller: checkController,
+                        ),
                         SizedBox(
                           width: screenWidth * 0.02,
                         ),
@@ -114,7 +114,9 @@ class Customformsignin extends StatelessWidget {
                       "Don't have and Account? ",
                       style: TextStyle(color: Color(0xff0F1D45)),
                     ),
-                    Signupgesturedetecture(),
+                    Signupgesturedetecture(
+                      view: AppRouter.kSignUpView,
+                    ),
                   ],
                 )
               ],

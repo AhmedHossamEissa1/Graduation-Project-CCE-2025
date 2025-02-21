@@ -30,22 +30,22 @@ abstract class AppRouter {
   static const kResultView = '/resultView';
   static const kProfileView = '/profileView';
   static const kRecordView = '/recordView';
-  static const kTextToSpeech= '/textToSpeech';
+  static const kTextToSpeech = '/textToSpeech';
   static const kSplashView = '/splashView';
 
   static final router = GoRouter(
     initialLocation: kSplashView, // default start
     routes: [
-      GoRoute( //to add new Route (screen)
+      GoRoute(
+        //to add new Route (screen)
         path: kSplashView,
-        builder: (context, state) => const SplashView(),  // default for splash screen
+        builder: (context, state) =>
+            const SplashView(), // default for splash screen
       ),
-
       GoRoute(
         path: kHomeView,
         builder: (context, state) => const HomeView(),
       ),
-
       GoRoute(
         path: kDetectionView,
         builder: (context, state) => BlocProvider(
@@ -53,7 +53,6 @@ abstract class AppRouter {
           child: const DetectionView(),
         ),
       ),
-
       GoRoute(
         path: kSpeechView,
         builder: (context, state) {
@@ -80,7 +79,6 @@ abstract class AppRouter {
           filePath: state.extra as String,
         ),
       ),
-
       GoRoute(
         path: kGameView,
         builder: (context, state) => const GameView(),
@@ -89,20 +87,18 @@ abstract class AppRouter {
         path: kTextToSpeech,
         builder: (context, state) => const TextToSpeechView(),
       ),
-
       GoRoute(
         // path: kGameViewBody,
         // path: AppRouter.kGameViewBody,
         path: kGameViewBody,
         builder: (context, state) => GameViewBody(),
       ),
-
       GoRoute(
         path: kAboutView,
         builder: (context, state) => const AboutView(),
       ),
       GoRoute(
-          path: kOnBoardingView,
+        path: kOnBoardingView,
         builder: (context, state) => const OnBoardingView(),
       ),
       GoRoute(

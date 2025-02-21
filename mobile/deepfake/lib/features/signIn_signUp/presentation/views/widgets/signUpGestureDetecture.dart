@@ -6,19 +6,20 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 class Signupgesturedetecture extends StatelessWidget {
-  const Signupgesturedetecture({super.key});
+  final String view;
+  const Signupgesturedetecture({super.key, required this.view});
 
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: () {
-         GoRouter.of(context).push(AppRouter.kSignUpView);
+        GoRouter.of(context).push(view);
       },
       child: GradientText(
-                  text: "Sign Up",
-                  gradient: kGradientButton,
-                  style: Styles.textStyle14,
-                ),
+        text: "Sign Up",
+        gradient: kGradientButton,
+        style: Styles.textStyle14,
+      ),
     );
   }
 }
