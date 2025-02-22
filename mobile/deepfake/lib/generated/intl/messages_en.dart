@@ -71,6 +71,9 @@ class MessageLookup extends MessageLookupByLibrary {
         "confirmLogout": MessageLookupByLibrary.simpleMessage("Confirm Logout"),
         "contactUs": MessageLookupByLibrary.simpleMessage("Contact Us"),
         "continuee": MessageLookupByLibrary.simpleMessage("Continue"),
+        "country": MessageLookupByLibrary.simpleMessage("Country"),
+        "createaccount":
+            MessageLookupByLibrary.simpleMessage("Create Your Account"),
         "darkMode": MessageLookupByLibrary.simpleMessage("Dark Mode"),
         "detect": MessageLookupByLibrary.simpleMessage("Detect"),
         "donthaveaccount":
@@ -78,6 +81,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "egypt": MessageLookupByLibrary.simpleMessage("Egypt"),
         "email": MessageLookupByLibrary.simpleMessage("Email"),
         "fake": MessageLookupByLibrary.simpleMessage("Fake!"),
+        "firstname": MessageLookupByLibrary.simpleMessage("First Name"),
         "forgetPassword":
             MessageLookupByLibrary.simpleMessage("Forget Your Password ?"),
         "helpCentre": MessageLookupByLibrary.simpleMessage("Help Centre"),
@@ -92,9 +96,14 @@ class MessageLookup extends MessageLookupByLibrary {
         "reel": MessageLookupByLibrary.simpleMessage("Reel!"),
         "rememberme": MessageLookupByLibrary.simpleMessage("Remember Me"),
         "results": MessageLookupByLibrary.simpleMessage("Results"),
+        "secondname": MessageLookupByLibrary.simpleMessage("Second Name"),
         "signup": MessageLookupByLibrary.simpleMessage("Sign Up"),
+        "signwithgoogle":
+            MessageLookupByLibrary.simpleMessage("Sign Up with Google"),
         "sureLogout": MessageLookupByLibrary.simpleMessage(
             "Are you sure you want to log out?"),
+        "termssignup": MessageLookupByLibrary.simpleMessage(
+            "I am 13 years of age or older and agree to the terms of the Deepfake Subscriber Agreement and the Deepfake Privacy Policy."),
         "watchVideo": MessageLookupByLibrary.simpleMessage(
             "Learn how to use the app here"),
         "yes": MessageLookupByLibrary.simpleMessage("Yes")

@@ -1,5 +1,6 @@
 import 'package:deepfake/core/utils/styles.dart';
 import 'package:deepfake/features/signIn_signUp/presentation/views/widgets/customFormSignUp.dart';
+import 'package:deepfake/generated/l10n.dart';
 import 'package:flutter/material.dart';
 
 class SignUpViewBody extends StatelessWidget {
@@ -19,7 +20,7 @@ class SignUpViewBody extends StatelessWidget {
             height: screenheight * 0.03,
           ),
           Text(
-            "Create Your Account",
+            S.of(context).createaccount,
             style: Styles.textStyle22,
           ),
           SizedBox(
@@ -38,7 +39,6 @@ class SignUpViewBody extends StatelessWidget {
               child: CustomformsignUp(),
             ),
           ),
-          
         ],
       )),
     );

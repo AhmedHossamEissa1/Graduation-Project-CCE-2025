@@ -71,6 +71,9 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("تاكيد تسجيل الخروج"),
         "contactUs": MessageLookupByLibrary.simpleMessage("تواصل معنا"),
         "continuee": MessageLookupByLibrary.simpleMessage("استمرار"),
+        "country": MessageLookupByLibrary.simpleMessage("الدولة"),
+        "createaccount":
+            MessageLookupByLibrary.simpleMessage("انشاء حساب جديد"),
         "darkMode": MessageLookupByLibrary.simpleMessage("الوضع الداكن"),
         "detect": MessageLookupByLibrary.simpleMessage("فحص"),
         "donthaveaccount":
@@ -78,6 +81,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "egypt": MessageLookupByLibrary.simpleMessage("مصر"),
         "email": MessageLookupByLibrary.simpleMessage("البريد الالكتورني"),
         "fake": MessageLookupByLibrary.simpleMessage("مزور!"),
+        "firstname": MessageLookupByLibrary.simpleMessage("الاسم الاول"),
         "forgetPassword":
             MessageLookupByLibrary.simpleMessage("نسيت كلمة المرور ؟"),
         "helpCentre": MessageLookupByLibrary.simpleMessage("خدمة العملاء"),
@@ -92,9 +96,14 @@ class MessageLookup extends MessageLookupByLibrary {
         "rememberme":
             MessageLookupByLibrary.simpleMessage("تذكرني المرة القادمة"),
         "results": MessageLookupByLibrary.simpleMessage("النتائج"),
+        "secondname": MessageLookupByLibrary.simpleMessage("الاسم الثاني"),
         "signup": MessageLookupByLibrary.simpleMessage("انشاء حساب جديد"),
+        "signwithgoogle":
+            MessageLookupByLibrary.simpleMessage("التسجيل باستخدام جوجل"),
         "sureLogout": MessageLookupByLibrary.simpleMessage(
             "هل انت متاكد من انك تريد تسجيل خروج؟"),
+        "termssignup": MessageLookupByLibrary.simpleMessage(
+            "انا أبلغ من العمر ثلاثة عشر عامًا أو أكثر وأوافق على شروط اتفاقية مشترك التزييف الاصطناعي وسياسة الخصوصية الخاصة بالتزييف الاصطناعي."),
         "watchVideo": MessageLookupByLibrary.simpleMessage(
             "تعرف على كيفية استخدام التطبيق هنا"),
         "yes": MessageLookupByLibrary.simpleMessage("نعم")

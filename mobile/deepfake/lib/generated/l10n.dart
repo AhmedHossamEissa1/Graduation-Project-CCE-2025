@@ -579,6 +579,66 @@ class S {
       args: [],
     );
   }
+
+  /// `Create Your Account`
+  String get createaccount {
+    return Intl.message(
+      'Create Your Account',
+      name: 'createaccount',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `First Name`
+  String get firstname {
+    return Intl.message(
+      'First Name',
+      name: 'firstname',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Second Name`
+  String get secondname {
+    return Intl.message(
+      'Second Name',
+      name: 'secondname',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Country`
+  String get country {
+    return Intl.message(
+      'Country',
+      name: 'country',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `I am 13 years of age or older and agree to the terms of the Deepfake Subscriber Agreement and the Deepfake Privacy Policy.`
+  String get termssignup {
+    return Intl.message(
+      'I am 13 years of age or older and agree to the terms of the Deepfake Subscriber Agreement and the Deepfake Privacy Policy.',
+      name: 'termssignup',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Sign Up with Google`
+  String get signwithgoogle {
+    return Intl.message(
+      'Sign Up with Google',
+      name: 'signwithgoogle',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

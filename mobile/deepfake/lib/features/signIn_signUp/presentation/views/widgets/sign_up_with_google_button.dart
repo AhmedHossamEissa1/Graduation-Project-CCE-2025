@@ -1,7 +1,8 @@
 import 'package:deepfake/core/utils/constants.dart';
 import 'package:deepfake/core/utils/styles.dart';
+import 'package:deepfake/generated/l10n.dart';
 import 'package:flutter/material.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+
 
 class SignUpWithGoogleButton extends StatelessWidget {
   const SignUpWithGoogleButton({super.key});
@@ -21,7 +22,7 @@ class SignUpWithGoogleButton extends StatelessWidget {
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Text("Sign Up with google", style: Styles.textStyle14),
+            Text(S.of(context).signwithgoogle, style: Styles.textStyle14),
             Image.asset(
               'assets/images/google.png',
               width: 20,

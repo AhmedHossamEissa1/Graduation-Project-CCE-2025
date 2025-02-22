@@ -1,4 +1,5 @@
 import 'package:deepfake/features/signIn_signUp/presentation/views/widgets/countryListConstants.dart';
+import 'package:deepfake/generated/l10n.dart';
 import 'package:flutter/material.dart';
 
 class Countryform extends StatefulWidget {
@@ -23,7 +24,7 @@ class _CountryformState extends State<Countryform> {
   Widget build(BuildContext context) {
     return DropdownButtonFormField<String>(
       value: selectedCountry,
-      decoration: const InputDecoration(
+      decoration:  InputDecoration(
         floatingLabelBehavior: FloatingLabelBehavior.always,
         enabledBorder: OutlineInputBorder(
           gapPadding: 10,
@@ -33,7 +34,7 @@ class _CountryformState extends State<Countryform> {
           gapPadding: 10,
           borderSide: BorderSide(color: Color(0xff0F1D45)),
         ),
-        labelText: "Country of Residence",
+        labelText: S.of(context).country,
       ),
       items: countries.map((country) {
         return DropdownMenuItem<String>(

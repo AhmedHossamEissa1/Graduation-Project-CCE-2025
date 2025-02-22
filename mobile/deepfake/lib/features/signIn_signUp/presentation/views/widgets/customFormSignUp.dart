@@ -11,6 +11,7 @@ import 'package:deepfake/features/signIn_signUp/presentation/views/widgets/email
 import 'package:deepfake/features/signIn_signUp/presentation/views/widgets/passwordForm.dart';
 import 'package:deepfake/features/signIn_signUp/presentation/views/widgets/signUpGestureDetecture.dart';
 import 'package:deepfake/features/signIn_signUp/presentation/views/widgets/sign_up_with_google_button.dart';
+import 'package:deepfake/generated/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -60,14 +61,14 @@ class CustomformsignUp extends StatelessWidget {
               children: [
                 Customtextfieldnames(
                   controller: firstNameController,
-                  txt: 'First Name',
+                  txt: S.of(context).firstname,
                 ),
                 const SizedBox(
                   height: 20,
                 ),
                 Customtextfieldnames(
                   controller: secondNameController,
-                  txt: 'Second Name',
+                  txt: S.of(context).secondname,
                 ),
                 const SizedBox(
                   height: 20,
@@ -106,8 +107,10 @@ class CustomformsignUp extends StatelessWidget {
                     ),
                     SizedBox(
                       width: screenWidth * .66,
-                      child:const Text(
-                          '"I am 13 years of age or older and agree to the terms of the Steam Subscriber Agreement and the Valve Privacy Policy."'),
+                      child: Text(
+                        '"${S.of(context).termssignup}"',
+                        style: TextStyle(color: Color(0xff0F1D45)),
+                      ),
                     )
                   ],
                 ),
@@ -146,19 +149,19 @@ class CustomformsignUp extends StatelessWidget {
                   height: screenHeight * 0.02,
                 ),
                 GestureDetector(
-                  child:const SignUpWithGoogleButton(),
+                  child: const SignUpWithGoogleButton(),
                 ),
                 SizedBox(
                   height: screenHeight * 0.01,
                 ),
-                const Row(
+                Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     Text(
-                      "Don't have and Account? ",
-                      style: TextStyle(color: Color(0xff0F1D45)),
+                      S.of(context).donthaveaccount,
+                      style: const TextStyle(color: Color(0xff0F1D45)),
                     ),
-                    Signupgesturedetecture(
+                    const Signupgesturedetecture(
                       view: AppRouter.kSignInView,
                     ),
                   ],
