@@ -1,9 +1,8 @@
 import 'package:deepfake/core/routing/app_router.dart';
 import 'package:deepfake/core/widgets/custom_scaffold_massegnger.dart';
 import 'package:dio/dio.dart';
-import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:path/path.dart';
+
 
 class SignUpService {
   void signUp(
@@ -30,12 +29,7 @@ class SignUpService {
       if (response.statusCode == 200) {
         GoRouter.of(context).push(AppRouter.kHomeView);
       } else {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            backgroundColor: Colors.red,
-            content: Text(response.data.toString()),
-          ),
-        );
+        customScaffold(context, message: response.data.toString());
       }
     } on DioException catch (e) {
       customScaffold(context, message: "Fail Sign Up");

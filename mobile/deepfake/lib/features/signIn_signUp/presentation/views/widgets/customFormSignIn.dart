@@ -1,5 +1,4 @@
-import 'dart:developer';
-import 'package:dio/dio.dart';
+import 'package:deepfake/core/services/sign_in_service.dart';
 import 'package:deepfake/core/routing/app_router.dart';
 import 'package:deepfake/features/signIn_signUp/presentation/views/widgets/checkIcon.dart';
 import 'package:deepfake/features/signIn_signUp/presentation/views/widgets/continueButton.dart';
@@ -8,7 +7,6 @@ import 'package:deepfake/features/signIn_signUp/presentation/views/widgets/forge
 import 'package:deepfake/features/signIn_signUp/presentation/views/widgets/passwordForm.dart';
 import 'package:deepfake/features/signIn_signUp/presentation/views/widgets/signUpGestureDetecture.dart';
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
 import 'package:modal_progress_hud_nsn/modal_progress_hud_nsn.dart';
 
 class Customformsignin extends StatelessWidget {
@@ -26,34 +24,8 @@ class Customformsignin extends StatelessWidget {
       final String email = emailController.text.trim();
       final String password = passwordController.text.trim();
 
-      final Dio dio = Dio();
-      try {
-        final response = await dio.post(
-          'http://10.0.2.2:4000/signin', // Update with actual backend URL
-          data: {
-            "email": email,
-            "password": password,
-          },
-        );
-
-        if (response.statusCode == 200) {
-          GoRouter.of(context).push(AppRouter.kHomeView);
-        } else {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              backgroundColor: Colors.red,
-              content: Text(response.data.toString()),
-            ),
-          );
-        }
-      } on DioException catch (e) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            backgroundColor: Colors.red,
-            content: Text(e.response?.data ?? "Sign In Failed"),
-          ),
-        );
-      }
+      SignInService service = SignInService();
+      service.signIn(context: context, email: email, password: password);
     }
   }
 
