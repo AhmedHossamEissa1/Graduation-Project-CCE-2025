@@ -1,3 +1,4 @@
+import 'package:deepfake/generated/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:just_audio/just_audio.dart';
 
@@ -6,16 +7,15 @@ class AudioFileWidget extends StatefulWidget {
   final String timestamp;
   final bool isFake;
   final String audioUrl; // File path for the audio
- final void Function()? onPressed;
+  final void Function()? onPressed;
 
   const AudioFileWidget({
     Key? key,
     required this.audioName,
     required this.timestamp,
     required this.isFake,
-    required this.audioUrl, this.onPressed,
-    
-    
+    required this.audioUrl,
+    this.onPressed,
   }) : super(key: key);
 
   @override
@@ -28,7 +28,6 @@ class _AudioFileWidgetState extends State<AudioFileWidget> {
   Duration _currentPosition = Duration.zero;
   Duration _duration = Duration.zero;
   bool _isInitialized = false;
-  
 
   @override
   void initState() {
@@ -142,7 +141,7 @@ class _AudioFileWidgetState extends State<AudioFileWidget> {
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: Text(
-                  widget.isFake ? 'Fake!' : 'Real',
+                  widget.isFake ? S.of(context).fake : S.of(context).reel,
                   style: const TextStyle(
                       color: Colors.white,
                       fontSize: 14,

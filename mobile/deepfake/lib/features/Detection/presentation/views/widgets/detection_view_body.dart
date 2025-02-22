@@ -120,14 +120,7 @@ class DetectionViewBody extends StatelessWidget {
                       },
                     ),
 
-                    // AudioFileWidget(
-                    //   audioUrl:
-                    //       '/data/user/0/com.example.deepfake/cache/file_picker/1740156949510/Hello my name is Ast.wav'
-                    //           .replaceAll('\\', '/'),
-                    //   audioName: 'name',
-                    //   timestamp: '43242',
-                    //   isFake: false,
-                    // ),
+                    
 
                     SizedBox(height: screenHeight * 0.025),
                     Column(
