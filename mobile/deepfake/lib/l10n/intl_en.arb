@@ -45,5 +45,11 @@
     "confirmLogout": "Confirm Logout",
     "sureLogout": "Are you sure you want to log out?",
     "yes": "Yes",
-    "no": "No"
+    "no": "No",
+    "password": "Password",
+    "forgetPassword": "Forget Your Password ?",
+    "rememberme": "Remember Me",
+    "continuee": "Continue",
+    "signup": "Sign Up",
+    "donthaveaccount": "Dont have an Account"
 }

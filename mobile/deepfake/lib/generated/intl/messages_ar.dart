@@ -70,20 +70,29 @@ class MessageLookup extends MessageLookupByLibrary {
         "confirmLogout":
             MessageLookupByLibrary.simpleMessage("تاكيد تسجيل الخروج"),
         "contactUs": MessageLookupByLibrary.simpleMessage("تواصل معنا"),
+        "continuee": MessageLookupByLibrary.simpleMessage("استمرار"),
         "darkMode": MessageLookupByLibrary.simpleMessage("الوضع الداكن"),
         "detect": MessageLookupByLibrary.simpleMessage("فحص"),
+        "donthaveaccount":
+            MessageLookupByLibrary.simpleMessage("لا تملك حساب؟   "),
         "egypt": MessageLookupByLibrary.simpleMessage("مصر"),
         "email": MessageLookupByLibrary.simpleMessage("البريد الالكتورني"),
         "fake": MessageLookupByLibrary.simpleMessage("مزور!"),
+        "forgetPassword":
+            MessageLookupByLibrary.simpleMessage("نسيت كلمة المرور ؟"),
         "helpCentre": MessageLookupByLibrary.simpleMessage("خدمة العملاء"),
         "language": MessageLookupByLibrary.simpleMessage("اللغة"),
         "logOut": MessageLookupByLibrary.simpleMessage("تسجيل خروج"),
         "no": MessageLookupByLibrary.simpleMessage("لا"),
+        "password": MessageLookupByLibrary.simpleMessage("كلمة المرور"),
         "paymentMethods": MessageLookupByLibrary.simpleMessage("طرق الدفع"),
         "phoneNumber": MessageLookupByLibrary.simpleMessage("الهاتف المحمول"),
         "profile": MessageLookupByLibrary.simpleMessage("الحساب"),
         "reel": MessageLookupByLibrary.simpleMessage("حقيقي!"),
+        "rememberme":
+            MessageLookupByLibrary.simpleMessage("تذكرني المرة القادمة"),
         "results": MessageLookupByLibrary.simpleMessage("النتائج"),
+        "signup": MessageLookupByLibrary.simpleMessage("انشاء حساب جديد"),
         "sureLogout": MessageLookupByLibrary.simpleMessage(
             "هل انت متاكد من انك تريد تسجيل خروج؟"),
         "watchVideo": MessageLookupByLibrary.simpleMessage(

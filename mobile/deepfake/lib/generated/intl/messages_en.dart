@@ -70,21 +70,29 @@ class MessageLookup extends MessageLookupByLibrary {
         "clearAll": MessageLookupByLibrary.simpleMessage("Clear All"),
         "confirmLogout": MessageLookupByLibrary.simpleMessage("Confirm Logout"),
         "contactUs": MessageLookupByLibrary.simpleMessage("Contact Us"),
+        "continuee": MessageLookupByLibrary.simpleMessage("Continue"),
         "darkMode": MessageLookupByLibrary.simpleMessage("Dark Mode"),
         "detect": MessageLookupByLibrary.simpleMessage("Detect"),
+        "donthaveaccount":
+            MessageLookupByLibrary.simpleMessage("Dont have an Account"),
         "egypt": MessageLookupByLibrary.simpleMessage("Egypt"),
         "email": MessageLookupByLibrary.simpleMessage("Email"),
         "fake": MessageLookupByLibrary.simpleMessage("Fake!"),
+        "forgetPassword":
+            MessageLookupByLibrary.simpleMessage("Forget Your Password ?"),
         "helpCentre": MessageLookupByLibrary.simpleMessage("Help Centre"),
         "language": MessageLookupByLibrary.simpleMessage("Language"),
         "logOut": MessageLookupByLibrary.simpleMessage("Log Out"),
         "no": MessageLookupByLibrary.simpleMessage("No"),
+        "password": MessageLookupByLibrary.simpleMessage("Password"),
         "paymentMethods":
             MessageLookupByLibrary.simpleMessage("Payment Methods"),
         "phoneNumber": MessageLookupByLibrary.simpleMessage("Phone Number"),
         "profile": MessageLookupByLibrary.simpleMessage("Profile"),
         "reel": MessageLookupByLibrary.simpleMessage("Reel!"),
+        "rememberme": MessageLookupByLibrary.simpleMessage("Remember Me"),
         "results": MessageLookupByLibrary.simpleMessage("Results"),
+        "signup": MessageLookupByLibrary.simpleMessage("Sign Up"),
         "sureLogout": MessageLookupByLibrary.simpleMessage(
             "Are you sure you want to log out?"),
         "watchVideo": MessageLookupByLibrary.simpleMessage(

@@ -1,5 +1,6 @@
 import 'package:deepfake/core/utils/styles.dart';
 import 'package:deepfake/features/signIn_signUp/presentation/views/widgets/customFormSignIn.dart';
+import 'package:deepfake/generated/l10n.dart';
 import 'package:flutter/material.dart';
 
 class SignInViewBody extends StatelessWidget {
@@ -16,7 +17,7 @@ class SignInViewBody extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            "Sign IN",
+            S.of(context).email,
             style: Styles.textStyle22,
           ),
           SizedBox(

@@ -6,6 +6,7 @@ import 'package:deepfake/features/signIn_signUp/presentation/views/widgets/email
 import 'package:deepfake/features/signIn_signUp/presentation/views/widgets/forgetPasswordGestureDetector.dart';
 import 'package:deepfake/features/signIn_signUp/presentation/views/widgets/passwordForm.dart';
 import 'package:deepfake/features/signIn_signUp/presentation/views/widgets/signUpGestureDetecture.dart';
+import 'package:deepfake/generated/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:modal_progress_hud_nsn/modal_progress_hud_nsn.dart';
 
@@ -58,11 +59,11 @@ class Customformsignin extends StatelessWidget {
                   children: [
                     CheckIcon(controller: checkController),
                     SizedBox(width: screenWidth * 0.02),
-                    const Text("Remember Me",
+                    Text(S.of(context).rememberme,
                         style: TextStyle(color: Color(0xff0F1D45))),
                   ],
                 ),
-                const Forgetpasswordgesturedetector(),
+             const   Forgetpasswordgesturedetector(),
               ],
             ),
             SizedBox(height: screenHeight * 0.05),
@@ -71,12 +72,12 @@ class Customformsignin extends StatelessWidget {
               child: const Continuebutton(),
             ),
             SizedBox(height: screenHeight * 0.04),
-            const Row(
+            Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Text("Don't have an Account? ",
-                    style: TextStyle(color: Color(0xff0F1D45))),
-                Signupgesturedetecture(view: AppRouter.kSignUpView),
+                Text(S.of(context).donthaveaccount,
+                    style:const TextStyle(color: Color(0xff0F1D45))),
+              const  Signupgesturedetecture(view: AppRouter.kSignUpView),
               ],
             ),
           ],

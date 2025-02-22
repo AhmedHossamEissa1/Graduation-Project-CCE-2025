@@ -1,7 +1,7 @@
 import 'package:deepfake/core/utils/constants.dart';
 import 'package:deepfake/core/utils/styles.dart';
+import 'package:deepfake/generated/l10n.dart';
 import 'package:flutter/material.dart';
-
 
 class Continuebutton extends StatelessWidget {
   const Continuebutton({super.key});
@@ -18,7 +18,7 @@ class Continuebutton extends StatelessWidget {
         gradient: kGradientButton,
       ),
       child: Center(
-        child: Text("Continue", style: Styles.textStyle14),
+        child: Text(S.of(context).continuee, style: Styles.textStyle14),
       ),
     );
   }
