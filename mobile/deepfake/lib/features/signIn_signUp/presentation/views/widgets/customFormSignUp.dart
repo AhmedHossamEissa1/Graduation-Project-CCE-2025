@@ -1,7 +1,6 @@
-import 'dart:developer';
-
 import 'package:deepfake/core/routing/app_router.dart';
-import 'package:deepfake/core/utils/constants.dart';
+import 'package:deepfake/core/services/sign_up_service.dart';
+import 'package:deepfake/core/widgets/custom_scaffold_massegnger.dart';
 import 'package:deepfake/features/signIn_signUp/presentation/manager/signUpCubit/signUp_cubit.dart';
 import 'package:deepfake/features/signIn_signUp/presentation/manager/signUpCubit/signUp_states.dart';
 import 'package:deepfake/features/signIn_signUp/presentation/views/widgets/checkIcon.dart';
@@ -12,7 +11,6 @@ import 'package:deepfake/features/signIn_signUp/presentation/views/widgets/email
 import 'package:deepfake/features/signIn_signUp/presentation/views/widgets/passwordForm.dart';
 import 'package:deepfake/features/signIn_signUp/presentation/views/widgets/signUpGestureDetecture.dart';
 import 'package:deepfake/features/signIn_signUp/presentation/views/widgets/sign_up_with_google_button.dart';
-import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -34,7 +32,8 @@ class CustomformsignUp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    double screenheight = MediaQuery.of(context).size.height;
+    double screenHeight = MediaQuery.of(context).size.height;
+    double screenWidth = MediaQuery.of(context).size.width;
     GlobalKey<FormState> globalKey = GlobalKey();
     return BlocConsumer<SignUpCubit, SignUpStates>(
       listener: (BuildContext context, SignUpStates state) {
@@ -46,12 +45,7 @@ class CustomformsignUp extends StatelessWidget {
           GoRouter.of(context).push(AppRouter.kHomeView);
         } else if (state is FailSignUp) {
           isLoading = false;
-          ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(
-              backgroundColor: Colors.red,
-              content: Text("Wrong email or password"),
-            ),
-          );
+          customScaffold(context, message: "Fail Sign Up");
         }
       },
       builder: (context, state) {
@@ -68,14 +62,14 @@ class CustomformsignUp extends StatelessWidget {
                   controller: firstNameController,
                   txt: 'First Name',
                 ),
-                SizedBox(
+                const SizedBox(
                   height: 20,
                 ),
                 Customtextfieldnames(
                   controller: secondNameController,
                   txt: 'Second Name',
                 ),
-                SizedBox(
+                const SizedBox(
                   height: 20,
                 ),
                 Padding(
@@ -93,13 +87,13 @@ class CustomformsignUp extends StatelessWidget {
                   ),
                 ),
                 SizedBox(
-                  height: screenheight * 0.015,
+                  height: screenHeight * 0.015,
                 ),
                 Countryform(
                   controller: cityController,
                 ),
                 SizedBox(
-                  height: screenheight * 0.025,
+                  height: screenHeight * 0.025,
                 ),
                 Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -108,28 +102,24 @@ class CustomformsignUp extends StatelessWidget {
                       controller: checkController,
                     ),
                     SizedBox(
-                      width: 30,
+                      width: screenWidth * 0.07,
                     ),
                     SizedBox(
-                      width: 260,
-                      child: Text(
+                      width: screenWidth * .66,
+                      child:const Text(
                           '"I am 13 years of age or older and agree to the terms of the Steam Subscriber Agreement and the Valve Privacy Policy."'),
                     )
                   ],
                 ),
                 SizedBox(
-                  height: screenheight * 0.02,
+                  height: screenHeight * 0.03,
                 ),
                 GestureDetector(
                   onTap: () async {
                     if (!checkController.value) {
                       // Show error message if checkbox is not checked
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(
-                          backgroundColor: Colors.red,
-                          content: Text("Please accept the terms to continue."),
-                        ),
-                      );
+                      customScaffold(context,
+                          message: "Please accept the terms to continue");
                       return; // Stop execution
                     }
 
@@ -140,63 +130,41 @@ class CustomformsignUp extends StatelessWidget {
                       final lastName = secondNameController.text.trim();
                       final country = cityController.text.trim();
 
-                      final Dio dio = Dio();
-                      try {
-                        final response = await dio.post(
-                          'http://10.0.2.2:4000/signup',
-                          data: {
-                            "first-name": firstName,
-                            "last-name": lastName,
-                            "email": email,
-                            "password": password,
-                            "country": country,
-                            "check": "accepted",
-                          },
-                        );
-
-                        if (response.statusCode == 200) {
-                          GoRouter.of(context).push(AppRouter.kHomeView);
-                        } else {
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(
-                              backgroundColor: Colors.red,
-                              content: Text(response.data.toString()),
-                            ),
-                          );
-                        }
-                      } on DioException catch (e) {
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(
-                            backgroundColor: Colors.red,
-                            content: Text(e.response?.data ?? "Sign Up Failed"),
-                          ),
-                        );
-                      }
+                      final SignUpService service = SignUpService();
+                      service.signUp(
+                          context: context,
+                          firstName: firstName,
+                          lastName: lastName,
+                          email: email,
+                          password: password,
+                          country: country);
                     }
                   },
                   child: const Continuebutton(),
                 ),
                 SizedBox(
-                  height: 10,
+                  height: screenHeight * 0.02,
                 ),
                 GestureDetector(
-                  child: SignUpWithGoogleButton(),
+                  child:const SignUpWithGoogleButton(),
                 ),
                 SizedBox(
-                  height: 10,
+                  height: screenHeight * 0.01,
                 ),
-                Row(
+                const Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     Text(
                       "Don't have and Account? ",
                       style: TextStyle(color: Color(0xff0F1D45)),
                     ),
-                    Signupgesturedetecture(view: AppRouter.kSignInView,),
+                    Signupgesturedetecture(
+                      view: AppRouter.kSignInView,
+                    ),
                   ],
                 ),
                 SizedBox(
-                  height: 40,
+                  height: screenHeight * 0.05,
                 ),
               ],
             ),
