@@ -121,64 +121,6 @@ app.post("/logout", (req, res)=> {
 });
 
 // Predict Connected With Database For Web
-// app.post("/predict", upload.single('audio') ,async(req, res) => {
-//     try {
-//         console.log(req.file);
-//         if (!req.file) {
-//             return res.status(400).json({ message: "No audio file uploaded" });
-//         }
-        
-
-//         console.log("From Predict......",req.user);
-//         const filePath = req.file.path;
-
-//         const file = req.file.originalname.split(".");
-
-//         const fileName = file[0]
-//         const audioType = file[1]
-//         const uploadTime = req.body.uploadTime;
-//         const id = req.user.id;
-    
-//         // Placeholder: Process the audio file as needed
-//         console.log("Audio file uploaded:", filePath);
-
-//         const audioData = fs.readFileSync(filePath);
-
-//         // Read the uploaded file
-//         const fileStream = fs.createReadStream(filePath);
-
-//         // Create a FormData object to send to the Python API
-//         const formData = new FormData();
-//         formData.append("audio", fileStream, req.file.originalname);
-
-
-//         const response = await axios.post("http://localhost:5000/predict", formData, {
-//             headers: formData.getHeaders(), // Include headers from FormData
-//         });
-
-//         // Clean up the uploaded file if not needed after processing
-//         fs.unlinkSync(filePath);
-
-//         const result = await db.query("SELECT * FROM detected_audios WHERE file_name = $1 AND user_id = $2;",[fileName, id] );
-//         if (result.rows.length == 0){
-
-//             const database = await db.query("INSERT INTO detected_audios(file_name, audio_data, audio_type, detection_value, date, user_id) VALUES($1, $2, $3, $4, $5, $6)", [fileName, audioData, audioType, response.data.prediction, uploadTime, id] );
-//         }
-
-        
-
-
-//         console.log(response.data);
-//         // Send a success message back to the frontend
-//         res.status(200).json(response.data);
-//         } catch (error) {
-//             console.error("Error handling audio file:", error);
-//             res.status(500).json({ message: "Internal Server Error" });
-//         }
-// });
-
-
-// To be Deleted When Flutter Already ADD Sign In and Sign Up
 app.post("/predict", upload.single('audio') ,async(req, res) => {
     try {
         console.log(req.file);
@@ -187,15 +129,15 @@ app.post("/predict", upload.single('audio') ,async(req, res) => {
         }
         
 
-        // console.log("From Predict......",req.user);
+        console.log("From Predict......",req.user);
         const filePath = req.file.path;
 
-        // const file = req.file.originalname.split(".");
+        const file = req.file.originalname.split(".");
 
-        // const fileName = file[0]
-        // const audioType = file[1]
-        // const uploadTime = req.body.uploadTime;
-        // const id = req.user.id;
+        const fileName = file[0]
+        const audioType = file[1]
+        const uploadTime = req.body.uploadTime;
+        const id = req.user.id;
     
         // Placeholder: Process the audio file as needed
         console.log("Audio file uploaded:", filePath);
@@ -217,12 +159,13 @@ app.post("/predict", upload.single('audio') ,async(req, res) => {
         // Clean up the uploaded file if not needed after processing
         fs.unlinkSync(filePath);
 
-        // const result = await db.query("SELECT * FROM detected_audios WHERE file_name = $1 AND user_id = $2;",[fileName, id] );
-        // if (result.rows.length == 0){
+        const result = await db.query("SELECT * FROM detected_audios WHERE file_name = $1 AND user_id = $2;",[fileName, id] );
+        if (result.rows.length == 0){
 
-        //     const database = await db.query("INSERT INTO detected_audios(file_name, audio_data, audio_type, detection_value, date, user_id) VALUES($1, $2, $3, $4, $5, $6)", [fileName, audioData, audioType, response.data.prediction, uploadTime, id] );
-        // }
+            const database = await db.query("INSERT INTO detected_audios(file_name, audio_data, audio_type, detection_value, date, user_id) VALUES($1, $2, $3, $4, $5, $6)", [fileName, audioData, audioType, response.data.prediction, uploadTime, id] );
+        }
 
+        
 
 
         console.log(response.data);
@@ -233,6 +176,63 @@ app.post("/predict", upload.single('audio') ,async(req, res) => {
             res.status(500).json({ message: "Internal Server Error" });
         }
 });
+
+
+// To be Deleted When Flutter Already ADD Sign In and Sign Up
+// app.post("/predict", upload.single('audio') ,async(req, res) => {
+//     try {
+//         console.log(req.file);
+//         if (!req.file) {
+//             return res.status(400).json({ message: "No audio file uploaded" });
+//         }
+        
+
+//         // console.log("From Predict......",req.user);
+//         const filePath = req.file.path;
+
+//         // const file = req.file.originalname.split(".");
+
+//         // const fileName = file[0]
+//         // const audioType = file[1]
+//         // const uploadTime = req.body.uploadTime;
+//         // const id = req.user.id;
+    
+//         // Placeholder: Process the audio file as needed
+//         console.log("Audio file uploaded:", filePath);
+
+//         const audioData = fs.readFileSync(filePath);
+
+//         // Read the uploaded file
+//         const fileStream = fs.createReadStream(filePath);
+
+//         // Create a FormData object to send to the Python API
+//         const formData = new FormData();
+//         formData.append("audio", fileStream, req.file.originalname);
+
+
+//         const response = await axios.post("http://localhost:5000/predict", formData, {
+//             headers: formData.getHeaders(), // Include headers from FormData
+//         });
+
+//         // Clean up the uploaded file if not needed after processing
+//         fs.unlinkSync(filePath);
+
+//         // const result = await db.query("SELECT * FROM detected_audios WHERE file_name = $1 AND user_id = $2;",[fileName, id] );
+//         // if (result.rows.length == 0){
+
+//         //     const database = await db.query("INSERT INTO detected_audios(file_name, audio_data, audio_type, detection_value, date, user_id) VALUES($1, $2, $3, $4, $5, $6)", [fileName, audioData, audioType, response.data.prediction, uploadTime, id] );
+//         // }
+
+
+
+//         console.log(response.data);
+//         // Send a success message back to the frontend
+//         res.status(200).json(response.data);
+//         } catch (error) {
+//             console.error("Error handling audio file:", error);
+//             res.status(500).json({ message: "Internal Server Error" });
+//         }
+// });
 
 
 // Final Backend for Web
@@ -419,17 +419,6 @@ passport.use("google", new GoogleStrategy({
     }
 }
 ));
-
-
-
-
-
-
-
-
-
-
-
 
 passport.serializeUser((user, cb) => {
     cb(null, user);

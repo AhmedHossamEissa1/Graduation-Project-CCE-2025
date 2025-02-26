@@ -35,6 +35,7 @@ export default function FormSignUp() {
             "Content-Type": "application/x-www-form-urlencoded",
         },
         body: new URLSearchParams(formData),
+        credentials: "include"
     });
 
     // const result = await response.text();
