@@ -1,6 +1,3 @@
-import 'dart:developer';
-import 'dart:io';
-
 import 'package:deepfake/core/utils/helper/get_cards.dart';
 import 'package:deepfake/core/utils/helper/pick_audio.dart';
 import 'package:deepfake/core/utils/styles.dart';
@@ -12,7 +9,6 @@ import 'package:deepfake/features/Detection/presentation/manager/detection_cubit
 import 'package:deepfake/features/Detection/presentation/manager/load_page_cubit/load_page_cubit.dart';
 import 'package:deepfake/features/Detection/presentation/manager/load_page_cubit/load_page_states.dart';
 import 'package:deepfake/features/Detection/presentation/views/widgets/audio_file_widget.dart';
-import 'package:deepfake/features/games/presentation/views/widgets/sound_player.dart';
 import 'package:deepfake/features/speech_to_speech/presentation/manager/uploading/uploading_cubit.dart';
 import 'package:deepfake/generated/l10n.dart';
 import 'package:dio/dio.dart';
@@ -63,7 +59,7 @@ class DetectionViewBody extends StatelessWidget {
                                 },
                                 cardModel: getCardDetectionUploadModel(context),
                                 customButton: loadState is Loading
-                                    ? CustomButton(
+                                    ? const CustomButton(
                                         child: CircularProgressIndicator(
                                             color: Colors.black))
                                     : CustomButton(
@@ -119,9 +115,6 @@ class DetectionViewBody extends StatelessWidget {
                         );
                       },
                     ),
-
-                    
-
                     SizedBox(height: screenHeight * 0.025),
                     Column(
                       children: [
@@ -156,7 +149,7 @@ class DetectionViewBody extends StatelessWidget {
                         BlocBuilder<DetectionCubit, DetectionStates>(
                           builder: (context, state) {
                             if (state is DetectionLoading) {
-                              return CircularProgressIndicator();
+                              return const CircularProgressIndicator();
                             }
                             if (state is AudioLoaded &&
                                 state.audios.isNotEmpty) {
@@ -178,13 +171,13 @@ class DetectionViewBody extends StatelessWidget {
                                               .removeAudio(audio.filePath);
                                         },
                                       ),
-                                      SizedBox(height: 20),
+                                      const SizedBox(height: 20),
                                     ],
                                   );
                                 }).toList(),
                               );
                             }
-                            return Center(
+                            return const Center(
                               child: Text("No audio detected yet.",
                                   style: TextStyle(color: Colors.white)),
                             );

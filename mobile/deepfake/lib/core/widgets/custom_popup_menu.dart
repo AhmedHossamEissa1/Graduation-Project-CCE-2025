@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:deepfake/core/routing/app_router.dart';
 import 'package:deepfake/generated/l10n.dart';
 import 'package:flutter/material.dart';
@@ -63,21 +65,51 @@ class CustomPopupMenu extends StatelessWidget {
 }
 
 void selectPage(int value, BuildContext context) {
+  final String? currentRoute = GoRouterState.of(context).path;
+  final bool isHome = currentRoute == AppRouter.kHomeView;
+  log(currentRoute.toString());
+
   switch (value) {
     case 0:
+    if(isHome){
       GoRouter.of(context).push(AppRouter.kDetectionView);
+    }
+    else {
+        GoRouter.of(context).pushReplacement(AppRouter.kDetectionView);
+      }
       break;
     case 1:
-      GoRouter.of(context).push(AppRouter.kSpeechView);
+      if(isHome){
+        GoRouter.of(context).push(AppRouter.kSpeechView);
+      }
+      else {
+        GoRouter.of(context).pushReplacement(AppRouter.kSpeechView);
+      }
       break;
     case 2:
-      GoRouter.of(context).push(AppRouter.kTextToSpeech);
+      if(isHome){
+        
+        GoRouter.of(context).push(AppRouter.kTextToSpeech);
+      }
+      else {
+         GoRouter.of(context).push(AppRouter.kTextToSpeech);
+      }
       break;
     case 3:
-      GoRouter.of(context).push(AppRouter.kGameView);
+      if(isHome){
+        GoRouter.of(context).push(AppRouter.kGameView);
+      }
+      else {
+        GoRouter.of(context).pushReplacement(AppRouter.kGameView);
+      }
       break;
     case 4:
-      GoRouter.of(context).push(AppRouter.kAboutView);
+      if(isHome){
+        GoRouter.of(context).push(AppRouter.kAboutView);
+      }
+      else {
+        GoRouter.of(context).pushReplacement(AppRouter.kAboutView);
+      }
       break;
   }
 }
