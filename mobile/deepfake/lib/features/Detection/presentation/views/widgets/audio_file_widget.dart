@@ -1,3 +1,4 @@
+import 'package:deepfake/core/dependency_injection/service_locator.dart';
 import 'package:deepfake/generated/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:just_audio/just_audio.dart';
@@ -32,7 +33,7 @@ class _AudioFileWidgetState extends State<AudioFileWidget> {
   @override
   void initState() {
     super.initState();
-    _player = AudioPlayer();
+    _player = getIt.get<AudioPlayer>();
     _initializeAudio();
   }
 
@@ -79,7 +80,7 @@ class _AudioFileWidgetState extends State<AudioFileWidget> {
 
   @override
   void dispose() {
-    _player.dispose();
+    // _player.dispose();
     super.dispose();
   }
 
