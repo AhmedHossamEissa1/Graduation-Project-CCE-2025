@@ -3,8 +3,8 @@ import 'package:deepfake/generated/l10n.dart';
 import 'package:flutter/material.dart';
 
 class Passwordform extends StatelessWidget {
-  String? password;
   Passwordform({super.key, required this.password, required this.controller});
+  String? password;
   final TextEditingController controller;
   @override
   Widget build(BuildContext context) {

@@ -5,15 +5,22 @@ import 'package:deepfake/features/speech_to_speech/presentation/views/widgets/ma
 import 'package:deepfake/features/speech_to_speech/presentation/views/widgets/record_form.dart';
 import 'package:flutter/material.dart';
 
-class RecordViewBody extends StatelessWidget {
+class RecordViewBody extends StatefulWidget {
   const RecordViewBody({super.key});
 
   @override
+  State<RecordViewBody> createState() => _RecordViewBodyState();
+}
+
+class _RecordViewBodyState extends State<RecordViewBody> {
+  String charName = "";
+
+  @override
   Widget build(BuildContext context) {
-    return const SingleChildScrollView(
+    return SingleChildScrollView(
       child: Column(
         children: [
-          CustomAppbar(),
+          const CustomAppbar(),
           kSizedBox73,
           MainBackground(
             child: Column(
@@ -21,11 +28,15 @@ class RecordViewBody extends StatelessWidget {
               children: [
                 kSizedBox16,
                 Padding(
-                  padding: EdgeInsets.only(left: 16),
-                  child: CustomDropdownMenu(),
+                  padding: const EdgeInsets.only(left: 16),
+                  child: CustomDropdownMenu(
+                    onchanged: (value) {
+                      charName = value;
+                    },
+                  ),
                 ),
                 kSizedBox16,
-                RecordForm(),
+                const RecordForm(),
                 kSizedBox73,
               ],
             ),

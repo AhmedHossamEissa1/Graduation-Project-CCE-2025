@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:deepfake/core/utils/app_images.dart';
 import 'package:deepfake/core/utils/constants.dart';
 import 'package:deepfake/core/utils/styles.dart';
@@ -5,7 +7,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 
 class CustomDropdownMenu extends StatefulWidget {
-  const CustomDropdownMenu({super.key});
+  const CustomDropdownMenu({super.key, required this.onchanged});
+
+  final ValueChanged<String> onchanged;
 
   @override
   State<CustomDropdownMenu> createState() => _CustomDropdownMenuState();
@@ -56,7 +60,16 @@ class _CustomDropdownMenuState extends State<CustomDropdownMenu> {
                   ),
                 )
                 .toList(),
-            onChanged: (item) => setState(() => selectedItem = item),
+            onChanged: (item) {
+              setState(() => selectedItem = item);
+              if (item != null) {
+                //take the selected item and send it to the parent widget
+                widget.onchanged(item);
+                log(item);
+              } else {
+                log("ssss");
+              }
+            },
           )
         ],
       ),

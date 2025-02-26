@@ -10,15 +10,24 @@ import 'package:deepfake/generated/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:modal_progress_hud_nsn/modal_progress_hud_nsn.dart';
 
-class Customformsignin extends StatelessWidget {
+class  Customformsignin extends StatefulWidget {
+
+  const Customformsignin({super.key});
+
+  @override
+  State<Customformsignin> createState() => _CustomformsigninState();
+}
+
+class _CustomformsigninState extends State<Customformsignin> {
   final TextEditingController emailController = TextEditingController();
+
   final TextEditingController passwordController = TextEditingController();
+
   final ValueNotifier<bool> checkController = ValueNotifier(false);
+
   final GlobalKey<FormState> globalKey = GlobalKey<FormState>();
 
   bool isLoading = false;
-
-  Customformsignin({super.key});
 
   Future<void> signIn(BuildContext context) async {
     if (globalKey.currentState!.validate()) {

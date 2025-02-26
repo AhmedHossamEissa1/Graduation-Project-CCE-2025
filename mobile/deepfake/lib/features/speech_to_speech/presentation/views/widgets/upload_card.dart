@@ -55,7 +55,8 @@ class UploadCards extends StatelessWidget {
                                 "Error Uploading Audio, ${state.error}, pleas try agian",
                             contentType: ContentType.failure);
                       } else {
-                        customScaffold(context, message: S.of(context).UploadWarning);
+                        customScaffold(context,
+                            message: S.of(context).UploadWarning);
                       }
                     },
                     text: S.of(context).Convert,
@@ -72,10 +73,12 @@ class UploadCards extends StatelessWidget {
                     onPressed: () {
                       log("recordPath: $recordPath");
                       if (recordPath == null || recordPath == "") {
-                        customScaffold(context, message: S.of(context).RecordWarining);
+                        customScaffold(context,
+                            message: S.of(context).RecordWarining);
                         return; // Exit the function to prevent further execution
                       }
-
+                      BlocProvider.of<UploadingCubit>(context)
+                          .fileRecorded("card3");
                       // If recordPath is not null, proceed with the navigation
                       final filePath = recordPath;
                       GoRouter.of(context).push(

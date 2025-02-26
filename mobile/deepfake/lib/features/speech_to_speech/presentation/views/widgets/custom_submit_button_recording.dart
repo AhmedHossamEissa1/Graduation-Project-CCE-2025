@@ -60,7 +60,7 @@ class CustomSubmitButtonRecording extends StatelessWidget {
                       cubit.state is RecordingInProgress) {}
 
                   // Close the cubit to prevent further emissions
-                  await cubit.audioPlayer.stop(); //this one
+                  await cubit.stopPlayback(); //this one
                   await cubit.close(); //and this one
 
                   // Navigate to the next screen

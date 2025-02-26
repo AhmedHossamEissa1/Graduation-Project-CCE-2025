@@ -45,4 +45,8 @@ class UploadingCubit extends Cubit<UploadingState> {
   void goToConvert(String cardId) async {
     emit(GoToConvert(cardId));
   }
+
+  void fileRecorded(String cardId) async {
+    emit(GoToConvert(cardId));
+  }
 }

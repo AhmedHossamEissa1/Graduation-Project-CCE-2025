@@ -31,3 +31,10 @@ class UploadingComplete extends UploadingState {
 class GoToConvert extends UploadingState {
   const GoToConvert(super.cardId);
 }
+
+class RecordComplete extends UploadingState {
+  final String filePath;
+
+  const RecordComplete(super.cardId, this.filePath);
+}
+

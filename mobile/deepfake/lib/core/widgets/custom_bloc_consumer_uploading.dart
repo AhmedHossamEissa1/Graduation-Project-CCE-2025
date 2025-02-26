@@ -34,7 +34,7 @@ class CustomBlocConsumerUploading extends StatelessWidget {
             log("GoToConvert state for cardId: $cardId");
             if (cardId == "card2") {
               log("change card title");
-              cardModel.title =S.of(context).CardSpeechTitle;
+              cardModel.title = S.of(context).CardSpeechTitle;
             }
           }
           if (state is UploadingLoading) {

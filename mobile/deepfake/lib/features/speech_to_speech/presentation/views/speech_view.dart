@@ -27,7 +27,7 @@ class SpeechView extends StatelessWidget {
                 recordPath: recordPath,
               ),
             ),
-          )),
+          ),),
     );
   }
 }

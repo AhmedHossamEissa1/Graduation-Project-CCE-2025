@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:developer';
 import 'dart:io';
 
@@ -12,110 +13,149 @@ import 'package:record/record.dart';
 part 'recording_state.dart';
 
 class RecordingCubit extends Cubit<RecordingState> {
-  final _recorder = getIt.get<AudioRecorder>();
-  final audioPlayer = getIt.get<AudioPlayer>();
+  final AudioRecorder _recorder;
+  final AudioPlayer _audioPlayer;
   String? _currentFilePath;
+  StreamSubscription<PlayerState>? _playerStateSubscription;
+  bool _isRecording = false;
+  bool _isPlaying = false;
 
-  RecordingCubit() : super(RecordingInitial());
+  RecordingCubit({
+    AudioRecorder? recorder,
+    AudioPlayer? audioPlayer,
+  })  : _recorder = recorder ?? getIt.get<AudioRecorder>(),
+        _audioPlayer = audioPlayer ?? getIt.get<AudioPlayer>(),
+        super(RecordingInitial());
+
+  // Toggle recording: start if not recording, stop if recording
+  Future<void> toggleRecording() async {
+    if (_isRecording) {
+      await stopRecording();
+    } else {
+      await startRecording();
+    }
+  }
+
+  // Toggle playback: play if not playing, stop if playing
+  Future<void> togglePlayback() async {
+    if (_isPlaying) {
+      await stopPlayback();
+    } else {
+      await playRecording();
+    }
+  }
 
   Future<void> startRecording() async {
-    log("currentFilePath in startRecording: $_currentFilePath");
     try {
-      if (await _recorder.hasPermission()) {
-        final Directory directory = await getApplicationDocumentsDirectory();
-        final String filePath = p.join(directory.path, 'recorder.wav');
-        await _recorder.start(const RecordConfig(), path: filePath);
-        _currentFilePath = filePath;
-        emit(RecordingInProgress());
-      } else {
+      if (_isRecording) return;
+
+      // Check permission
+      if (!await _recorder.hasPermission()) {
         emit(RecordingError("Microphone permission not granted"));
+        return;
       }
-    } catch (e) {
-      emit(RecordingError("Failed to start recording: ${e.toString()}"));
+
+      // Stop any playback before recording
+      await _stopAnyPlayback();
+
+      // Create file path for the recording
+      final directory = await getApplicationDocumentsDirectory();
+      _currentFilePath = p.join(directory.path,
+          'recording_${DateTime.now().millisecondsSinceEpoch}.wav');
+
+      // Start recording
+      await _recorder.start(const RecordConfig(), path: _currentFilePath!);
+      _isRecording = true;
+      emit(RecordingInProgress());
+    } catch (e, stackTrace) {
+      log("Recording Error", error: e, stackTrace: stackTrace);
+      emit(RecordingError("Recording failed: ${e.toString()}"));
     }
   }
 
   Future<void> stopRecording() async {
     try {
-      if (await _recorder.isRecording()) {
-        await _recorder.stop();
+      if (!_isRecording) return;
+
+      await _recorder.stop();
+      _isRecording = false;
+
+      if (_currentFilePath != null && File(_currentFilePath!).existsSync()) {
+        emit(RecordingComplete(_currentFilePath!));
+      } else {
+        emit(RecordingError("Recording file not found"));
       }
-      emit(RecordingComplete(_currentFilePath!));
-    } catch (e) {
-      emit(RecordingError("Error stopping recording: ${e.toString()}"));
+    } catch (e, stackTrace) {
+      log("Stop Recording Error", error: e, stackTrace: stackTrace);
+      emit(RecordingError("Stop recording failed: ${e.toString()}"));
     }
   }
 
-Future<void> playRecording(String? filePath) async {
+  Future<void> playRecording([String? filePath]) async {
     try {
       filePath ??= _currentFilePath;
-      log("filePath in playing: $filePath");
-
       if (filePath == null || !File(filePath).existsSync()) {
-        if (!isClosed) {
-          emit(RecordingError("No valid recording available to play"));
-        }
+        emit(RecordingError("No valid recording available"));
         return;
       }
 
-      // Stop any ongoing playback before setting a new file
-      if (audioPlayer.playing) {
-        await audioPlayer.stop();
-      }
+      await _stopAnyPlayback();
+      await _audioPlayer.setFilePath(filePath);
 
-      // Set the file path and play
-      await audioPlayer.setFilePath(filePath);
-      await audioPlayer.play();
-      log("after play");
-
-      if (!isClosed) {
-        emit(RecordingPlaying(filePath));
-      }
-
-      // Listen to player state changes
-      audioPlayer.playerStateStream.listen((playerState) {
-        if (playerState.processingState == ProcessingState.completed) {
-          if (!isClosed) {
-            emit(RecordingComplete(filePath!));
-          }
-          audioPlayer.stop(); // Stop the player after completion
+      _playerStateSubscription = _audioPlayer.playerStateStream.listen((state) {
+        if (state.processingState == ProcessingState.completed) {
+          _isPlaying = false;
+          emit(RecordingComplete(filePath!));
         }
       });
-    } catch (e) {
-      if (!isClosed) {
-        emit(RecordingError("Failed to play recording: ${e.toString()}"));
-      }
-    }
-  }
 
-
-  Future<void> pauseRecording() async {
-    try {
-      await audioPlayer.pause();
-      if (!isClosed) {
-        emit(RecordingPaused(filePath: _currentFilePath!));
-      }
-    } catch (e) {
-      if (!isClosed) {
-        emit(RecordingError("Failed to pause recording: ${e.toString()}"));
-      }
+      await _audioPlayer.play();
+      _isPlaying = true;
+      emit(RecordingPlaying(filePath));
+    } catch (e, stackTrace) {
+      log("Playback Error", error: e, stackTrace: stackTrace);
+      emit(RecordingError("Playback failed: ${e.toString()}"));
     }
   }
 
   Future<void> stopPlayback() async {
     try {
-      if (audioPlayer.playing) {
-        await audioPlayer.stop();
+      if (!_isPlaying) return;
+
+      await _audioPlayer.stop();
+      _isPlaying = false;
+
+      if (_currentFilePath != null) {
+        emit(RecordingComplete(_currentFilePath!));
+      } else {
+        emit(RecordingInitial());
       }
-      emit(RecordingComplete(_currentFilePath!));
-    } catch (e) {
-      emit(RecordingError("Error stopping playback: ${e.toString()}"));
+    } catch (e, stackTrace) {
+      log("Stop Playback Error", error: e, stackTrace: stackTrace);
+      emit(RecordingError("Stop playback failed: ${e.toString()}"));
     }
   }
 
-  // Cleanup method to release resources
+  Future<void> _stopAnyPlayback() async {
+    if (_audioPlayer.playing) {
+      await _audioPlayer.stop();
+      _isPlaying = false;
+    }
+    await _playerStateSubscription?.cancel();
+    _playerStateSubscription = null;
+  }
+
+  // Get current recording/playback status for UI
+  bool get isRecording => _isRecording;
+  bool get isPlaying => _isPlaying;
+
   @override
-  Future<void> close() {
-    return super.close();
+  Future<void> close() async {
+    await _stopAnyPlayback();
+    await _playerStateSubscription?.cancel();
+    if (_isRecording) {
+      await _recorder.stop();
+    }
+    super.close();
   }
 }

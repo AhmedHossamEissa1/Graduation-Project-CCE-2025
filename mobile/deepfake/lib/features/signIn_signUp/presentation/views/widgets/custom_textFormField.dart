@@ -11,7 +11,7 @@ class CustomTextFormfield extends StatefulWidget {
   final IconData prefixIcon;
   final bool suffixIcon;
   final TextEditingController controller;
-  CustomTextFormfield(
+   CustomTextFormfield(
       {super.key,
       this.input,
       this.onChanged,
