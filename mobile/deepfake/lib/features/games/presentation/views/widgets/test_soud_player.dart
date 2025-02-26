@@ -1,3 +1,4 @@
+import 'package:deepfake/core/dependency_injection/service_locator.dart';
 import 'package:flutter/material.dart';
 import 'package:just_audio/just_audio.dart';
 
@@ -9,7 +10,7 @@ class Testing extends StatefulWidget {
 }
 
 class _TestingState extends State<Testing> {
-  final player = AudioPlayer();
+  final player =  getIt.get<AudioPlayer>();
 
   String formatDuration(Duration d) {
     final minutes= d.inMinutes.remainder(60);
