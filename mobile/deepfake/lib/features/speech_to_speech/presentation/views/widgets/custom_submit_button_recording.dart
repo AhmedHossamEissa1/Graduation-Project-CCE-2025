@@ -2,6 +2,7 @@ import 'package:deepfake/core/routing/app_router.dart';
 import 'package:deepfake/core/utils/constants.dart';
 import 'package:deepfake/core/utils/styles.dart';
 import 'package:deepfake/core/widgets/custom_scaffold_massegnger.dart';
+import 'package:deepfake/features/speech_to_speech/data/models/audio_model.dart';
 import 'package:deepfake/features/speech_to_speech/presentation/manager/recording/recording_cubit.dart';
 import 'package:deepfake/generated/l10n.dart';
 import 'package:flutter/material.dart';
@@ -45,6 +46,10 @@ class CustomSubmitButtonRecording extends StatelessWidget {
               color: color,
               onPressed: () async {
                 final cubit = context.read<RecordingCubit>();
+                // GoRouter.of(context).push(
+                //   AppRouter.kResultView,
+                //   extra: voiceModel,
+                // );
 
                 try {
                   // Stop ongoing operations
@@ -65,8 +70,12 @@ class CustomSubmitButtonRecording extends StatelessWidget {
 
                   // Navigate to the next screen
                   if (context.mounted) {
-                    context.pushReplacement(AppRouter.kSpeechView,
-                        extra: filePath);
+                    context.pushReplacement(AppRouter.kResultView,
+                        extra: VoiceModel(
+                          path: filePath,
+                          title: filePath.split("/").last,
+                        )
+                        );
                   }
                 } catch (e) {
                   customScaffold(context, message: "Error processing audio");

@@ -7,6 +7,7 @@ import 'package:deepfake/features/onBoarding/presentation/views/onBoarding_view.
 import 'package:deepfake/features/profile/presentation/views/profile_view.dart';
 import 'package:deepfake/features/signIn_signUp/presentation/views/signIn_view.dart';
 import 'package:deepfake/features/signIn_signUp/presentation/views/signUp_view.dart';
+import 'package:deepfake/features/speech_to_speech/data/models/audio_model.dart';
 import 'package:deepfake/features/speech_to_speech/presentation/manager/recording/recording_cubit.dart';
 import 'package:deepfake/features/speech_to_speech/presentation/manager/uploading/uploading_cubit.dart';
 import 'package:deepfake/features/speech_to_speech/presentation/views/record_view.dart';
@@ -56,13 +57,10 @@ abstract class AppRouter {
       GoRoute(
         path: kSpeechView,
         builder: (context, state) {
-          final recordPath = state.extra as String? ??
-              ""; // Use a default value if `state.extra` is null
           return BlocProvider(
             create: (context) => UploadingCubit(),
-            child: SpeechView(
-              recordPath: recordPath, // Safely pass the value
-            ),
+            child: const SpeechView(
+                ),
           );
         },
       ),
@@ -76,7 +74,7 @@ abstract class AppRouter {
       GoRoute(
         path: kResultView,
         builder: (context, state) => ResultView(
-          filePath: state.extra as String,
+          voiceModel: state.extra as VoiceModel,
         ),
       ),
       GoRoute(

@@ -43,7 +43,7 @@ class DetectionViewBody extends StatelessWidget {
                     BlocBuilder<UploadingCubit, UploadingState>(
                       builder: (context, uploadState) {
                         final filePath = uploadState is UploadingSuccess
-                            ? uploadState.filePath
+                            ? uploadState.voiceModel.path
                             : null;
 
                         return BlocProvider(

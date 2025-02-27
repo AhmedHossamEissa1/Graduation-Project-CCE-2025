@@ -1,10 +1,11 @@
+import 'package:deepfake/features/speech_to_speech/data/models/audio_model.dart';
 import 'package:deepfake/features/speech_to_speech/presentation/views/widgets/result_view_body.dart';
 import 'package:flutter/material.dart';
 
 class ResultView extends StatelessWidget {
-  final String filePath;
+  final VoiceModel voiceModel;
 
-  const ResultView({super.key, required this.filePath});
+  const ResultView({super.key, required this.voiceModel});
 
   @override
   Widget build(BuildContext context) {
@@ -12,7 +13,7 @@ class ResultView extends StatelessWidget {
       backgroundColor: Colors.transparent,
       body: SafeArea(
         child: ResultViewBody(
-          filePath: filePath,
+          voiceModel: voiceModel,
         ),
       ),
     );

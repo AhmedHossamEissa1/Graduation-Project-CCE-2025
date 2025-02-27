@@ -15,8 +15,9 @@ class UploadingLoading extends UploadingState {
 }
 
 class UploadingSuccess extends UploadingState {
-  final String filePath; // Path to the uploaded audio file
-  const UploadingSuccess(super.cardId, this.filePath);
+   // Path to the uploaded audio file
+  final VoiceModel voiceModel;
+  const UploadingSuccess(super.cardId, this.voiceModel);
 }
 
 class UploadingError extends UploadingState {

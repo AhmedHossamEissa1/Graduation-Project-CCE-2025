@@ -14,9 +14,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 class UploadCards extends StatelessWidget {
-  const UploadCards({super.key, this.recordPath});
+  const UploadCards({super.key});
 
-  final String? recordPath;
   @override
   Widget build(BuildContext context) {
     return Column(
@@ -39,11 +38,11 @@ class UploadCards extends StatelessWidget {
                     onPressed: () {
                       if (state is UploadingSuccess) {
                         // Ensure the file is uploaded
-                        final filePath = state.filePath;
+                        final voiceModel = state.voiceModel;
                         // Navigate to Result View with the file path
                         GoRouter.of(context).push(
                           AppRouter.kResultView,
-                          extra: filePath,
+                          extra: voiceModel,
                         );
 
                         BlocProvider.of<UploadingCubit>(context)
@@ -71,22 +70,11 @@ class UploadCards extends StatelessWidget {
                   cardModel: getCardRecordUploadModel(context),
                   customButton: CustomButton(
                     onPressed: () {
-                      log("recordPath: $recordPath");
-                      if (recordPath == null || recordPath == "") {
-                        customScaffold(context,
-                            message: S.of(context).RecordWarining);
-                        return; // Exit the function to prevent further execution
-                      }
-                      BlocProvider.of<UploadingCubit>(context)
-                          .fileRecorded("card3");
-                      // If recordPath is not null, proceed with the navigation
-                      final filePath = recordPath;
                       GoRouter.of(context).push(
-                        AppRouter.kResultView,
-                        extra: filePath,
+                        AppRouter.kRecordView,
                       );
                     },
-                    text: S.of(context).Convert,
+                    text: S.of(context).Record,
                   ),
                 )
               ],

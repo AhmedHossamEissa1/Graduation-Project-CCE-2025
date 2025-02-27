@@ -1,8 +1,8 @@
 import 'dart:developer';
 
 import 'package:bloc/bloc.dart';
-import 'package:deepfake/core/utils/helper/open_file.dart';
 import 'package:deepfake/core/utils/helper/pick_audio.dart';
+import 'package:deepfake/features/speech_to_speech/data/models/audio_model.dart';
 import 'package:meta/meta.dart';
 
 part 'uploading_state.dart';
@@ -30,9 +30,12 @@ class UploadingCubit extends Cubit<UploadingState> {
         emit(UploadingError(cardId, "Invalid file path"));
         return;
       }
-
-      emit(UploadingSuccess(cardId, file.path!));
-      openFile(file);
+      VoiceModel voiceModel = VoiceModel(
+        path: file.path!,
+        title: file.name,
+      );
+      emit(UploadingSuccess(cardId, voiceModel));
+      // openFile(file);
     } catch (e) {
       emit(UploadingError(cardId, e.toString()));
     }

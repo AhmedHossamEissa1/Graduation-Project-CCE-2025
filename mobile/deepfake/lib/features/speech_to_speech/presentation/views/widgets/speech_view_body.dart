@@ -6,8 +6,7 @@ import 'package:deepfake/features/speech_to_speech/presentation/views/widgets/ma
 import 'package:flutter/material.dart';
 
 class SpeechViewBody extends StatefulWidget {
-  const SpeechViewBody({super.key, this.recordPath});
-  final String? recordPath;
+  const SpeechViewBody({super.key});
 
   @override
   State<SpeechViewBody> createState() => _SpeechViewBodyState();
@@ -40,9 +39,7 @@ class _SpeechViewBodyState extends State<SpeechViewBody> {
                     },
                   ),
                 ),
-                MainCards(
-                  recordPath: widget.recordPath,
-                ),
+                const MainCards(),
               ],
             ),
           ),
