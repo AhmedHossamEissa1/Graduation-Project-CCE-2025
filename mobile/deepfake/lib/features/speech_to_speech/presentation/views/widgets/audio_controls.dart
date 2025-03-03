@@ -14,9 +14,9 @@ class AudioControls extends StatefulWidget {
   final VoiceModel voiceModel;
   const AudioControls({
     super.key,
-    required this.voiceModel,
+    required this.voiceModel, this.isNewPushed,
   });
-
+final bool? isNewPushed;
   @override
   State<AudioControls> createState() => _AudioControlsState();
 }
@@ -179,6 +179,8 @@ class _AudioControlsState extends State<AudioControls>
         Visibility(
           visible: isAudioVisible,
           child: AudioCard(
+            isNewPushed: widget.isNewPushed,
+            voiceModel: widget.voiceModel,
             onclose: (value) {
               setState(() {
                 isAudioVisible = value;
@@ -195,6 +197,7 @@ class _AudioControlsState extends State<AudioControls>
           position: position,
           player: player,
           audioService: audioService,
+          voiceModel: widget.voiceModel,
         ),
       ],
     );

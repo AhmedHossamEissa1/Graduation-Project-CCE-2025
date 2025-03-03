@@ -7,6 +7,7 @@ import 'package:deepfake/core/utils/helper/get_cards.dart';
 import 'package:deepfake/core/widgets/custom_buttons.dart';
 import 'package:deepfake/core/widgets/custom_card.dart';
 import 'package:deepfake/core/widgets/custom_scaffold_massegnger.dart';
+import 'package:deepfake/features/speech_to_speech/data/models/result_audio_arg.dart';
 import 'package:deepfake/features/speech_to_speech/presentation/manager/uploading/uploading_cubit.dart';
 import 'package:deepfake/generated/l10n.dart';
 import 'package:flutter/material.dart';
@@ -42,7 +43,10 @@ class UploadCards extends StatelessWidget {
                         // Navigate to Result View with the file path
                         GoRouter.of(context).push(
                           AppRouter.kResultView,
-                          extra: voiceModel,
+                          extra: ResultViewArgs(
+                            voiceModel: voiceModel,
+                            isNewPushed: false,
+                          )
                         );
 
                         BlocProvider.of<UploadingCubit>(context)
@@ -72,6 +76,7 @@ class UploadCards extends StatelessWidget {
                     onPressed: () {
                       GoRouter.of(context).push(
                         AppRouter.kRecordView,
+                        
                       );
                     },
                     text: S.of(context).Record,

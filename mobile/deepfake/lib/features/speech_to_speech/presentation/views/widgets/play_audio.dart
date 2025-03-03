@@ -1,6 +1,7 @@
 import 'package:deepfake/core/utils/app_images.dart';
 import 'package:deepfake/core/utils/constants.dart';
 import 'package:deepfake/core/utils/helper/audio_service.dart';
+import 'package:deepfake/features/speech_to_speech/data/models/audio_model.dart';
 import 'package:deepfake/features/speech_to_speech/presentation/views/widgets/audio_play_pause.dart';
 import 'package:deepfake/features/speech_to_speech/presentation/views/widgets/download_audio.dart';
 import 'package:deepfake/features/speech_to_speech/presentation/views/widgets/sound_time.dart';
@@ -9,18 +10,19 @@ import 'package:flutter/material.dart';
 import 'package:just_audio/just_audio.dart';
 
 class PlayAudio extends StatelessWidget {
-  const PlayAudio({
-    super.key,
-    required this.duration,
-    required this.position,
-    required this.player,
-    required this.audioService,
-  });
+  const PlayAudio(
+      {super.key,
+      required this.duration,
+      required this.position,
+      required this.player,
+      required this.audioService,
+      this.voiceModel});
 
   final Duration duration;
   final Duration position;
   final AudioPlayer player;
   final AudioService audioService;
+  final VoiceModel? voiceModel;
 
   @override
   Widget build(BuildContext context) {
@@ -73,7 +75,9 @@ class PlayAudio extends StatelessWidget {
                       )),
                 onPressed: audioService.handlePlayPause,
               ),
-              const DownloadAudio()
+              DownloadAudio(
+                voiceModel: voiceModel,
+              )
             ],
           ),
         ],

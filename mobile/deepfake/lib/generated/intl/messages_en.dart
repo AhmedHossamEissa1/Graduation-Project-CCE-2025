@@ -93,9 +93,14 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Payment Methods"),
         "phoneNumber": MessageLookupByLibrary.simpleMessage("Phone Number"),
         "profile": MessageLookupByLibrary.simpleMessage("Profile"),
+        "record_first":
+            MessageLookupByLibrary.simpleMessage("Record Audio First"),
         "reel": MessageLookupByLibrary.simpleMessage("Reel!"),
         "rememberme": MessageLookupByLibrary.simpleMessage("Remember Me"),
         "results": MessageLookupByLibrary.simpleMessage("Results"),
+        "return_back": MessageLookupByLibrary.simpleMessage(
+            "Return back to listen to the Converted Audio"),
+        "reveal": MessageLookupByLibrary.simpleMessage("Reveal The Truth"),
         "secondname": MessageLookupByLibrary.simpleMessage("Second Name"),
         "signup": MessageLookupByLibrary.simpleMessage("Sign Up"),
         "signwithgoogle":

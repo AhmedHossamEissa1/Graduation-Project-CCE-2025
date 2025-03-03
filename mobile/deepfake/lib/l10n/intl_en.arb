@@ -57,6 +57,10 @@
     "secondname": "Second Name",
     "country": "Country",
     "termssignup": "I am 13 years of age or older and agree to the terms of the Deepfake Subscriber Agreement and the Deepfake Privacy Policy.",
-    "signwithgoogle": "Sign Up with Google"
+    "signwithgoogle": "Sign Up with Google",
+    "return_back": "Return back to listen to the Converted Audio",
+    "record_first": "Record Audio First",
+    "reveal": "Reveal The Truth"
+    
     
 }

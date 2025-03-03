@@ -4,7 +4,7 @@ import 'package:deepfake/generated/l10n.dart';
 import 'package:flutter/material.dart';
 
 void customScaffold(BuildContext context,
-    {required String message, ContentType? contentType = ContentType.warning}) {
+    {required String message, ContentType contentType = ContentType.warning}) {
   final snackBar = SnackBar(
     width: double.infinity,
     duration: const Duration(seconds: 3),
@@ -14,7 +14,7 @@ void customScaffold(BuildContext context,
     content: AwesomeSnackbarContent(
       title: S.of(context).Warning,
       message: message,
-      contentType: ContentType.warning,
+      contentType: contentType,
       titleTextStyle: Styles.textStyle20,
       messageTextStyle: Styles.textStyle16Regular,
     ),

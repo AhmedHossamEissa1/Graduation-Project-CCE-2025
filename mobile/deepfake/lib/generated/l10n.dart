@@ -639,6 +639,36 @@ class S {
       args: [],
     );
   }
+
+  /// `Return back to listen to the Converted Audio`
+  String get return_back {
+    return Intl.message(
+      'Return back to listen to the Converted Audio',
+      name: 'return_back',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Record Audio First`
+  String get record_first {
+    return Intl.message(
+      'Record Audio First',
+      name: 'record_first',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Reveal The Truth`
+  String get reveal {
+    return Intl.message(
+      'Reveal The Truth',
+      name: 'reveal',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

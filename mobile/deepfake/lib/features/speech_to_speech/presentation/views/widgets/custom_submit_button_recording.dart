@@ -3,6 +3,7 @@ import 'package:deepfake/core/utils/constants.dart';
 import 'package:deepfake/core/utils/styles.dart';
 import 'package:deepfake/core/widgets/custom_scaffold_massegnger.dart';
 import 'package:deepfake/features/speech_to_speech/data/models/audio_model.dart';
+import 'package:deepfake/features/speech_to_speech/data/models/result_audio_arg.dart';
 import 'package:deepfake/features/speech_to_speech/presentation/manager/recording/recording_cubit.dart';
 import 'package:deepfake/generated/l10n.dart';
 import 'package:flutter/material.dart';
@@ -70,12 +71,16 @@ class CustomSubmitButtonRecording extends StatelessWidget {
 
                   // Navigate to the next screen
                   if (context.mounted) {
-                    context.pushReplacement(AppRouter.kResultView,
-                        extra: VoiceModel(
+                    context.pushReplacement(
+                      AppRouter.kResultView,
+                      extra: ResultViewArgs(
+                        voiceModel: VoiceModel(
                           path: filePath,
                           title: filePath.split("/").last,
-                        )
-                        );
+                        ),
+                        isNewPushed: false,
+                      ),
+                    );
                   }
                 } catch (e) {
                   customScaffold(context, message: "Error processing audio");
@@ -84,14 +89,14 @@ class CustomSubmitButtonRecording extends StatelessWidget {
               },
             );
           } else {
-            customScaffold(context, message: "Record Audio First");
+            customScaffold(context, message: S.of(context).record_first);
           }
         }
         return SubmitButtonBody(
           shadows: shadows,
           color: color,
           onPressed: () {
-            customScaffold(context, message: "Record Audio First");
+            customScaffold(context, message: S.of(context).record_first);
           },
         );
       },

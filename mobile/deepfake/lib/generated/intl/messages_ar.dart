@@ -92,10 +92,15 @@ class MessageLookup extends MessageLookupByLibrary {
         "paymentMethods": MessageLookupByLibrary.simpleMessage("طرق الدفع"),
         "phoneNumber": MessageLookupByLibrary.simpleMessage("الهاتف المحمول"),
         "profile": MessageLookupByLibrary.simpleMessage("الحساب"),
+        "record_first":
+            MessageLookupByLibrary.simpleMessage("قم بتسجيل الصوت اولا"),
         "reel": MessageLookupByLibrary.simpleMessage("حقيقي!"),
         "rememberme":
             MessageLookupByLibrary.simpleMessage("تذكرني المرة القادمة"),
         "results": MessageLookupByLibrary.simpleMessage("النتائج"),
+        "return_back":
+            MessageLookupByLibrary.simpleMessage("عودة لاستماع الصوت المحول"),
+        "reveal": MessageLookupByLibrary.simpleMessage("عرض الحقيقة"),
         "secondname": MessageLookupByLibrary.simpleMessage("الاسم الثاني"),
         "signup": MessageLookupByLibrary.simpleMessage("انشاء حساب جديد"),
         "signwithgoogle":
