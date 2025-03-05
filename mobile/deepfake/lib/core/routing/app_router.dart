@@ -14,9 +14,10 @@ import 'package:deepfake/features/speech_to_speech/presentation/views/record_vie
 import 'package:deepfake/features/speech_to_speech/presentation/views/result_view.dart';
 import 'package:deepfake/features/speech_to_speech/presentation/views/speech_view.dart';
 import 'package:deepfake/features/splash/views/splash_view.dart';
-import 'package:deepfake/features/text_to_speech/views/text_to_speech_view.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+
+import '../../features/text_to_speech/presentation/views/text_to_speech_view.dart';
 
 abstract class AppRouter {
   static const kHomeView = '/homeView';
@@ -35,7 +36,7 @@ abstract class AppRouter {
   static const kSplashView = '/splashView';
 
   static final router = GoRouter(
-    initialLocation: kSplashView, // default start
+    initialLocation: kHomeView, // default start
     routes: [
       GoRoute(
         //to add new Route (screen)
