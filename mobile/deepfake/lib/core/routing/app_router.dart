@@ -7,7 +7,6 @@ import 'package:deepfake/features/onBoarding/presentation/views/onBoarding_view.
 import 'package:deepfake/features/profile/presentation/views/profile_view.dart';
 import 'package:deepfake/features/signIn_signUp/presentation/views/signIn_view.dart';
 import 'package:deepfake/features/signIn_signUp/presentation/views/signUp_view.dart';
-import 'package:deepfake/features/speech_to_speech/data/models/audio_model.dart';
 import 'package:deepfake/features/speech_to_speech/data/models/result_audio_arg.dart';
 import 'package:deepfake/features/speech_to_speech/presentation/manager/recording/recording_cubit.dart';
 import 'package:deepfake/features/speech_to_speech/presentation/manager/uploading/uploading_cubit.dart';

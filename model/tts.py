@@ -14,10 +14,10 @@ CORS(app)
 
 # Character-specific voice models (Replace paths with actual reference audio files)
 CHARACTER_VOICES = {
-    1: {"name": "Anwar El Sadat", "reference_audio_dir": "C:\\Users\\mmema\\Downloads\\eldok"},
-    2: {"name": "Amr Adeeb", "reference_audio_dir": "C:\\Users\\mmema\\Downloads\\eldok"},
-    3: {"name": "Medhat Shalaby", "reference_audio_dir": "C:\\Users\\mmema\\Downloads\\eldok"},
-    4: {"name": "Ibrahim", "reference_audio_dir": "C:\\Users\\mmema\\Downloads\\eldok"}
+    1: {"name": "Anwar El Sadat", "reference_audio_dir": "C:\\Users\\mmema\\Downloads\\eldok\\eldok"},
+    2: {"name": "Amr Adeeb", "reference_audio_dir": "C:\\Users\\mmema\\Downloads\\eldok\\eldok"},
+    3: {"name": "Medhat Shalaby", "reference_audio_dir": "C:\\Users\\mmema\\Downloads\\eldok\\eldok"},
+    4: {"name": "Ibrahim", "reference_audio_dir": "C:\\Users\\mmema\\Downloads\\eldok\\eldok"}
 }
 
 MODEL_NAME = "tts_models/multilingual/multi-dataset/xtts_v2"
