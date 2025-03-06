@@ -7,6 +7,8 @@ class GameState {
   final bool? isCorrect;
   final bool gameFinished;
   final bool isLoading;
+  final bool? correctAnswer;
+  final String? errorMessage;
 
   const GameState({
     required this.score,
@@ -17,6 +19,8 @@ class GameState {
     this.isCorrect,
     required this.gameFinished,
     required this.isLoading,
+    this.correctAnswer,
+    this.errorMessage,
   });
 
   factory GameState.initial() {
@@ -26,9 +30,11 @@ class GameState {
       totalRounds: 5,
       feedback: '',
       isCorrect: null,
-      audioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3',
+      audioUrl: '',
       gameFinished: false,
       isLoading: false,
+      correctAnswer: null,
+      errorMessage: null,
     );
   }
 
@@ -41,6 +47,8 @@ class GameState {
     bool? isCorrect,
     bool? gameFinished,
     bool? isLoading,
+    bool? correctAnswer,
+    String? errorMessage,
   }) {
     return GameState(
       score: score ?? this.score,
@@ -51,6 +59,8 @@ class GameState {
       audioUrl: audioUrl ?? this.audioUrl,
       gameFinished: gameFinished ?? this.gameFinished,
       isLoading: isLoading ?? this.isLoading,
+      correctAnswer: correctAnswer ?? this.correctAnswer,
+      errorMessage: errorMessage ?? this.errorMessage,
     );
   }
 }
