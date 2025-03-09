@@ -24,6 +24,7 @@
   "gamesCardDescription": "Challenge yourself with our fun game mode to guess if the audio is human or AI-made, and improve your skills while having fun.",
   "detect": "Detect",
   "convert": "Convert",
+  "convert_music": "Convert without Music",
   "play": "Play",
   "upload": "Upload...",
   "record": "Record",
@@ -88,7 +89,9 @@
   "good": "good, Try Again",
   "bad": "GameOver, Try Again",
   "finalScore": "Final Score",
-  "reset": "Reset"
+  "reset": "Reset",
+  "uploaded_successfully": "File uploaded successfully, you can Convert now",
+  "upload_failed": "File upload failed"
 
 
 

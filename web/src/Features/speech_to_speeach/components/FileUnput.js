@@ -11,6 +11,7 @@ export default function FileInput({
   onUploadStart,
 }) {
   const [isLoading, setIsLoading] = useState(false);
+  const [uploadStatus, setUploadStatus] = useState("");
   const fileInputRef = useRef(null);
 
   const handleIconClick = () => {
@@ -26,15 +27,31 @@ export default function FileInput({
     if (file) {
       console.log("Selected file:", file);
 
+      // Check file size (50MB = 50 * 1024 * 1024 bytes)
+      const maxSize = 50 * 1024 * 1024;
+      if (file.size > maxSize) {
+        setUploadStatus(t("fileSizeError") || "File size exceeds 50MB limit");
+        // Reset file input
+        if (fileInputRef.current) {
+          fileInputRef.current.value = "";
+        }
+        return;
+      }
+
       setIsLoading(true);
+      setUploadStatus("");
       onUploadStart?.();
 
+      // Simulate upload process
       setTimeout(() => {
         setIsLoading(false);
-        alert(t("complete"));
-      }, 2000);
+        setUploadStatus(t("uploaded_successfully"));
+      }, 20);
     }
   };
+
+  // Determine what text to display (description or status message)
+  const displayText = uploadStatus || description;
 
   return (
     <div>
@@ -42,7 +59,7 @@ export default function FileInput({
         isloading={isLoading}
         icon={isLoading ? loadingIndicator : icon}
         title={title}
-        description={description}
+        description={displayText}
         clickHandler={handleIconClick}
       />
       <input

@@ -3,7 +3,7 @@ import DetectionNavBar from "../detection/components/DetectionNavBar";
 import CustomButton from "../../core/utils/components/button";
 import { useTranslation } from "react-i18next";
 import "./styles/text_to_speech.css";
-import CharactersList from "../../components/CharactersList";
+import CharactersList from "../../components/CharactersList_tts";
 
 export default function TextToSpeech() {
   const { t } = useTranslation();
@@ -60,7 +60,7 @@ export default function TextToSpeech() {
         <CharactersList onSelectCharacter={(id) => setSelectedCharacter(id)} />
         <textarea
           
-          maxLength={400}
+          maxLength={160}
           placeholder={t("enterYourText")}
           value={text}
           onChange={(e) => setText(e.target.value)}

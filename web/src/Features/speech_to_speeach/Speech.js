@@ -7,11 +7,14 @@ import Upload from "../../assets/images/upload.svg";
 import FileInput from "./components/FileUnput";
 import Recorder from "./components/RecordModal";
 import { useTranslation } from "react-i18next";
+import CustomButton from "../../core/utils/components/button";
+import CharactersList from "../../components/characters_speech_to_speech";
 
 export default function Speech() {
   const { t } = useTranslation();
   const [isRecording, setIsRecording] = useState(false);
   const [audioURL, setAudioURL] = useState("");
+  const [selectedCharacterId, setSelectedCharacterId] = useState(null);
 
   const handleStartRecording = () => {
     setIsRecording(true);
@@ -31,12 +34,9 @@ export default function Speech() {
           <form className="form-speech-submited">
             <div className="speech-from">
               <img src={Mike} alt="mike" />
-              <select name="speaker" id="speaker">
-                <option value="will smith">Will Smith</option>
-                <option value="Anwar El Sadat">Anwar El Sadat</option>
-                <option value="Medhat Shalaby">Medhat Shalaby</option>
-                <option value="Umm Kulthum">Umm Kulthum</option>
-              </select>
+              <CharactersList
+                onSelectCharacter={(id) => setSelectedCharacterId(id)} // Update this line
+              />
             </div>
 
             {!isRecording && !audioURL && (
@@ -65,7 +65,9 @@ export default function Speech() {
 
             {audioURL && (
               <div className="audio-playback">
-                <h2>{t("playbackTitle")}</h2>
+                <h4 style={{ textAlign: "center", color: "white" }}>
+                  {t("recordering.wav")}
+                </h4>
                 <audio controls src={audioURL} />
                 <button
                   className="custom-button"
@@ -75,6 +77,18 @@ export default function Speech() {
                 </button>
               </div>
             )}
+            {/* //! handel converts here */}
+            <div className="custom-buttons">
+              <CustomButton text={t("convert")} handlRegister={() => {}} />{" "}
+              {/* //! handel convert with Music here */}
+              <CustomButton
+                text={t("convert_music")}
+                handlRegister={() =>
+                {
+                  
+                }}
+              />
+            </div>
           </form>
         </div>
       </div>

@@ -30,16 +30,16 @@ export default function CardList()
       route: "/speech-to-speech",
     },
     {
-      icon: musicIcon,
-      title: t("gamesCardTitle"),
-      description: t("gamesCardDescription"),
-      route: "/interactive-games",
-    },
-    {
       icon: textToSpeechIcon,
       title: t("textToSpeechCardTitle"),
       description: t("textToSpeechCardDescription"),
       route: "/text-to-speech",
+    },
+    {
+      icon: musicIcon,
+      title: t("gamesCardTitle"),
+      description: t("gamesCardDescription"),
+      route: "/interactive-games",
     },
   ];
 

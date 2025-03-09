@@ -29,23 +29,56 @@ export default function CharacterSelector({ onSelectCharacter }) {
       <div className="selected-character" onClick={() => setIsModalOpen(true)}>
         <img src={selectedCharacter.avatar} alt="selected avatar" />
         <span>{selectedCharacter.name}</span>
+        <span className="dropdown-arrow">▾</span>
       </div>
 
       {isModalOpen && (
         <div className="modal-overlay">
           <div className="modal-content">
-            <h2 className="modal-title">Select a Character</h2>
-            <button className="close-button" onClick={() => setIsModalOpen(false)}>×</button>
+            <div className="modal-header">
+              {/* <h5 className="modal-title">{t("select_character")}</h5> */}
+              <button
+                className="close-button"
+                onClick={() => setIsModalOpen(false)}
+              >
+                <svg
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                >
+                  <path d="M18 6L6 18M6 6l12 12" />
+                </svg>
+              </button>
+            </div>
 
             <div className="characters-grid">
               {charactersData.map((char) => (
                 <div
                   key={char.id}
-                  className={`character-card ${selectedCharacter.id === char.id ? "selected" : ""}`}
+                  className={`character-card ${
+                    selectedCharacter.id === char.id ? "selected" : ""
+                  }`}
                   onClick={() => handleCharacterSelect(char)}
                 >
-                  <img src={char.avatar} alt={char.name} />
-                  <p>{char.name}</p>
+                  <div className="avatar-container">
+                    <img src={char.avatar} alt={char.name} />
+                    {selectedCharacter.id === char.id && (
+                      <div className="selected-badge">
+                        <svg
+                          width="16"
+                          height="16"
+                          viewBox="0 0 24 24"
+                          fill="white"
+                        >
+                          <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" />
+                        </svg>
+                      </div>
+                    )}
+                  </div>
+                  <p className="character-name">{char.name}</p>
                 </div>
               ))}
             </div>
