@@ -1,6 +1,10 @@
+import 'dart:convert';
+
 import 'package:deepfake/core/dependency_injection/service_locator.dart';
 import 'package:flutter/material.dart';
 import 'package:just_audio/just_audio.dart';
+import 'dart:typed_data';  // Needed for Uint8List
+
 
 // A default no-op callback
 void _defaultOnLoadingChanged(bool _) {}
@@ -38,7 +42,21 @@ class _SoundPlayerState extends State<SoundPlayer> {
   void _initializeAudio() async {
     try {
       widget.onLoadingChanged(true);
-      await _player.setUrl(widget.audioUrl);
+
+      if (widget.audioUrl.startsWith('data:audio/ogg;base64,')) {
+        // Decode the base64 audio and play it from memory
+        Uint8List audioData = base64Decode(widget.audioUrl.split(',')[1]);
+
+        // Create a new audio source from bytes
+        await _player.setAudioSource(
+          AudioSource.uri(
+            Uri.dataFromBytes(audioData, mimeType: 'audio/ogg'),
+          ),
+        );
+      } else {
+        // Fetch from the server
+        await _player.setUrl(widget.audioUrl);
+      }
 
       _player.durationStream.listen((duration) {
         if (mounted) {
@@ -80,6 +98,8 @@ class _SoundPlayerState extends State<SoundPlayer> {
       }
     }
   }
+
+
 
   @override
   void didUpdateWidget(covariant SoundPlayer oldWidget) {

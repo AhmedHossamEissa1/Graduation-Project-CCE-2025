@@ -1,48 +1,127 @@
-import 'dart:math';
-import 'package:flutter/material.dart';
+import 'dart:convert';
+import 'package:cookie_jar/cookie_jar.dart';
+import 'package:dio_cookie_manager/dio_cookie_manager.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:dio/dio.dart';
 import 'game_state.dart';
 
-
 class GameCubit extends Cubit<GameState> {
-  final Random _random = Random();
-
-  final List<String> audioUrls = [
-    'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3',
-    'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3',
-    'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3',
-    'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3',
-    'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3',
-  ];
+  final Dio _dio = Dio();
+  static const int _totalRounds = 5;
 
   GameCubit() : super(GameState.initial()) {
-    emit(state.copyWith(audioUrl: audioUrls.first));
+    _initializeDio();
+    fetchNewAudio();
   }
 
-  void guess(bool isReal) {
-    if (state.isLoading) return; // Prevent guessing if audio is loading
+  void _initializeDio() {
+    _dio.interceptors.add(CookieManager(CookieJar()));
+    _dio.options.validateStatus = (status) => true;
+  }
 
-    final correctAnswer = true;
-    final isCorrect = (isReal == correctAnswer);
-    final nextRound = state.currentRound + 1;
-    bool gameFinished = nextRound >= audioUrls.length;
+  Future<void> fetchNewAudio() async {
+    try {
+      emit(state.copyWith(isLoading: true, errorMessage: null));
 
-    final newState = state.copyWith(
+      final response = await _dio.get(
+        'http://10.0.2.2:4000/game',
+        options: Options(
+          responseType: ResponseType.bytes, // Expect raw audio
+          headers: {'Accept': 'audio/wav'},
+          followRedirects: false,
+        ),
+      );
+
+      if (response.statusCode == 200) {
+        final typeHeader = response.headers['x-audio-type']?.first;
+        final audioBytes = response.data as List<int>;
+
+        print("✅ Audio fetched successfully!");
+        print("🔹 Size: ${audioBytes.length} bytes");
+        print("🔹 Type from header: $typeHeader");
+
+        if (audioBytes.isEmpty) {
+          print("❌ Error: Empty audio data received");
+          _handleError('Received empty audio data');
+          return;
+        }
+
+        final audioUrl = 'data:audio/wav;base64,${base64Encode(audioBytes)}';
+        print("🎵 Converted to base64 successfully!");
+
+        emit(state.copyWith(
+          audioUrl: audioUrl,
+          correctAnswer: typeHeader?.toLowerCase() == 'real',
+          isLoading: false,
+          currentRound: state.currentRound ,        ));
+      } else {
+        print("❌ Server Error: ${response.statusCode}");
+        _handleError('Server error: ${response.statusCode}');
+      }
+    } catch (e) {
+      print("❌ Unexpected Error: $e");
+      _handleError('Unexpected error: $e');
+    }
+  }
+
+
+  void _handleSuccessResponse(Response response) {
+    final typeHeader = response.headers['x-audio-type']?.first;
+    final audioBytes = response.data as List<int>;
+
+    if (typeHeader == null) {
+      _handleError('Missing audio type header');
+      return;
+    }
+
+// Convert audio bytes to a base64 URL
+    final audioUrl = 'data:audio/ogg;base64,${base64Encode(audioBytes)}';
+    emit(state.copyWith(
+      audioUrl: audioUrl,
+      correctAnswer: typeHeader.toLowerCase() == 'real',
+      isLoading: false,
+      currentRound: state.currentRound + 1,
+    ));
+  }
+
+  void _handleNoAudioAvailable() {
+    emit(state.copyWith(
+      gameFinished: true,
+      isLoading: false,
+      errorMessage: 'No more audios available',
+    ));
+  }
+
+  void _handleError(String message) {
+    emit(state.copyWith(
+      isLoading: false,
+      errorMessage: message,
+    ));
+  }
+
+  void guess(bool userGuess) {
+    if (state.isLoading || state.gameFinished) return;
+
+    final isCorrect = userGuess == state.correctAnswer;
+    final newScore = isCorrect ? state.score + 1 : state.score;
+    final newRound = state.currentRound + 1;
+    emit(state.copyWith(
       isCorrect: isCorrect,
       feedback: isCorrect ? "Correct!" : "Incorrect!",
-      score: isCorrect ? state.score + 1 : state.score,
-      currentRound: nextRound,
-      audioUrl: !gameFinished && nextRound < audioUrls.length
-          ? audioUrls[nextRound]
-          : '',
-      gameFinished: gameFinished,
-    );
+      score: newScore,
+      currentRound: newRound,
+    ));
 
-    emit(newState);
+    if (state.currentRound < _totalRounds) {
+      fetchNewAudio();
+    } else {
+      emit(state.copyWith(gameFinished: true));
+    }
   }
 
   void resetGame() {
-    emit(GameState.initial().copyWith(audioUrl: audioUrls.first));
+    emit(GameState.initial());
+    fetchNewAudio();
   }
 
   void setLoading(bool isLoading) {

@@ -236,64 +236,64 @@ app.post("/predict", upload.single('audio') ,async(req, res) => {
 
 
 // Final Backend for Web
-app.get("/game", async(req, res) => {
-    try {
+//app.get("/game", async(req, res) => {
+//    try {
+//
+//        const userID = req.user.id;
+//        console.log(userID);
+//
+//        const result = await db.query("SELECT * FROM game_audios WHERE id NOT IN (SELECT game_audio_id FROM interactive_game WHERE user_id = $1) ORDER BY RANDOM() LIMIT 1;", [userID]);
+//        if (result.rows.length == 0){
+//            return res.status(404).send("No New Audio to Show to the User");
+//        }
+//        console.log(result.rows[0]);
+//        const audioBuffer = result.rows[0].audio_data;
+//
+//        const type = result.rows[0].typeofaudio;
+//
+//        const gameAudioID = result.rows[0].id
+//
+//        // Log to verify it's not null
+//        console.log("Type from DB:", type);
+//
+//        res.setHeader("Content-Type", "audio/ogg");
+//        res.setHeader("X-Audio-Type", type);
+//        res.send(audioBuffer);
+//
+//        const insertDB = await db.query("INSERT INTO interactive_game (user_id, game_audio_id) VALUES ($1, $2) RETURNING *;", [userID, gameAudioID]);
+//
+//        console.log(insertDB.rows[0]);
+//
+//    } catch (err) {
+//        console.error("Error fetching audio:", err);
+//        res.status(500).send("Server error");
+//    }
+//});
 
-        const userID = req.user.id;
-        console.log(userID);
 
-        const result = await db.query("SELECT * FROM game_audios WHERE id NOT IN (SELECT game_audio_id FROM interactive_game WHERE user_id = $1) ORDER BY RANDOM() LIMIT 1;", [userID]);
-        if (result.rows.length == 0){
-            return res.status(404).send("No New Audio to Show to the User");
-        }
-        console.log(result.rows[0]);
-        const audioBuffer = result.rows[0].audio_data;
+ //To be Deleted After Flutter ADD Sign in and Sign Up
+ app.get("/game", async (req, res) => {
+     try {
+         const result = await db.query("SELECT * FROM game_audios ORDER BY RANDOM() LIMIT 1;");
+         if (result.rows.length === 0) {
+             return res.status(404).send("No audio found");
+         }
+       // This must match the actual column name in your DB
+         const audioBuffer = result.rows[0].audio_data;
+         const type = result.rows[0].typeofaudio; // e.g. "Real" or "Fake"
 
-        const type = result.rows[0].typeofaudio;
+       // Log to verify it's not null
+         console.log("Type from DB:", type);
 
-        const gameAudioID = result.rows[0].id
-
-        // Log to verify it's not null
-        console.log("Type from DB:", type);
-
-        res.setHeader("Content-Type", "audio/ogg");
-        res.setHeader("X-Audio-Type", type); 
-        res.send(audioBuffer);
-
-        const insertDB = await db.query("INSERT INTO interactive_game (user_id, game_audio_id) VALUES ($1, $2) RETURNING *;", [userID, gameAudioID]);
-
-        console.log(insertDB.rows[0]);
-
-    } catch (err) {
-        console.error("Error fetching audio:", err);
-        res.status(500).send("Server error");
-    }
-});
-
-
-// To be Deleted After Flutter ADD Sign in and Sign Up
-// app.get("/game", async (req, res) => {
-//     try {
-//         const result = await db.query("SELECT * FROM game_audios ORDER BY RANDOM() LIMIT 1;");
-//         if (result.rows.length === 0) {
-//             return res.status(404).send("No audio found");
-//         }
-//       // This must match the actual column name in your DB
-//         const audioBuffer = result.rows[0].audio_data;
-//         const type = result.rows[0].typeofaudio; // e.g. "Real" or "Fake"
-
-//       // Log to verify it's not null
-//         console.log("Type from DB:", type);
-
-//       // Send the audio and the custom header
-//         res.setHeader("Content-Type", "audio/ogg");
-//         res.setHeader("X-Audio-Type", type);
-//         res.send(audioBuffer);
-//     } catch (err) {
-//         console.error("Error fetching audio:", err);
-//         res.status(500).send("Server error");
-//     }
-// });
+       // Send the audio and the custom header
+         res.setHeader("Content-Type", "audio/ogg");
+         res.setHeader("X-Audio-Type", type);
+         res.send(audioBuffer);
+     } catch (err) {
+         console.error("Error fetching audio:", err);
+         res.status(500).send("Server error");
+     }
+ });
 
 
 app.post("/signin", (req, res, next) => {
