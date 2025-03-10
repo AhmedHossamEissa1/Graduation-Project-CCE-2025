@@ -32,13 +32,13 @@ CREATE TABLE converted_audios (
 	user_id INTEGER REFERENCES users(id) NOT NULL
 );
 
-CREATE TABLE text_to_speech {
+CREATE TABLE text_to_speech (
 	id SERIAL PRIMARY KEY, 
 	input_text TEXT NOT NULL,
 	audio_of_text BYTEA,
 	character_id INTEGER,
 	user_id INTEGER REFERENCES users(id) NOT NULL
-};
+);
 
 
 CREATE TABLE game_audios (
