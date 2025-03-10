@@ -31,11 +31,11 @@ dependencies:
   audioplayers: ^6.1.0
   auto_size_text: ^3.0.0
   awesome_snackbar_content: ^0.1.4
-  cookie_jar: ^3.0.0
+  cookie_jar: ^4.0.8
   cupertino_icons: ^1.0.8
   dartz: ^0.10.1
   dio: ^5.7.0
-  dio_cookie_manager: ^2.0.0
+  dio_cookie_manager: ^3.2.0
   file_picker: ^8.1.4
   flutter:
     sdk: flutter
