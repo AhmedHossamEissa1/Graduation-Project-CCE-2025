@@ -89,5 +89,9 @@
   "reset": "اعادة اللعب",
   "convert_music": "تحويل مع الاحتفاظ بالموسيقى",
   "uploaded_successfully": "تم تحميل الملف بنجاح يمكنك تحويله الان",
-  "upload_failed": "فشل تحميل الملف"
+  "upload_failed": "فشل تحميل الملف",
+  "detectNowTitle": "انقر للتحقق",
+  "detectNowDescription": "تحليل الملف المحدد للوجود",
+  "detectionError": "خطأ في تحليل الملف المحدد",
+  "clear_all":"مسح الكل"
 }

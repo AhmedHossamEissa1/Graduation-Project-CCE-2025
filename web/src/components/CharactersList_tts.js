@@ -4,13 +4,14 @@ import { useTranslation } from "react-i18next";
 import elsadat from "../assets/images/sadat.png";
 import shalby from "../assets/images/medhat.png";
 import ibrahim from "../assets/images/ibrahim.png";
+import amr from "../assets/images/amr_adeeb.png";
 
 export default function CharacterSelector({ onSelectCharacter }) {
   const { t } = useTranslation();
 
   const charactersData = [
     { id: 1, name: t("elSadat"), avatar: elsadat },
-    { id: 2, name: t("amrAdeeb"), avatar: elsadat },
+    { id: 2, name: t("amrAdeeb"), avatar: amr },
     { id: 3, name: t("medhatShalaby"), avatar: shalby },
     { id: 4, name: t("ibrahim"), avatar: ibrahim },
   ];
@@ -27,7 +28,7 @@ export default function CharacterSelector({ onSelectCharacter }) {
   return (
     <div className="character-selector">
       <div className="selected-character" onClick={() => setIsModalOpen(true)}>
-        <img src={selectedCharacter.avatar} alt="selected avatar" />
+        <img src={selectedCharacter.avatar} alt="selected avatar" style={{ width: "50px", height: "50px" }} />
         <span>{selectedCharacter.name}</span>
         <span className="dropdown-arrow">▾</span>
       </div>

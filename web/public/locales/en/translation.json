@@ -91,7 +91,12 @@
   "finalScore": "Final Score",
   "reset": "Reset",
   "uploaded_successfully": "File uploaded successfully, you can Convert now",
-  "upload_failed": "File upload failed"
+  "upload_failed": "File upload failed",
+  "detectNowTitle": "Click to Detect",
+  "detectNowDescription": "Analyze the selected audio file for authenticity",
+  "detectionError": "Error processing audio file",
+  "clear_all":"Clear All"
+  
 
 
 

@@ -9,100 +9,101 @@ import "./styles/card.css";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 
-export default function Detection()
-{
+export default function Detection() {
   const { t } = useTranslation();
   const [isLoading, setIsLoading] = useState(false);
-  const [result, setResult] = useState(null); // To store the result from the model
-  const [isAuthorized, setIsAuthorized] = useState(null); // Authorization state
+  const [results, setResults] = useState([]);
+  const [isAuthorized, setIsAuthorized] = useState(null);
+  const [selectedFile, setSelectedFile] = useState(null);
   const fileInputRef = useRef(null);
   const navigate = useNavigate();
 
-  useEffect(()=> {
-    const checkAuth = async ()=>{
+  useEffect(() => {
+    const checkAuth = async () => {
       try {
         const response = await fetch("http://localhost:4000/checkAuth", {
           method: "GET",
-          credentials: "include"
+          credentials: "include",
         });
 
-
-        if (!response.ok){
+        if (!response.ok) {
           throw new Error("Unauthorized");
         }
 
         const data = await response.json();
-        console.log("Authorized User:", data.user);
         setIsAuthorized(true);
       } catch (error) {
-        console.error("Authorization error:", error);
         setIsAuthorized(false);
         navigate("/sign-in");
       }
     };
-      checkAuth();
-
+    checkAuth();
   }, [navigate]);
 
-
-if (isAuthorized === null){
-  return <div>Loading......</div>
-}
-
-
-  const handleIconClick = () => {
+  const handleFileSelect = () => {
     fileInputRef.current.click();
   };
 
   const handleFileChange = (event) => {
     const file = event.target.files[0];
     if (file) {
-      console.log("Selected file:", file);
+      setSelectedFile(file);
+      // Clear previous results when new file is selected
+      setResults([]);
+    }
+  };
 
-      // Set initial loading state
-      setIsLoading(true);
+  const handleDetectionClick = () => {
+    if (!selectedFile) return;
 
-      // // Clear previous result before uploading new file
-      // setResult(null);
+    setIsLoading(true);
+    const formData = new FormData();
+    formData.append("audio", selectedFile);
+    const uploadDateTime = new Date().toLocaleString();
 
-      const formData = new FormData();
-      formData.append("audio", file);
-
-      const uploadDateTime = new Date().toLocaleString(); 
-      formData.append("uploadTime", uploadDateTime);
-
-       // Send the file to backend for prediction
     fetch("http://localhost:4000/predict", {
       method: "POST",
       body: formData,
       credentials: "include",
     })
       .then((response) => {
-        if (!response.ok) {
-          throw new Error("Prediction request failed");
-        }
+        if (!response.ok) throw new Error("Prediction failed");
         return response.json();
       })
       .then((data) => {
-        console.log("Response from backend:", data);
-
-        // Display success message
-        setResult({
-          prediction: data.prediction, // Fake or Real
-          confidence: data.confidence_score, // Confidence score
-          fileName: file.name,
+        const newResult = {
+          id: Date.now(),
+          prediction: data.prediction,
+          confidence: data.confidence_score,
+          fileName: selectedFile.name,
           date: uploadDateTime,
-        });
+        };
+        setResults((prev) => [...prev, newResult]);
       })
       .catch((error) => {
-        console.error("Error uploading audio:", error);
-        setResult({ error: "Failed to upload audio" });
+        setResults((prev) => [
+          ...prev,
+          {
+            id: Date.now(),
+            error: t("detectionError"),
+          },
+        ]);
       })
       .finally(() => {
         setIsLoading(false);
+        setSelectedFile(null);
       });
-  }
   };
+
+  const handleClearResults = (id) => {
+    if (id) {
+      setResults((prev) => prev.filter((result) => result.id !== id));
+    } else {
+      setResults([]);
+    }
+  };
+
+  if (isAuthorized === null) return <div>Loading...</div>;
 
   return (
     <div className="container">
@@ -111,13 +112,20 @@ if (isAuthorized === null){
         <Card
           isloading={isLoading}
           icon={isLoading ? loadingIndicator : upload}
-          title={t("CardDetectionhTitle")}
-          description={t("CardDetectionDescription")}
-          clickHandler={handleIconClick}
+          title={selectedFile ? t("detectNowTitle") : t("CardDetectionhTitle")}
+          description={
+            selectedFile
+              ? t("detectNowDescription")
+              : t("CardDetectionDescription")
+          }
+          clickHandler={handleFileSelect}
+          detectionClick={
+            selectedFile ? handleDetectionClick : handleFileSelect
+          }
           display={"block"}
         />
 
-        <VoiceResults result={result} />
+        <VoiceResults results={results} onClearResults={handleClearResults} />
 
         <input
           type="file"

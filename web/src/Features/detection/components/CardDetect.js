@@ -3,7 +3,7 @@ import "../styles/card.css"
 // import {useState } from "react";
 import { useTranslation } from "react-i18next";
 
-export default function Card({ title, description, icon, clickHandler, isloading, text, display })
+export default function Card({ title, description, icon, clickHandler, isloading, text, display,detectionClick })
 {
   const { t } = useTranslation();
   return (
@@ -20,6 +20,7 @@ export default function Card({ title, description, icon, clickHandler, isloading
       <p>{description}</p>
 
       <button
+        onClick={detectionClick}
         className="detect"
         style={{ display: display ? display : "none" }}
       >
