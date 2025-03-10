@@ -1,3 +1,4 @@
+import 'package:deepfake/core/dependency_injection/service_locator.dart';
 import 'package:deepfake/features/Detection/presentation/views/detection_view.dart';
 import 'package:deepfake/features/about/presentation/views/about_view.dart';
 import 'package:deepfake/features/games/presentation/views/game_view.dart';
@@ -8,6 +9,7 @@ import 'package:deepfake/features/profile/presentation/views/profile_view.dart';
 import 'package:deepfake/features/signIn_signUp/presentation/views/signIn_view.dart';
 import 'package:deepfake/features/signIn_signUp/presentation/views/signUp_view.dart';
 import 'package:deepfake/features/speech_to_speech/data/models/result_audio_arg.dart';
+import 'package:deepfake/features/speech_to_speech/domain/audio_repo.dart';
 import 'package:deepfake/features/speech_to_speech/presentation/manager/recording/recording_cubit.dart';
 import 'package:deepfake/features/speech_to_speech/presentation/manager/uploading/uploading_cubit.dart';
 import 'package:deepfake/features/speech_to_speech/presentation/views/record_view.dart';
@@ -51,7 +53,7 @@ abstract class AppRouter {
       GoRoute(
         path: kDetectionView,
         builder: (context, state) => BlocProvider(
-          create: (context) => UploadingCubit(),
+          create: (context) => UploadingCubit(getIt.get<AudioRepo>()),
           child: const DetectionView(),
         ),
       ),
@@ -59,7 +61,7 @@ abstract class AppRouter {
         path: kSpeechView,
         builder: (context, state) {
           return BlocProvider(
-            create: (context) => UploadingCubit(),
+            create: (context) => UploadingCubit(getIt.get<AudioRepo>()),
             child: const SpeechView(),
           );
         },

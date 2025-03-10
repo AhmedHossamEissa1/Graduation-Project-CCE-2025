@@ -3,12 +3,15 @@ import 'dart:developer';
 import 'package:bloc/bloc.dart';
 import 'package:deepfake/core/utils/helper/pick_audio.dart';
 import 'package:deepfake/features/speech_to_speech/data/models/audio_model.dart';
+import 'package:deepfake/features/speech_to_speech/domain/audio_repo.dart';
 import 'package:meta/meta.dart';
 
 part 'uploading_state.dart';
 
 class UploadingCubit extends Cubit<UploadingState> {
-  UploadingCubit() : super(const UploadingInitial(""));
+  final AudioRepo audioRepo;
+
+  UploadingCubit(this.audioRepo) : super(const UploadingInitial(""));
 
   Future<void> upload(String cardId) async {
     emit(UploadingLoading(cardId));

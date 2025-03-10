@@ -4,20 +4,20 @@ import 'package:deepfake/core/widgets/custom_bloc_consumer_uploading.dart';
 import 'package:deepfake/core/widgets/custom_buttons.dart';
 import 'package:flutter/material.dart';
 
-
 class CustomCard extends StatelessWidget {
-  
   const CustomCard(
       {super.key,
       required this.cardModel,
       this.isButton = false,
       this.customButton,
       required this.onPressed,
-      required this.cardId});
+      required this.cardId,
+      this.secondCustomButton});
 
   final CustomCardModel cardModel;
   final bool isButton;
   final CustomButton? customButton;
+  final CustomButton? secondCustomButton;
   final void Function() onPressed;
   final String cardId;
 
@@ -29,7 +29,8 @@ class CustomCard extends StatelessWidget {
         Container(
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(10),
-            gradient:isDarkMode? kGradientCardDarkMode:kGradientCardLightMode,
+            gradient:
+                isDarkMode ? kGradientCardDarkMode : kGradientCardLightMode,
           ),
           child: Column(
             children: [
@@ -46,7 +47,11 @@ class CustomCard extends StatelessWidget {
               customButton ?? const SizedBox(),
               const SizedBox(
                 height: 24,
-              )
+              ),
+              secondCustomButton ?? const SizedBox(),
+              const SizedBox(
+                height: 12,
+              ),
             ],
           ),
         ),

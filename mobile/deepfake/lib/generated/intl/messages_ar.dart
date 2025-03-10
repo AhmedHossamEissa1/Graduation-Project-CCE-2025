@@ -71,6 +71,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("تاكيد تسجيل الخروج"),
         "contactUs": MessageLookupByLibrary.simpleMessage("تواصل معنا"),
         "continuee": MessageLookupByLibrary.simpleMessage("استمرار"),
+        "convert_with_music":
+            MessageLookupByLibrary.simpleMessage("تحويل مع الموسيقى"),
         "country": MessageLookupByLibrary.simpleMessage("الدولة"),
         "createaccount":
             MessageLookupByLibrary.simpleMessage("انشاء حساب جديد"),

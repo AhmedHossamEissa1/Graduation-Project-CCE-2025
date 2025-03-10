@@ -1,13 +1,11 @@
 import 'dart:developer';
 
-import 'package:awesome_snackbar_content/awesome_snackbar_content.dart';
 import 'package:deepfake/core/routing/app_router.dart';
 import 'package:deepfake/core/utils/constants.dart';
 import 'package:deepfake/core/utils/helper/get_cards.dart';
+import 'package:deepfake/core/utils/helper/uploading_local_audio.dart';
 import 'package:deepfake/core/widgets/custom_buttons.dart';
 import 'package:deepfake/core/widgets/custom_card.dart';
-import 'package:deepfake/core/widgets/custom_scaffold_massegnger.dart';
-import 'package:deepfake/features/speech_to_speech/data/models/result_audio_arg.dart';
 import 'package:deepfake/features/speech_to_speech/presentation/manager/uploading/uploading_cubit.dart';
 import 'package:deepfake/generated/l10n.dart';
 import 'package:flutter/material.dart';
@@ -26,6 +24,13 @@ class UploadCards extends StatelessWidget {
         kSizedBox16,
         BlocBuilder<UploadingCubit, UploadingState>(
           builder: (context, state) {
+            var customButton = CustomButton(
+              //! handle convert in the cubit
+              text: S.of(context).convert_with_music,
+              onPressed: () {
+                uploadingLocalAudio(state, context);
+              },
+            );
             return Column(
               children: [
                 CustomCard(
@@ -37,33 +42,11 @@ class UploadCards extends StatelessWidget {
                   cardModel: getCardSpeechUploadModel(context),
                   customButton: CustomButton(
                     onPressed: () {
-                      if (state is UploadingSuccess) {
-                        // Ensure the file is uploaded
-                        final voiceModel = state.voiceModel;
-                        // Navigate to Result View with the file path
-                        GoRouter.of(context).push(
-                          AppRouter.kResultView,
-                          extra: ResultViewArgs(
-                            voiceModel: voiceModel,
-                            isNewPushed: false,
-                          )
-                        );
-
-                        BlocProvider.of<UploadingCubit>(context)
-                            .goToConvert("card2");
-                      } else if (state is UploadingError) {
-                        // Show error message
-                        customScaffold(context,
-                            message:
-                                "Error Uploading Audio, ${state.error}, pleas try agian",
-                            contentType: ContentType.failure);
-                      } else {
-                        customScaffold(context,
-                            message: S.of(context).UploadWarning);
-                      }
+                      uploadingLocalAudio(state, context);
                     },
                     text: S.of(context).Convert,
                   ),
+                  secondCustomButton: customButton,
                 ),
                 kSizedBox16,
                 CustomCard(
@@ -76,7 +59,6 @@ class UploadCards extends StatelessWidget {
                     onPressed: () {
                       GoRouter.of(context).push(
                         AppRouter.kRecordView,
-                        
                       );
                     },
                     text: S.of(context).Record,

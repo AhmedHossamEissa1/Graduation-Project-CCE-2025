@@ -71,6 +71,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "confirmLogout": MessageLookupByLibrary.simpleMessage("Confirm Logout"),
         "contactUs": MessageLookupByLibrary.simpleMessage("Contact Us"),
         "continuee": MessageLookupByLibrary.simpleMessage("Continue"),
+        "convert_with_music":
+            MessageLookupByLibrary.simpleMessage("Convert With Music"),
         "country": MessageLookupByLibrary.simpleMessage("Country"),
         "createaccount":
             MessageLookupByLibrary.simpleMessage("Create Your Account"),

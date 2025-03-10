@@ -1,6 +1,6 @@
 import 'dart:convert';
-import 'package:cookie_jar/cookie_jar.dart';
-import 'package:dio_cookie_manager/dio_cookie_manager.dart';
+// import 'package:cookie_jar/cookie_jar.dart';
+// import 'package:dio_cookie_manager/dio_cookie_manager.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:dio/dio.dart';
 import 'game_state.dart';
@@ -15,7 +15,7 @@ class GameCubit extends Cubit<GameState> {
   }
 
   void _initializeDio() {
-    _dio.interceptors.add(CookieManager(CookieJar()));
+    // _dio.interceptors.add(CookieManager(CookieJar()));
     _dio.options.validateStatus = (status) => true;
   }
 
