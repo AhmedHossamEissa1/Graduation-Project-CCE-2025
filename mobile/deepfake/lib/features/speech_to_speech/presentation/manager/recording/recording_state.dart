@@ -32,3 +32,17 @@ class RecordingError extends RecordingState {
   final String message;
   RecordingError(this.message);
 }
+
+class RecordingUploadLoading extends RecordingState {}
+
+class RecordingUploadSuccess extends RecordingState {
+  final String url;
+
+  RecordingUploadSuccess({required this.url});
+}
+
+class RecordingUploadFailure extends RecordingState {
+  final String errMessage;
+
+  RecordingUploadFailure({required this.errMessage});
+}

@@ -1,5 +1,8 @@
+import 'dart:developer';
+
 import 'package:deepfake/core/routing/app_router.dart';
 import 'package:deepfake/core/utils/constants.dart';
+import 'package:deepfake/core/utils/helper/upload_audio_from_recording_page.dart';
 import 'package:deepfake/core/utils/styles.dart';
 import 'package:deepfake/core/widgets/custom_scaffold_massegnger.dart';
 import 'package:deepfake/features/speech_to_speech/data/models/audio_model.dart';
@@ -22,11 +25,15 @@ class CustomSubmitButtonRecording extends StatelessWidget {
     ],
     this.color = kPrimaryColor,
     required this.onPressed,
+    required this.text,
+    this.isMusic = false,
   });
 
   final List<BoxShadow>? shadows;
   final Color? color;
   final void Function()? onPressed;
+  final String text;
+  final bool isMusic;
 
   @override
   Widget build(BuildContext context) {
@@ -43,15 +50,11 @@ class CustomSubmitButtonRecording extends StatelessWidget {
 
           if (filePath != null) {
             return SubmitButtonBody(
+              text: text,
               shadows: shadows,
               color: color,
               onPressed: () async {
                 final cubit = context.read<RecordingCubit>();
-                // GoRouter.of(context).push(
-                //   AppRouter.kResultView,
-                //   extra: voiceModel,
-                // );
-
                 try {
                   // Stop ongoing operations
                   if (state is RecordingPlaying) {
@@ -67,24 +70,16 @@ class CustomSubmitButtonRecording extends StatelessWidget {
 
                   // Close the cubit to prevent further emissions
                   await cubit.stopPlayback(); //this one
-                  await cubit.close(); //and this one
+                  // await cubit.close(); //and this one
 
                   // Navigate to the next screen
                   if (context.mounted) {
-                    context.pushReplacement(
-                      AppRouter.kResultView,
-                      extra: ResultViewArgs(
-                        voiceModel: VoiceModel(
-                          path: filePath,
-                          title: filePath.split("/").last,
-                        ),
-                        isNewPushed: false,
-                      ),
-                    );
+                    // log("hsahjdaskfjdd");
+                    await uploadAudioFromRecordingPage(filePath, cubit, context,isMusic);
                   }
                 } catch (e) {
                   customScaffold(context, message: "Error processing audio");
-                  print('Error during navigation: $e');
+                  log('Error during navigation: $e');
                 }
               },
             );
@@ -93,6 +88,7 @@ class CustomSubmitButtonRecording extends StatelessWidget {
           }
         }
         return SubmitButtonBody(
+          text: text,
           shadows: shadows,
           color: color,
           onPressed: () {
@@ -102,7 +98,10 @@ class CustomSubmitButtonRecording extends StatelessWidget {
       },
     );
   }
-}
+
+
+  }
+
 
 class SubmitButtonBody extends StatelessWidget {
   const SubmitButtonBody({
@@ -110,11 +109,13 @@ class SubmitButtonBody extends StatelessWidget {
     required this.shadows,
     required this.color,
     required this.onPressed,
+    required this.text,
   });
 
   final List<BoxShadow>? shadows;
   final Color? color;
   final void Function()? onPressed;
+  final String text;
 
   @override
   Widget build(BuildContext context) {
@@ -134,7 +135,7 @@ class SubmitButtonBody extends StatelessWidget {
             ),
           ),
           onPressed: onPressed ?? () {},
-          child: Text(S.of(context).Submit, style: Styles.textStyle16),
+          child: Text(text, style: Styles.textStyle16),
         ),
       ),
     );
