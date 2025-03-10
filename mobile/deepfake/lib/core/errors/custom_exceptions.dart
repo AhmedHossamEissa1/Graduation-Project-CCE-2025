@@ -4,7 +4,8 @@ class CustomExceptions {
 
   @override
   String toString() {
-    // TODO: implement toString
     return message;
   }
+
+  
 }

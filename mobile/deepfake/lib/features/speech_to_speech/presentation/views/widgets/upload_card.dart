@@ -2,8 +2,8 @@ import 'dart:developer';
 
 import 'package:deepfake/core/routing/app_router.dart';
 import 'package:deepfake/core/utils/constants.dart';
+import 'package:deepfake/core/utils/helper/convert_audio_file.dart';
 import 'package:deepfake/core/utils/helper/get_cards.dart';
-import 'package:deepfake/core/utils/helper/uploading_local_audio.dart';
 import 'package:deepfake/core/widgets/custom_buttons.dart';
 import 'package:deepfake/core/widgets/custom_card.dart';
 import 'package:deepfake/features/speech_to_speech/presentation/manager/uploading/uploading_cubit.dart';
@@ -24,13 +24,6 @@ class UploadCards extends StatelessWidget {
         kSizedBox16,
         BlocBuilder<UploadingCubit, UploadingState>(
           builder: (context, state) {
-            var customButton = CustomButton(
-              //! handle convert in the cubit
-              text: S.of(context).convert_with_music,
-              onPressed: () {
-                uploadingLocalAudio(state, context);
-              },
-            );
             return Column(
               children: [
                 CustomCard(
@@ -41,12 +34,19 @@ class UploadCards extends StatelessWidget {
                   },
                   cardModel: getCardSpeechUploadModel(context),
                   customButton: CustomButton(
-                    onPressed: () {
-                      uploadingLocalAudio(state, context);
+                    onPressed: () async {
+                      // ! handle without music
+                      await convertAudiofile(state, context);
                     },
                     text: S.of(context).Convert,
                   ),
-                  secondCustomButton: customButton,
+                  secondCustomButton: CustomButton(
+                    //! handle convert in the cubit (with music)
+                    text: S.of(context).convert_with_music,
+                    onPressed: () async {
+                      await convertAudiofile(state, context, withMusic: true);
+                    },
+                  ),
                 ),
                 kSizedBox16,
                 CustomCard(

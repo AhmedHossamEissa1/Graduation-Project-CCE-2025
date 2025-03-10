@@ -15,7 +15,7 @@ class UploadingLoading extends UploadingState {
 }
 
 class UploadingSuccess extends UploadingState {
-   // Path to the uploaded audio file
+  // Path to the uploaded audio file
   final VoiceModel voiceModel;
   const UploadingSuccess(super.cardId, this.voiceModel);
 }
@@ -39,3 +39,15 @@ class RecordComplete extends UploadingState {
   const RecordComplete(super.cardId, this.filePath);
 }
 
+class UploadLoadingToModel extends UploadingState {
+  const UploadLoadingToModel(super.cardId);
+}
+
+class UploadSuccessToModel extends UploadingState {
+  const UploadSuccessToModel(super.cardId);
+}
+
+class UploadFailureToModel extends UploadingState {
+  final String errMessage;
+  const UploadFailureToModel(super.cardId, this.errMessage);
+}

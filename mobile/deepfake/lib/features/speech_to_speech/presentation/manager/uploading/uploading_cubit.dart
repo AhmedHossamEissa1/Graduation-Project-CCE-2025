@@ -44,6 +44,23 @@ class UploadingCubit extends Cubit<UploadingState> {
     }
   }
 
+  Future<void> uploadAudioToModel(
+      {required String path, bool withMusic = false,required cardId}) async {
+    emit(UploadLoadingToModel(cardId));
+    
+      var resutl = await audioRepo.uploadAudio(path, withMusic);
+      resutl.fold(
+        (failure){
+      emit(UploadFailureToModel("Error Uploading Audio",cardId));
+        },
+       (url) {
+        emit(UploadSuccessToModel(url));
+      });
+   
+     
+    }
+  
+
   void completeUpload(String cardId) {
     emit(UploadingComplete(cardId));
   }

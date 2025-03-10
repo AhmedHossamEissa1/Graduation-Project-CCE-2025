@@ -2,7 +2,7 @@ import 'dart:developer';
 
 import 'package:deepfake/core/widgets/gradient_background.dart';
 import 'package:deepfake/features/speech_to_speech/presentation/manager/uploading/uploading_cubit.dart';
-import 'package:deepfake/features/speech_to_speech/presentation/views/widgets/speech_view_body.dart';
+import 'package:deepfake/features/speech_to_speech/presentation/views/widgets/speech_view_body_bloc_consumer.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -21,7 +21,7 @@ class SpeechView extends StatelessWidget {
         backgroundColor: Colors.transparent,
         body: GradientBackground(
           child: SafeArea(
-            child: SpeechViewBody(),
+            child: SpeechViewBodyBlocConsumer(),
           ),
         ),
       ),

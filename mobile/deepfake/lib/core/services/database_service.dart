@@ -1,3 +1,5 @@
+import 'package:dio/dio.dart';
+
 abstract class DatabaseService {
-  Future<String> uploadAudio(String path);
+  Future<String> uploadAudio({required String path, required FormData fromData,required bool withMusic});
 }
