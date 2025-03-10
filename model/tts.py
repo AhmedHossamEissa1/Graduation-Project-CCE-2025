@@ -1,7 +1,25 @@
 from flask import Flask, request, jsonify, send_file
 import os
 os.environ["COQUI_TOS_AGREED"] = "1"
+# Added By Nour 
+##############
 import torch
+from TTS.tts.configs.xtts_config import XttsConfig
+from TTS.tts.models.xtts import XttsAudioConfig
+import torch.serialization
+
+torch.serialization.add_safe_globals([XttsConfig, XttsAudioConfig])
+
+import torch
+
+_original_load = torch.load
+
+def custom_load(*args, **kwargs):
+    kwargs["weights_only"] = False
+    return _original_load(*args, **kwargs)
+
+torch.load = custom_load
+#################
 from TTS.api import TTS
 from pathlib import Path
 import re
@@ -13,11 +31,15 @@ app = Flask(__name__)
 CORS(app)
 
 # Character-specific voice models (Replace paths with actual reference audio files)
+
+#Path By Nour 
+# D:\\TTS Model Audios\\eldok
+
 CHARACTER_VOICES = {
-    1: {"name": "Anwar El Sadat", "reference_audio_dir": "C:\\Users\\mmema\\Downloads\\eldok\\eldok"},
-    2: {"name": "Amr Adeeb", "reference_audio_dir": "C:\\Users\\mmema\\Downloads\\eldok\\eldok"},
-    3: {"name": "Medhat Shalaby", "reference_audio_dir": "C:\\Users\\mmema\\Downloads\\eldok\\eldok"},
-    4: {"name": "Ibrahim", "reference_audio_dir": "C:\\Users\\mmema\\Downloads\\eldok\\eldok"}
+    1: {"name": "Anwar El Sadat", "reference_audio_dir": "D:\\TTS Model Audios\\eldok"},
+    2: {"name": "Amr Adeeb", "reference_audio_dir": "D:\\TTS Model Audios\\eldok"},
+    3: {"name": "Medhat Shalaby", "reference_audio_dir": "D:\\TTS Model Audios\\eldok"},
+    4: {"name": "Ibrahim", "reference_audio_dir": "D:\\TTS Model Audios\\eldok"}
 }
 
 MODEL_NAME = "tts_models/multilingual/multi-dataset/xtts_v2"
@@ -62,7 +84,6 @@ def generate_audio():
         if not character_id or character_id not in CHARACTER_VOICES:
             return jsonify({"error": "Invalid character selected"}), 400
 
-       
         text = text  
 
 
