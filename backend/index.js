@@ -13,26 +13,6 @@ import fs from "fs";
 import multer from "multer";
 import FormData from "form-data";
 
-// import { profile } from "console";
-// import { WebSocketServer } from "ws";
-
-
-
-
-// const wss = new WebSocketServer({ port: 8080 });
-
-// wss.on('connection', function connection(ws) {
-//     ws.on('message', function incoming(message) {
-//         console.log('received: %s', message);
-//       // Echo the message back to the client
-//         ws.send(`Hello, you sent -> ${message}`);
-//     });
-//         ws.send('Hello! Connection established.');
-// });
-
-// console.log('WebSocket server is running on ws://localhost:8080');
-
-
 
 const app = express();
 const port = 4000;
@@ -85,13 +65,6 @@ app.use(bodyParser.urlencoded({extended: true}));
 
 app.get("/", (req, res) => {
     res.send("Hello From BackEnd");
-});
-//////////////////////////////////////
-app.post("/sendMessage", (req, res) => {
-  const { message } = req.body;
-  console.log("Received via HTTP:", message);
-  // Process message, and send a response
-  res.status(200).json({ reply: `Hello, you sent -> ${message}` });
 });
 
 
@@ -272,28 +245,62 @@ app.post("/predict", upload.single('audio') ,async(req, res) => {
 
 
  //To be Deleted After Flutter ADD Sign in and Sign Up
- app.get("/game", async (req, res) => {
-     try {
+app.get("/game", async (req, res) => {
+    try {
          const result = await db.query("SELECT * FROM game_audios ORDER BY RANDOM() LIMIT 1;");
-         if (result.rows.length === 0) {
-             return res.status(404).send("No audio found");
-         }
+        if (result.rows.length === 0) {
+            return res.status(404).send("No audio found");
+        }
        // This must match the actual column name in your DB
-         const audioBuffer = result.rows[0].audio_data;
-         const type = result.rows[0].typeofaudio; // e.g. "Real" or "Fake"
+        const audioBuffer = result.rows[0].audio_data;
+        const type = result.rows[0].typeofaudio; // e.g. "Real" or "Fake"
 
        // Log to verify it's not null
-         console.log("Type from DB:", type);
+        console.log("Type from DB:", type);
 
        // Send the audio and the custom header
-         res.setHeader("Content-Type", "audio/ogg");
-         res.setHeader("X-Audio-Type", type);
-         res.send(audioBuffer);
-     } catch (err) {
-         console.error("Error fetching audio:", err);
-         res.status(500).send("Server error");
-     }
- });
+        res.setHeader("Content-Type", "audio/ogg");
+        res.setHeader("X-Audio-Type", type);
+        res.send(audioBuffer);
+    } catch (err) {
+        console.error("Error fetching audio:", err);
+        res.status(500).send("Server error");
+    }
+});
+
+
+// TTS Model API
+// http://127.0.0.1:5000/generate_audio
+app.post("/tts", async (req, res) => {
+
+    try {
+        console.log(req.body)
+        const response = await axios.post("http://127.0.0.1:5000/generate_audio", req.body, {
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            responseType: "arraybuffer",
+        });
+
+        const audioBuffer = Buffer.from(response.data)
+        const result = await db.query ("INSERT INTO text_to_speech(input_text, audio_of_text, character_id, user_id) VALUES ($1, $2, $3, $4) RETURNING *;", [req.body["text"], audioBuffer, req.body["character_id"], req.user.id]);
+        console.log(result.rows[0]);
+        // const audioData = result.rows[0].audio_of_text;
+        res.setHeader("Content-Type", "audio/ogg");
+        res.send(audioBuffer);        
+
+        // console.log(response)
+        
+    } catch (error) {
+        console.error("Error in /tts endpoint:", error.message);
+        res.status(500).json({ error: error.message });
+    }
+
+
+
+});
+
+
 
 
 app.post("/signin", (req, res, next) => {

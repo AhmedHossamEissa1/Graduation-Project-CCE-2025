@@ -26,7 +26,7 @@ export default function Questions() {
           throw new Error("Unauthorized");
         }
 
-        const data = await response.json();
+        // const data = await response.json();
         setIsAuthorized(true);
       } catch (error) {
         setIsAuthorized(false);
@@ -60,12 +60,12 @@ export default function Questions() {
     }
   };
 
-  const handleReset = () => {
-    setGameOver(false);
-    setScore(0);
-    setRound(0);
-    fetchAudio();
-  };
+  // const handleReset = () => {
+  //   setGameOver(false);
+  //   setScore(0);
+  //   setRound(0);
+  //   fetchAudio();
+  // };
 
   const handleChoice = (userChoice) => {
     setRound((prevRound) => prevRound + 1);
