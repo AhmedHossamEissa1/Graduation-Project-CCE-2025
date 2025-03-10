@@ -32,6 +32,15 @@ CREATE TABLE converted_audios (
 	user_id INTEGER REFERENCES users(id) NOT NULL
 );
 
+CREATE TABLE text_to_speech {
+	id SERIAL PRIMARY KEY, 
+	input_text TEXT NOT NULL,
+	audio_of_text BYTEA,
+	character_id INTEGER,
+	user_id INTEGER REFERENCES users(id) NOT NULL
+};
+
+
 CREATE TABLE game_audios (
 	id SERIAL PRIMARY KEY,
 	file_name TEXT NOT NULL UNIQUE,
@@ -58,5 +67,5 @@ INSERT INTO users (first_name, last_name, email, password)
 VALUES ('Nour', 'Nafady', 'nour@gmail.com', 12345);
 
 -- Code to inset audios in the game
--- INSERT INTO game_audios (file_name, audio_data, typeOfAudio)
--- VALUES ('audio1.mp3', pg_read_binary_file('/path/to/audio.mp3'), 'Real' or 'Fake');
+INSERT INTO game_audios (file_name, audio_data, typeOfAudio)
+VALUES ('audio1.mp3', pg_read_binary_file('/path/to/audio.mp3'), 'Real' or 'Fake');
