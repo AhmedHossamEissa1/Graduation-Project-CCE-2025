@@ -54,7 +54,7 @@ class UploadingCubit extends Cubit<UploadingState> {
       emit(UploadFailureToModel("Error Uploading Audio",cardId));
         },
        (url) {
-        emit(UploadSuccessToModel(url));
+        emit(UploadSuccessToModel(cardId,url: url));
       });
    
      

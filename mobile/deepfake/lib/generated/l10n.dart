@@ -679,6 +679,16 @@ class S {
       args: [],
     );
   }
+
+  /// `convert without music`
+  String get convert_without_music {
+    return Intl.message(
+      'convert without music',
+      name: 'convert_without_music',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

@@ -69,7 +69,9 @@ abstract class AppRouter {
       GoRoute(
         path: kRecordView,
         builder: (context, state) => BlocProvider(
-          create: (context) => RecordingCubit(),
+          create: (context) => RecordingCubit(
+            audioRepo: getIt.get<AudioRepo>()
+          ),
           child: const RecordView(),
         ),
       ),
