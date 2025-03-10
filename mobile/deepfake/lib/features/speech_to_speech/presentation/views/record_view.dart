@@ -1,4 +1,4 @@
-import 'package:deepfake/features/speech_to_speech/presentation/views/widgets/record_view_body.dart';
+import 'package:deepfake/features/speech_to_speech/presentation/views/widgets/record_view_body_bloc_consumer.dart';
 import 'package:flutter/material.dart';
 
 class RecordView extends StatelessWidget {
@@ -9,7 +9,7 @@ class RecordView extends StatelessWidget {
     return const Scaffold(
       backgroundColor: Colors.transparent,
       body: SafeArea(
-        child: RecordViewBody(),
+        child: RecordViewBodyBlocConsumer(),
       ),
     );
   }

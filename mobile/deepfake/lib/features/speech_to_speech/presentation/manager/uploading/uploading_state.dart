@@ -44,7 +44,8 @@ class UploadLoadingToModel extends UploadingState {
 }
 
 class UploadSuccessToModel extends UploadingState {
-  const UploadSuccessToModel(super.cardId);
+  final String url;
+  const UploadSuccessToModel(super.cardId,{required this.url});
 }
 
 class UploadFailureToModel extends UploadingState {

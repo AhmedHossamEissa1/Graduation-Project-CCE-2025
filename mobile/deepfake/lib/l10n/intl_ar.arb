@@ -61,6 +61,7 @@
     "return_back": "عودة لاستماع الصوت المحول",
     "record_first": "قم بتسجيل الصوت اولا",
     "reveal": "عرض الحقيقة",
-    "convert_with_music": "تحويل مع الموسيقى"
+    "convert_with_music": "تحويل مع الموسيقى",
+    "convert_without_music":"التحويل بلا موسيقى"
 
 }

@@ -61,7 +61,9 @@
     "return_back": "Return back to listen to the Converted Audio",
     "record_first": "Record Audio First",
     "reveal": "Reveal The Truth",
-    "convert_with_music": "Convert With Music"
+    "convert_with_music": "Convert With Music",
+    "convert_without_music":"convert without music"
+
     
     
 }

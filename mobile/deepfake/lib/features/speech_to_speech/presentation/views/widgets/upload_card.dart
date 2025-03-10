@@ -35,14 +35,12 @@ class UploadCards extends StatelessWidget {
                   cardModel: getCardSpeechUploadModel(context),
                   customButton: CustomButton(
                     onPressed: () async {
-                      // ! handle without music
-                      await convertAudiofile(state, context);
+                      await convertAudiofile(state, context);  // ! handle without music
                     },
                     text: S.of(context).Convert,
                   ),
                   secondCustomButton: CustomButton(
-                    //! handle convert in the cubit (with music)
-                    text: S.of(context).convert_with_music,
+                    text: S.of(context).convert_with_music,   //! handle convert in the cubit (with music)
                     onPressed: () async {
                       await convertAudiofile(state, context, withMusic: true);
                     },

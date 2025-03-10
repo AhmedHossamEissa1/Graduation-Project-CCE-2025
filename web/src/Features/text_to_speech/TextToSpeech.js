@@ -4,6 +4,7 @@ import CustomButton from "../../core/utils/components/button";
 import { useTranslation } from "react-i18next";
 import "./styles/text_to_speech.css";
 import CharactersList from "../../components/CharactersList_tts";
+import { useNavigate } from "react-router-dom";
 
 export default function TextToSpeech() {
   const { t } = useTranslation();
@@ -11,6 +12,52 @@ export default function TextToSpeech() {
   const [audioSrc, setAudioSrc] = useState("");
   const [selectedCharacter, setSelectedCharacter] = useState(2);
   const [isLoading, setIsLoading] = useState(false);
+  const [isAuthorized, setIsAuthorized] = useState(null); // Authorization state
+  const navigate = useNavigate();
+
+    useEffect(()=> {
+      const checkAuth = async ()=>{
+        try {
+          const response = await fetch("http://localhost:4000/checkAuth", {
+            method: "GET",
+            credentials: "include"
+          });
+
+
+          if (!response.ok){
+            throw new Error("Unauthorized");
+          }
+
+          const data = await response.json();
+          console.log("Authorized User:", data.user);
+          setIsAuthorized(true);
+        } catch (error) {
+          console.error("Authorization error:", error);
+          setIsAuthorized(false);
+          navigate("/sign-in");
+        }
+      };
+        checkAuth();
+
+    }, [navigate]);
+
+    useEffect(() => {
+      if (audioSrc) {
+        const audio = new Audio(audioSrc);
+        audio.play().catch((error) => {
+          console.error("Audio playback failed:", error);
+        });
+      }
+    }, [audioSrc]);
+
+  if (isAuthorized === null){
+    return <div>Loading......</div>
+  }
+
+  if (isAuthorized === false) {
+    return null;
+  }
+
 
   const handleConvert = async () => {
     if (!text.trim()) {
@@ -20,10 +67,11 @@ export default function TextToSpeech() {
 
     setIsLoading(true);
     try {
-      const response = await fetch("http://127.0.0.1:5000/generate_audio", {
+      const response = await fetch("http://localhost:4000/tts", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ text, character_id: selectedCharacter }),
+        credentials: "include"
       });
 
       if (!response.ok) {
@@ -44,14 +92,6 @@ export default function TextToSpeech() {
     }
   };
 
-  useEffect(() => {
-    if (audioSrc) {
-      const audio = new Audio(audioSrc);
-      audio.play().catch((error) => {
-        console.error("Audio playback failed:", error);
-      });
-    }
-  }, [audioSrc]);
 
   return (
     <div>

@@ -73,6 +73,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "continuee": MessageLookupByLibrary.simpleMessage("استمرار"),
         "convert_with_music":
             MessageLookupByLibrary.simpleMessage("تحويل مع الموسيقى"),
+        "convert_without_music":
+            MessageLookupByLibrary.simpleMessage("التحويل بلا موسيقى"),
         "country": MessageLookupByLibrary.simpleMessage("الدولة"),
         "createaccount":
             MessageLookupByLibrary.simpleMessage("انشاء حساب جديد"),

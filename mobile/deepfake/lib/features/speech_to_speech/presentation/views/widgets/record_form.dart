@@ -56,13 +56,31 @@ class RecordForm extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 const RecordPlayControls(),
-                CustomSubmitButtonRecording(
-                  onPressed: () async {
-                    await BlocProvider.of<RecordingCubit>(context)
-                        .stopRecording();
-                    //  await BlocProvider.of<RecordingCubit>(context).close();
-                  },
-                  color: const Color(0xff61335D),
+                Column(
+                  children: [
+                    CustomSubmitButtonRecording(
+                      text: S.of(context).convert_without_music,
+                      onPressed: () async {
+                        await BlocProvider.of<RecordingCubit>(context)
+                            .stopRecording();
+                        //  await BlocProvider.of<RecordingCubit>(context).close();
+                      },
+                      color: const Color(0xff61335D),
+                    ),
+
+
+                    CustomSubmitButtonRecording(
+                       text: S.of(context).convert_with_music,
+                       isMusic: true,
+                      onPressed: () async {
+                        await BlocProvider.of<RecordingCubit>(context)
+                            .stopRecording();
+                        //  await BlocProvider.of<RecordingCubit>(context).close();
+                      },
+                      color: const Color(0xff61335D),
+                    ),
+
+                  ],
                 )
               ],
             ),

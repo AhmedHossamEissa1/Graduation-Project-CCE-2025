@@ -4,6 +4,7 @@ import 'dart:io';
 
 import 'package:bloc/bloc.dart';
 import 'package:deepfake/core/dependency_injection/service_locator.dart';
+import 'package:deepfake/features/speech_to_speech/domain/audio_repo.dart';
 import 'package:just_audio/just_audio.dart';
 import 'package:meta/meta.dart';
 import 'package:path/path.dart' as p;
@@ -19,13 +20,27 @@ class RecordingCubit extends Cubit<RecordingState> {
   StreamSubscription<PlayerState>? _playerStateSubscription;
   bool _isRecording = false;
   bool _isPlaying = false;
+  final AudioRepo audioRepo;
 
-  RecordingCubit({
+  RecordingCubit( {
+    required this.audioRepo,
     AudioRecorder? recorder,
     AudioPlayer? audioPlayer,
   })  : _recorder = recorder ?? getIt.get<AudioRecorder>(),
         _audioPlayer = audioPlayer ?? getIt.get<AudioPlayer>(),
         super(RecordingInitial());
+
+  Future<void> uploadAudioToModel(
+      {required String path, bool withMusic = false}) async {
+    emit(RecordingUploadLoading());
+
+    var resutl = await audioRepo.uploadAudio(path, withMusic);
+    resutl.fold((failure) {
+      emit(RecordingUploadFailure(errMessage: "Error Uploading Audio"));
+    }, (url) {
+      emit(RecordingUploadSuccess(url: url));
+    });
+  }
 
   // Toggle recording: start if not recording, stop if recording
   Future<void> toggleRecording() async {
