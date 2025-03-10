@@ -29,12 +29,16 @@ export default function CharacterSelector({ onSelectCharacter }) {
       <div className="selected-character" onClick={() => setIsModalOpen(true)}>
         <img src={selectedCharacter.avatar} alt="selected avatar" />
         <span>{selectedCharacter.name}</span>
+<<<<<<< Updated upstream:web/src/components/CharactersList_tts.js
         <span className="dropdown-arrow">▾</span>
+=======
+>>>>>>> Stashed changes:web/src/components/CharactersList.js
       </div>
 
       {isModalOpen && (
         <div className="modal-overlay">
           <div className="modal-content">
+<<<<<<< Updated upstream:web/src/components/CharactersList_tts.js
             <div className="modal-header">
               {/* <h5 className="modal-title">{t("select_character")}</h5> */}
               <button
@@ -53,16 +57,19 @@ export default function CharacterSelector({ onSelectCharacter }) {
                 </svg>
               </button>
             </div>
+=======
+            <h2 className="modal-title">Select a Character</h2>
+            <button className="close-button" onClick={() => setIsModalOpen(false)}>×</button>
+>>>>>>> Stashed changes:web/src/components/CharactersList.js
 
             <div className="characters-grid">
               {charactersData.map((char) => (
                 <div
                   key={char.id}
-                  className={`character-card ${
-                    selectedCharacter.id === char.id ? "selected" : ""
-                  }`}
+                  className={`character-card ${selectedCharacter.id === char.id ? "selected" : ""}`}
                   onClick={() => handleCharacterSelect(char)}
                 >
+<<<<<<< Updated upstream:web/src/components/CharactersList_tts.js
                   <div className="avatar-container">
                     <img src={char.avatar} alt={char.name} />
                     {selectedCharacter.id === char.id && (
@@ -79,6 +86,10 @@ export default function CharacterSelector({ onSelectCharacter }) {
                     )}
                   </div>
                   <p className="character-name">{char.name}</p>
+=======
+                  <img src={char.avatar} alt={char.name} />
+                  <p>{char.name}</p>
+>>>>>>> Stashed changes:web/src/components/CharactersList.js
                 </div>
               ))}
             </div>

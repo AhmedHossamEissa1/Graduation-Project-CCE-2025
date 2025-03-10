@@ -56,3 +56,7 @@ CREATE TABLE interactive_game (
 -- Insertion Value to Test SingIn -- 
 INSERT INTO users (first_name, last_name, email, password)
 VALUES ('Nour', 'Nafady', 'nour@gmail.com', 12345);
+
+-- Code to inset audios in the game
+-- INSERT INTO game_audios (file_name, audio_data, typeOfAudio)
+-- VALUES ('audio1.mp3', pg_read_binary_file('/path/to/audio.mp3'), 'Real' or 'Fake');
