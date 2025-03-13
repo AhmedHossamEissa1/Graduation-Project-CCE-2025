@@ -689,6 +689,36 @@ class S {
       args: [],
     );
   }
+
+  /// `Speech To Text`
+  String get speech_to_text {
+    return Intl.message(
+      'Speech To Text',
+      name: 'speech_to_text',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Convert Speech To Text in real time`
+  String get speech_to_text_description {
+    return Intl.message(
+      'Convert Speech To Text in real time',
+      name: 'speech_to_text_description',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Start Recording, Press on the microphone icon`
+  String get start {
+    return Intl.message(
+      'Start Recording, Press on the microphone icon',
+      name: 'start',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

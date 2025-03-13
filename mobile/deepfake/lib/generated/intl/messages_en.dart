@@ -109,6 +109,12 @@ class MessageLookup extends MessageLookupByLibrary {
         "signup": MessageLookupByLibrary.simpleMessage("Sign Up"),
         "signwithgoogle":
             MessageLookupByLibrary.simpleMessage("Sign Up with Google"),
+        "speech_to_text":
+            MessageLookupByLibrary.simpleMessage("Speech To Text"),
+        "speech_to_text_description": MessageLookupByLibrary.simpleMessage(
+            "Convert Speech To Text in real time"),
+        "start": MessageLookupByLibrary.simpleMessage(
+            "Start Recording, Press on the microphone icon"),
         "sureLogout": MessageLookupByLibrary.simpleMessage(
             "Are you sure you want to log out?"),
         "termssignup": MessageLookupByLibrary.simpleMessage(

@@ -42,12 +42,12 @@ dependencies:
   flutter_bloc: ^8.1.6
   flutter_localizations:
     sdk: flutter
-  flutter_svg: ^2.0.15
+  flutter_svg: ^2.0.9
   font_awesome_flutter: ^10.8.0
   form_field_validator: ^1.1.0
   get_it: ^8.0.2
   go_router: ^14.6.1
-  http: ^1.3.0
+  http: ^0.13.5
   intl: ^0.19.0
   intl_utils: ^2.8.7
   just_audio: ^0.9.42
@@ -60,6 +60,9 @@ dependencies:
   record: ^5.2.0
   shared_preferences: ^2.5.2
   smooth_page_indicator: ^1.2.0+3
+  speech_to_text_btn: ^0.0.5
+  vosk_flutter: ^0.3.48
+  package_info_plus: ^8.0.2
 
 dev_dependencies:
   flutter_launcher_icons: "^0.14.1"

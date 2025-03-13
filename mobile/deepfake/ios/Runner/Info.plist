@@ -48,10 +48,14 @@
 		<key>UIStatusBarHidden</key>
 		<key>NSPhotoLibraryUsageDescription</key>
 		<string>We need access to your photo library for file picking.</string>
+
+		<key>NSSpeechRecognitionUsageDescription</key>
+		<string>We need access for Converting Speech to Text</string>
+		<key>NSMicrophoneUsageDescription</key>
+		<string>We need access for Converting Speech to Text</string>
+
 		<key>UIFileSharingEnabled</key>
 		<true/>
-		<key>NSMicrophoneUsageDescription</key>
-		<string>Some message to describe why you need this permission</string>
 
 		<false/>
 

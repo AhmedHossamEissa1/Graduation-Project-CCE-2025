@@ -3,6 +3,7 @@ import 'package:deepfake/core/services/postgerl_service.dart';
 import 'package:deepfake/core/utils/helper/audio_service.dart';
 import 'package:deepfake/features/speech_to_speech/domain/audio_repo.dart';
 import 'package:deepfake/features/speech_to_speech/data/repos/audio_repo_impl.dart';
+import 'package:dio/dio.dart';
 import 'package:get_it/get_it.dart';
 import 'package:just_audio/just_audio.dart';
 import 'package:record/record.dart';
@@ -21,4 +22,5 @@ void setUpServiceLocator() {
   getIt.registerSingleton<AudioRepo>(AudioRepoImpl(
     databaseService: getIt.get<DatabaseService>(),
   ));
+  getIt.registerSingleton<Dio>(Dio());
 }

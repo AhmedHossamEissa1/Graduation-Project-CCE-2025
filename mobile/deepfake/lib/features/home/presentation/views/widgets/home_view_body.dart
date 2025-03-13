@@ -2,9 +2,9 @@ import 'package:deepfake/core/routing/app_router.dart';
 import 'package:deepfake/core/utils/app_images.dart';
 import 'package:deepfake/core/widgets/custom_appbar.dart';
 import 'package:deepfake/features/home/presentation/views/widgets/custom_home_card.dart';
+import 'package:deepfake/features/home/presentation/views/widgets/play_video_widget.dart';
 import 'package:deepfake/generated/l10n.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 
 class HomeViewBody extends StatelessWidget {
@@ -40,6 +40,14 @@ class HomeViewBody extends StatelessWidget {
         ),
         CustomHomecard(
           onTap: () {
+            GoRouter.of(context).push(AppRouter.kSpeechToTextView);
+          },
+          img: Assets.assetsImagesSpeak,
+          title: S.of(context).speech_to_text,
+          description: S.of(context).speech_to_text_description,
+        ),
+        CustomHomecard(
+          onTap: () {
             // log("click");
             GoRouter.of(context).push(AppRouter.kTextToSpeech);
           },
@@ -55,29 +63,7 @@ class HomeViewBody extends StatelessWidget {
           title: S.of(context).GameHomeCardTitle,
           description: S.of(context).GameHomeCardDescription,
         ),
-        Padding(
-          padding: const EdgeInsets.only(bottom: 30, top: 20),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              SvgPicture.asset(
-                Assets.assetsImagesHomePlayVideo,
-                width: 28,
-              ),
-              const SizedBox(
-                width: 20,
-              ),
-              Text(
-                S.of(context).watchVideo,
-                style: const TextStyle(
-                    color: Color(0xffE974D0),
-                    fontSize: 20,
-                    decoration: TextDecoration.underline,
-                    decorationColor: Color(0xffE974D0)),
-              )
-            ],
-          ),
-        )
+        const PlayVideoWidget()
       ],
     );
   }

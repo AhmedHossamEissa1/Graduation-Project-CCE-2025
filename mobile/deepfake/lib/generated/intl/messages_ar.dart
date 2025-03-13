@@ -109,6 +109,12 @@ class MessageLookup extends MessageLookupByLibrary {
         "signup": MessageLookupByLibrary.simpleMessage("انشاء حساب جديد"),
         "signwithgoogle":
             MessageLookupByLibrary.simpleMessage("التسجيل باستخدام جوجل"),
+        "speech_to_text":
+            MessageLookupByLibrary.simpleMessage("تحويل الصوت للنص"),
+        "speech_to_text_description":
+            MessageLookupByLibrary.simpleMessage("تحويل الصوت إلى نص فوري"),
+        "start": MessageLookupByLibrary.simpleMessage(
+            "ابدأ التسجيل، اضغط على أيقونة المايكروفون لتبدأ التسجيل"),
         "sureLogout": MessageLookupByLibrary.simpleMessage(
             "هل انت متاكد من انك تريد تسجيل خروج؟"),
         "termssignup": MessageLookupByLibrary.simpleMessage(

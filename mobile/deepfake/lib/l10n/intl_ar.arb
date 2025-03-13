@@ -62,6 +62,10 @@
     "record_first": "قم بتسجيل الصوت اولا",
     "reveal": "عرض الحقيقة",
     "convert_with_music": "تحويل مع الموسيقى",
-    "convert_without_music":"التحويل بلا موسيقى"
+    "convert_without_music":"التحويل بلا موسيقى",
+    "speech_to_text": "تحويل الصوت للنص",
+    "speech_to_text_description": "تحويل الصوت إلى نص فوري",
+    "start": "ابدأ التسجيل، اضغط على أيقونة المايكروفون لتبدأ التسجيل"
+
 
 }

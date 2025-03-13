@@ -1,3 +1,4 @@
+import 'package:deepfake/core/dependency_injection/service_locator.dart';
 import 'package:deepfake/core/services/database_service.dart';
 import 'package:deepfake/core/utils/back_end_endpoints.dart';
 import 'package:dio/dio.dart';
@@ -14,7 +15,7 @@ class PostgerlService implements DatabaseService {
          return "test function working";
     Response response;
     if (!withMusic) {
-      response = await Dio().post(
+      response = await getIt.get<Dio>().post(
         "${BackEndEndpoints.baseUrl}/${BackEndEndpoints.uploadAudio}",
         data: fromData,
         options: Options(
@@ -22,7 +23,7 @@ class PostgerlService implements DatabaseService {
         ),
       );
     } else {
-      response = await Dio().post(
+      response = await  getIt.get<Dio>().post(
         "${BackEndEndpoints.baseUrl}/${BackEndEndpoints.uploadMusic}",
         data: fromData,
         options: Options(

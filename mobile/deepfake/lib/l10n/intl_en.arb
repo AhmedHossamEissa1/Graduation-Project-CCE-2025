@@ -62,7 +62,11 @@
     "record_first": "Record Audio First",
     "reveal": "Reveal The Truth",
     "convert_with_music": "Convert With Music",
-    "convert_without_music":"convert without music"
+    "convert_without_music":"convert without music",
+    "speech_to_text": "Speech To Text",
+    "speech_to_text_description": "Convert Speech To Text in real time",
+    "start": "Start Recording, Press on the microphone icon"
+
 
     
     
