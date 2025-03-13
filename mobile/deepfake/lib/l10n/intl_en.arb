@@ -65,7 +65,8 @@
     "convert_without_music":"convert without music",
     "speech_to_text": "Speech To Text",
     "speech_to_text_description": "Convert Speech To Text in real time",
-    "start": "Start Recording, Press on the microphone icon"
+    "start": "Start Recording, Press on the microphone icon",
+    "not_Authorized": "Not Authorized"
 
 
     

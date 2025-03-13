@@ -92,6 +92,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "language": MessageLookupByLibrary.simpleMessage("Language"),
         "logOut": MessageLookupByLibrary.simpleMessage("Log Out"),
         "no": MessageLookupByLibrary.simpleMessage("No"),
+        "not_Authorized":
+            MessageLookupByLibrary.simpleMessage("Not Authorized"),
         "password": MessageLookupByLibrary.simpleMessage("Password"),
         "paymentMethods":
             MessageLookupByLibrary.simpleMessage("Payment Methods"),

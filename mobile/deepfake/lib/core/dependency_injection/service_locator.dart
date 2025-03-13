@@ -1,3 +1,6 @@
+import 'package:deepfake/core/repos/auth_repo/auth_repo.dart';
+import 'package:deepfake/core/repos/auth_repo/auth_repo_imple.dart';
+import 'package:deepfake/core/services/check_auth_service.dart';
 import 'package:deepfake/core/services/database_service.dart';
 import 'package:deepfake/core/services/postgerl_service.dart';
 import 'package:deepfake/core/utils/helper/audio_service.dart';
@@ -23,4 +26,9 @@ void setUpServiceLocator() {
     databaseService: getIt.get<DatabaseService>(),
   ));
   getIt.registerSingleton<Dio>(Dio());
+
+  getIt.registerSingleton<CheckAuthService>(CheckAuthService());
+   getIt.registerSingleton<AuthRepo>(AuthRepoImple(
+    checkAuthService: getIt.get<CheckAuthService>(),
+  ));
 }

@@ -16,8 +16,8 @@ import 'package:hive_flutter/adapters.dart';
 
 void main() async {
    WidgetsFlutterBinding.ensureInitialized();
-  await Hive.initFlutter();
-  await Hive.openBox('authBox'); // Open a Hive box for storing auth value
+  // await Hive.initFlutter();
+  // await Hive.openBox('authBox'); // Open a Hive box for storing auth value
   
   setUpServiceLocator();
   Bloc.observer = SimpleBlocObserver();

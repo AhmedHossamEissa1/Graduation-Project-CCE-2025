@@ -109,7 +109,7 @@ class CustomformsignUp extends StatelessWidget {
                       width: screenWidth * .66,
                       child: Text(
                         '"${S.of(context).termssignup}"',
-                        style: TextStyle(color: Color(0xff0F1D45)),
+                        style: const TextStyle(color: Color(0xff0F1D45)),
                       ),
                     )
                   ],

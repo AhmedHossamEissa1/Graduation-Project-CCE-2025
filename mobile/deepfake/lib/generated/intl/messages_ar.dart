@@ -92,6 +92,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "language": MessageLookupByLibrary.simpleMessage("اللغة"),
         "logOut": MessageLookupByLibrary.simpleMessage("تسجيل خروج"),
         "no": MessageLookupByLibrary.simpleMessage("لا"),
+        "not_Authorized": MessageLookupByLibrary.simpleMessage("غير مصرح"),
         "password": MessageLookupByLibrary.simpleMessage("كلمة المرور"),
         "paymentMethods": MessageLookupByLibrary.simpleMessage("طرق الدفع"),
         "phoneNumber": MessageLookupByLibrary.simpleMessage("الهاتف المحمول"),

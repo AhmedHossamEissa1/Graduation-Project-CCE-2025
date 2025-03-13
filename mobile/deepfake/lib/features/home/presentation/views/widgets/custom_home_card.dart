@@ -1,9 +1,7 @@
 import 'package:deepfake/core/auth_cubit/auth_cubit.dart';
 import 'package:deepfake/core/routing/app_router.dart';
 import 'package:deepfake/core/utils/styles.dart';
-import 'package:deepfake/features/signIn_signUp/presentation/views/signIn_view.dart';
 import 'package:flutter/material.dart';
-import 'package:dio/dio.dart';
 import 'package:go_router/go_router.dart';
 
 class CustomHomeCard extends StatelessWidget {
@@ -26,9 +24,10 @@ class CustomHomeCard extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.only(bottom: 30),
       child: GestureDetector(
-        onTap: BoolManager().authValue
-            ? onTap
-            : () => GoRouter.of(context).push(AppRouter.kSignInView),
+        // onTap: BoolManager().authValue
+        //     ? onTap
+        //     : () => GoRouter.of(context).push(AppRouter.kSignInView),
+        onTap: onTap,
         child: Center(
           child: Container(
             decoration: BoxDecoration(

@@ -1,8 +1,8 @@
+import 'package:deepfake/core/dependency_injection/service_locator.dart';
 import 'package:deepfake/core/routing/app_router.dart';
 import 'package:deepfake/core/widgets/custom_scaffold_massegnger.dart';
 import 'package:dio/dio.dart';
 import 'package:go_router/go_router.dart';
-
 
 class SignUpService {
   void signUp(
@@ -12,7 +12,7 @@ class SignUpService {
       required email,
       required password,
       required country}) async {
-    final Dio dio = Dio();
+    final Dio dio = getIt.get<Dio>();
     try {
       final response = await dio.post(
         'http://10.0.2.2:4000/signup',

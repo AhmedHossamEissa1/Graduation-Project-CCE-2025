@@ -719,6 +719,16 @@ class S {
       args: [],
     );
   }
+
+  /// `Not Authorized`
+  String get not_Authorized {
+    return Intl.message(
+      'Not Authorized',
+      name: 'not_Authorized',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

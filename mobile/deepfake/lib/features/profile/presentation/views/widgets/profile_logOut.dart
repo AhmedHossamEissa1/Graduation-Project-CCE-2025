@@ -31,7 +31,7 @@ class ProfileLogout extends StatelessWidget {
                 // log out
                 Navigator.of(context).pop(); // Close the dialog
                 GoRouter.of(context).go(AppRouter.kSignInView);
-                BoolManager().makeFalse();
+                // BoolManager().makeFalse();
               },
               child: Text(S.of(context).yes),
             ),
