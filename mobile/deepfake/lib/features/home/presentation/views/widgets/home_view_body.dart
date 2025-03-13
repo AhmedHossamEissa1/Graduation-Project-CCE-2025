@@ -20,7 +20,7 @@ class HomeViewBody extends StatelessWidget {
         const SizedBox(
           height: 20,
         ),
-        CustomHomecard(
+        CustomHomeCard(
           onTap: () {
             // log("click");
             GoRouter.of(context).push(AppRouter.kDetectionView);
@@ -29,7 +29,7 @@ class HomeViewBody extends StatelessWidget {
           title: S.of(context).DetectionHomeCardTitle,
           description: S.of(context).DetectionHomeCardDescription,
         ),
-        CustomHomecard(
+        CustomHomeCard(
           onTap: () {
             // log("click");
             GoRouter.of(context).push(AppRouter.kSpeechView);
@@ -38,7 +38,7 @@ class HomeViewBody extends StatelessWidget {
           title: S.of(context).SpeechToSpeechHomeCardTitle,
           description: S.of(context).SpeechToSpeechHomeCardDescription,
         ),
-        CustomHomecard(
+        CustomHomeCard(
           onTap: () {
             GoRouter.of(context).push(AppRouter.kSpeechToTextView);
           },
@@ -55,7 +55,7 @@ class HomeViewBody extends StatelessWidget {
           title: S.of(context).CardSpeechTitle,
           description: S.of(context).CardSpeechDescription,
         ),
-        CustomHomecard(
+        CustomHomeCard(
           onTap: () {
             GoRouter.of(context).push(AppRouter.kGameView);
           },

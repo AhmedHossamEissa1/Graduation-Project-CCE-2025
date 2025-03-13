@@ -1,3 +1,4 @@
+import 'package:deepfake/core/auth_cubit/auth_cubit.dart';
 import 'package:deepfake/core/routing/app_router.dart';
 import 'package:deepfake/features/profile/presentation/views/widgets/profile_item.dart';
 import 'package:deepfake/generated/l10n.dart';
@@ -27,14 +28,16 @@ class ProfileLogout extends StatelessWidget {
           actions: [
             TextButton(
               onPressed: () {
+                // log out
                 Navigator.of(context).pop(); // Close the dialog
+                GoRouter.of(context).go(AppRouter.kSignInView);
+                BoolManager().makeFalse();
               },
               child: Text(S.of(context).yes),
             ),
             TextButton(
               onPressed: () {
                 Navigator.of(context).pop(); // Close the dialog
-                GoRouter.of(context).go(AppRouter.kSignInView);
               },
               child: Text(S.of(context).no),
             ),

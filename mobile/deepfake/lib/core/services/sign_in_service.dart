@@ -1,4 +1,5 @@
 import 'package:cookie_jar/cookie_jar.dart';
+import 'package:deepfake/core/auth_cubit/auth_cubit.dart';
 import 'package:deepfake/core/routing/app_router.dart';
 import 'package:deepfake/core/widgets/custom_scaffold_massegnger.dart';
 import 'package:dio/dio.dart';
@@ -27,6 +28,7 @@ class SignInService {
       );
       final authResponse = await dio.get('/checkAuth');
       if (response.statusCode == 200) {
+        BoolManager().makeTrue();
         GoRouter.of(context).push(AppRouter.kHomeView);
       } else {
         customScaffold(context, message: response.data.toString());
