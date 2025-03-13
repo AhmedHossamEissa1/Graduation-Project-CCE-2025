@@ -71,9 +71,8 @@ abstract class AppRouter {
       GoRoute(
         path: kRecordView,
         builder: (context, state) => BlocProvider(
-          create: (context) => RecordingCubit(
-            audioRepo: getIt.get<AudioRepo>()
-          ),
+          create: (context) =>
+              RecordingCubit(audioRepo: getIt.get<AudioRepo>()),
           child: const RecordView(),
         ),
       ),
@@ -121,11 +120,10 @@ abstract class AppRouter {
         path: kProfileView,
         builder: (context, state) => const ProfileView(),
       ),
-
-       GoRoute(
+      GoRoute(
         path: kSpeechToTextView,
         builder: (context, state) =>
-             SpeechToTextView(), // default for splash screen
+            const SpeechToTextView(), // default for splash screen
       ),
     ],
   );

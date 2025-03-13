@@ -46,7 +46,7 @@ class HomeViewBody extends StatelessWidget {
           title: S.of(context).speech_to_text,
           description: S.of(context).speech_to_text_description,
         ),
-        CustomHomecard(
+        CustomHomeCard(
           onTap: () {
             // log("click");
             GoRouter.of(context).push(AppRouter.kTextToSpeech);
