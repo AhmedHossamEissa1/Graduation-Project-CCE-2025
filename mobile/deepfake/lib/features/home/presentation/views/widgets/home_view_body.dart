@@ -24,7 +24,7 @@ class HomeViewBody extends StatelessWidget {
         }
         else if (state is NotAuthorized) {
           buildErrorBar(context, S.of(context).not_Authorized);
-          GoRouter.of(context).push(AppRouter.kSignInView);
+          GoRouter.of(context).pushReplacement(AppRouter.kSignInView);
         }
       },
       child: ListView(
