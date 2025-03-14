@@ -1,6 +1,8 @@
 import 'package:deepfake/core/dependency_injection/service_locator.dart';
 import 'package:deepfake/core/routing/app_router.dart';
 import 'package:deepfake/core/services/shared_prefrences_single_tone.dart';
+import 'package:deepfake/core/services/user_model.dart';
+
 import 'package:deepfake/core/utils/cubits/dark_cubit/dark_cubit.dart';
 import 'package:deepfake/core/utils/cubits/dark_cubit/dark_stataes.dart';
 import 'package:deepfake/core/utils/cubits/language_cubit/language_cubit.dart';
@@ -15,6 +17,8 @@ import 'package:hive/hive.dart';
 import 'package:hive_flutter/adapters.dart';
 
 void main() async {
+  await Hive.initFlutter();
+  Hive.registerAdapter(UserModelAdapter());
    WidgetsFlutterBinding.ensureInitialized();
   // await Hive.initFlutter();
   // await Hive.openBox('authBox'); // Open a Hive box for storing auth value

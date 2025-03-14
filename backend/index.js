@@ -40,6 +40,7 @@ app.use(session({
     cookie:{
         maxAge: 1000* 60* 60* 24 * 20,
         // secure: false,
+        
     }
 }));
 
@@ -303,6 +304,24 @@ app.post("/tts", async (req, res) => {
 
 
 
+// app.post("/signin", (req, res, next) => {
+//     passport.authenticate("local", (err, user, info) => {
+//         if (err) {
+//             console.error(err);
+//             return res.status(500).send("Internal Server Error");
+//         }
+//         if (!user) {
+//             return res.status(401).send(info.message || "Wrong Email or Password");
+//         }
+//         req.logIn(user, (loginErr) => {
+//             if (loginErr) {
+//                 console.error(loginErr);
+//                 return res.status(500).send("Login Failed");
+//             }
+//             return res.status(200).send("Successfully Signed In");
+//         });
+//     })(req, res, next);
+// });
 app.post("/signin", (req, res, next) => {
     passport.authenticate("local", (err, user, info) => {
         if (err) {
@@ -317,7 +336,15 @@ app.post("/signin", (req, res, next) => {
                 console.error(loginErr);
                 return res.status(500).send("Login Failed");
             }
-            return res.status(200).send("Successfully Signed In");
+
+            // Send the user data as part of the response
+            return res.status(200).json({
+                id: user.id,
+                first_name: user.first_name,
+                last_name: user.last_name,
+                email: user.email,
+                country: user.country
+            });
         });
     })(req, res, next);
 });
