@@ -3,22 +3,22 @@ import os
 os.environ["COQUI_TOS_AGREED"] = "1"
 # Added By Nour 
 ##############
-import torch
-from TTS.tts.configs.xtts_config import XttsConfig
-from TTS.tts.models.xtts import XttsAudioConfig
-import torch.serialization
-
-torch.serialization.add_safe_globals([XttsConfig, XttsAudioConfig])
-
-import torch
-
-_original_load = torch.load
-
-def custom_load(*args, **kwargs):
-    kwargs["weights_only"] = False
-    return _original_load(*args, **kwargs)
-
-torch.load = custom_load
+# import torch
+# from TTS.tts.configs.xtts_config import XttsConfig
+# from TTS.tts.models.xtts import XttsAudioConfig
+# import torch.serialization
+#
+# torch.serialization.add_safe_globals([XttsConfig, XttsAudioConfig])
+#
+# import torch
+#
+# _original_load = torch.load
+#
+# def custom_load(*args, **kwargs):
+#     kwargs["weights_only"] = False
+#     return _original_load(*args, **kwargs)
+#
+# torch.load = custom_load
 #################
 from TTS.api import TTS
 from pathlib import Path

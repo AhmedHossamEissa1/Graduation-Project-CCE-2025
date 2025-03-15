@@ -1,8 +1,8 @@
 import 'package:deepfake/core/widgets/custom_appbar.dart';
-import 'package:deepfake/features/speech_to_speech/presentation/views/widgets/custom_dropdown_menu.dart';
 import 'package:deepfake/features/speech_to_speech/presentation/views/widgets/main_background.dart';
 import 'package:flutter/material.dart';
 import '../../../../../core/utils/constants.dart';
+import 'custom_dropdown_menu_tts.dart';
 
 class TextToSpeechViewBody extends StatefulWidget {
   const TextToSpeechViewBody({super.key});
@@ -43,7 +43,7 @@ class _TextToSpeechViewBodyState extends State<TextToSpeechViewBody> {
                       kSizedBox16,
                       Padding(
                         padding: const EdgeInsets.only(left: 8.0),
-                        child: CustomDropdownMenu(onchanged: (String value) {  },),
+                        child: CustomDropdownMenuTTS(onchanged: (String value) {  },),
                       ),
                       kSizedBox73,
                       Padding(
