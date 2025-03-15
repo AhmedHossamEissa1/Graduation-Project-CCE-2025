@@ -1,5 +1,9 @@
+import 'dart:developer';
+
 import 'package:deepfake/core/services/sign_in_service.dart';
 import 'package:deepfake/core/routing/app_router.dart';
+import 'package:deepfake/core/services/user_methods.dart';
+import 'package:deepfake/core/services/user_model.dart';
 import 'package:deepfake/features/signIn_signUp/presentation/views/widgets/checkIcon.dart';
 import 'package:deepfake/features/signIn_signUp/presentation/views/widgets/continueButton.dart';
 import 'package:deepfake/features/signIn_signUp/presentation/views/widgets/emailForm.dart';
@@ -10,8 +14,7 @@ import 'package:deepfake/generated/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:modal_progress_hud_nsn/modal_progress_hud_nsn.dart';
 
-class  Customformsignin extends StatefulWidget {
-
+class Customformsignin extends StatefulWidget {
   const Customformsignin({super.key});
 
   @override
@@ -36,6 +39,8 @@ class _CustomformsigninState extends State<Customformsignin> {
 
       SignInService service = SignInService();
       service.signIn(context: context, email: email, password: password);
+      UserModel? user = await getUser();
+      log(user.toString());
     }
   }
 
@@ -72,7 +77,7 @@ class _CustomformsigninState extends State<Customformsignin> {
                         style: TextStyle(color: Color(0xff0F1D45))),
                   ],
                 ),
-             const   Forgetpasswordgesturedetector(),
+                const Forgetpasswordgesturedetector(),
               ],
             ),
             SizedBox(height: screenHeight * 0.05),
@@ -85,8 +90,8 @@ class _CustomformsigninState extends State<Customformsignin> {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Text(S.of(context).donthaveaccount,
-                    style:const TextStyle(color: Color(0xff0F1D45))),
-              const  Signupgesturedetecture(view: AppRouter.kSignUpView),
+                    style: const TextStyle(color: Color(0xff0F1D45))),
+                const Signupgesturedetecture(view: AppRouter.kSignUpView),
               ],
             ),
           ],

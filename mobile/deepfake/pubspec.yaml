@@ -65,6 +65,8 @@ dependencies:
   speech_to_text_btn: ^0.0.5
   vosk_flutter: ^0.3.48
   package_info_plus: ^8.0.2
+  build_runner: ^2.1.5
+  hive_generator: 2.0.1
 
 dev_dependencies:
   flutter_launcher_icons: "^0.14.1"

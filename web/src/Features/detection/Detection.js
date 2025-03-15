@@ -31,6 +31,7 @@ export default function Detection() {
         }
 
         const data = await response.json();
+        console.log(data)
         setIsAuthorized(true);
       } catch (error) {
         setIsAuthorized(false);
