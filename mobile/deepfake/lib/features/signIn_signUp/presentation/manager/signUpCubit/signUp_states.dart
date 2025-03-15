@@ -1,4 +1,4 @@
- class SignUpStates {}
+class SignUpStates {}
 
 class InitialSignUpState extends SignUpStates {}
 

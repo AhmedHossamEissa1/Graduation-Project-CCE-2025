@@ -3,8 +3,7 @@ import 'dart:convert';
 import 'package:deepfake/core/dependency_injection/service_locator.dart';
 import 'package:flutter/material.dart';
 import 'package:just_audio/just_audio.dart';
-import 'dart:typed_data';  // Needed for Uint8List
-
+import 'dart:typed_data'; // Needed for Uint8List
 
 // A default no-op callback
 void _defaultOnLoadingChanged(bool _) {}
@@ -35,7 +34,7 @@ class _SoundPlayerState extends State<SoundPlayer> {
   @override
   void initState() {
     super.initState();
-    _player =  getIt.get<AudioPlayer>();
+    _player = getIt.get<AudioPlayer>();
     _initializeAudio();
   }
 
@@ -99,8 +98,6 @@ class _SoundPlayerState extends State<SoundPlayer> {
     }
   }
 
-
-
   @override
   void didUpdateWidget(covariant SoundPlayer oldWidget) {
     super.didUpdateWidget(oldWidget);
@@ -124,11 +121,11 @@ class _SoundPlayerState extends State<SoundPlayer> {
 
   bool get _isLoading =>
       _playerState == null ||
-          _playerState!.processingState == ProcessingState.loading;
+      _playerState!.processingState == ProcessingState.loading;
 
   bool get _isAudioLoaded =>
       _playerState != null &&
-          _playerState!.processingState != ProcessingState.loading;
+      _playerState!.processingState != ProcessingState.loading;
 
   void _togglePlayPause() {
     if (_player.playing) {
@@ -144,7 +141,8 @@ class _SoundPlayerState extends State<SoundPlayer> {
       builder: (context) {
         return AlertDialog(
           // Remove title and actions for a minimal look.
-          contentPadding: const EdgeInsets.symmetric(vertical: 16.0, horizontal: 24.0),
+          contentPadding:
+              const EdgeInsets.symmetric(vertical: 16.0, horizontal: 24.0),
           content: StatefulBuilder(
             builder: (context, setStateDialog) {
               return SizedBox(
@@ -167,7 +165,6 @@ class _SoundPlayerState extends State<SoundPlayer> {
       },
     );
   }
-
 
   @override
   Widget build(BuildContext context) {
@@ -212,8 +209,8 @@ class _SoundPlayerState extends State<SoundPlayer> {
               max: _duration.inSeconds.toDouble(),
               onChanged: _isAudioLoaded
                   ? (value) {
-                _player.seek(Duration(seconds: value.toInt()));
-              }
+                      _player.seek(Duration(seconds: value.toInt()));
+                    }
                   : null,
               activeColor: Colors.grey.shade700,
               inactiveColor: Colors.grey.shade400,

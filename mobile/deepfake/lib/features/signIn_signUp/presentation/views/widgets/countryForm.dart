@@ -24,7 +24,7 @@ class _CountryformState extends State<Countryform> {
   Widget build(BuildContext context) {
     return DropdownButtonFormField<String>(
       value: selectedCountry,
-      decoration:  InputDecoration(
+      decoration: InputDecoration(
         floatingLabelBehavior: FloatingLabelBehavior.always,
         enabledBorder: OutlineInputBorder(
           gapPadding: 10,

@@ -3,7 +3,7 @@
 // class BoolManager {
 //   static final BoolManager _instance = BoolManager._internal();
 //   factory BoolManager() => _instance;
-  
+
 //   BoolManager._internal(); // Private constructor
 
 //   final Box _box = Hive.box('authBox'); // Open Hive box

@@ -15,7 +15,6 @@ class DownloadAudio extends StatelessWidget {
     this.voiceModel,
   });
   final VoiceModel? voiceModel;
-  
 
   @override
   Widget build(BuildContext context) {
@@ -42,7 +41,6 @@ class DownloadAudio extends StatelessWidget {
                 // final filePath = '${directory.path}/${voiceModel!.title}.wav';
                 // final file = File(filePath);
                 //  await file.writeAsBytes(bytes);
-
               },
               icon: SvgPicture.asset(Assets.assetsImagesSpeechDownload),
             ),

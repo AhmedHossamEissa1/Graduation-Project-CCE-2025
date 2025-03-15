@@ -67,11 +67,9 @@ class RecordForm extends StatelessWidget {
                       },
                       color: const Color(0xff61335D),
                     ),
-
-
                     CustomSubmitButtonRecording(
-                       text: S.of(context).convert_with_music,
-                       isMusic: true,
+                      text: S.of(context).convert_with_music,
+                      isMusic: true,
                       onPressed: () async {
                         await BlocProvider.of<RecordingCubit>(context)
                             .stopRecording();
@@ -79,7 +77,6 @@ class RecordForm extends StatelessWidget {
                       },
                       color: const Color(0xff61335D),
                     ),
-
                   ],
                 )
               ],

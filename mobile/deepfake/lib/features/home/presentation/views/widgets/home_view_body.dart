@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:deepfake/core/routing/app_router.dart';
 import 'package:deepfake/core/utils/app_images.dart';
 import 'package:deepfake/core/utils/helper/build_error_bar.dart';
@@ -18,11 +20,17 @@ class HomeViewBody extends StatelessWidget {
     return BlocListener<AuthorizedCubit, AuthorizedState>(
       listener: (context, state) {
         if (state is Authorized) {
-                if (state.targetRoute != null) {
+          //! save user data in hive here
+          // state.userData; //? in utils user Entity where you make hive
+          log("in home view body");
+          log(state.userData.authorizedMessage.toString());
+          log(state.userData.country.toString());
+          log(state.userData.firstName.toString());
+          log(state.userData.lastName.toString());
+          if (state.targetRoute != null) {
             GoRouter.of(context).push(state.targetRoute!);
           }
-        }
-        else if (state is NotAuthorized) {
+        } else if (state is NotAuthorized) {
           buildErrorBar(context, S.of(context).not_Authorized);
           GoRouter.of(context).pushReplacement(AppRouter.kSignInView);
         }
@@ -86,8 +94,7 @@ class HomeViewBody extends StatelessWidget {
 
   void verifyAuth(BuildContext context, String page) {
     context.read<AuthorizedCubit>().checkAuth(
-      targetRoute: page,
-    );
-    
+          targetRoute: page,
+        );
   }
 }

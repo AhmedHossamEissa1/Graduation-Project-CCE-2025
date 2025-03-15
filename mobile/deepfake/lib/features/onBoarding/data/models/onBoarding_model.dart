@@ -3,6 +3,6 @@ class OnBoardingModel {
   final String title;
   final String description;
 
-  OnBoardingModel({required this.image, required this.title, required this.description});
-
+  OnBoardingModel(
+      {required this.image, required this.title, required this.description});
 }

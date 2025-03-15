@@ -22,7 +22,7 @@ class RecordingCubit extends Cubit<RecordingState> {
   bool _isPlaying = false;
   final AudioRepo audioRepo;
 
-  RecordingCubit( {
+  RecordingCubit({
     required this.audioRepo,
     AudioRecorder? recorder,
     AudioPlayer? audioPlayer,

@@ -7,7 +7,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 
 class AudioCard extends StatelessWidget {
-  const AudioCard({super.key, required this.title, required this.onclose, this.voiceModel, this.isNewPushed});
+  const AudioCard(
+      {super.key,
+      required this.title,
+      required this.onclose,
+      this.voiceModel,
+      this.isNewPushed});
 
   final String title;
   final ValueChanged<bool> onclose;
@@ -38,10 +43,8 @@ class AudioCard extends StatelessWidget {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                 AudioInnerCard(
-                  isNewPushed: isNewPushed,
-                  voiceModel: voiceModel
-                ),
+                AudioInnerCard(
+                    isNewPushed: isNewPushed, voiceModel: voiceModel),
                 IconButton(
                   onPressed: () => onclose(false),
                   icon: SvgPicture.asset(Assets.assetsImagesSpeechCancelIcon),

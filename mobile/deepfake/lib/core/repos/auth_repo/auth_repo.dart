@@ -1,3 +1,5 @@
+import 'package:deepfake/core/utils/entities/user_entity.dart';
+
 abstract class AuthRepo {
-  Future<bool> isAuthorized();
+  Future<UserEntity> isAuthorized();
 }

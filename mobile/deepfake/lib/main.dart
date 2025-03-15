@@ -18,11 +18,11 @@ import 'package:hive_flutter/adapters.dart';
 
 void main() async {
   await Hive.initFlutter();
-  Hive.registerAdapter(UserModelAdapter());
-   WidgetsFlutterBinding.ensureInitialized();
+  // Hive.registerAdapter(UserModelAdapter());
+  WidgetsFlutterBinding.ensureInitialized();
   // await Hive.initFlutter();
   // await Hive.openBox('authBox'); // Open a Hive box for storing auth value
-  
+
   setUpServiceLocator();
   Bloc.observer = SimpleBlocObserver();
   await SharedPreferencesSingleton.init();

@@ -5,7 +5,8 @@ import 'package:flutter/material.dart';
 class ResultView extends StatelessWidget {
   final VoiceModel voiceModel;
 
-  const ResultView({super.key, required this.voiceModel, this.isNewPushed = false});
+  const ResultView(
+      {super.key, required this.voiceModel, this.isNewPushed = false});
   final bool? isNewPushed;
   @override
   Widget build(BuildContext context) {

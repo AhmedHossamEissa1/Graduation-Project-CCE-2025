@@ -71,43 +71,37 @@ void selectPage(int value, BuildContext context) {
 
   switch (value) {
     case 0:
-    if(isHome){
-      GoRouter.of(context).push(AppRouter.kDetectionView);
-    }
-    else {
+      if (isHome) {
+        GoRouter.of(context).push(AppRouter.kDetectionView);
+      } else {
         GoRouter.of(context).pushReplacement(AppRouter.kDetectionView);
       }
       break;
     case 1:
-      if(isHome){
+      if (isHome) {
         GoRouter.of(context).push(AppRouter.kSpeechView);
-      }
-      else {
+      } else {
         GoRouter.of(context).pushReplacement(AppRouter.kSpeechView);
       }
       break;
     case 2:
-      if(isHome){
-        
+      if (isHome) {
         GoRouter.of(context).push(AppRouter.kTextToSpeech);
-      }
-      else {
-         GoRouter.of(context).push(AppRouter.kTextToSpeech);
+      } else {
+        GoRouter.of(context).push(AppRouter.kTextToSpeech);
       }
       break;
     case 3:
-      if(isHome){
+      if (isHome) {
         GoRouter.of(context).push(AppRouter.kGameView);
-      }
-      else {
+      } else {
         GoRouter.of(context).pushReplacement(AppRouter.kGameView);
       }
       break;
     case 4:
-      if(isHome){
+      if (isHome) {
         GoRouter.of(context).push(AppRouter.kAboutView);
-      }
-      else {
+      } else {
         GoRouter.of(context).pushReplacement(AppRouter.kAboutView);
       }
       break;

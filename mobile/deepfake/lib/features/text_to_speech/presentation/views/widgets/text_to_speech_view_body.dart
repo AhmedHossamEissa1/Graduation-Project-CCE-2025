@@ -43,7 +43,9 @@ class _TextToSpeechViewBodyState extends State<TextToSpeechViewBody> {
                       kSizedBox16,
                       Padding(
                         padding: const EdgeInsets.only(left: 8.0),
-                        child: CustomDropdownMenuTTS(onchanged: (String value) {  },),
+                        child: CustomDropdownMenuTTS(
+                          onchanged: (String value) {},
+                        ),
                       ),
                       kSizedBox73,
                       Padding(
@@ -120,7 +122,6 @@ class _TextToSpeechViewBodyState extends State<TextToSpeechViewBody> {
                                   "${(_sliderValue.toInt() ~/ 60)}:${(_sliderValue.toInt() % 60).toString().padLeft(2, '0')} / 1:28",
                                   style: const TextStyle(color: Colors.white),
                                 ),
-
                               ],
                             ),
                           ],

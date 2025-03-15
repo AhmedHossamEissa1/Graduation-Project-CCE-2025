@@ -32,7 +32,8 @@ class _CheckIconState extends State<CheckIcon> {
             ),
             child: Center(
               child: isChecked
-                  ? const Icon(Icons.check, color: Colors.white) // Show checkmark
+                  ? const Icon(Icons.check,
+                      color: Colors.white) // Show checkmark
                   : const SizedBox.shrink(), // Empty when unchecked
             ),
           );

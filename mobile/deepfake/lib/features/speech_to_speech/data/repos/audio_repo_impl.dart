@@ -19,8 +19,8 @@ class AudioRepoImpl implements AudioRepo {
       ),
     });
     try {
-      var result =
-          await databaseService.uploadAudio(fromData: formData, path: filePath, withMusic: withMusic);
+      var result = await databaseService.uploadAudio(
+          fromData: formData, path: filePath, withMusic: withMusic);
       return Right(result);
     } on DioException catch (e) {
       return Left(ServerFailure(message: e.message.toString()));

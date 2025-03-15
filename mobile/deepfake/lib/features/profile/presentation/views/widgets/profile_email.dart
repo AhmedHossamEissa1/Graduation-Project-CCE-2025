@@ -8,9 +8,9 @@ class ProfileEmail extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ProfileItem(
-            txt: S.of(context).email,
-            icon: Icons.email_outlined,
-            onTap: () {},
-          );
+      txt: S.of(context).email,
+      icon: Icons.email_outlined,
+      onTap: () {},
+    );
   }
 }

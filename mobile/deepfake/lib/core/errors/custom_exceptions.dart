@@ -6,6 +6,4 @@ class CustomExceptions {
   String toString() {
     return message;
   }
-
-  
 }

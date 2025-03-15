@@ -9,11 +9,11 @@ class GameView extends StatelessWidget {
   Widget build(BuildContext context) {
     return const Scaffold(
       backgroundColor: Colors.transparent,
-     body: GradientBackground(
-         child: SafeArea(
-             child: InitialGameViewBody(),
-         ),
-     ),
+      body: GradientBackground(
+        child: SafeArea(
+          child: InitialGameViewBody(),
+        ),
+      ),
     );
   }
 }

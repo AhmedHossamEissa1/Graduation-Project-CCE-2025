@@ -63,12 +63,13 @@ CustomCardModel getCardRecordUploadModel(BuildContext context) {
   );
 }
 
-SoundCard getsoundCard(BuildContext context , String str, {required SoundCardModel soundCardModel}) {
+SoundCard getsoundCard(BuildContext context, String str,
+    {required SoundCardModel soundCardModel}) {
   return SoundCard(
     soundCardModel: SoundCardModel(
-      color:str=="Fake"? Colors.red : Colors.green,
+      color: str == "Fake" ? Colors.red : Colors.green,
       title: 'مشريبتش من نيلها طب جربت تغنيلها',
-      fakeOrReal:str=="Fake"? S.of(context).fake : S.of(context).reel,
+      fakeOrReal: str == "Fake" ? S.of(context).fake : S.of(context).reel,
       date: 'December 04,2023 11:27 AM',
     ),
   );

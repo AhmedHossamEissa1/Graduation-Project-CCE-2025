@@ -3,7 +3,6 @@ import 'package:deepfake/core/utils/styles.dart';
 import 'package:deepfake/generated/l10n.dart';
 import 'package:flutter/material.dart';
 
-
 class SignUpWithGoogleButton extends StatelessWidget {
   const SignUpWithGoogleButton({super.key});
 

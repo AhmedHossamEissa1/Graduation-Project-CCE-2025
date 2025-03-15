@@ -14,9 +14,10 @@ class AudioControls extends StatefulWidget {
   final VoiceModel voiceModel;
   const AudioControls({
     super.key,
-    required this.voiceModel, this.isNewPushed,
+    required this.voiceModel,
+    this.isNewPushed,
   });
-final bool? isNewPushed;
+  final bool? isNewPushed;
   @override
   State<AudioControls> createState() => _AudioControlsState();
 }
@@ -87,7 +88,6 @@ class _AudioControlsState extends State<AudioControls>
         AudioSource.uri(
           Uri.parse(widget.voiceModel.path),
           tag: MediaItem(
-            
             id: '1',
             title: _extractFileNameFromPath(widget.voiceModel.path),
           ),

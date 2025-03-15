@@ -17,6 +17,9 @@ class SignInService {
     required password,
   }) async {
     final dio = Dio(BaseOptions(baseUrl: 'http://10.0.2.2:4000'));
+    final dir = await getApplicationDocumentsDirectory();
+    final cookieJar = PersistCookieJar(storage: FileStorage(dir.path)); //! do not delete this code
+    dio.interceptors.add(CookieManager(cookieJar)); //! this is the cookie manager
 
     try {
       final response = await dio.post(
@@ -25,13 +28,12 @@ class SignInService {
       );
 
       if (response.statusCode == 200) {
-  
         print(response.data);
         // Store the user data in Hive
-        UserModel user = UserModel.fromMap(response.data);
+        // UserModel user = UserModel.fromMap(response.data);
 
-        var userBox = await Hive.openBox<UserModel>('userBox');
-        userBox.put('currentUser', user); // Store the user object
+        // var userBox = await Hive.openBox<UserModel>('userBox');
+        // userBox.put('currentUser', user); // Store the user object
 
         // Navigate to the home view
         GoRouter.of(context).push(AppRouter.kHomeView);

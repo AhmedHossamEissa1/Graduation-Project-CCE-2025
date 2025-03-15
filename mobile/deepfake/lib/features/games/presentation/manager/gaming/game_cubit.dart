@@ -53,7 +53,8 @@ class GameCubit extends Cubit<GameState> {
           audioUrl: audioUrl,
           correctAnswer: typeHeader?.toLowerCase() == 'real',
           isLoading: false,
-          currentRound: state.currentRound ,        ));
+          currentRound: state.currentRound,
+        ));
       } else {
         print("❌ Server Error: ${response.statusCode}");
         _handleError('Server error: ${response.statusCode}');
@@ -63,7 +64,6 @@ class GameCubit extends Cubit<GameState> {
       _handleError('Unexpected error: $e');
     }
   }
-
 
   void _handleSuccessResponse(Response response) {
     final typeHeader = response.headers['x-audio-type']?.first;
