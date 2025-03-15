@@ -17,18 +17,20 @@ class CustomDropdownMenuTTS extends StatefulWidget {
 
 class _CustomDropdownMenuState extends State<CustomDropdownMenuTTS> {
   final List<String> items = const [
-    "Willaim (Whispring)",
+    "Anwar El Sadat",
     "Amr Adeeb",
-    "Medhat Shalaby"
+    "Medhat Shalaby",
+    "Ibrahim Fayek"
   ];
 
-  String? selectedItem = "Willaim (Whispring)";
+
+  String? selectedItem = "Anwar El Sadat";
 
   @override
   Widget build(BuildContext context) {
     return Container(
       height: MediaQuery.sizeOf(context).height * 0.06,
-      width: MediaQuery.sizeOf(context).width * 0.56,
+      width: MediaQuery.sizeOf(context).width * 0.5,
       padding: const EdgeInsets.all(8),
       decoration: BoxDecoration(
         border: Border.all(color: Colors.white),
