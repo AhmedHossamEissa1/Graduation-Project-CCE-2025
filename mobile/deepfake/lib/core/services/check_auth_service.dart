@@ -21,11 +21,13 @@ class CheckAuthService {
     try {
       final response = await dio.get(BackEndEndpoints.checkAuth);
       log("response status code ${response.statusCode}");
-      // log("response data ${response.data}");
+      log("response data ${response.data}");
       String jsonString = jsonEncode(response.data);
 
       UserModel userModel = UserModel.fromJson(jsonString);
+      log("user model ${userModel.user?.email}");
       UserEntity userEntity = userModel.toEntity(userModel);
+      log("user entity ${userEntity.firstName}");
       return userEntity;
     } on DioException catch (e) {
       log("error in auth repo$e");

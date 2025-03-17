@@ -18,9 +18,9 @@ class User {
   });
 
   factory User.fromMap(Map<String, dynamic> data) => User(
-        id: data['Id'] as int?,
-        firstName: data['first name'] as String?,
-        lastName: data['last name'] as String?,
+        id: data['id'] as int?,
+        firstName: data['first_name'] as String?,
+        lastName: data['last_name'] as String?,
         email: data['email'] as String?,
         password: data['password'] as String?,
         country: data['country'] as String?,

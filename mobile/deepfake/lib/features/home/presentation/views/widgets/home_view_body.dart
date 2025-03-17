@@ -52,8 +52,6 @@ class HomeViewBody extends StatelessWidget {
           log(state.userData.country.toString());
           log(state.userData.firstName.toString());
           log(state.userData.lastName.toString());
-          log(state.userData.id.toString());
-
           if (state.targetRoute != null) {
             GoRouter.of(context).push(state.targetRoute!);
           }
