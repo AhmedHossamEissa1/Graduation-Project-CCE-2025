@@ -34,24 +34,20 @@ class HomeViewBody extends StatelessWidget {
             email: state.userData.email,
             country: state.userData.country,
             authorizedMessage: state.userData.authorizedMessage,
+            
           );
           log("Created UserEntity:");
           log("ID: ${userEntity.id}");
           log("First Name: ${userEntity.firstName}");
           log("Last Name: ${userEntity.lastName}");
           log("Email: ${userEntity.email}");
+
           log("Country: ${userEntity.country}");
           log("Authorized Message: ${userEntity.authorizedMessage}");
           await box.clear();
           await box.put('user', userEntity); // Store user data in Hive
           log("User stored in Hive: ${box.get('user')?.country}"); // Check if it is stored
 
-          log("stateeeeeeeeeeeeeeeeeeeeeeeeeeee");
-          log(state.userData.authorizedMessage.toString());
-
-          log(state.userData.country.toString());
-          log(state.userData.firstName.toString());
-          log(state.userData.lastName.toString());
           if (state.targetRoute != null) {
             GoRouter.of(context).push(state.targetRoute!);
           }
