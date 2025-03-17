@@ -46,6 +46,26 @@ class UserEntity extends HiveObject {
       password: model.user!.password
     );
   }
+
+  toJson() => {
+        "id": id,
+        "first name": firstName,
+        "last name": lastName,
+        "email": email,
+        "country": country,
+        "authorizedMessage": authorizedMessage,
+        "password": password,
+      };
+
+      toMap() => {
+        "id": id,
+        "first name": firstName,
+        "last name": lastName,
+        "email": email,
+        "country": country,
+        "authorizedMessage": authorizedMessage,
+        "password": password,
+      };
   
 }
 
