@@ -1,10 +1,13 @@
 import 'dart:convert';
 import 'dart:developer';
 
+import 'package:cookie_jar/cookie_jar.dart';
+import 'package:deepfake/core/dependency_injection/service_locator.dart';
 import 'package:deepfake/core/utils/entities/user_entity.dart';
 import 'package:deepfake/core/utils/entities/user_methods.dart';
 import 'package:deepfake/core/utils/helper/get_cards.dart';
 import 'package:deepfake/core/utils/helper/pick_audio.dart';
+import 'package:deepfake/core/utils/helper/return_date_now.dart';
 import 'package:deepfake/core/utils/styles.dart';
 import 'package:deepfake/core/widgets/custom_appbar.dart';
 import 'package:deepfake/core/widgets/custom_buttons.dart';
@@ -17,9 +20,11 @@ import 'package:deepfake/features/Detection/presentation/views/widgets/audio_fil
 import 'package:deepfake/features/speech_to_speech/presentation/manager/uploading/uploading_cubit.dart';
 import 'package:deepfake/generated/l10n.dart';
 import 'package:dio/dio.dart';
+import 'package:dio_cookie_manager/dio_cookie_manager.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:path/path.dart' as p;
+import 'package:path_provider/path_provider.dart';
 
 class DetectionViewBody extends StatelessWidget {
   const DetectionViewBody({super.key});
@@ -83,28 +88,52 @@ class DetectionViewBody extends StatelessWidget {
                                                 return;
                                               }
 
-                                              // Create FormData with both the audio file and the user object as JSON
+                                              // Set up Dio with cookie management
+                                              final dio = Dio(BaseOptions(
+                                                  baseUrl:
+                                                      "http://10.0.2.2:4000"));
+                                              final dir =
+                                                  await getApplicationDocumentsDirectory();
+                                              final cookieJar =
+                                                  getIt<PersistCookieJar>(
+                                                      param1: FileStorage(
+                                                          dir.path));
+                                              dio.interceptors.add(
+                                                  CookieManager(cookieJar));
+
+                                              // Load cookies for the request
+                                              final cookies = await cookieJar
+                                                  .loadForRequest(Uri.parse(
+                                                      'http://10.0.2.2:4000'));
+                                              String cookieHeader = cookies
+                                                  .map((cookie) =>
+                                                      "${cookie.name}=${cookie.value}")
+                                                  .join("; ");
+
+                                              log("Cookies before request: ${await cookieJar.loadForRequest(Uri.parse('http://10.0.2.2:4000'))}");
+
+                                              // Create FormData with the audio file
                                               final formData =
                                                   FormData.fromMap({
+                                                    'uploadTime': returnDateNow(),
                                                 'audio': await MultipartFile
                                                     .fromFile(
                                                   filePath,
                                                   filename:
                                                       p.basename(filePath),
                                                 ),
-                                                // Convert the user object to JSON string
-                                                'user':
-                                                    jsonEncode(user.toJson()),
                                               });
 
-                                              // Send the request
-                                              final response = await Dio().post(
-                                                "http://10.0.2.2:4000/predict",
+                                              // Send the request with cookies
+                                              final response = await dio.post(
+                                                "/predict",
                                                 data: formData,
                                                 options: Options(
                                                   headers: {
                                                     "Content-Type":
                                                         "multipart/form-data",
+                                                    "Cookie":
+                                                        cookieHeader, // Attach cookies manually
                                                   },
                                                 ),
                                               );

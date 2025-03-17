@@ -1,12 +1,8 @@
 import 'package:intl/intl.dart';
 
-String ReturnDateNow() {
+String returnDateNow() {
   DateTime now = DateTime.now();
-
-  // Format the date as "MMMM dd, yyyy hh:mm a"
   String formattedDate = DateFormat("MMMM dd, yyyy hh:mm a").format(now);
-
-  print('Formatted Date: $formattedDate');
-
+  print('Formatted Date: $formattedDate'); // Debug log
   return formattedDate;
 }

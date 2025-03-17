@@ -17,7 +17,7 @@ class DetectionCubit extends Cubit<DetectionStates> {
 
     currentAudios.add(AudioModel(
         filePath: filePath,
-        timestamp: ReturnDateNow(),
+        timestamp: returnDateNow(),
         prediction: prediction));
     emit(AudioLoaded(audios: currentAudios));
   }
