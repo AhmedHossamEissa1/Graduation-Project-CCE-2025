@@ -40,7 +40,7 @@ abstract class AppRouter {
   static const kSpeechToTextView = '/speechToTextView';
 
   static final router = GoRouter(
-    initialLocation: kHomeView, // default start
+    initialLocation: kTextToSpeech , // default start
     routes: [
       GoRoute(
         //to add new Route (screen)

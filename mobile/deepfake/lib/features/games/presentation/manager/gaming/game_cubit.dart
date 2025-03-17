@@ -127,4 +127,41 @@ class GameCubit extends Cubit<GameState> {
   void setLoading(bool isLoading) {
     emit(state.copyWith(isLoading: isLoading));
   }
+  Future<void> sendTextToSpeechAPI(String characterId, String text) async {
+    try {
+      emit(state.copyWith(isLoading: true, errorMessage: null));
+
+      final response = await _dio.post(
+        'http://10.0.2.2:4000/tts', // Replace with actual API endpoint
+        data: {
+          "character_id": characterId,
+          "text": text,
+
+        },
+        options: Options(
+          headers: {'Content-Type': 'application/json'},
+          responseType: ResponseType.bytes, // Expecting audio file
+        ),
+      );
+
+      if (response.statusCode == 200) {
+        final audioBytes = response.data as List<int>;
+        final audioUrl = 'data:audio/wav;base64,${base64Encode(audioBytes)}';
+
+        emit(state.copyWith(
+          audioUrl: audioUrl,
+          isLoading: false,
+        ));
+
+        print("✅ TTS Audio received and converted to base64.");
+      } else {
+        print("❌ Server Error: ${response.statusCode}");
+        _handleError('Server error: ${response.statusCode}');
+      }
+    } catch (e) {
+      print("❌ Unexpected Error: $e");
+      _handleError('Unexpected error: $e');
+    }
+  }
+
 }
