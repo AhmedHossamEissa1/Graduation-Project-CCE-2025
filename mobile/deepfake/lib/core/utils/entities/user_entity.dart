@@ -1,21 +1,36 @@
+import 'package:hive/hive.dart';
 import 'package:deepfake/core/utils/models/user_model/user_model.dart';
 
-class UserEntity {
+part 'user_entity.g.dart';
+
+@HiveType(typeId: 0) // Ensure this is a unique ID for this entity
+class UserEntity extends HiveObject {
+  @HiveField(0)
   final int? id;
+
+  @HiveField(1)
   final String? firstName;
+
+  @HiveField(2)
   final String? lastName;
+
+  @HiveField(3)
   final String? email;
+
+  @HiveField(4)
   final String? country;
 
+  @HiveField(5)
   final String? authorizedMessage;
 
-  UserEntity(
-      {required this.id,
-      required this.country,
-      required this.firstName,
-      required this.lastName,
-      required this.email,
-      required this.authorizedMessage});
+  UserEntity({
+    required this.id,
+    required this.country,
+    required this.firstName,
+    required this.lastName,
+    required this.email,
+    required this.authorizedMessage,
+  });
 
   factory UserEntity.fromModel(UserModel model) {
     return UserEntity(
@@ -27,4 +42,7 @@ class UserEntity {
       authorizedMessage: model.message,
     );
   }
+  
 }
+
+
