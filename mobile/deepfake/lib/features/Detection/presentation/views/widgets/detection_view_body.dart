@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:developer';
 
 import 'package:deepfake/core/utils/entities/user_entity.dart';
@@ -74,31 +75,30 @@ class DetectionViewBody extends StatelessWidget {
                                                 .setLoading(true);
 
                                             try {
+                                              // Get user data from Hive
                                               UserEntity? user =
-                                                  await getUser(); // Get user from Hive
-                                              log("Userrrrrrrrrrrrrrrr: ${user!.firstName}");
-
+                                                  await getUser();
                                               if (user == null) {
                                                 log("User not found in Hive");
                                                 return;
                                               }
 
-                                              log("User ID: ${user.id}");
-
-                                              FormData formData =
+                                              // Create FormData with both the audio file and the user object as JSON
+                                              final formData =
                                                   FormData.fromMap({
-                                                "audio": await MultipartFile
+                                                'audio': await MultipartFile
                                                     .fromFile(
                                                   filePath,
                                                   filename:
                                                       p.basename(filePath),
                                                 ),
-                                                "id": user
-                                                    .id, // Add user ID to the request
+                                                // Convert the user object to JSON string
+                                                'user':
+                                                    jsonEncode(user.toJson()),
                                               });
 
-                                              Response response =
-                                                  await Dio().post(
+                                              // Send the request
+                                              final response = await Dio().post(
                                                 "http://10.0.2.2:4000/predict",
                                                 data: formData,
                                                 options: Options(
@@ -109,7 +109,8 @@ class DetectionViewBody extends StatelessWidget {
                                                 ),
                                               );
 
-                                              var prediction =
+                                              // Handle the response
+                                              final prediction =
                                                   response.data['prediction'];
                                               BlocProvider.of<DetectionCubit>(
                                                       context)
@@ -158,10 +159,6 @@ class DetectionViewBody extends StatelessWidget {
                             ),
                           ],
                         ),
-                        // url :    p.Style.url
-                        // name:   fileName
-                        // real or fake: true or false
-                        // time :audio.timestamp.toString()
                         SizedBox(height: screenHeight * 0.03),
                         BlocBuilder<DetectionCubit, DetectionStates>(
                           builder: (context, state) {
