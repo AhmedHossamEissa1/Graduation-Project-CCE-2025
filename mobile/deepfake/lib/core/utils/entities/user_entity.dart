@@ -22,6 +22,8 @@ class UserEntity extends HiveObject {
 
   @HiveField(5)
   final String? authorizedMessage;
+  @HiveField(6)
+  final String? password;
 
   UserEntity({
     required this.id,
@@ -30,6 +32,7 @@ class UserEntity extends HiveObject {
     required this.lastName,
     required this.email,
     required this.authorizedMessage,
+     required this.password,
   });
 
   factory UserEntity.fromModel(UserModel model) {
@@ -40,6 +43,7 @@ class UserEntity extends HiveObject {
       id: model.user!.id,
       country: model.user!.country,
       authorizedMessage: model.message,
+      password: model.user!.password
     );
   }
   

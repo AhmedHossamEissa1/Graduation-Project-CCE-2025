@@ -23,6 +23,8 @@ class UserEntityAdapter extends TypeAdapter<UserEntity> {
       lastName: fields[2] as String?,
       email: fields[3] as String?,
       authorizedMessage: fields[5] as String?,
+      password: fields[6] as String?,
+
     );
   }
 
