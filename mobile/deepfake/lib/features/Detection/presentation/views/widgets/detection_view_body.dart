@@ -115,7 +115,7 @@ class DetectionViewBody extends StatelessWidget {
                                               // Create FormData with the audio file
                                               final formData =
                                                   FormData.fromMap({
-                                                    'uploadTime': returnDateNow(),
+                                                'uploadTime': returnDateNow(),
                                                 'audio': await MultipartFile
                                                     .fromFile(
                                                   filePath,
@@ -188,11 +188,15 @@ class DetectionViewBody extends StatelessWidget {
                             ),
                           ],
                         ),
+                        // url :    p.Style.url
+                        // name:   fileName
+                        // real or fake: true or false
+                        // time :audio.timestamp.toString()
                         SizedBox(height: screenHeight * 0.03),
                         BlocBuilder<DetectionCubit, DetectionStates>(
                           builder: (context, state) {
                             if (state is DetectionLoading) {
-                              return const CircularProgressIndicator();
+                              return CircularProgressIndicator();
                             }
                             if (state is AudioLoaded &&
                                 state.audios.isNotEmpty) {
@@ -214,13 +218,13 @@ class DetectionViewBody extends StatelessWidget {
                                               .removeAudio(audio.filePath);
                                         },
                                       ),
-                                      const SizedBox(height: 20),
+                                      SizedBox(height: 20),
                                     ],
                                   );
                                 }).toList(),
                               );
                             }
-                            return const Center(
+                            return Center(
                               child: Text("No audio detected yet.",
                                   style: TextStyle(color: Colors.white)),
                             );

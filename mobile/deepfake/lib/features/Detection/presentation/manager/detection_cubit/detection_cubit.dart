@@ -1,10 +1,8 @@
 import 'package:deepfake/core/utils/helper/return_date_now.dart';
 import 'package:deepfake/core/utils/models/audio_model.dart';
 import 'package:deepfake/features/Detection/presentation/manager/detection_cubit/detection_states.dart';
-import 'package:dio/dio.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:path/path.dart' as p;
+
 
 class DetectionCubit extends Cubit<DetectionStates> {
   bool isLoading = false;
@@ -30,15 +28,13 @@ class DetectionCubit extends Cubit<DetectionStates> {
   void clearAudios() {
     emit(AudioLoaded(audios: [])); // Clear the list
   }
-
   void removeAudio(String filePath) {
-    if (state is AudioLoaded) {
-      final List<AudioModel> updatedAudios = (state as AudioLoaded)
-          .audios
-          .where((audio) => audio.filePath != filePath)
-          .toList();
+  if (state is AudioLoaded) {
+    final List<AudioModel> updatedAudios =
+        (state as AudioLoaded).audios.where((audio) => audio.filePath != filePath).toList();
 
-      emit(AudioLoaded(audios: updatedAudios));
-    }
+    emit(AudioLoaded(audios: updatedAudios));
   }
+}
+
 }
