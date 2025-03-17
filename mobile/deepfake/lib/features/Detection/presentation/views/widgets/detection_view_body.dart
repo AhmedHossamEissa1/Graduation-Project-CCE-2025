@@ -1,3 +1,7 @@
+import 'dart:developer';
+
+import 'package:deepfake/core/utils/entities/user_entity.dart';
+import 'package:deepfake/core/utils/entities/user_methods.dart';
 import 'package:deepfake/core/utils/helper/get_cards.dart';
 import 'package:deepfake/core/utils/helper/pick_audio.dart';
 import 'package:deepfake/core/utils/styles.dart';
@@ -70,6 +74,17 @@ class DetectionViewBody extends StatelessWidget {
                                                 .setLoading(true);
 
                                             try {
+                                              UserEntity? user =
+                                                  await getUser(); // Get user from Hive
+                                              log("Userrrrrrrrrrrrrrrr: ${user!.firstName}");
+
+                                              if (user == null) {
+                                                log("User not found in Hive");
+                                                return;
+                                              }
+
+                                              log("User ID: ${user.id}");
+
                                               FormData formData =
                                                   FormData.fromMap({
                                                 "audio": await MultipartFile
@@ -78,6 +93,8 @@ class DetectionViewBody extends StatelessWidget {
                                                   filename:
                                                       p.basename(filePath),
                                                 ),
+                                                "id": user
+                                                    .id, // Add user ID to the request
                                               });
 
                                               Response response =
@@ -87,7 +104,7 @@ class DetectionViewBody extends StatelessWidget {
                                                 options: Options(
                                                   headers: {
                                                     "Content-Type":
-                                                        "multipart/form-data"
+                                                        "multipart/form-data",
                                                   },
                                                 ),
                                               );
@@ -99,7 +116,7 @@ class DetectionViewBody extends StatelessWidget {
                                                   .addAudio(
                                                       filePath, prediction);
                                             } catch (e) {
-                                              // Handle error
+                                              log("Error: $e");
                                             }
 
                                             BlocProvider.of<LoadPageCubit>(

@@ -6,5 +6,9 @@ class SoundCardModel {
   final String date;
   final String fakeOrReal;
 
-  SoundCardModel({required this.color, required this.title, required this.date, required this.fakeOrReal});
+  SoundCardModel(
+      {required this.color,
+      required this.title,
+      required this.date,
+      required this.fakeOrReal});
 }

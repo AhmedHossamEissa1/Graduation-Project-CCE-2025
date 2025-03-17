@@ -10,11 +10,11 @@ class Testing extends StatefulWidget {
 }
 
 class _TestingState extends State<Testing> {
-  final player =  getIt.get<AudioPlayer>();
+  final player = getIt.get<AudioPlayer>();
 
   String formatDuration(Duration d) {
-    final minutes= d.inMinutes.remainder(60);
-    final seconds= d.inSeconds.remainder(60);
+    final minutes = d.inMinutes.remainder(60);
+    final seconds = d.inSeconds.remainder(60);
     return "${minutes.toString().padLeft(2, '0')}:${seconds.toString().padLeft(2, '0')}";
   }
 
@@ -26,32 +26,31 @@ class _TestingState extends State<Testing> {
     }
   }
 
-  void handleSeek (double value) {
+  void handleSeek(double value) {
     player.seek(Duration(seconds: value.toInt()));
   }
+
   Duration position = Duration.zero;
   Duration? duration = Duration.zero;
 
-@override
- void initState(){
+  @override
+  void initState() {
     super.initState();
     //player.setUrl('play it from internet');
-   // player.setAsset('assets/voices/test.mp3');
-    player.setUrl('https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3');
+    // player.setAsset('assets/voices/test.mp3');
+    player.setUrl(
+        'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3');
 
     // Listen to position updates
-  player.positionStream.listen((p)
-    {
-      setState(() => position =p );
+    player.positionStream.listen((p) {
+      setState(() => position = p);
     });
 
-   // Listen to duration updates
-  player.durationStream.listen((d)
-    {
-      setState(() => duration =d );
+    // Listen to duration updates
+    player.durationStream.listen((d) {
+      setState(() => duration = d);
     });
   }
-
 
   @override
   Widget build(BuildContext context) {
@@ -66,23 +65,18 @@ class _TestingState extends State<Testing> {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Text(formatDuration(position)),
-             Slider(
-                  min: 0.0,
-                  max:(duration?.inSeconds ?? 0).toDouble(),
-                 value: position.inSeconds.toDouble(),
-                 onChanged: handleSeek),
+            Slider(
+                min: 0.0,
+                max: (duration?.inSeconds ?? 0).toDouble(),
+                value: position.inSeconds.toDouble(),
+                onChanged: handleSeek),
             Text(formatDuration(duration ?? Duration.zero)),
             IconButton(
                 onPressed: handlePlayPause,
-                icon: Icon(player.playing ? Icons.pause : Icons.play_arrow)
-            ),
-
+                icon: Icon(player.playing ? Icons.pause : Icons.play_arrow)),
           ],
         ),
       ),
     );
   }
-
 }
-
-

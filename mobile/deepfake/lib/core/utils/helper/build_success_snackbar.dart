@@ -5,7 +5,10 @@ void buildSucessSnackBar(BuildContext context, String text) {
   ScaffoldMessenger.of(context).showSnackBar(
     SnackBar(
       backgroundColor: const Color(0xff2D6A4F),
-      content: Text(text,style: Styles.textStyle16Bold,),
+      content: Text(
+        text,
+        style: Styles.textStyle16Bold,
+      ),
     ),
   );
 }

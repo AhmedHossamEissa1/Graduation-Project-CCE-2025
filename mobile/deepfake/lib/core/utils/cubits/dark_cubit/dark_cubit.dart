@@ -5,16 +5,17 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 class ThemeCubit extends Cubit<ThemeModeStates> {
   ThemeCubit()
-      : super(SharedPreferencesSingleton.getBool(kisDarkmode)
-            ? DarktMode()
-            : LightMode(),);
+      : super(
+          SharedPreferencesSingleton.getBool(kisDarkmode)
+              ? DarktMode()
+              : LightMode(),
+        );
   void toggleDarkMode() {
     final bool isDarkMode = state is DarktMode;
     SharedPreferencesSingleton.setBool(kisDarkmode, !isDarkMode);
     if (isDarkMode) {
       emit(LightMode());
-    }
-    else {
+    } else {
       emit(DarktMode());
     }
     // if (state is LightMode) {

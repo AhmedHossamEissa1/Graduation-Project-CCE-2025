@@ -71,8 +71,7 @@ class _MainBodyState extends State<MainBody> {
               });
             },
           ),
-        )
-        ,
+        ),
         kSizedBox16,
       ],
     );

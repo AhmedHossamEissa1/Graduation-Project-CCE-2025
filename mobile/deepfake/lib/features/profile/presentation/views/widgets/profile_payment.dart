@@ -8,9 +8,9 @@ class ProfilePayment extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ProfileItem(
-            txt: S.of(context).paymentMethods,
-            icon: Icons.payment_outlined,
-            onTap: () {},
-          );
+      txt: S.of(context).paymentMethods,
+      icon: Icons.payment_outlined,
+      onTap: () {},
+    );
   }
 }

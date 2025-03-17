@@ -9,6 +9,6 @@ class SharedPreferencesSingleton {
 
   static setBool(String key, bool value) => _instance.setBool(key, value);
   static getBool(String key) {
-    return _instance.getBool(key) ?? false;  //false value is for arabic language
+    return _instance.getBool(key) ?? false; //false value is for arabic language
   }
 }

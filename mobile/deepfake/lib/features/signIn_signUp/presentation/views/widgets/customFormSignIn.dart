@@ -39,8 +39,8 @@ class _CustomformsigninState extends State<Customformsignin> {
 
       SignInService service = SignInService();
       service.signIn(context: context, email: email, password: password);
-      UserModel? user = await getUser();
-      log(user.toString());
+      // UserModel? user = await getUser();
+      // log(user.toString());
     }
   }
 

@@ -25,7 +25,8 @@ Future<List<AudioData>> fetchAudios() async {
 
     // Ensure response is a list
     if (response.data is! List) {
-      throw Exception("Unexpected response format: Expected a list, got ${response.data.runtimeType}");
+      throw Exception(
+          "Unexpected response format: Expected a list, got ${response.data.runtimeType}");
     }
 
     final List<dynamic> audioList = response.data;
@@ -36,10 +37,12 @@ Future<List<AudioData>> fetchAudios() async {
 
       // Ensure audioData is a valid list before converting
       if (audio['audioData'] is! List) {
-        throw Exception("Invalid audioData format: ${audio['audioData'].runtimeType}");
+        throw Exception(
+            "Invalid audioData format: ${audio['audioData'].runtimeType}");
       }
 
-      final Uint8List audioData = Uint8List.fromList(List<int>.from(audio['audioData']));
+      final Uint8List audioData =
+          Uint8List.fromList(List<int>.from(audio['audioData']));
       final String typeOfAudio = audio['typeofaudio'] as String;
 
       return AudioData(audioData: audioData, typeOfAudio: typeOfAudio);

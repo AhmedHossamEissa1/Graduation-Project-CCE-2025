@@ -26,8 +26,6 @@ class HomeView extends StatelessWidget {
   }
 }
 
-
-
 // خليها علشان لو قرننا نستخدمها بعدين
 // LinearGradient(
 //             colors: [

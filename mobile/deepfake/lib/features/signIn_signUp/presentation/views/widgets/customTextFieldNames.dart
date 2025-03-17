@@ -5,7 +5,8 @@ class Customtextfieldnames extends StatelessWidget {
   final TextEditingController controller;
   String? firstName;
   final String txt;
-  Customtextfieldnames({super.key, required this.controller, required this.txt});
+  Customtextfieldnames(
+      {super.key, required this.controller, required this.txt});
 
   @override
   Widget build(BuildContext context) {

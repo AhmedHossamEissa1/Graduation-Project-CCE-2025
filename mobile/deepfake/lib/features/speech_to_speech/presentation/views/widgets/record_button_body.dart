@@ -5,7 +5,8 @@ import 'package:flutter_svg/svg.dart';
 
 class RecordButtonBody extends StatelessWidget {
   const RecordButtonBody({
-    super.key, required this.text,
+    super.key,
+    required this.text,
   });
   final String text;
   @override

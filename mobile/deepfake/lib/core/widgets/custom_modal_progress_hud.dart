@@ -10,6 +10,6 @@ class CustomModalProgressHud extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return  ModalProgressHUD(inAsyncCall: isLoading, child: child);
+    return ModalProgressHUD(inAsyncCall: isLoading, child: child);
   }
 }

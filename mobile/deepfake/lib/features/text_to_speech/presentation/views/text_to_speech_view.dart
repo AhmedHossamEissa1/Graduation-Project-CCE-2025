@@ -9,10 +9,7 @@ class TextToSpeechView extends StatelessWidget {
   Widget build(BuildContext context) {
     return const Scaffold(
       backgroundColor: Colors.transparent,
-      body: GradientBackground(
-          child: SafeArea(
-              child: TextToSpeechViewBody())
-      ),
+      body: GradientBackground(child: SafeArea(child: TextToSpeechViewBody())),
     );
   }
 }

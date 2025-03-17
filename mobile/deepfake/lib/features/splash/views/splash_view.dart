@@ -14,8 +14,7 @@ class SplashView extends StatelessWidget {
     );
   }
 
-
-    void executeNavigation() {
+  void executeNavigation() {
     bool isOnBoardingViewSeen =
         SharedPreferencesSingleton.getBool(kisOnBoardingView);
     Future.delayed(const Duration(seconds: 3), () {
@@ -26,5 +25,4 @@ class SplashView extends StatelessWidget {
       }
     });
   }
-
 }

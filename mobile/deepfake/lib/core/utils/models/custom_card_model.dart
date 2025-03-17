@@ -1,7 +1,8 @@
 class CustomCardModel {
-   String title;
+  String title;
   final String description;
   final String icon;
 
-  CustomCardModel({required this.title, required this.description, required this.icon});
+  CustomCardModel(
+      {required this.title, required this.description, required this.icon});
 }

@@ -28,7 +28,7 @@ void setUpServiceLocator() {
   getIt.registerSingleton<Dio>(Dio());
 
   getIt.registerSingleton<CheckAuthService>(CheckAuthService());
-   getIt.registerSingleton<AuthRepo>(AuthRepoImple(
+  getIt.registerSingleton<AuthRepo>(AuthRepoImple(
     checkAuthService: getIt.get<CheckAuthService>(),
   ));
 }

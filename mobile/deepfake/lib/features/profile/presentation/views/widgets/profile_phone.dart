@@ -8,9 +8,9 @@ class ProfilePhone extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ProfileItem(
-            txt: S.of(context).phoneNumber,
-            icon: Icons.phone_outlined,
-            onTap: () {},
-          );
+      txt: S.of(context).phoneNumber,
+      icon: Icons.phone_outlined,
+      onTap: () {},
+    );
   }
 }

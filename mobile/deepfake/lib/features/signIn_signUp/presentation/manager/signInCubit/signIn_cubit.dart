@@ -8,7 +8,7 @@ class SigninCubit extends Cubit<SigninStates> {
   Future<void> signInFun({required email, required password}) async {
     emit(LoadingSignIn());
 
-   await Future.delayed(const Duration(seconds: 2));
+    await Future.delayed(const Duration(seconds: 2));
     if (email == kEmail && password == kPassword) {
       emit(SuccessSignIn());
     } else {

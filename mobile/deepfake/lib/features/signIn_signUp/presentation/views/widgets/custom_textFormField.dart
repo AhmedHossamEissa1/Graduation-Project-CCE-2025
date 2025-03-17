@@ -11,7 +11,7 @@ class CustomTextFormfield extends StatefulWidget {
   final IconData prefixIcon;
   final bool suffixIcon;
   final TextEditingController controller;
-   CustomTextFormfield(
+  CustomTextFormfield(
       {super.key,
       this.input,
       this.onChanged,
@@ -31,7 +31,7 @@ class _CustomTextFormfieldState extends State<CustomTextFormfield> {
   Widget build(BuildContext context) {
     return TextFormField(
       controller: widget.controller,
-      style:const TextStyle(color: Colors.black),
+      style: const TextStyle(color: Colors.black),
       obscureText: widget.obSecureText!, // Obscure text only for password
       onChanged: (value) {
         if (widget.onChanged != null) widget.onChanged!(value);
@@ -67,21 +67,21 @@ class _CustomTextFormfieldState extends State<CustomTextFormfield> {
           },
           child: widget.suffixIcon
               ? widget.obSecureText! // If flag is true, show password toggle
-                  ?const Icon(Icons.visibility_off)
-                  :const Icon(
+                  ? const Icon(Icons.visibility_off)
+                  : const Icon(
                       Icons.visibility,
                       color: Color(0xffA8A8A8),
                     )
-              :const SizedBox.shrink(),
+              : const SizedBox.shrink(),
         ),
         prefixIcon: Icon(
           widget.prefixIcon,
-          color:const Color(0xffA8A8A8),
+          color: const Color(0xffA8A8A8),
         ),
         floatingLabelBehavior: FloatingLabelBehavior.always,
         labelText: widget.input,
         hintText: widget.input,
-        hintStyle:const TextStyle(color: Color(0xffA8A8A8)),
+        hintStyle: const TextStyle(color: Color(0xffA8A8A8)),
         labelStyle: const TextStyle(color: kedgesRegestration),
         enabledBorder: const OutlineInputBorder(
           gapPadding: 10,

@@ -6,6 +6,7 @@ abstract class DetectionStates {
 }
 
 class AudioInitial extends DetectionStates {}
+
 class DetectionLoading extends DetectionStates {}
 
 class LoadingButton extends DetectionStates {}
