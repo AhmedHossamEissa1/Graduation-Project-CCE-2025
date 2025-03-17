@@ -34,7 +34,11 @@ class HomeViewBody extends StatelessWidget {
             email: state.userData.email,
             country: state.userData.country,
             authorizedMessage: state.userData.authorizedMessage,
+<<<<<<< HEAD
             
+=======
+            password: state.userData.password,
+>>>>>>> ab74eb6dae23e616af35ff2f83bfeaedbe8b2521
           );
           log("Created UserEntity:");
           log("ID: ${userEntity.id}");
