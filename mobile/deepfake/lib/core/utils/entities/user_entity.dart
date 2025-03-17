@@ -48,6 +48,7 @@ class UserEntity extends HiveObject {
     );
   }
 
+<<<<<<< HEAD
   /// Convert this `UserEntity` to a JSON map.
   Map<String, dynamic> toJson() {
     return {
@@ -60,4 +61,26 @@ class UserEntity extends HiveObject {
       'password': password,
     };
   }
+=======
+  toJson() => {
+        "id": id,
+        "first name": firstName,
+        "last name": lastName,
+        "email": email,
+        "country": country,
+        "authorizedMessage": authorizedMessage,
+        "password": password,
+      };
+
+      toMap() => {
+        "id": id,
+        "first name": firstName,
+        "last name": lastName,
+        "email": email,
+        "country": country,
+        "authorizedMessage": authorizedMessage,
+        "password": password,
+      };
+  
+>>>>>>> ad6b1c3792262e540c68fdc79958917e5a89a7fe
 }
