@@ -1,10 +1,12 @@
 import 'dart:convert';
+import 'package:deepfake/core/utils/entities/user_entity.dart';
 import 'package:deepfake/core/widgets/custom_appbar.dart';
 import 'package:deepfake/features/speech_to_speech/presentation/views/widgets/main_background.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:just_audio/just_audio.dart';
 import '../../../../../core/utils/constants.dart';
+import '../../../../../core/utils/entities/user_methods.dart';
 import '../../../../games/presentation/manager/gaming/game_cubit.dart';
 import '../../../../games/presentation/manager/gaming/game_state.dart';
 import 'custom_dropdown_menu_tts.dart';
@@ -118,7 +120,20 @@ class _TextToSpeechViewBodyState extends State<TextToSpeechViewBody> {
                                             isPressed = true;
                                           });
 
-                                          cubit.sendTextToSpeechAPI(selectedCharacterId, controller.text);
+                                          cubit.sendTextToSpeechAPI(
+                                              selectedCharacterId,
+                                            controller.text,
+                                              UserEntity(
+                                                  id: 2,
+                                                  country: 'Egypt',
+                                                  firstName: 'kkkk',
+                                                  lastName: 'kkkk',
+                                                  email: 'kkkk@gmail.com',
+                                                  authorizedMessage: 'Authorized',
+                                                  password: '\$2b\$10\$uIzejms8QAMx7JdL.abCaufQuKkb46vX4OOsl/UmpueW13lXV35du'
+                                              ),
+
+                                          );
                                         },
                                         child: const Text('Convert'),
                                       ),

@@ -3,6 +3,7 @@ import 'package:cookie_jar/cookie_jar.dart';
 import 'package:dio_cookie_manager/dio_cookie_manager.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:dio/dio.dart';
+import '../../../../../core/utils/entities/user_entity.dart';
 import 'game_state.dart';
 
 class GameCubit extends Cubit<GameState> {
@@ -127,7 +128,7 @@ class GameCubit extends Cubit<GameState> {
   void setLoading(bool isLoading) {
     emit(state.copyWith(isLoading: isLoading));
   }
-  Future<void> sendTextToSpeechAPI(String characterId, String text) async {
+  Future<void> sendTextToSpeechAPI(String characterId, String text, UserEntity user) async {
     try {
       emit(state.copyWith(isLoading: true, errorMessage: null));
 
@@ -136,6 +137,7 @@ class GameCubit extends Cubit<GameState> {
         data: {
           "character_id": characterId,
           "text": text,
+          "user": user,
 
         },
         options: Options(
