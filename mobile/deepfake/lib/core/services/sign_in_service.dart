@@ -1,5 +1,8 @@
+import 'dart:developer';
+
 import 'package:cookie_jar/cookie_jar.dart';
 import 'package:deepfake/core/auth_cubit/auth_cubit.dart';
+import 'package:deepfake/core/dependency_injection/service_locator.dart';
 import 'package:deepfake/core/routing/app_router.dart';
 import 'package:deepfake/core/services/user_methods.dart';
 import 'package:deepfake/core/services/user_model.dart';
@@ -18,14 +21,30 @@ class SignInService {
   }) async {
     final dio = Dio(BaseOptions(baseUrl: 'http://10.0.2.2:4000'));
     final dir = await getApplicationDocumentsDirectory();
-    final cookieJar = PersistCookieJar(storage: FileStorage(dir.path)); //! do not delete this code
+    
+    final cookieJar = getIt<PersistCookieJar>(
+        param1: FileStorage(dir.path)); //! do not delete this code
     dio.interceptors.add(CookieManager(cookieJar)); //! this is the cookie manager
+    // CookieJar cookieJar = CookieJar();
+    // dio.interceptors.add(CookieManager(cookieJar));
+    final cookies =
+        await cookieJar.loadForRequest(Uri.parse('http://10.0.2.2:4000'));
+    String cookieHeader =
+        cookies.map((cookie) => "${cookie.name}=${cookie.value}").join("; ");
 
     try {
       final response = await dio.post(
         '/signin',
         data: {'email': email, 'password': password},
+        options: Options(
+          headers: {
+              'Content-Type': 'application/json',
+            'Accept': 'application/json',
+            'Cookie': cookieHeader, // Manually add cookies
+          }
+        )
       );
+     log("Cookies before request: ${await cookieJar.loadForRequest(Uri.parse('http://10.0.2.2:4000'))}");
 
       if (response.statusCode == 200) {
         print(response.data);

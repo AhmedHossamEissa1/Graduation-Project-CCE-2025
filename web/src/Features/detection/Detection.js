@@ -8,6 +8,7 @@ import "./styles/body.css";
 import "./styles/card.css";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
+import { BackendEndPoints } from "../../core/backend_end_points/backend_end_points";
 
 export default function Detection() {
   const { t } = useTranslation();
@@ -62,7 +63,7 @@ export default function Detection() {
     formData.append("audio", selectedFile);
     const uploadDateTime = new Date().toLocaleString();
 
-    fetch("http://localhost:4000/predict", {
+    fetch(BackendEndPoints.base_url + BackendEndPoints.prediction, {
       method: "POST",
       body: formData,
       credentials: "include",

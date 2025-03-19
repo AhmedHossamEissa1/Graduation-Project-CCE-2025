@@ -10,7 +10,9 @@ import { useTranslation } from "react-i18next";
 import CustomButton from "../../core/utils/components/button";
 import CharactersList from "../../components/characters_speech_to_speech";
 
-export default function Speech() {
+export default function Speech()
+{
+  // BackendEndPoints.base_url //? use that for the base url
   const { t } = useTranslation();
   const [isRecording, setIsRecording] = useState(false);
   const [audioURL, setAudioURL] = useState("");
@@ -79,13 +81,16 @@ export default function Speech() {
             )}
             {/* //! handel converts here */}
             <div className="custom-buttons">
-              <CustomButton text={t("convert")} handlRegister={() => {}} />{" "}
+              <CustomButton text={t("convert")} handlRegister={() =>
+              {
+                //! handle the convert here, call the function that uses api
+              }} />{" "}
               {/* //! handel convert with Music here */}
               <CustomButton
                 text={t("convert_music")}
                 handlRegister={() =>
                 {
-                  
+                  //! handle the convert here, call the function that uses api
                 }}
               />
             </div>

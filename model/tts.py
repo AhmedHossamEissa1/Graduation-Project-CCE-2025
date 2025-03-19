@@ -34,10 +34,11 @@ CORS(app)
 
 #Path By Nour 
 # D:\\TTS Model Audios\\eldok
-
+# C:\Users\mmema\Downloads\eldok\eldok
+pathVarable = "C:\\Users\\mmema\\Downloads\\eldok\\eldok" #! change the path 
 CHARACTER_VOICES = {
     1: {"name": "Anwar El Sadat", "reference_audio_dir": "D:\\TTS Model Audios\\eldok"},
-    2: {"name": "Amr Adeeb", "reference_audio_dir": "D:\\TTS Model Audios\\eldok"},
+    2: {"name": "Amr Adeeb", "reference_audio_dir": pathVarable},
     3: {"name": "Medhat Shalaby", "reference_audio_dir": "D:\\TTS Model Audios\\eldok"},
     4: {"name": "Ibrahim", "reference_audio_dir": "D:\\TTS Model Audios\\eldok"}
 }

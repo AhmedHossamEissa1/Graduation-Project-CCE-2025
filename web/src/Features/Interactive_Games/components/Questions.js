@@ -3,6 +3,7 @@ import "../styles/questions.css";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 import Reset from "./Reset";
+import { BackendEndPoints } from "../../../core/backend_end_points/backend_end_points";
 
 export default function Questions() {
   const [score, setScore] = useState(0);
@@ -17,7 +18,7 @@ export default function Questions() {
   useEffect(() => {
     const checkAuth = async () => {
       try {
-        const response = await fetch("http://localhost:4000/checkAuth", {
+        const response = await fetch(BackendEndPoints.base_url+BackendEndPoints.checkAuth, {
           method: "GET",
           credentials: "include",
         });
@@ -48,7 +49,7 @@ export default function Questions() {
 
   const fetchAudio = async () => {
     try {
-      const response = await fetch("http://localhost:4000/game", {
+      const response = await fetch(BackendEndPoints.base_url+BackendEndPoints.game, {
         credentials: "include",
       });
       const audioBlob = await response.blob();

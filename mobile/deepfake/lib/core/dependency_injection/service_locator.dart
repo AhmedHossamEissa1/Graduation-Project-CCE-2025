@@ -1,3 +1,4 @@
+import 'package:cookie_jar/cookie_jar.dart';
 import 'package:deepfake/core/repos/auth_repo/auth_repo.dart';
 import 'package:deepfake/core/repos/auth_repo/auth_repo_imple.dart';
 import 'package:deepfake/core/services/check_auth_service.dart';
@@ -9,6 +10,7 @@ import 'package:deepfake/features/speech_to_speech/data/repos/audio_repo_impl.da
 import 'package:dio/dio.dart';
 import 'package:get_it/get_it.dart';
 import 'package:just_audio/just_audio.dart';
+import 'package:path_provider/path_provider.dart';
 import 'package:record/record.dart';
 
 final GetIt getIt = GetIt.instance;
@@ -31,4 +33,17 @@ void setUpServiceLocator() {
   getIt.registerSingleton<AuthRepo>(AuthRepoImple(
     checkAuthService: getIt.get<CheckAuthService>(),
   ));
+
+  // getIt.registerSingleton<PersistCookieJar>(PersistCookieJar());
+}
+
+
+Future<void> setupDependencies() async {
+  final dir = await getApplicationDocumentsDirectory();
+  final storage = FileStorage(dir.path);
+
+  // Register as a factory that accepts a FileStorage parameter.
+  getIt.registerFactoryParam<PersistCookieJar, FileStorage, void>(
+    (storage, _) => PersistCookieJar(storage: storage),
+  );
 }

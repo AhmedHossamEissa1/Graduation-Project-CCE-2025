@@ -6,9 +6,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:just_audio/just_audio.dart';
 import '../../../../../core/utils/constants.dart';
-import '../../manager/tts/tts_cubit.dart';
-import '../../manager/tts/tts_state.dart';
+import '../../../../../core/utils/entities/user_methods.dart';
+import '../../../../games/presentation/manager/gaming/game_cubit.dart';
+import '../../../../games/presentation/manager/gaming/game_state.dart';
 import 'custom_dropdown_menu_tts.dart';
+
 
 class TextToSpeechViewBody extends StatefulWidget {
   const TextToSpeechViewBody({super.key});
@@ -19,22 +21,12 @@ class TextToSpeechViewBody extends StatefulWidget {
 
 class _TextToSpeechViewBodyState extends State<TextToSpeechViewBody> {
   final TextEditingController controller = TextEditingController();
-  final AudioPlayer _audioPlayer = AudioPlayer();
+  final AudioPlayer _audioPlayer = AudioPlayer(); // Player for TTS
   double _sliderValue = 0.0;
   bool isPlaying = false;
   bool isPressed = false;
+  final double audioDuration = 88.0; // Example duration (1:28)
   String selectedCharacterId = "1"; // Default character ID
-
-  // User information (Replace with actual user data)
-  final UserEntity user = UserEntity(
-    id: 2,
-    country: 'Egypt',
-    firstName: 'kkkk',
-    lastName: 'kkkk',
-    email: 'kkkk@gmail.com',
-    authorizedMessage: 'Authorized',
-    password: '\$2b\$10\$uIzejms8QAMx7JdL.abCaufQuKkb46vX4OOsl/UmpueW13lXV35du',
-  );
 
   void _togglePlayPause() async {
     if (_audioPlayer.playing) {
@@ -53,10 +45,10 @@ class _TextToSpeechViewBodyState extends State<TextToSpeechViewBody> {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (context) => TtsCubit(), // Using the new TTS Cubit
-      child: BlocBuilder<TtsCubit, TtsState>(
+      create: (context) => GameCubit(), // Change this if using a different Cubit for TTS
+      child: BlocBuilder<GameCubit, GameState>(
         builder: (context, state) {
-          final ttsCubit = context.read<TtsCubit>();
+          final cubit = context.read<GameCubit>();
 
           return Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -79,7 +71,7 @@ class _TextToSpeechViewBodyState extends State<TextToSpeechViewBody> {
                               child: CustomDropdownMenuTTS(
                                 onchanged: (String value) {
                                   setState(() {
-                                    selectedCharacterId = value;
+                                    selectedCharacterId = value; // Update character ID
                                   });
                                 },
                               ),
@@ -121,17 +113,26 @@ class _TextToSpeechViewBodyState extends State<TextToSpeechViewBody> {
                                           shape: RoundedRectangleBorder(
                                             borderRadius: BorderRadius.circular(12),
                                           ),
-                                          padding: const EdgeInsets.symmetric(horizontal: 20),
+                                          padding: const EdgeInsets.only(left: 20, right: 20),
                                         ),
                                         onPressed: () {
                                           setState(() {
                                             isPressed = true;
                                           });
 
-                                          ttsCubit.sendTextToSpeechAPI(
-                                            selectedCharacterId,
+                                          cubit.sendTextToSpeechAPI(
+                                              selectedCharacterId,
                                             controller.text,
-                                            user,
+                                              UserEntity(
+                                                  id: 6,
+                                                  country: 'Egypt',
+                                                  firstName: 'mohame',
+                                                  lastName: 'emad',
+                                                  email: 'mo@gmail.com',
+                                                  authorizedMessage: 'Authorized',
+                                                  password: '\$2b\$10\$wSnO9LU07uKdKVVE6Q9.TO0wJBxS/NjgBA7sHcvuYr0PihkwfNQcG'
+                                              ),
+
                                           );
                                         },
                                         child: const Text('Convert'),
@@ -145,15 +146,38 @@ class _TextToSpeechViewBodyState extends State<TextToSpeechViewBody> {
                             if (isPressed && state.audioUrl.isNotEmpty)
                               Container(
                                 padding: const EdgeInsets.all(10.0),
-                                child: Row(
+                                child: Column(
                                   children: [
-                                    IconButton(
-                                      icon: Icon(
-                                        isPlaying ? Icons.pause_circle_filled : Icons.play_circle_fill,
-                                        size: 40,
-                                        color: Colors.white,
-                                      ),
-                                      onPressed: _togglePlayPause,
+                                    Row(
+                                      children: [
+                                        IconButton(
+                                          icon: Icon(
+                                            isPlaying
+                                                ? Icons.pause_circle_filled
+                                                : Icons.play_circle_fill,
+                                            size: 40,
+                                            color: Colors.white,
+                                          ),
+                                          onPressed: _togglePlayPause,
+                                        ),
+                                        Expanded(
+                                          child: Slider(
+                                            activeColor: Colors.white,
+                                            value: _sliderValue,
+                                            min: 0.0,
+                                            max: audioDuration,
+                                            onChanged: (value) {
+                                              setState(() {
+                                                _sliderValue = value;
+                                              });
+                                            },
+                                          ),
+                                        ),
+                                        Text(
+                                          "${(_sliderValue.toInt() ~/ 60)}:${(_sliderValue.toInt() % 60).toString().padLeft(2, '0')} / 1:28",
+                                          style: const TextStyle(color: Colors.white),
+                                        ),
+                                      ],
                                     ),
                                   ],
                                 ),
