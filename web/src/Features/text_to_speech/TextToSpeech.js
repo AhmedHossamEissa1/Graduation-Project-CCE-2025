@@ -5,6 +5,7 @@ import { useTranslation } from "react-i18next";
 import "./styles/text_to_speech.css";
 import CharactersList from "../../components/CharactersList_tts";
 import { useNavigate } from "react-router-dom";
+import { BackendEndPoints } from "../../core/backend_end_points/backend_end_points";
 
 export default function TextToSpeech() {
   const { t } = useTranslation();
@@ -67,11 +68,11 @@ export default function TextToSpeech() {
 
     setIsLoading(true);
     try {
-      const response = await fetch("http://localhost:4000/tts", {
+      const response = await fetch(BackendEndPoints.base_url+BackendEndPoints.tts, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ text, character_id: selectedCharacter }),
-        credentials: "include"
+        credentials: "include",
       });
 
       if (!response.ok) {
