@@ -133,58 +133,5 @@ class GameCubit extends Cubit<GameState> {
     emit(state.copyWith(isLoading: isLoading));
   }
 
-  Future<void> sendTextToSpeechAPI(
-      String characterId, String text, UserEntity user) async {
-    // Create Dio instance with cookie management (same as CheckAuthService)
-    final dio = Dio(BaseOptions(baseUrl: BackEndEndpoints.baseUrl));
-    final dir = await getApplicationDocumentsDirectory();
-    final cookieJar = getIt<PersistCookieJar>(param1: FileStorage(dir.path));
-    dio.interceptors.add(CookieManager(cookieJar));
 
-    final cookies =
-        await cookieJar.loadForRequest(Uri.parse('http://10.0.2.2:4000'));
-    String cookieHeader =
-        cookies.map((cookie) => "${cookie.name}=${cookie.value}").join("; ");
-
-    log("cookies in game");
-    log("Cookies before request: ${await cookieJar.loadForRequest(Uri.parse('http://10.0.2.2:4000'))}");
-
-
-
-    final data = {
-      'text': text,
-      'character_id': 1,
-    };
-
-    try {
-      emit(state.copyWith(isLoading: true, errorMessage: null));
-
-      final response = await dio.post(
-        'http://10.0.2.2:4000/tts',
-        data: data,
-         options: Options(
-          headers: {
-            'Content-Type': 'application/json',
-            'Accept': 'application/json',
-            'Cookie': cookieHeader, // Manually add cookies
-          },
-          responseType: ResponseType.bytes,
-        ),
-      );
-
-      if (response.statusCode == 200) {
-        final audioBytes = response.data as List<int>;
-        final audioUrl = 'data:audio/wav;base64,${base64Encode(audioBytes)}';
-
-        emit(state.copyWith(
-          audioUrl: audioUrl,
-          isLoading: false,
-        ));
-      } else {
-        _handleError('Server error: ${response.statusCode}');
-      }
-    } on DioException catch (e) {
-      _handleError('Failed to generate speech: ${e.message}');
-    }
-  }
 }

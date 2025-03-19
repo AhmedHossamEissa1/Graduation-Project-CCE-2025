@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'package:deepfake/core/utils/entities/user_entity.dart';
 import 'package:deepfake/core/widgets/custom_appbar.dart';
 import 'package:deepfake/features/speech_to_speech/presentation/views/widgets/main_background.dart';
+import 'package:deepfake/features/text_to_speech/presentation/manager/tts/tts_state.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:just_audio/just_audio.dart';
@@ -9,6 +10,7 @@ import '../../../../../core/utils/constants.dart';
 import '../../../../../core/utils/entities/user_methods.dart';
 import '../../../../games/presentation/manager/gaming/game_cubit.dart';
 import '../../../../games/presentation/manager/gaming/game_state.dart';
+import '../../manager/tts/tts_cubit.dart';
 import 'custom_dropdown_menu_tts.dart';
 
 
@@ -45,10 +47,10 @@ class _TextToSpeechViewBodyState extends State<TextToSpeechViewBody> {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (context) => GameCubit(), // Change this if using a different Cubit for TTS
-      child: BlocBuilder<GameCubit, GameState>(
+      create: (context) => TtsCubit(), // Change this if using a different Cubit for TTS
+      child: BlocBuilder<TtsCubit, TtsState>(
         builder: (context, state) {
-          final cubit = context.read<GameCubit>();
+          final cubit = context.read<TtsCubit>();
 
           return Column(
             crossAxisAlignment: CrossAxisAlignment.start,

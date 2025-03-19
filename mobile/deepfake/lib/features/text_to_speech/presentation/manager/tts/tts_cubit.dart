@@ -1,6 +1,12 @@
 import 'dart:convert';
+import 'dart:developer';
+import 'package:cookie_jar/cookie_jar.dart';
 import 'package:dio/dio.dart';
+import 'package:dio_cookie_manager/dio_cookie_manager.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:path_provider/path_provider.dart';
+import '../../../../../core/dependency_injection/service_locator.dart';
+import '../../../../../core/utils/back_end_endpoints.dart';
 import 'tts_state.dart';
 import '../../../../../core/utils/entities/user_entity.dart';
 
@@ -9,28 +15,42 @@ class TtsCubit extends Cubit<TtsState> {
 
   TtsCubit() : super(TtsState.initial());
 
-  Future<void> sendTextToSpeechAPI(String characterId, String text, UserEntity user) async {
+  Future<void> sendTextToSpeechAPI(
+      String characterId, String text, UserEntity user) async {
+    // Create Dio instance with cookie management (same as CheckAuthService)
+    final dio = Dio(BaseOptions(baseUrl: BackEndEndpoints.baseUrl));
+    final dir = await getApplicationDocumentsDirectory();
+    final cookieJar = getIt<PersistCookieJar>(param1: FileStorage(dir.path));
+    dio.interceptors.add(CookieManager(cookieJar));
+
+    final cookies =
+    await cookieJar.loadForRequest(Uri.parse('http://10.0.2.2:4000'));
+    String cookieHeader =
+    cookies.map((cookie) => "${cookie.name}=${cookie.value}").join("; ");
+
+    log("cookies in game");
+    log("Cookies before request: ${await cookieJar.loadForRequest(Uri.parse('http://10.0.2.2:4000'))}");
+
+
+
+    final data = {
+      'text': text,
+      //'character_id': 1,
+    };
+
     try {
       emit(state.copyWith(isLoading: true, errorMessage: null));
 
-      final response = await _dio.post(
-        'http://10.0.2.2:4000/tts', // Replace with actual API
-        data: {
-          "character_id": characterId,
-          "text": text,
-          "user": {
-            "id": user.id,
-            "country": user.country,
-            "first_name": user.firstName,
-            "last_name": user.lastName,
-            "email": user.email,
-            "authorized_message": user.authorizedMessage,
-            "password": user.password, // Send hashed password if needed
-          }
-        },
+      final response = await dio.post(
+        'http://10.0.2.2:4000/tts',
+        data: data,
         options: Options(
-          headers: {'Content-Type': 'application/json'},
-          responseType: ResponseType.bytes, // Expecting an audio file
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json',
+            'Cookie': cookieHeader, // Manually add cookies
+          },
+          responseType: ResponseType.bytes,
         ),
       );
 
@@ -42,15 +62,17 @@ class TtsCubit extends Cubit<TtsState> {
           audioUrl: audioUrl,
           isLoading: false,
         ));
-
-        print("✅ TTS Audio received and converted to base64.");
       } else {
-        print("❌ Server Error: ${response.statusCode}");
-        emit(state.copyWith(isLoading: false, errorMessage: "Server error: ${response.statusCode}"));
+        _handleError('Server error: ${response.statusCode}');
       }
-    } catch (e) {
-      print("❌ Unexpected Error: $e");
-      emit(state.copyWith(isLoading: false, errorMessage: "Unexpected error: $e"));
+    } on DioException catch (e) {
+      _handleError('Failed to generate speech: ${e.message}');
     }
+  }
+  void _handleError(String message) {
+    emit(state.copyWith(
+      isLoading: false,
+      errorMessage: message,
+    ));
   }
 }
