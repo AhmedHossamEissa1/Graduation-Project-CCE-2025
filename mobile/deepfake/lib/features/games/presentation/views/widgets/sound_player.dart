@@ -41,8 +41,16 @@ class _SoundPlayerState extends State<SoundPlayer> {
   void _initializeAudio() async {
     try {
       widget.onLoadingChanged(true);
+      if (widget.audioUrl.startsWith('data:audio/wav;base64,')) {
+        Uint8List audioData = base64Decode(widget.audioUrl.split(',')[1]);
+        await _player.setAudioSource(
+          AudioSource.uri(
+            Uri.dataFromBytes(audioData, mimeType: 'audio/wav'),
+          ),
+        );
+      }
 
-      if (widget.audioUrl.startsWith('data:audio/ogg;base64,')) {
+      else if (widget.audioUrl.startsWith('data:audio/ogg;base64,')) {
         // Decode the base64 audio and play it from memory
         Uint8List audioData = base64Decode(widget.audioUrl.split(',')[1]);
 

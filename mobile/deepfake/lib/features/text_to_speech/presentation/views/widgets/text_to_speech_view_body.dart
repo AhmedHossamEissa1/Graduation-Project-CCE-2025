@@ -2,17 +2,14 @@ import 'dart:convert';
 import 'package:deepfake/core/utils/entities/user_entity.dart';
 import 'package:deepfake/core/widgets/custom_appbar.dart';
 import 'package:deepfake/features/speech_to_speech/presentation/views/widgets/main_background.dart';
-import 'package:deepfake/features/text_to_speech/presentation/manager/tts/tts_state.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:just_audio/just_audio.dart';
 import '../../../../../core/utils/constants.dart';
-import '../../../../../core/utils/entities/user_methods.dart';
-import '../../../../games/presentation/manager/gaming/game_cubit.dart';
-import '../../../../games/presentation/manager/gaming/game_state.dart';
+import '../../../../games/presentation/views/widgets/sound_player.dart';
 import '../../manager/tts/tts_cubit.dart';
+import '../../manager/tts/tts_state.dart';
 import 'custom_dropdown_menu_tts.dart';
-
 
 class TextToSpeechViewBody extends StatefulWidget {
   const TextToSpeechViewBody({super.key});
@@ -23,34 +20,30 @@ class TextToSpeechViewBody extends StatefulWidget {
 
 class _TextToSpeechViewBodyState extends State<TextToSpeechViewBody> {
   final TextEditingController controller = TextEditingController();
-  final AudioPlayer _audioPlayer = AudioPlayer(); // Player for TTS
+  // We'll use our SoundPlayer widget for playback, so we don't need to re-implement player controls here.
   double _sliderValue = 0.0;
   bool isPlaying = false;
   bool isPressed = false;
-  final double audioDuration = 88.0; // Example duration (1:28)
   String selectedCharacterId = "1"; // Default character ID
 
-  void _togglePlayPause() async {
-    if (_audioPlayer.playing) {
-      await _audioPlayer.pause();
-      setState(() {
-        isPlaying = false;
-      });
-    } else {
-      await _audioPlayer.play();
-      setState(() {
-        isPlaying = true;
-      });
-    }
-  }
+  // User information (adjust with actual user details)
+  final UserEntity user = UserEntity(
+    id: 6,
+    country: 'Egypt',
+    firstName: 'mohame',
+    lastName: 'emad',
+    email: 'mo@gmail.com',
+    authorizedMessage: 'Authorized',
+    password: '\$2b\$10\$wSnO9LU07uKdKVVE6Q9.TO0wJBxS/NjgBA7sHcvuYr0PihkwfNQcG',
+  );
 
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (context) => TtsCubit(), // Change this if using a different Cubit for TTS
+      create: (context) => TtsCubit(),
       child: BlocBuilder<TtsCubit, TtsState>(
         builder: (context, state) {
-          final cubit = context.read<TtsCubit>();
+          final ttsCubit = context.read<TtsCubit>();
 
           return Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -73,7 +66,7 @@ class _TextToSpeechViewBodyState extends State<TextToSpeechViewBody> {
                               child: CustomDropdownMenuTTS(
                                 onchanged: (String value) {
                                   setState(() {
-                                    selectedCharacterId = value; // Update character ID
+                                    selectedCharacterId = value;
                                   });
                                 },
                               ),
@@ -115,26 +108,16 @@ class _TextToSpeechViewBodyState extends State<TextToSpeechViewBody> {
                                           shape: RoundedRectangleBorder(
                                             borderRadius: BorderRadius.circular(12),
                                           ),
-                                          padding: const EdgeInsets.only(left: 20, right: 20),
+                                          padding: const EdgeInsets.symmetric(horizontal: 20),
                                         ),
                                         onPressed: () {
                                           setState(() {
                                             isPressed = true;
                                           });
-
-                                          cubit.sendTextToSpeechAPI(
-                                              selectedCharacterId,
+                                          ttsCubit.sendTextToSpeechAPI(
+                                            selectedCharacterId,
                                             controller.text,
-                                              UserEntity(
-                                                  id: 6,
-                                                  country: 'Egypt',
-                                                  firstName: 'mohame',
-                                                  lastName: 'emad',
-                                                  email: 'mo@gmail.com',
-                                                  authorizedMessage: 'Authorized',
-                                                  password: '\$2b\$10\$wSnO9LU07uKdKVVE6Q9.TO0wJBxS/NjgBA7sHcvuYr0PihkwfNQcG'
-                                              ),
-
+                                            user,
                                           );
                                         },
                                         child: const Text('Convert'),
@@ -145,43 +128,15 @@ class _TextToSpeechViewBodyState extends State<TextToSpeechViewBody> {
                               ),
                             ),
                             kSizedBox16,
+                            // If conversion has been triggered and an audio URL is available, show the SoundPlayer widget.
                             if (isPressed && state.audioUrl.isNotEmpty)
-                              Container(
+                              Padding(
                                 padding: const EdgeInsets.all(10.0),
-                                child: Column(
-                                  children: [
-                                    Row(
-                                      children: [
-                                        IconButton(
-                                          icon: Icon(
-                                            isPlaying
-                                                ? Icons.pause_circle_filled
-                                                : Icons.play_circle_fill,
-                                            size: 40,
-                                            color: Colors.white,
-                                          ),
-                                          onPressed: _togglePlayPause,
-                                        ),
-                                        Expanded(
-                                          child: Slider(
-                                            activeColor: Colors.white,
-                                            value: _sliderValue,
-                                            min: 0.0,
-                                            max: audioDuration,
-                                            onChanged: (value) {
-                                              setState(() {
-                                                _sliderValue = value;
-                                              });
-                                            },
-                                          ),
-                                        ),
-                                        Text(
-                                          "${(_sliderValue.toInt() ~/ 60)}:${(_sliderValue.toInt() % 60).toString().padLeft(2, '0')} / 1:28",
-                                          style: const TextStyle(color: Colors.white),
-                                        ),
-                                      ],
-                                    ),
-                                  ],
+                                child: SoundPlayer(
+                                  audioUrl: state.audioUrl,
+                                  onLoadingChanged: (bool loading) {
+                                    // You can update a local loading flag if needed.
+                                  },
                                 ),
                               ),
                           ],
@@ -200,7 +155,7 @@ class _TextToSpeechViewBodyState extends State<TextToSpeechViewBody> {
 
   @override
   void dispose() {
-    _audioPlayer.dispose();
+    controller.dispose();
     super.dispose();
   }
 }
