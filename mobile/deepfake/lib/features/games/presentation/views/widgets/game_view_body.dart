@@ -74,7 +74,7 @@ class GameViewBody extends StatelessWidget {
                           ),
                         ],
                       ),
-                    if (!isGameOver)
+                    if (!isGameOver && state.audioUrl.isNotEmpty)
                       Padding(
                         padding: const EdgeInsets.symmetric(vertical: 10),
                         child: Material(
@@ -82,9 +82,9 @@ class GameViewBody extends StatelessWidget {
                           child: SoundPlayer(
                             audioUrl: state.audioUrl,
                             onLoadingChanged: (isLoading) {
-                              cubit.setLoading(isLoading);
+                              context.read<GameCubit>().setLoading(isLoading);
                             },
-                          ),
+                          )
                         ),
                       ),
                     const SizedBox(height: 6),

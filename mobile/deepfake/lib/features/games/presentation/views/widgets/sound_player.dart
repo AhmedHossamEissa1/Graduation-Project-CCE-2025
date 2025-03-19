@@ -48,20 +48,14 @@ class _SoundPlayerState extends State<SoundPlayer> {
             Uri.dataFromBytes(audioData, mimeType: 'audio/wav'),
           ),
         );
-      }
-
-      else if (widget.audioUrl.startsWith('data:audio/ogg;base64,')) {
-        // Decode the base64 audio and play it from memory
+      } else if (widget.audioUrl.startsWith('data:audio/ogg;base64,')) {
         Uint8List audioData = base64Decode(widget.audioUrl.split(',')[1]);
-
-        // Create a new audio source from bytes
         await _player.setAudioSource(
           AudioSource.uri(
             Uri.dataFromBytes(audioData, mimeType: 'audio/ogg'),
           ),
         );
       } else {
-        // Fetch from the server
         await _player.setUrl(widget.audioUrl);
       }
 
@@ -103,6 +97,10 @@ class _SoundPlayerState extends State<SoundPlayer> {
           SnackBar(content: Text('Error loading audio: $e')),
         );
       }
+    } finally {
+      Future.delayed(const Duration(milliseconds: 500), () {
+        widget.onLoadingChanged(false);
+      });
     }
   }
 
@@ -176,6 +174,9 @@ class _SoundPlayerState extends State<SoundPlayer> {
 
   @override
   Widget build(BuildContext context) {
+    if (widget.audioUrl.isEmpty) {
+      return const SizedBox.shrink();
+    }
     if (_isLoading) {
       return Center(
         child: CircularProgressIndicator(
