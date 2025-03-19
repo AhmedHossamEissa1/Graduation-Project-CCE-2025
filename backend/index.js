@@ -235,8 +235,13 @@ app.get("/game", async(req, res) => {
         res.send(audioBuffer);
 
        const insertDB = await db.query("INSERT INTO interactive_game (user_id, game_audio_id) VALUES ($1, $2) ON CONFLICT DO NOTHING RETURNING *;", [userID, gameAudioID]);
+        if (insertDB.rows.length == 0){
+            console.log("Duplicated Insertions!!!")
+        }
+        else{
+            console.log(insertDB.rows[0]);
 
-        console.log(insertDB.rows[0]);
+        }
 
     } catch (err) {
         console.error("Error fetching audio:", err);
