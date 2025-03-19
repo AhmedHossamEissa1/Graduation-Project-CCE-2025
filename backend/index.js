@@ -215,11 +215,11 @@ app.get("/game", async(req, res) => {
 
         const userID = req.user.id;
         console.log(userID);
-
-       const result = await db.query("SELECT * FROM game_audios WHERE id NOT IN (SELECT game_audio_id FROM interactive_game WHERE user_id = $1) ORDER BY RANDOM() LIMIT 1;", [userID]);
-        if (result.rows.length == 0){
-            return res.status(404).send("No New Audio to Show to the User");
-        }
+    //    const result = await db.query("SELECT * FROM game_audios WHERE id NOT IN (SELECT game_audio_id FROM interactive_game WHERE user_id = $1) ORDER BY RANDOM() LIMIT 1;", [userID]);
+        const result = await db.query("SELECT * FROM game_audios ORDER BY RANDOM() LIMIT 1;")
+    // if (result.rows.length == 0){
+    //         return res.status(404).send("No New Audio to Show to the User");
+    //     }
         console.log(result.rows[0]);
         const audioBuffer = result.rows[0].audio_data;
 
@@ -234,7 +234,7 @@ app.get("/game", async(req, res) => {
         res.setHeader("X-Audio-Type", type);
         res.send(audioBuffer);
 
-       const insertDB = await db.query("INSERT INTO interactive_game (user_id, game_audio_id) VALUES ($1, $2) RETURNING *;", [userID, gameAudioID]);
+       const insertDB = await db.query("INSERT INTO interactive_game (user_id, game_audio_id) VALUES ($1, $2) ON CONFLICT DO NOTHING RETURNING *;", [userID, gameAudioID]);
 
         console.log(insertDB.rows[0]);
 
