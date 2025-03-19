@@ -5,7 +5,7 @@ export const BackendEndPoints = {
   checkAuth: "/checkAuth",
   google: "/google",
   logout: "/logout",
-  sign_in: "/sign-in",
-  sign_up: "/sign-up",
+  sign_in: "/signin",
+  sign_up: "/signup",
   prediction: "/predict",
 };

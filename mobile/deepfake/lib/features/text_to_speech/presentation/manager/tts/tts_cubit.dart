@@ -35,7 +35,7 @@ class TtsCubit extends Cubit<TtsState> {
 
     final data = {
       'text': text,
-      //'character_id': 1,
+      'character_id': 2,
     };
 
     try {
