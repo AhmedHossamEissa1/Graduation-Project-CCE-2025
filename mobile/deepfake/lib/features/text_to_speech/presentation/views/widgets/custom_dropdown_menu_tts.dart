@@ -25,7 +25,7 @@ class _CustomDropdownMenuState extends State<CustomDropdownMenuTTS> {
 
   final Map<String, String> itemImages = {
     "Anwar El Sadat": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTAA6mo8bhQP-93bZ154tBWaF5yeEOyGAGjkA&s",
-    "Amr Adeeb": "https://media0070.elcinema.com/uploads/_315x420_efd9a484d0288e5d0910dcceb65c949ce6a48d4b7c6ce9a9a0a35a6e79a16568.jpg",
+    "Amr Adeeb": "https://media0075.elcinema.com/uploads/_315x420_efd9a484d0288e5d0910dcceb65c949ce6a48d4b7c6ce9a9a0a35a6e79a16568.jpg",
     "Medhat Shalaby": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTWB2P2dfblNWWz-REeiFluxVq5aobRSy8ujA&s",
     "Ibrahim Fayek": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTmtdJOEHlD3rm2iMvQEdNlZMFPcL16dpB5ZA&s",
   };
