@@ -60,6 +60,10 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Speech To Speech"),
         "Stop": MessageLookupByLibrary.simpleMessage("Stop"),
         "Submit": MessageLookupByLibrary.simpleMessage("Submit"),
+        "TextToSpeechHomeCardDescription": MessageLookupByLibrary.simpleMessage(
+            "Convert Text to Voice With AI"),
+        "TextToSpeechHomeCardTitle":
+            MessageLookupByLibrary.simpleMessage("Text To Speech"),
         "UploadWarning":
             MessageLookupByLibrary.simpleMessage("Upload Audio First"),
         "Uploading": MessageLookupByLibrary.simpleMessage("Uploading..."),
@@ -67,6 +71,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Uploading Success"),
         "Warning": MessageLookupByLibrary.simpleMessage("Oh no!"),
         "about": MessageLookupByLibrary.simpleMessage("About"),
+        "amrAdeeb": MessageLookupByLibrary.simpleMessage("Amr Adeeb"),
+        "anwarElsadat": MessageLookupByLibrary.simpleMessage("Anwar Elsadat"),
         "clearAll": MessageLookupByLibrary.simpleMessage("Clear All"),
         "confirmLogout": MessageLookupByLibrary.simpleMessage("Confirm Logout"),
         "contactUs": MessageLookupByLibrary.simpleMessage("Contact Us"),
@@ -89,11 +95,13 @@ class MessageLookup extends MessageLookupByLibrary {
         "forgetPassword":
             MessageLookupByLibrary.simpleMessage("Forget Your Password ?"),
         "helpCentre": MessageLookupByLibrary.simpleMessage("Help Centre"),
+        "ibrahimFayek": MessageLookupByLibrary.simpleMessage("Ibrahim Fayek"),
         "language": MessageLookupByLibrary.simpleMessage("Language"),
         "logOut": MessageLookupByLibrary.simpleMessage("Log Out"),
+        "medhatShalaby": MessageLookupByLibrary.simpleMessage("Medhat Shalaby"),
         "no": MessageLookupByLibrary.simpleMessage("No"),
         "not_Authorized":
-            MessageLookupByLibrary.simpleMessage("Not Authorized"),
+            MessageLookupByLibrary.simpleMessage("Not Autherized"),
         "password": MessageLookupByLibrary.simpleMessage("Password"),
         "paymentMethods":
             MessageLookupByLibrary.simpleMessage("Payment Methods"),

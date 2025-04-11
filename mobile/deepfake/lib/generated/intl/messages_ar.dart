@@ -59,6 +59,10 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("تحويل الصوت إلى صوت"),
         "Stop": MessageLookupByLibrary.simpleMessage("إيقاف التسجيل"),
         "Submit": MessageLookupByLibrary.simpleMessage("إرسال"),
+        "TextToSpeechHomeCardDescription": MessageLookupByLibrary.simpleMessage(
+            "حول النص الي صوت باستخدان الذكاء الاصطناعي"),
+        "TextToSpeechHomeCardTitle":
+            MessageLookupByLibrary.simpleMessage("نص الي صوت"),
         "UploadWarning":
             MessageLookupByLibrary.simpleMessage("قم برفع الصوت أولاً"),
         "Uploading": MessageLookupByLibrary.simpleMessage("جاري الرفع..."),
@@ -66,6 +70,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("تم الرفع بنجاح"),
         "Warning": MessageLookupByLibrary.simpleMessage(" تحذير !"),
         "about": MessageLookupByLibrary.simpleMessage("وصف التطبيق"),
+        "amrAdeeb": MessageLookupByLibrary.simpleMessage("عمرو اديب"),
+        "anwarElsadat": MessageLookupByLibrary.simpleMessage("انور السادات"),
         "clearAll": MessageLookupByLibrary.simpleMessage("مسح الكل"),
         "confirmLogout":
             MessageLookupByLibrary.simpleMessage("تاكيد تسجيل الخروج"),
@@ -89,8 +95,10 @@ class MessageLookup extends MessageLookupByLibrary {
         "forgetPassword":
             MessageLookupByLibrary.simpleMessage("نسيت كلمة المرور ؟"),
         "helpCentre": MessageLookupByLibrary.simpleMessage("خدمة العملاء"),
+        "ibrahimFayek": MessageLookupByLibrary.simpleMessage("ابراهيم فايق"),
         "language": MessageLookupByLibrary.simpleMessage("اللغة"),
         "logOut": MessageLookupByLibrary.simpleMessage("تسجيل خروج"),
+        "medhatShalaby": MessageLookupByLibrary.simpleMessage("مدحت شلبي"),
         "no": MessageLookupByLibrary.simpleMessage("لا"),
         "not_Authorized": MessageLookupByLibrary.simpleMessage("غير مصرح"),
         "password": MessageLookupByLibrary.simpleMessage("كلمة المرور"),
