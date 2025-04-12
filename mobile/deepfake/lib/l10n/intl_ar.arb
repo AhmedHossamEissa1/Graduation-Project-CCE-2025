@@ -23,6 +23,8 @@
     "DetectionHomeCardDescription": "قم بتحليل ما إذا كان الصوت حقيقيًا أم تم إنشاؤه بواسطة الذكاء الاصطناعي في ثوانٍ. مثالي لضمان المصداقية في الوسائط أو للمتعة فقط.",
     "SpeechToSpeechHomeCardTitle": "تحويل الصوت إلى صوت",
     "SpeechToSpeechHomeCardDescription": "تتيح تقنية الذكاء الاصطناعي تحويلات صوتية واقعية للغاية، مما يفتح آفاقًا جديدة في الترفيه وصناعة المحتوى وغيرهما.",
+    "TextToSpeechHomeCardTitle": "نص الي صوت",
+    "TextToSpeechHomeCardDescription": "حول النص الي صوت باستخدان الذكاء الاصطناعي",
     "GameHomeCardTitle": "ألعاب تفاعلية",
     "GameHomeCardDescription": "تحدى نفسك باستخدام وضع اللعبة الممتع لدينا لتخمين ما إذا كان الصوت بشريًا أم مولدًا بواسطة الذكاء الاصطناعي، وحسّن مهاراتك أثناء الاستمتاع.",
     "watchVideo": "تعرف على كيفية استخدام التطبيق هنا",
@@ -66,7 +68,11 @@
     "speech_to_text": "تحويل الصوت للنص",
     "speech_to_text_description": "تحويل الصوت إلى نص فوري",
     "start": "ابدأ التسجيل، اضغط على أيقونة المايكروفون لتبدأ التسجيل",
-    "not_Authorized": "غير مصرح"
+    "not_Authorized": "غير مصرح",
+    "anwarElsadat": "انور السادات",
+    "amrAdeeb": "عمرو اديب",
+    "medhatShalaby": "مدحت شلبي",
+    "ibrahimFayek": "ابراهيم فايق"
 
 
 }

@@ -23,6 +23,8 @@
     "DetectionHomeCardDescription": "Analyze whether the audio is real or AI-generated in seconds. Perfect for ensuring authenticity in media or just for fun.",
     "SpeechToSpeechHomeCardTitle": "Speech To Speech",
     "SpeechToSpeechHomeCardDescription": "AI technology allows for highly realistic voice conversions, opening up new possibilities in entertainment, content creation, and beyond.",
+    "TextToSpeechHomeCardTitle": "Text To Speech",
+    "TextToSpeechHomeCardDescription": "Convert Text to Voice With AI",
     "GameHomeCardTitle": "Interactive Games",
     "GameHomeCardDescription": "Challenge yourself with our fun game mode to guess if the audio is human or AI-made, and improve your skills while having fun.",
     "watchVideo": "Learn how to use the app here",
@@ -66,7 +68,11 @@
     "speech_to_text": "Speech To Text",
     "speech_to_text_description": "Convert Speech To Text in real time",
     "start": "Start Recording, Press on the microphone icon",
-    "not_Authorized": "Not Authorized"
+    "not_Authorized": "Not Autherized",
+    "anwarElsadat": "Anwar Elsadat",
+    "amrAdeeb": "Amr Adeeb",
+    "medhatShalaby": "Medhat Shalaby",
+    "ibrahimFayek": "Ibrahim Fayek"
 
 
     

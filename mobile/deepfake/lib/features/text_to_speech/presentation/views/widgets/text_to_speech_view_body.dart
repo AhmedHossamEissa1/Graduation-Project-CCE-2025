@@ -128,17 +128,22 @@ class _TextToSpeechViewBodyState extends State<TextToSpeechViewBody> {
                               ),
                             ),
                             kSizedBox16,
-                            // If conversion has been triggered and an audio URL is available, show the SoundPlayer widget.
-                            if (isPressed && state.audioUrl.isNotEmpty)
-                              Padding(
-                                padding: const EdgeInsets.all(10.0),
-                                child: SoundPlayer(
-                                  audioUrl: state.audioUrl,
-                                  onLoadingChanged: (bool loading) {
-                                    // You can update a local loading flag if needed.
-                                  },
+                            // Show CircularProgressIndicator while loading, and SoundPlayer after audio is fetched
+                            if (isPressed)
+                              if (state.isLoading)
+                                const Center(
+                                  child: CircularProgressIndicator(),
+                                )
+                              else if (state.audioUrl.isNotEmpty)
+                                Padding(
+                                  padding: const EdgeInsets.all(10.0),
+                                  child: SoundPlayer(
+                                    audioUrl: state.audioUrl,
+                                    onLoadingChanged: (bool loading) {
+                                      // You can update a local loading flag if needed.
+                                    },
+                                  ),
                                 ),
-                              ),
                           ],
                         ),
                       ),

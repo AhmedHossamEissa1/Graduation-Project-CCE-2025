@@ -24,14 +24,13 @@ class UserEntityAdapter extends TypeAdapter<UserEntity> {
       email: fields[3] as String?,
       authorizedMessage: fields[5] as String?,
       password: fields[6] as String?,
-
     );
   }
 
   @override
   void write(BinaryWriter writer, UserEntity obj) {
     writer
-      ..writeByte(6)
+      ..writeByte(7)
       ..writeByte(0)
       ..write(obj.id)
       ..writeByte(1)
@@ -43,7 +42,9 @@ class UserEntityAdapter extends TypeAdapter<UserEntity> {
       ..writeByte(4)
       ..write(obj.country)
       ..writeByte(5)
-      ..write(obj.authorizedMessage);
+      ..write(obj.authorizedMessage)
+      ..writeByte(6)
+      ..write(obj.password);
   }
 
   @override

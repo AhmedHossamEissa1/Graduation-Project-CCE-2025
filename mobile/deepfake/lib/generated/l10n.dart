@@ -290,6 +290,26 @@ class S {
     );
   }
 
+  /// `Text To Speech`
+  String get TextToSpeechHomeCardTitle {
+    return Intl.message(
+      'Text To Speech',
+      name: 'TextToSpeechHomeCardTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Convert Text to Voice With AI`
+  String get TextToSpeechHomeCardDescription {
+    return Intl.message(
+      'Convert Text to Voice With AI',
+      name: 'TextToSpeechHomeCardDescription',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Interactive Games`
   String get GameHomeCardTitle {
     return Intl.message(
@@ -720,11 +740,51 @@ class S {
     );
   }
 
-  /// `Not Authorized`
+  /// `Not Autherized`
   String get not_Authorized {
     return Intl.message(
-      'Not Authorized',
+      'Not Autherized',
       name: 'not_Authorized',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Anwar Elsadat`
+  String get anwarElsadat {
+    return Intl.message(
+      'Anwar Elsadat',
+      name: 'anwarElsadat',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Amr Adeeb`
+  String get amrAdeeb {
+    return Intl.message(
+      'Amr Adeeb',
+      name: 'amrAdeeb',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Medhat Shalaby`
+  String get medhatShalaby {
+    return Intl.message(
+      'Medhat Shalaby',
+      name: 'medhatShalaby',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Ibrahim Fayek`
+  String get ibrahimFayek {
+    return Intl.message(
+      'Ibrahim Fayek',
+      name: 'ibrahimFayek',
       desc: '',
       args: [],
     );
