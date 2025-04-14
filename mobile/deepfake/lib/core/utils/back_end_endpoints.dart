@@ -1,5 +1,15 @@
+// const String ip = '10.0.2.2'; 
+// emad
+
+
+
+
+
+const String ip = '192.168.1.13';
+// eldok
+
 class BackEndEndpoints {
-  static const String baseUrl = 'http://10.0.2.2:4000';
+  static const String baseUrl = 'http://$ip:4000';
   // static const String signIn = '$baseUrl/signin';
   // static const String signUp = '$baseUrl/signup';
   static const String predict = '$baseUrl/predict';

@@ -6,6 +6,7 @@ import 'package:deepfake/core/dependency_injection/service_locator.dart';
 import 'package:deepfake/core/routing/app_router.dart';
 import 'package:deepfake/core/services/user_methods.dart';
 import 'package:deepfake/core/services/user_model.dart';
+import 'package:deepfake/core/utils/back_end_endpoints.dart';
 import 'package:deepfake/core/widgets/custom_scaffold_massegnger.dart';
 import 'package:dio/dio.dart';
 import 'package:dio_cookie_manager/dio_cookie_manager.dart';
@@ -19,7 +20,7 @@ class SignInService {
     required email,
     required password,
   }) async {
-    final dio = Dio(BaseOptions(baseUrl: 'http://10.0.2.2:4000'));
+    final dio = Dio(BaseOptions(baseUrl: 'http://$ip:4000'));
     final dir = await getApplicationDocumentsDirectory();
     
     final cookieJar = getIt<PersistCookieJar>(
@@ -28,7 +29,7 @@ class SignInService {
     // CookieJar cookieJar = CookieJar();
     // dio.interceptors.add(CookieManager(cookieJar));
     final cookies =
-        await cookieJar.loadForRequest(Uri.parse('http://10.0.2.2:4000'));
+        await cookieJar.loadForRequest(Uri.parse('http://$ip:4000'));
     String cookieHeader =
         cookies.map((cookie) => "${cookie.name}=${cookie.value}").join("; ");
 
@@ -44,7 +45,7 @@ class SignInService {
           }
         )
       );
-     log("Cookies before request: ${await cookieJar.loadForRequest(Uri.parse('http://10.0.2.2:4000'))}");
+     log("Cookies before request: ${await cookieJar.loadForRequest(Uri.parse('http://$ip:4000'))}");
 
       if (response.statusCode == 200) {
         print(response.data);

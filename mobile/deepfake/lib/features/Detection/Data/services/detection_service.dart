@@ -1,23 +1,55 @@
-import 'dart:developer';
+// detection_service.dart
 
+import 'dart:developer';
+import 'dart:io';
 import 'package:dio/dio.dart';
+import 'package:dio_cookie_manager/dio_cookie_manager.dart';
+import 'package:cookie_jar/cookie_jar.dart';
+import 'package:path/path.dart' as p;
+import 'package:path_provider/path_provider.dart';
+import 'package:deepfake/core/dependency_injection/service_locator.dart';
+import 'package:deepfake/core/utils/helper/return_date_now.dart';
 
 class DetectionService {
-  final Dio dio;
+  final String ip;
+  late Dio dio;
 
-  DetectionService(this.dio);
-  Future<void> sendMessage(String text) async {
-    log("Sending text: $text");
+  DetectionService(this.ip) {
+    dio = Dio(BaseOptions(baseUrl: "http://$ip:4000"));
+  }
+
+  Future<String?> uploadAudioFile(String filePath) async {
     try {
-      // Replace with your actual endpoint. For Android emulator use 10.0.2.2.
+      final dir = await getApplicationDocumentsDirectory();
+      final cookieJar = getIt<PersistCookieJar>(param1: FileStorage(dir.path));
+      dio.interceptors.add(CookieManager(cookieJar));
+
+      final cookies = await cookieJar.loadForRequest(Uri.parse('http://$ip:4000'));
+      final cookieHeader = cookies.map((cookie) => "${cookie.name}=${cookie.value}").join("; ");
+
+      final formData = FormData.fromMap({
+        'uploadTime': returnDateNow(),
+        'audio': await MultipartFile.fromFile(
+          filePath,
+          filename: p.basename(filePath),
+        ),
+      });
+
       final response = await dio.post(
-        'http://10.0.2.2:4000/predict',
-        data: {'audio': 'text'},
+        "/predict",
+        data: formData,
+        options: Options(
+          headers: {
+            "Content-Type": "multipart/form-data",
+            "Cookie": cookieHeader,
+          },
+        ),
       );
-      log("Response from HTTP: ${response.data}");
+
+      return response.data['prediction'];
     } catch (e) {
-      log("Error sending message: $e");
+      log("DetectionService error: $e");
+      return null;
     }
-    // controller.clear();
   }
 }
