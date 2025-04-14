@@ -52,13 +52,13 @@ CHARACTER_VOICES = {
 
 #Path Emad
 # C:\\Users\\mmema\\Downloads\\eldok\\eldok (Amr Adeeb)
-# pathVarable = "C:\\Users\\mmema\\Downloads\\eldok\\eldok" #! change the path 
+pathVarable = "D:\\eldok\\eldok" #! change the path 
 CHARACTER_VOICES = {
-    1: {"name": "Anwar El Sadat", "reference_audio_dir": "D:\\TTS Model Audios\\processed_audio"},
-    2: {"name": "Amr Adeeb", "reference_audio_dir": "D:\\TTS Model Audios\\eldok"},
-    3: {"name": "Medhat Shalaby", "reference_audio_dir": "D:\\TTS Model Audios\\medhat shalaby"},
-    4: {"name": "Ibrahim", "reference_audio_dir": "D:\\TTS Model Audios\\ibrahim_faiq"}
->>>>>>> b2f5ab633887d55b109d512472b5241c5e1c4afa
+    1: {"name": "Anwar El Sadat", "reference_audio_dir": pathVarable},
+    2: {"name": "Amr Adeeb", "reference_audio_dir": pathVarable},
+    3: {"name": "Medhat Shalaby", "reference_audio_dir": pathVarable},
+    4: {"name": "Ibrahim", "reference_audio_dir": pathVarable}
+
 }
 
 MODEL_NAME = "tts_models/multilingual/multi-dataset/xtts_v2"

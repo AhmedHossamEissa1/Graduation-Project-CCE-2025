@@ -9,6 +9,7 @@ import Recorder from "./components/RecordModal";
 import { useTranslation } from "react-i18next";
 import CustomButton from "../../core/utils/components/button";
 import CharactersList from "../../components/characters_speech_to_speech";
+import { useLocation } from "react-router-dom";
 
 export default function Speech()
 {
@@ -27,6 +28,9 @@ export default function Speech()
     setIsRecording(false); // Do not reset the UI yet
     setAudioURL(url); // Store the recording URL for playback
   };
+  const { state } = useLocation();
+  const mode = state?.mode || "speech-to-speech"; //! mode if music or not to handle API 
+                                //! modes speech-to-speech or speech-to-music
 
   return (
     <div className="container">
@@ -81,18 +85,18 @@ export default function Speech()
             )}
             {/* //! handel converts here */}
             <div className="custom-buttons">
+
+               
               <CustomButton text={t("convert")} handlRegister={() =>
               {
                 //! handle the convert here, call the function that uses api
-              }} />{" "}
-              {/* //! handel convert with Music here */}
-              <CustomButton
-                text={t("convert_music")}
-                handlRegister={() =>
-                {
-                  //! handle the convert here, call the function that uses api
-                }}
-              />
+                //? handle according to the mode 
+
+              }} />
+
+              
+
+
             </div>
           </form>
         </div>
