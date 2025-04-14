@@ -36,7 +36,7 @@ class ResultsClearall extends StatelessWidget {
           ],
         ),
         SizedBox(height: screenHeight * 0.03),
-        DetectionListView(),
+       
       ],
     );
   }

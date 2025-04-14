@@ -1,10 +1,10 @@
 import 'dart:developer';
-
 import 'package:deepfake/core/utils/back_end_endpoints.dart';
 import 'package:deepfake/core/utils/helper/get_cards.dart';
 import 'package:deepfake/core/utils/helper/pick_audio.dart';
 import 'package:deepfake/core/widgets/custom_buttons.dart';
 import 'package:deepfake/core/widgets/custom_card.dart';
+import 'package:deepfake/core/widgets/custom_scaffold_massegnger.dart';
 import 'package:deepfake/features/Detection/Data/services/detection_service.dart';
 import 'package:deepfake/features/Detection/presentation/manager/detection_cubit/detection_cubit.dart';
 import 'package:deepfake/features/Detection/presentation/manager/load_page_cubit/load_page_cubit.dart';
@@ -16,7 +16,29 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 class BuildDetectionCard extends StatelessWidget {
   final String? filePath;
-  const BuildDetectionCard({super.key, required this.filePath});
+  final Function(String result)? onResult; // Optional callback
+
+  const BuildDetectionCard({
+    super.key,
+    required this.filePath,
+    this.onResult,
+  });
+
+  void showErrorDialog(BuildContext context, String message) {
+    showDialog(
+      context: context,
+      builder: (_) => AlertDialog(
+        title: const Text("Error"),
+        content: Text(message),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text("OK"),
+          )
+        ],
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -35,7 +57,10 @@ class BuildDetectionCard extends StatelessWidget {
                 )
               : CustomButton(
                   onPressed: () async {
-                    if (filePath != null) {
+                    if (filePath == null) {
+                      customScaffold(context,
+                          message: "Please upload an audio file.");
+                    } else {
                       BlocProvider.of<LoadPageCubit>(context).setLoading(true);
 
                       try {
@@ -43,18 +68,26 @@ class BuildDetectionCard extends StatelessWidget {
                         final prediction =
                             await detectionService.uploadAudioFile(filePath!);
 
-                        if (prediction != null) {
+                        if (prediction == "No internet connection") {
+                          showErrorDialog(context,
+                              "Please check your internet connection.");
+                        } else if (prediction == null ||
+                            prediction == "Unexpected error occurred") {
+                          showErrorDialog(context,
+                              "Something went wrong. Please try again.");
+                        } else {
                           BlocProvider.of<DetectionCubit>(context)
                               .addAudio(filePath!, prediction);
-                        } else {
-                          log("Prediction is null");
+                          onResult?.call(prediction);
                         }
                       } catch (e) {
-                        log("Upload error: $e");
+                        log("Unexpected error: $e");
+                        showErrorDialog(
+                            context, "An unexpected error occurred.");
+                      } finally {
+                        BlocProvider.of<LoadPageCubit>(context)
+                            .setLoading(false);
                       }
-
-                      BlocProvider.of<LoadPageCubit>(context)
-                          .setLoading(false);
                     }
                   },
                   text: S.of(context).detect,

@@ -8,6 +8,7 @@ import 'package:deepfake/core/utils/cubits/language_cubit/language_states.dart';
 import 'package:deepfake/core/utils/entities/user_entity.dart';
 import 'package:deepfake/core/utils/simple_bloc_observer.dart';
 import 'package:deepfake/core/widgets/gradient_background.dart';
+import 'package:deepfake/features/Detection/Data/services/audio_model.dart';
 import 'package:deepfake/generated/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -19,6 +20,7 @@ void main() async {
   await Hive.initFlutter();
   await setupDependencies();
   Hive.registerAdapter(UserEntityAdapter());
+
   setUpServiceLocator();
   Bloc.observer = SimpleBlocObserver();
   await SharedPreferencesSingleton.init();

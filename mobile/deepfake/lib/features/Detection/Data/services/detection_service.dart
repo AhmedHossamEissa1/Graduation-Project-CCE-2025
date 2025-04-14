@@ -18,38 +18,48 @@ class DetectionService {
     dio = Dio(BaseOptions(baseUrl: "http://$ip:4000"));
   }
 
-  Future<String?> uploadAudioFile(String filePath) async {
-    try {
-      final dir = await getApplicationDocumentsDirectory();
-      final cookieJar = getIt<PersistCookieJar>(param1: FileStorage(dir.path));
-      dio.interceptors.add(CookieManager(cookieJar));
+Future<String?> uploadAudioFile(String filePath) async {
+  try {
+    final dir = await getApplicationDocumentsDirectory();
+    final cookieJar = getIt<PersistCookieJar>(param1: FileStorage(dir.path));
+    dio.interceptors.add(CookieManager(cookieJar));
 
-      final cookies = await cookieJar.loadForRequest(Uri.parse('http://$ip:4000'));
-      final cookieHeader = cookies.map((cookie) => "${cookie.name}=${cookie.value}").join("; ");
+    final cookies = await cookieJar.loadForRequest(Uri.parse('http://$ip:4000'));
+    final cookieHeader = cookies.map((cookie) => "${cookie.name}=${cookie.value}").join("; ");
 
-      final formData = FormData.fromMap({
-        'uploadTime': returnDateNow(),
-        'audio': await MultipartFile.fromFile(
-          filePath,
-          filename: p.basename(filePath),
-        ),
-      });
+    final formData = FormData.fromMap({
+      'uploadTime': returnDateNow(),
+      'audio': await MultipartFile.fromFile(
+        filePath,
+        filename: p.basename(filePath),
+      ),
+    });
 
-      final response = await dio.post(
-        "/predict",
-        data: formData,
-        options: Options(
-          headers: {
-            "Content-Type": "multipart/form-data",
-            "Cookie": cookieHeader,
-          },
-        ),
-      );
+    final response = await dio.post(
+      "/predict",
+      data: formData,
+      options: Options(
+        headers: {
+          "Content-Type": "multipart/form-data",
+          "Cookie": cookieHeader,
+        },
+      ),
+    );
 
-      return response.data['prediction'];
-    } catch (e) {
-      log("DetectionService error: $e");
-      return null;
+    return response.data['prediction'];
+  } on DioException catch (e) {
+    if (e.type == DioExceptionType.connectionTimeout ||
+        e.type == DioExceptionType.sendTimeout ||
+        e.type == DioExceptionType.receiveTimeout ||
+        e.type == DioExceptionType.connectionError ||
+        e.error is SocketException) {
+      return "No internet connection"; // 👈 Return the error as a result
+    } else {
+      return "Unexpected error occurred";
     }
+  } catch (e) {
+    return "Something went wrong";
   }
+}
+
 }
