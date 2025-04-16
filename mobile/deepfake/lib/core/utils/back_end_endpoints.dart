@@ -1,11 +1,11 @@
-// const String ip = '10.0.2.2'; 
+ const String ip = '10.0.2.2';
 // emad
 
 
 
 
 
-const String ip = '192.168.1.13';
+//const String ip = '192.168.1.13';
 // eldok
 
 class BackEndEndpoints {

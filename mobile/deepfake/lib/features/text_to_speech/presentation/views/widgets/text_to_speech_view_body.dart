@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:just_audio/just_audio.dart';
 import '../../../../../core/utils/constants.dart';
+import '../../../../../generated/l10n.dart';
 import '../../../../games/presentation/views/widgets/sound_player.dart';
 import '../../manager/tts/tts_cubit.dart';
 import '../../manager/tts/tts_state.dart';
@@ -91,16 +92,18 @@ class _TextToSpeechViewBodyState extends State<TextToSpeechViewBody> {
                                         child: TextFormField(
                                           controller: controller,
                                           maxLines: 10,
-                                          decoration: const InputDecoration(
-                                            hintText: 'Enter The Text',
-                                            hintStyle: TextStyle(color: Colors.grey),
+                                          decoration: InputDecoration(
+                                            hintText: S.of(context).enterTheText,
+                                            hintStyle: const TextStyle(color: Colors.grey),
                                             border: InputBorder.none,
                                           ),
                                         ),
                                       ),
                                     ),
                                     Align(
-                                      alignment: Alignment.bottomLeft,
+                                      alignment: Localizations.localeOf(context).languageCode == 'ar'
+                                          ? Alignment.bottomRight
+                                          : Alignment.bottomLeft,
                                       child: ElevatedButton(
                                         style: ElevatedButton.styleFrom(
                                           foregroundColor: Colors.white,
@@ -120,7 +123,7 @@ class _TextToSpeechViewBodyState extends State<TextToSpeechViewBody> {
                                             user,
                                           );
                                         },
-                                        child: const Text('Convert'),
+                                        child: Text(S.of(context).convert),
                                       ),
                                     ),
                                   ],

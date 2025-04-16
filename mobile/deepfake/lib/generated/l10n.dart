@@ -750,6 +750,26 @@ class S {
     );
   }
 
+  /// `Enter The Text`
+  String get enterTheText {
+    return Intl.message(
+      'Enter The Text',
+      name: 'enterTheText',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Convert`
+  String get convert {
+    return Intl.message(
+      'Convert',
+      name: 'convert',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Anwar Elsadat`
   String get anwarElsadat {
     return Intl.message(

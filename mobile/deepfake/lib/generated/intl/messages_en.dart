@@ -77,6 +77,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "confirmLogout": MessageLookupByLibrary.simpleMessage("Confirm Logout"),
         "contactUs": MessageLookupByLibrary.simpleMessage("Contact Us"),
         "continuee": MessageLookupByLibrary.simpleMessage("Continue"),
+        "convert": MessageLookupByLibrary.simpleMessage("Convert"),
         "convert_with_music":
             MessageLookupByLibrary.simpleMessage("Convert With Music"),
         "convert_without_music":
@@ -90,6 +91,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Dont have an Account"),
         "egypt": MessageLookupByLibrary.simpleMessage("Egypt"),
         "email": MessageLookupByLibrary.simpleMessage("Email"),
+        "enterTheText": MessageLookupByLibrary.simpleMessage("Enter The Text"),
         "fake": MessageLookupByLibrary.simpleMessage("Fake!"),
         "firstname": MessageLookupByLibrary.simpleMessage("First Name"),
         "forgetPassword":

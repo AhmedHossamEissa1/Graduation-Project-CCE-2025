@@ -77,6 +77,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("تاكيد تسجيل الخروج"),
         "contactUs": MessageLookupByLibrary.simpleMessage("تواصل معنا"),
         "continuee": MessageLookupByLibrary.simpleMessage("استمرار"),
+        "convert": MessageLookupByLibrary.simpleMessage("تحويل"),
         "convert_with_music":
             MessageLookupByLibrary.simpleMessage("تحويل مع الموسيقى"),
         "convert_without_music":
@@ -90,6 +91,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("لا تملك حساب؟   "),
         "egypt": MessageLookupByLibrary.simpleMessage("مصر"),
         "email": MessageLookupByLibrary.simpleMessage("البريد الالكتورني"),
+        "enterTheText": MessageLookupByLibrary.simpleMessage("ادخل النص"),
         "fake": MessageLookupByLibrary.simpleMessage("مزور!"),
         "firstname": MessageLookupByLibrary.simpleMessage("الاسم الاول"),
         "forgetPassword":

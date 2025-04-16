@@ -69,6 +69,8 @@
     "speech_to_text_description": "تحويل الصوت إلى نص فوري",
     "start": "ابدأ التسجيل، اضغط على أيقونة المايكروفون لتبدأ التسجيل",
     "not_Authorized": "غير مصرح",
+    "enterTheText" : "ادخل النص",
+    "convert": "تحويل",
     "anwarElsadat": "انور السادات",
     "amrAdeeb": "عمرو اديب",
     "medhatShalaby": "مدحت شلبي",
