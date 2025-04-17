@@ -74,7 +74,20 @@
     "anwarElsadat": "انور السادات",
     "amrAdeeb": "عمرو اديب",
     "medhatShalaby": "مدحت شلبي",
-    "ibrahimFayek": "ابراهيم فايق"
+    "ibrahimFayek": "ابراهيم فايق",
+    "welcometotheAudioDeepfakeChallenge": "مرحبًا بك في تحدي التزييف الصوتي العميق!\n",
+    "gameDescription": "في هذه اللعبة المثيرة، ستختبر مهاراتك من خلال تحديد ما إذا كانت التسجيلات الصوتية حقيقية أم مزيفة.\nهل أنت مستعد لتحدي الذكاء الاصطناعي؟\nاضغط على زر التالي للاستماع، ثم قرر ما إذا كان الصوت حقيقيًا أم مزيفًا. كل جولة تُحسب ضمن نتيجتك.",
+    "canYouDetecttheAudioDeepfake":"هل يمكنك اكتشاف التزييف الصوتي العميق؟",
+    "challengetheAIandtestyourskills":"تحدي الذكاء الاصطناعي واختبر مهاراتك!؟",
+    "starttheChallenge":"ابدأ التحدي",
+    "scoreText": "النتيجة: {score}/{totalRounds}",
+    "roundText": "الجولة {currentRound} من {totalRounds}",
+    "canyouidentifyifthisaudioisrealorfake":"هل يمكنك تحديد ما إذا كان هذا الصوت حقيقيًا أم مزيفًا؟",
+    "realButton":"حقيقي",
+    "fakeButton":"مزييف",
+    "restartGame":"إعادة تشغيل اللعبة",
+    "correctFeedback": "صحيح!",
+    "incorrectFeedback": "خطأ!"
 
 
 }

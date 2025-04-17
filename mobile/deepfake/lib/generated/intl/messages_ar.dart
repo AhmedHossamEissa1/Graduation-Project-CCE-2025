@@ -20,6 +20,11 @@ typedef String MessageIfAbsent(String messageStr, List<dynamic> args);
 class MessageLookup extends MessageLookupByLibrary {
   String get localeName => 'ar';
 
+  static String m0(currentRound, totalRounds) =>
+      "الجولة ${currentRound} من ${totalRounds}";
+
+  static String m1(score, totalRounds) => "النتيجة: ${score}/${totalRounds}";
+
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
         "AppName":
@@ -72,6 +77,13 @@ class MessageLookup extends MessageLookupByLibrary {
         "about": MessageLookupByLibrary.simpleMessage("وصف التطبيق"),
         "amrAdeeb": MessageLookupByLibrary.simpleMessage("عمرو اديب"),
         "anwarElsadat": MessageLookupByLibrary.simpleMessage("انور السادات"),
+        "canYouDetecttheAudioDeepfake": MessageLookupByLibrary.simpleMessage(
+            "هل يمكنك اكتشاف التزييف الصوتي العميق؟"),
+        "canyouidentifyifthisaudioisrealorfake":
+            MessageLookupByLibrary.simpleMessage(
+                "هل يمكنك تحديد ما إذا كان هذا الصوت حقيقيًا أم مزيفًا؟"),
+        "challengetheAIandtestyourskills": MessageLookupByLibrary.simpleMessage(
+            "تحدي الذكاء الاصطناعي واختبر مهاراتك!؟"),
         "clearAll": MessageLookupByLibrary.simpleMessage("مسح الكل"),
         "confirmLogout":
             MessageLookupByLibrary.simpleMessage("تاكيد تسجيل الخروج"),
@@ -82,6 +94,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("تحويل مع الموسيقى"),
         "convert_without_music":
             MessageLookupByLibrary.simpleMessage("التحويل بلا موسيقى"),
+        "correctFeedback": MessageLookupByLibrary.simpleMessage("صحيح!"),
         "country": MessageLookupByLibrary.simpleMessage("الدولة"),
         "createaccount":
             MessageLookupByLibrary.simpleMessage("انشاء حساب جديد"),
@@ -93,11 +106,15 @@ class MessageLookup extends MessageLookupByLibrary {
         "email": MessageLookupByLibrary.simpleMessage("البريد الالكتورني"),
         "enterTheText": MessageLookupByLibrary.simpleMessage("ادخل النص"),
         "fake": MessageLookupByLibrary.simpleMessage("مزور!"),
+        "fakeButton": MessageLookupByLibrary.simpleMessage("مزييف"),
         "firstname": MessageLookupByLibrary.simpleMessage("الاسم الاول"),
         "forgetPassword":
             MessageLookupByLibrary.simpleMessage("نسيت كلمة المرور ؟"),
+        "gameDescription": MessageLookupByLibrary.simpleMessage(
+            "في هذه اللعبة المثيرة، ستختبر مهاراتك من خلال تحديد ما إذا كانت التسجيلات الصوتية حقيقية أم مزيفة.\nهل أنت مستعد لتحدي الذكاء الاصطناعي؟\nاضغط على زر التالي للاستماع، ثم قرر ما إذا كان الصوت حقيقيًا أم مزيفًا. كل جولة تُحسب ضمن نتيجتك."),
         "helpCentre": MessageLookupByLibrary.simpleMessage("خدمة العملاء"),
         "ibrahimFayek": MessageLookupByLibrary.simpleMessage("ابراهيم فايق"),
+        "incorrectFeedback": MessageLookupByLibrary.simpleMessage("خطأ!"),
         "language": MessageLookupByLibrary.simpleMessage("اللغة"),
         "logOut": MessageLookupByLibrary.simpleMessage("تسجيل خروج"),
         "medhatShalaby": MessageLookupByLibrary.simpleMessage("مدحت شلبي"),
@@ -107,15 +124,20 @@ class MessageLookup extends MessageLookupByLibrary {
         "paymentMethods": MessageLookupByLibrary.simpleMessage("طرق الدفع"),
         "phoneNumber": MessageLookupByLibrary.simpleMessage("الهاتف المحمول"),
         "profile": MessageLookupByLibrary.simpleMessage("الحساب"),
+        "realButton": MessageLookupByLibrary.simpleMessage("حقيقي"),
         "record_first":
             MessageLookupByLibrary.simpleMessage("قم بتسجيل الصوت اولا"),
         "reel": MessageLookupByLibrary.simpleMessage("حقيقي!"),
         "rememberme":
             MessageLookupByLibrary.simpleMessage("تذكرني المرة القادمة"),
+        "restartGame":
+            MessageLookupByLibrary.simpleMessage("إعادة تشغيل اللعبة"),
         "results": MessageLookupByLibrary.simpleMessage("النتائج"),
         "return_back":
             MessageLookupByLibrary.simpleMessage("عودة لاستماع الصوت المحول"),
         "reveal": MessageLookupByLibrary.simpleMessage("عرض الحقيقة"),
+        "roundText": m0,
+        "scoreText": m1,
         "secondname": MessageLookupByLibrary.simpleMessage("الاسم الثاني"),
         "signup": MessageLookupByLibrary.simpleMessage("انشاء حساب جديد"),
         "signwithgoogle":
@@ -126,12 +148,17 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("تحويل الصوت إلى نص فوري"),
         "start": MessageLookupByLibrary.simpleMessage(
             "ابدأ التسجيل، اضغط على أيقونة المايكروفون لتبدأ التسجيل"),
+        "starttheChallenge":
+            MessageLookupByLibrary.simpleMessage("ابدأ التحدي"),
         "sureLogout": MessageLookupByLibrary.simpleMessage(
             "هل انت متاكد من انك تريد تسجيل خروج؟"),
         "termssignup": MessageLookupByLibrary.simpleMessage(
             "انا أبلغ من العمر ثلاثة عشر عامًا أو أكثر وأوافق على شروط اتفاقية مشترك التزييف الاصطناعي وسياسة الخصوصية الخاصة بالتزييف الاصطناعي."),
         "watchVideo": MessageLookupByLibrary.simpleMessage(
             "تعرف على كيفية استخدام التطبيق هنا"),
+        "welcometotheAudioDeepfakeChallenge":
+            MessageLookupByLibrary.simpleMessage(
+                "مرحبًا بك في تحدي التزييف الصوتي العميق!\n"),
         "yes": MessageLookupByLibrary.simpleMessage("نعم")
       };
 }

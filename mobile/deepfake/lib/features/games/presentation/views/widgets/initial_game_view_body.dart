@@ -6,6 +6,8 @@ import 'package:deepfake/features/games/presentation/views/widgets/test_soud_pla
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../../generated/l10n.dart';
+
 class InitialGameViewBody extends StatelessWidget {
   const InitialGameViewBody({super.key});
 
@@ -66,22 +68,19 @@ class InitialGameViewBody extends StatelessWidget {
                       children: [
                         // First part of the text with semi-bold style and font size 18
                         TextSpan(
-                          text: "Welcome to the Audio Deepfake Challenge!\n",
+                         // text: "Welcome to the Audio Deepfake Challenge!\n",
+                          text: S.of(context).welcometotheAudioDeepfakeChallenge,
                           style: Styles.textStyle18Game, // Semi-bold
                         ),
                         // Remaining part of the text with regular style and font size 14
                         TextSpan(
-                          text:
-                              "In this exciting game, you will put your skills to the test by determining whether audio recordings are real or deep fakes.\n"
-                              "Are you ready to challenge the AI?\n"
-                              "Click the \"Next\" button to listen, then decide if the audio is real or fake. Each round counts towards your score.",
+                          // text:
+                          //     "In this exciting game, you will put your skills to the test by determining whether audio recordings are real or deep fakes.\n"
+                          //     "Are you ready to challenge the AI?\n"
+                          //     "Click the \"Next\" button to listen, then decide if the audio is real or fake. Each round counts towards your score.",
+                          //
+                          text: S.of(context).gameDescription,
                           style: Styles.textStyle14Regular,
-                          // TextStyle(
-                          //   fontFamily: 'Poppins',
-                          //   color: Colors.white,
-                          //   fontSize: 14,
-                          //   fontWeight: FontWeight.w400, // Regular
-                          // ),
                         ),
                       ],
                     ),
@@ -95,13 +94,16 @@ class InitialGameViewBody extends StatelessWidget {
           height: 18,
         ),
         Text(
-          "Can You Detect the Audio Deep fake?",
+         // "Can You Detect the Audio Deep fake?",
+          S.of(context).canYouDetecttheAudioDeepfake,
           style: Styles.textStyle18GameBold,
         ),
         const SizedBox(
           height: 10,
         ),
-        Text("Challenge the AI and test your skills!?",
+        Text(
+            //"Challenge the AI and test your skills!?",
+         S.of(context).challengetheAIandtestyourskills,
             style: Styles.textStyle16Regular),
         kSizedBox16,
         Container(
@@ -136,7 +138,8 @@ class InitialGameViewBody extends StatelessWidget {
               // GoRouter.of(context).go(AppRouter.kGameViewBody);
             },
             child: Text(
-              'Start the Challenge!',
+              //'Start the Challenge!',
+              S.of(context).starttheChallenge,
               style: Styles.textStyle16Bold,
             ),
           ),

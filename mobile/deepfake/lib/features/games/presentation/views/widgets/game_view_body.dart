@@ -8,6 +8,7 @@ import 'package:deepfake/features/games/presentation/views/widgets/sound_player.
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../../../generated/l10n.dart';
 import '../../manager/gaming/game_cubit.dart';
 import '../../manager/gaming/game_state.dart';
 
@@ -35,18 +36,25 @@ class GameViewBody extends StatelessWidget {
               Padding(
                 padding: const EdgeInsets.all(16.0),
                 child: CustomHeaderGameViewText(
-                  text: 'Score: ${state.score}/${state.totalRounds}',
+                  text: S.of(context).scoreText(
+                    state.score.toString(),
+                    state.totalRounds.toString(),
+                  ),
                 ),
               ),
               Center(
                 child: Column(
                   children: [
                     CustomHeaderGameViewText(
-                      text: 'Round $displayedRound of ${state.totalRounds}',
+                      text: S.of(context).roundText(
+                        displayedRound.toString(),
+                        state.totalRounds.toString(),
+                      ),
                     ),
                     const SizedBox(height: 10),
-                    const CustomRegularGameViewText(
-                      text: "Can you identify if this audio is real or fake?",
+                     CustomRegularGameViewText(
+                      //text: "Can you identify if this audio is real or fake?",
+                      text: S.of(context).canyouidentifyifthisaudioisrealorfake,
                     ),
                     const SizedBox(height: 20),
                     if (!isGameOver)
@@ -54,7 +62,8 @@ class GameViewBody extends StatelessWidget {
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
                           CustomGameButton(
-                            text: 'Real',
+                          //  text: 'Real',
+                            text: S.of(context).realButton,
                             color: Colors.green,
                             onPressed: state.isLoading
                                 ? null
@@ -64,7 +73,8 @@ class GameViewBody extends StatelessWidget {
                           ),
                           const SizedBox(width: 20),
                           CustomGameButton(
-                            text: 'Fake',
+                            //text: 'Fake',
+                            text: S.of(context).fakeButton,
                             color: Colors.red,
                             onPressed: state.isLoading
                                 ? null

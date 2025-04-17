@@ -74,7 +74,21 @@
     "anwarElsadat": "Anwar Elsadat",
     "amrAdeeb": "Amr Adeeb",
     "medhatShalaby": "Medhat Shalaby",
-    "ibrahimFayek": "Ibrahim Fayek"
+    "ibrahimFayek": "Ibrahim Fayek",
+    "welcometotheAudioDeepfakeChallenge":"Welcome to the Audio Deepfake Challenge!\n",
+    "gameDescription": "In this exciting game, you will put your skills to the test by determining whether audio recordings are real or deep fakes.\nAre you ready to challenge the AI?\nClick the next button to listen, then decide if the audio is real or fake. Each round counts towards your score.",
+    "canYouDetecttheAudioDeepfake":"Can You Detect the Audio Deep fake?",
+    "challengetheAIandtestyourskills":"Challenge the AI and test your skills!?",
+    "starttheChallenge":"Start the Challenge",
+    "scoreText": "Score: {score}/{totalRounds}",
+    "roundText": "Round {currentRound} of {totalRounds}",
+    "canyouidentifyifthisaudioisrealorfake":"Can you identify if this audio is real or fake?",
+    "realButton":"Real",
+    "fakeButton":"Fake",
+    "restartGame":"Restart Game",
+    "correctFeedback": "Correct!",
+    "incorrectFeedback": "Incorrect!"
+
 
 
     

@@ -809,6 +809,136 @@ class S {
       args: [],
     );
   }
+
+  /// `Welcome to the Audio Deepfake Challenge!\n`
+  String get welcometotheAudioDeepfakeChallenge {
+    return Intl.message(
+      'Welcome to the Audio Deepfake Challenge!\n',
+      name: 'welcometotheAudioDeepfakeChallenge',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `In this exciting game, you will put your skills to the test by determining whether audio recordings are real or deep fakes.\nAre you ready to challenge the AI?\nClick the next button to listen, then decide if the audio is real or fake. Each round counts towards your score.`
+  String get gameDescription {
+    return Intl.message(
+      'In this exciting game, you will put your skills to the test by determining whether audio recordings are real or deep fakes.\nAre you ready to challenge the AI?\nClick the next button to listen, then decide if the audio is real or fake. Each round counts towards your score.',
+      name: 'gameDescription',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Can You Detect the Audio Deep fake?`
+  String get canYouDetecttheAudioDeepfake {
+    return Intl.message(
+      'Can You Detect the Audio Deep fake?',
+      name: 'canYouDetecttheAudioDeepfake',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Challenge the AI and test your skills!?`
+  String get challengetheAIandtestyourskills {
+    return Intl.message(
+      'Challenge the AI and test your skills!?',
+      name: 'challengetheAIandtestyourskills',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Start the Challenge`
+  String get starttheChallenge {
+    return Intl.message(
+      'Start the Challenge',
+      name: 'starttheChallenge',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Score: {score}/{totalRounds}`
+  String scoreText(Object score, Object totalRounds) {
+    return Intl.message(
+      'Score: $score/$totalRounds',
+      name: 'scoreText',
+      desc: '',
+      args: [score, totalRounds],
+    );
+  }
+
+  /// `Round {currentRound} of {totalRounds}`
+  String roundText(Object currentRound, Object totalRounds) {
+    return Intl.message(
+      'Round $currentRound of $totalRounds',
+      name: 'roundText',
+      desc: '',
+      args: [currentRound, totalRounds],
+    );
+  }
+
+  /// `Can you identify if this audio is real or fake?`
+  String get canyouidentifyifthisaudioisrealorfake {
+    return Intl.message(
+      'Can you identify if this audio is real or fake?',
+      name: 'canyouidentifyifthisaudioisrealorfake',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Real`
+  String get realButton {
+    return Intl.message(
+      'Real',
+      name: 'realButton',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Fake`
+  String get fakeButton {
+    return Intl.message(
+      'Fake',
+      name: 'fakeButton',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Restart Game`
+  String get restartGame {
+    return Intl.message(
+      'Restart Game',
+      name: 'restartGame',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Correct!`
+  String get correctFeedback {
+    return Intl.message(
+      'Correct!',
+      name: 'correctFeedback',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Incorrect!`
+  String get incorrectFeedback {
+    return Intl.message(
+      'Incorrect!',
+      name: 'incorrectFeedback',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

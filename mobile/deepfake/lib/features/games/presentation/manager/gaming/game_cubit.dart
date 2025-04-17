@@ -8,6 +8,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:dio/dio.dart';
 import 'package:path_provider/path_provider.dart';
 import '../../../../../core/utils/entities/user_entity.dart';
+import '../../../../../generated/l10n.dart';
 import 'game_state.dart';
 
 class GameCubit extends Cubit<GameState> {
@@ -170,7 +171,9 @@ class GameCubit extends Cubit<GameState> {
 
     emit(state.copyWith(
       isCorrect: isCorrect,
-      feedback: isCorrect ? "Correct!" : "Incorrect!",
+      feedback: isCorrect
+          ? S.current.correctFeedback // Localized "Correct!"
+          : S.current.incorrectFeedback, // Localized "Incorrect!"
       score: newScore,
       currentRound: newRound,
     ));

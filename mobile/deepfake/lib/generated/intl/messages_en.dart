@@ -20,6 +20,11 @@ typedef String MessageIfAbsent(String messageStr, List<dynamic> args);
 class MessageLookup extends MessageLookupByLibrary {
   String get localeName => 'en';
 
+  static String m0(currentRound, totalRounds) =>
+      "Round ${currentRound} of ${totalRounds}";
+
+  static String m1(score, totalRounds) => "Score: ${score}/${totalRounds}";
+
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
         "AppName": MessageLookupByLibrary.simpleMessage("AUDIO DEEP FAKE"),
@@ -73,6 +78,13 @@ class MessageLookup extends MessageLookupByLibrary {
         "about": MessageLookupByLibrary.simpleMessage("About"),
         "amrAdeeb": MessageLookupByLibrary.simpleMessage("Amr Adeeb"),
         "anwarElsadat": MessageLookupByLibrary.simpleMessage("Anwar Elsadat"),
+        "canYouDetecttheAudioDeepfake": MessageLookupByLibrary.simpleMessage(
+            "Can You Detect the Audio Deep fake?"),
+        "canyouidentifyifthisaudioisrealorfake":
+            MessageLookupByLibrary.simpleMessage(
+                "Can you identify if this audio is real or fake?"),
+        "challengetheAIandtestyourskills": MessageLookupByLibrary.simpleMessage(
+            "Challenge the AI and test your skills!?"),
         "clearAll": MessageLookupByLibrary.simpleMessage("Clear All"),
         "confirmLogout": MessageLookupByLibrary.simpleMessage("Confirm Logout"),
         "contactUs": MessageLookupByLibrary.simpleMessage("Contact Us"),
@@ -82,6 +94,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Convert With Music"),
         "convert_without_music":
             MessageLookupByLibrary.simpleMessage("convert without music"),
+        "correctFeedback": MessageLookupByLibrary.simpleMessage("Correct!"),
         "country": MessageLookupByLibrary.simpleMessage("Country"),
         "createaccount":
             MessageLookupByLibrary.simpleMessage("Create Your Account"),
@@ -93,11 +106,15 @@ class MessageLookup extends MessageLookupByLibrary {
         "email": MessageLookupByLibrary.simpleMessage("Email"),
         "enterTheText": MessageLookupByLibrary.simpleMessage("Enter The Text"),
         "fake": MessageLookupByLibrary.simpleMessage("Fake!"),
+        "fakeButton": MessageLookupByLibrary.simpleMessage("Fake"),
         "firstname": MessageLookupByLibrary.simpleMessage("First Name"),
         "forgetPassword":
             MessageLookupByLibrary.simpleMessage("Forget Your Password ?"),
+        "gameDescription": MessageLookupByLibrary.simpleMessage(
+            "In this exciting game, you will put your skills to the test by determining whether audio recordings are real or deep fakes.\nAre you ready to challenge the AI?\nClick the next button to listen, then decide if the audio is real or fake. Each round counts towards your score."),
         "helpCentre": MessageLookupByLibrary.simpleMessage("Help Centre"),
         "ibrahimFayek": MessageLookupByLibrary.simpleMessage("Ibrahim Fayek"),
+        "incorrectFeedback": MessageLookupByLibrary.simpleMessage("Incorrect!"),
         "language": MessageLookupByLibrary.simpleMessage("Language"),
         "logOut": MessageLookupByLibrary.simpleMessage("Log Out"),
         "medhatShalaby": MessageLookupByLibrary.simpleMessage("Medhat Shalaby"),
@@ -109,14 +126,18 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Payment Methods"),
         "phoneNumber": MessageLookupByLibrary.simpleMessage("Phone Number"),
         "profile": MessageLookupByLibrary.simpleMessage("Profile"),
+        "realButton": MessageLookupByLibrary.simpleMessage("Real"),
         "record_first":
             MessageLookupByLibrary.simpleMessage("Record Audio First"),
         "reel": MessageLookupByLibrary.simpleMessage("Reel!"),
         "rememberme": MessageLookupByLibrary.simpleMessage("Remember Me"),
+        "restartGame": MessageLookupByLibrary.simpleMessage("Restart Game"),
         "results": MessageLookupByLibrary.simpleMessage("Results"),
         "return_back": MessageLookupByLibrary.simpleMessage(
             "Return back to listen to the Converted Audio"),
         "reveal": MessageLookupByLibrary.simpleMessage("Reveal The Truth"),
+        "roundText": m0,
+        "scoreText": m1,
         "secondname": MessageLookupByLibrary.simpleMessage("Second Name"),
         "signup": MessageLookupByLibrary.simpleMessage("Sign Up"),
         "signwithgoogle":
@@ -127,12 +148,17 @@ class MessageLookup extends MessageLookupByLibrary {
             "Convert Speech To Text in real time"),
         "start": MessageLookupByLibrary.simpleMessage(
             "Start Recording, Press on the microphone icon"),
+        "starttheChallenge":
+            MessageLookupByLibrary.simpleMessage("Start the Challenge"),
         "sureLogout": MessageLookupByLibrary.simpleMessage(
             "Are you sure you want to log out?"),
         "termssignup": MessageLookupByLibrary.simpleMessage(
             "I am 13 years of age or older and agree to the terms of the Deepfake Subscriber Agreement and the Deepfake Privacy Policy."),
         "watchVideo": MessageLookupByLibrary.simpleMessage(
             "Learn how to use the app here"),
+        "welcometotheAudioDeepfakeChallenge":
+            MessageLookupByLibrary.simpleMessage(
+                "Welcome to the Audio Deepfake Challenge!\n"),
         "yes": MessageLookupByLibrary.simpleMessage("Yes")
       };
 }

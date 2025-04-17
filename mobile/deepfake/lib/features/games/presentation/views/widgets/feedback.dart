@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../../../../core/utils/styles.dart';
+import '../../../../../generated/l10n.dart';
 import '../../manager/gaming/game_state.dart';
 
 class FeedbackWidget extends StatefulWidget {
@@ -82,7 +83,8 @@ class _FeedbackWidgetState extends State<FeedbackWidget> {
                 widget.onRestart();
               },
               child: Text(
-                'Restart Game',
+               // 'Restart Game',
+                S.of(context).restartGame,
                 style: Styles.textStyle16Bold,
               ),
             ),
