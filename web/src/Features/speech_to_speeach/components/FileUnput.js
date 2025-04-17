@@ -9,6 +9,7 @@ export default function FileInput({
   icon,
   onRecordClick,
   onUploadStart,
+  onAudioLoaded, // ✅ Added to pass file back to Speech.js
 }) {
   const [isLoading, setIsLoading] = useState(false);
   const [uploadStatus, setUploadStatus] = useState("");
@@ -27,11 +28,9 @@ export default function FileInput({
     if (file) {
       console.log("Selected file:", file);
 
-      // Check file size (50MB = 50 * 1024 * 1024 bytes)
-      const maxSize = 50 * 1024 * 1024;
+      const maxSize = 50 * 1024 * 1024; // 50MB
       if (file.size > maxSize) {
         setUploadStatus(t("fileSizeError") || "File size exceeds 50MB limit");
-        // Reset file input
         if (fileInputRef.current) {
           fileInputRef.current.value = "";
         }
@@ -42,7 +41,12 @@ export default function FileInput({
       setUploadStatus("");
       onUploadStart?.();
 
-      // Simulate upload process
+      const fileUrl = URL.createObjectURL(file); // ✅ Get local blob URL
+
+      if (onAudioLoaded) {
+        onAudioLoaded(fileUrl); // ✅ Send to Speech.js
+      }
+
       setTimeout(() => {
         setIsLoading(false);
         setUploadStatus(t("uploaded_successfully"));
@@ -50,7 +54,6 @@ export default function FileInput({
     }
   };
 
-  // Determine what text to display (description or status message)
   const displayText = uploadStatus || description;
 
   return (
