@@ -24,11 +24,11 @@ CREATE TABLE detected_audios (
 
 CREATE TABLE converted_audios (
 	id SERIAL PRIMARY KEY,
-	uploaded_audio_name TEXT NOT NULL,
-    uploaded_audio_data BYTEA NOT NULL, -- Storing the original uploaded audio	audio_type CHAR(5),
-	conveted_audio_name TEXT,
-    converted_audio_data BYTEA, -- Storing the converted audio
-	date TIMESTAMPTZ NOT NULL,
+	--uploaded_audio_name TEXT NOT NULL,
+    --uploaded_audio_data BYTEA NOT NULL, -- Storing the original uploaded audio	audio_type CHAR(5),
+	--conveted_audio_name TEXT,
+    --converted_audio_data BYTEA, -- Storing the converted audio
+	--date TIMESTAMPTZ NOT NULL,
 	user_id INTEGER REFERENCES users(id) NOT NULL
 );
 
@@ -69,3 +69,13 @@ VALUES ('Nour', 'Nafady', 'nour@gmail.com', 12345);
 -- Code to inset audios in the game
 INSERT INTO game_audios (file_name, audio_data, typeOfAudio)
 VALUES ('audio1.mp3', pg_read_binary_file('/path/to/audio.mp3'), 'Real' or 'Fake');
+
+
+-- Code to Modify Converted_audios Table 
+ALTER TABLE converted_audios 
+--DROP COLUMN uploaded_audio_name;
+--DROP COLUMN uploaded_audio_data;
+--DROP COLUMN conveted_audio_name;
+--DROP COLUMN converted_audio_data;
+--DROP COLUMN date;
+--ADD character_id INTEGER;
