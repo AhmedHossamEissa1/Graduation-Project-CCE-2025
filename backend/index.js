@@ -309,6 +309,57 @@ app.post("/tts", async (req, res) => {
 
 
 
+app.post("/speechToSpeech",upload.single('source'), async (req, res, next) => {
+    try {
+        console.log(req.body);
+        console.log(req.file);
+        if (!req.file) {
+            return res.status(400).json({ message: "No audio file uploaded" });
+        }
+        
+
+        // console.log("From Speech to Speech ......",req.user);
+        const filePath = req.file.path;
+
+        const id = req.user.id;
+    
+        const character_id = req.body.character_id;
+        // Placeholder: Process the audio file as needed
+        console.log("Audio file uploaded:", filePath);
+
+        // const audioData = fs.readFileSync(filePath);
+
+        // Read the uploaded file
+        const fileStream = fs.createReadStream(filePath);
+
+        // Create a FormData object to send to the Python API
+        const formData = new FormData();
+        formData.append("source", fileStream, req.file.originalname);
+        formData.append("character_id", character_id);
+
+        // NEVER FORGET TO CHANGE THE URL OF THE API EVERY RUN !!!!!!
+        const apiRes = await axios.post("https://37ec-34-16-137-203.ngrok-free.app/convert", formData, {
+            headers: formData.getHeaders(), // Include headers from FormData
+            responseType: "arraybuffer",
+        });
+
+        // Clean up the uploaded file if not needed after processing
+        fs.unlinkSync(filePath);
+
+        const result =  await db.query("INSERT INTO converted_audios(user_id, character_id) VALUES($1, $2) RETURNING *;", [id, character_id]);
+
+        console.log(result.rows[0]);
+
+        res.setHeader('Content-Type', 'audio/wav');
+        res.send(Buffer.from(apiRes.data));  // send the buffered audio
+
+        } catch (error) {
+            console.error("Error handling audio file:", error);
+            res.status(500).json({ message: "Internal Server Error" });
+        }
+});
+
+
 
 app.post("/signin", (req, res, next) => {
     passport.authenticate("local", (err, user, info) => {

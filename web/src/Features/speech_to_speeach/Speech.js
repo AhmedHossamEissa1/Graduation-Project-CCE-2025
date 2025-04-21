@@ -48,11 +48,13 @@ export default function Speech() {
       formData.append("source", blob, "source.wav");
       formData.append("character_id", selectedCharacterId);
 
-      const API_URL = "https://f206-35-199-190-41.ngrok-free.app/convert";
+      // const API_URL = "https://f206-35-199-190-41.ngrok-free.app/convert";
+      const API_URL = "http://localhost:4000/speechToSpeech";
 
       const convertResponse = await fetch(API_URL, {
         method: "POST",
         body: formData,
+        credentials:"include",
       });
 
       if (!convertResponse.ok) {
