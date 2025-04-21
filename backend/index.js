@@ -338,10 +338,14 @@ app.post("/speechToSpeech",upload.single('source'), async (req, res, next) => {
         formData.append("character_id", character_id);
 
         // NEVER FORGET TO CHANGE THE URL OF THE API EVERY RUN !!!!!!
-        const apiRes = await axios.post("https://37ec-34-16-137-203.ngrok-free.app/convert", formData, {
+        const apiRes = await axios.post(
+          "https://81e3-34-143-175-254.ngrok-free.app/convert",
+          formData,
+          {
             headers: formData.getHeaders(), // Include headers from FormData
             responseType: "arraybuffer",
-        });
+          }
+        );
 
         // Clean up the uploaded file if not needed after processing
         fs.unlinkSync(filePath);

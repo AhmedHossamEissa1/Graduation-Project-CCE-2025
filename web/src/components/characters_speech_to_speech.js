@@ -1,18 +1,50 @@
 import React, { useState } from "react";
 import "./styles/characters.css";
 import { useTranslation } from "react-i18next";
-import elsadat from "../assets/images/sadat.png";
-import shalby from "../assets/images/medhat.png";
-import ibrahim from "../assets/images/ibrahim.png";
 
+import treka from "../assets/images/abo_treka.png";
+import sery from "../assets/images/sery.png";
+import ramadan from "../assets/images/ramadan.png";
+import mona from "../assets/images/mona.png";
+import lamis from "../assets/images/lamis.png";
+import elgayar from "../assets/images/elgayar.png";
+import elda7i7 from "../assets/images/elda7i7.png";
+import aboziad from "../assets/images/abozaid.jpeg";
+import amrAdeeb from "../assets/images/amr_adeeb.png";
+import osta from "../assets/images/3bdo.png";
+import aboHafeeza from "../assets/images/abo7afiza.png";
+
+
+// amr_adeeb.png;
+
+
+// abo_treka;
+    // "1": "/content/abohafiza.wav",
+    // "2": "/content/abozid.wav",
+    // "3": "/content/amradib.wav",
+    // "4": "/content/da7i7.wav",
+    // "5": "/content/gayar.wav",
+    // "6": "/content/lamis.wav",
+    // "7": "/content/mona.wav",
+    // "8": "/content/osta.wav",
+    // "9": "/content/ramadan.wav",
+    // "10": "/content/serry.wav",
+    // "11": "/content/trika.wav"
 export default function CharacterSelector({ onSelectCharacter }) {
   const { t } = useTranslation();
 
   const charactersData = [
-    { id: 1, name: t("elSadat"), avatar: elsadat },
-    { id: 2, name: t("amrAdeeb"), avatar: elsadat },
-    { id: 3, name: t("medhatShalaby"), avatar: shalby },
-    { id: 4, name: t("ibrahim"), avatar: ibrahim },
+    { id: 1, name: t("aboHafeeza"), avatar: aboHafeeza },
+    { id: 2, name: t("aboZaid"), avatar: aboziad },
+    { id: 3, name: t("amrAdeeb"), avatar: amrAdeeb },
+    { id: 4, name: t("elda7i7"), avatar: elda7i7 },
+    { id: 5, name: t("elGayar"), avatar: elgayar },
+    { id: 6, name: t("lamis"), avatar: lamis },
+    { id: 7, name: t("mona"), avatar: mona },
+    { id: 8, name: t("osta"), avatar: osta },
+    { id: 9, name: t("ramadan"), avatar: ramadan },
+    { id: 10, name: t("sery"), avatar: sery },
+    { id: 11, name: t("aboTreka"), avatar: treka },
   ];
 
   const [isModalOpen, setIsModalOpen] = useState(false);
