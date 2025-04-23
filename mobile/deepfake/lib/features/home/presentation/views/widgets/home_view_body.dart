@@ -83,7 +83,7 @@ class HomeViewBody extends StatelessWidget {
           ),
           CustomHomeCard(
             onTap: () => verifyAuth(context, AppRouter.kTextToSpeech),
-            img: Assets.assetsTextToSpeech,
+            img: Assets.assetsImagesTextToSpeech,
             title: S.of(context).TextToSpeechHomeCardTitle,
             description: S.of(context).TextToSpeechHomeCardDescription,
           ),

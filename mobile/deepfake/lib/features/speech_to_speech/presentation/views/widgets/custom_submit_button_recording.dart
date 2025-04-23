@@ -22,7 +22,7 @@ class CustomSubmitButtonRecording extends StatelessWidget {
     this.color = kPrimaryColor,
     required this.onPressed,
     required this.text,
-    this.isMusic = false,
+    this.isMusic = false,required this.characterId,
   });
 
   final List<BoxShadow>? shadows;
@@ -30,6 +30,7 @@ class CustomSubmitButtonRecording extends StatelessWidget {
   final void Function()? onPressed;
   final String text;
   final bool isMusic;
+  final characterId;
 
   @override
   Widget build(BuildContext context) {
@@ -72,7 +73,7 @@ class CustomSubmitButtonRecording extends StatelessWidget {
                   if (context.mounted) {
                     // log("hsahjdaskfjdd");
                     await uploadAudioFromRecordingPage(
-                        filePath, cubit, context, isMusic);
+                        filePath, cubit, context, isMusic, characterId);
                   }
                 } catch (e) {
                   customScaffold(context, message: "Error processing audio");

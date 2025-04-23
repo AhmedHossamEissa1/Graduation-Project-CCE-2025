@@ -87,7 +87,17 @@
     "fakeButton":"مزييف",
     "restartGame":"إعادة تشغيل اللعبة",
     "correctFeedback": "صحيح!",
-    "incorrectFeedback": "خطأ!"
+    "incorrectFeedback": "خطأ!",
+      "aboZaid": "احمد ابو زيد",
+  "elda7i7": "الدحيح(أحمد الغدنور)",
+  "elGayar": "الجيار",
+  "lamis": "لميس الحديدي",
+  "mona": "منى الشاذلي",
+  "ramadan": "محمد رمضان",
+  "sery": "مروان سيري",
+  "aboHafeeza": "أبو حفيظة(أكرم حسني)",
+  "osta": "الاسطى عبدو",
+  "aboTreka": "ابو تريكة"
 
 
 }

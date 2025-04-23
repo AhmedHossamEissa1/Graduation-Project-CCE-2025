@@ -75,6 +75,10 @@ class MessageLookup extends MessageLookupByLibrary {
         "UploadingSuccess":
             MessageLookupByLibrary.simpleMessage("Uploading Success"),
         "Warning": MessageLookupByLibrary.simpleMessage("Oh no!"),
+        "aboHafeeza":
+            MessageLookupByLibrary.simpleMessage("Abo Hafeza (Akram Hossney)"),
+        "aboTreka": MessageLookupByLibrary.simpleMessage("Abo Treka"),
+        "aboZaid": MessageLookupByLibrary.simpleMessage("Ahmed Abu Zaid"),
         "about": MessageLookupByLibrary.simpleMessage("About"),
         "amrAdeeb": MessageLookupByLibrary.simpleMessage("Amr Adeeb"),
         "anwarElsadat": MessageLookupByLibrary.simpleMessage("Anwar Elsadat"),
@@ -103,6 +107,9 @@ class MessageLookup extends MessageLookupByLibrary {
         "donthaveaccount":
             MessageLookupByLibrary.simpleMessage("Dont have an Account"),
         "egypt": MessageLookupByLibrary.simpleMessage("Egypt"),
+        "elGayar": MessageLookupByLibrary.simpleMessage("El Gayar"),
+        "elda7i7":
+            MessageLookupByLibrary.simpleMessage("Eldah7i7 (Ahmed Ghadnour)"),
         "email": MessageLookupByLibrary.simpleMessage("Email"),
         "enterTheText": MessageLookupByLibrary.simpleMessage("Enter The Text"),
         "fake": MessageLookupByLibrary.simpleMessage("Fake!"),
@@ -115,17 +122,21 @@ class MessageLookup extends MessageLookupByLibrary {
         "helpCentre": MessageLookupByLibrary.simpleMessage("Help Centre"),
         "ibrahimFayek": MessageLookupByLibrary.simpleMessage("Ibrahim Fayek"),
         "incorrectFeedback": MessageLookupByLibrary.simpleMessage("Incorrect!"),
+        "lamis": MessageLookupByLibrary.simpleMessage("Lamis El-Hadidy"),
         "language": MessageLookupByLibrary.simpleMessage("Language"),
         "logOut": MessageLookupByLibrary.simpleMessage("Log Out"),
         "medhatShalaby": MessageLookupByLibrary.simpleMessage("Medhat Shalaby"),
+        "mona": MessageLookupByLibrary.simpleMessage("Mona El-Shazly"),
         "no": MessageLookupByLibrary.simpleMessage("No"),
         "not_Authorized":
             MessageLookupByLibrary.simpleMessage("Not Autherized"),
+        "osta": MessageLookupByLibrary.simpleMessage("Osta Abdo"),
         "password": MessageLookupByLibrary.simpleMessage("Password"),
         "paymentMethods":
             MessageLookupByLibrary.simpleMessage("Payment Methods"),
         "phoneNumber": MessageLookupByLibrary.simpleMessage("Phone Number"),
         "profile": MessageLookupByLibrary.simpleMessage("Profile"),
+        "ramadan": MessageLookupByLibrary.simpleMessage("Mohamed Ramadan"),
         "realButton": MessageLookupByLibrary.simpleMessage("Real"),
         "record_first":
             MessageLookupByLibrary.simpleMessage("Record Audio First"),
@@ -139,6 +150,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "roundText": m0,
         "scoreText": m1,
         "secondname": MessageLookupByLibrary.simpleMessage("Second Name"),
+        "sery": MessageLookupByLibrary.simpleMessage("Marawan Sery"),
         "signup": MessageLookupByLibrary.simpleMessage("Sign Up"),
         "signwithgoogle":
             MessageLookupByLibrary.simpleMessage("Sign Up with Google"),

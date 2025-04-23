@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:dartz/dartz.dart';
 import 'package:deepfake/core/errors/failure.dart';
 import 'package:deepfake/core/services/database_service.dart';
@@ -11,19 +13,22 @@ class AudioRepoImpl implements AudioRepo {
   AudioRepoImpl({required this.databaseService});
   @override
   Future<Either<Failure, String>> uploadAudio(
-      String filePath, bool withMusic) async {
+      String filePath, bool withMusic,String character_id) async {
     FormData formData = FormData.fromMap({
-      "audio": await MultipartFile.fromFile(
+      "source": await MultipartFile.fromFile(
         filePath,
         filename: b.basename(filePath),
       ),
     });
-    try {
-      var result = await databaseService.uploadAudio(
-          fromData: formData, path: filePath, withMusic: withMusic);
-      return Right(result);
-    } on DioException catch (e) {
-      return Left(ServerFailure(message: e.message.toString()));
+try {
+  log("audio returned from the model in the repo");
+  var result = await databaseService.uploadAudio(
+      formData: formData, path: filePath, withMusic: withMusic,character_id: character_id);
+  return Right(result);
+} on DioException catch (e) {
+  log('DioException: ${e.message}, Response: ${e.response?.data}, Status: ${e.response?.statusCode}');
+  return Left(ServerFailure(message: e.message.toString()));
+
     }
   }
 }

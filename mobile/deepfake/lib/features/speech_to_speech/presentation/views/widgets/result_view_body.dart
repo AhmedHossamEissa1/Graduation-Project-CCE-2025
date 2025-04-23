@@ -7,8 +7,8 @@ import 'package:flutter/material.dart';
 
 class ResultViewBody extends StatelessWidget {
   final VoiceModel voiceModel;
-  const ResultViewBody({super.key, required this.voiceModel, this.isNewPushed});
-  final bool? isNewPushed;
+  const ResultViewBody({super.key, required this.voiceModel,});
+
 
   @override
   Widget build(BuildContext context) {
@@ -31,7 +31,6 @@ class ResultViewBody extends StatelessWidget {
                     height: 96,
                   ),
                   AudioControls(
-                    isNewPushed: isNewPushed,
                     voiceModel: voiceModel,
                   ),
                   // CustomControls(),

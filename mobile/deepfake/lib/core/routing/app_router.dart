@@ -82,7 +82,6 @@ abstract class AppRouter {
           final args = state.extra as ResultViewArgs;
           return ResultView(
             voiceModel: args.voiceModel,
-            isNewPushed: args.isNewPushed,
           );
         },
       ),
@@ -120,11 +119,11 @@ abstract class AppRouter {
         path: kProfileView,
         builder: (context, state) => const ProfileView(),
       ),
-      GoRoute(
-        path: kSpeechToTextView,
-        builder: (context, state) =>
-            const SpeechToTextView(), // default for splash screen
-      ),
+      // GoRoute(
+      //   path: kSpeechToTextView,
+      //   builder: (context, state) =>
+      //       const SpeechToTextView(), // default for splash screen
+      // ),
     ],
   );
 }

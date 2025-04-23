@@ -1,6 +1,7 @@
 class VoiceModel {
   final String title;
-  final String path;
+  final String originalPath;
+  String? newVoicePath;
 
-  VoiceModel({required this.title, required this.path});
+  VoiceModel( {this.newVoicePath,required this.title, required this.originalPath});
 }

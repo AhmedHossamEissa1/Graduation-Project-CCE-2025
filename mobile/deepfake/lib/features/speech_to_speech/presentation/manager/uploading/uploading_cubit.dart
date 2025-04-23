@@ -34,8 +34,9 @@ class UploadingCubit extends Cubit<UploadingState> {
         return;
       }
       VoiceModel voiceModel = VoiceModel(
-        path: file.path!,
+        originalPath: file.path!,
         title: file.name,
+        
       );
       emit(UploadingSuccess(cardId, voiceModel));
       // openFile(file);
@@ -45,14 +46,14 @@ class UploadingCubit extends Cubit<UploadingState> {
   }
 
   Future<void> uploadAudioToModel(
-      {required String path, bool withMusic = false, required cardId}) async {
+      {required String path, bool withMusic = false, required cardId,required characterId}) async {
     emit(UploadLoadingToModel(cardId));
 
-    var resutl = await audioRepo.uploadAudio(path, withMusic);
+    var resutl = await audioRepo.uploadAudio(path, withMusic,characterId);
     resutl.fold((failure) {
       emit(UploadFailureToModel("Error Uploading Audio", cardId));
-    }, (url) {
-      emit(UploadSuccessToModel(cardId, url: url));
+    }, (audioPath) {
+      emit(UploadSuccessToModel(cardId, audioPath: audioPath));
     });
   }
 

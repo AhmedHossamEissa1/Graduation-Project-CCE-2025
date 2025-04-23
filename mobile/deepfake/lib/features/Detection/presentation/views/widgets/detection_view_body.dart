@@ -53,7 +53,7 @@ class _DetectionViewBodyState extends State<DetectionViewBody> {
                     BlocBuilder<UploadingCubit, UploadingState>(
                       builder: (context, uploadState) {
                         final filePath = uploadState is UploadingSuccess
-                            ? uploadState.voiceModel.path
+                            ? uploadState.voiceModel.originalPath
                             : null;
 
                         return BlocProvider(

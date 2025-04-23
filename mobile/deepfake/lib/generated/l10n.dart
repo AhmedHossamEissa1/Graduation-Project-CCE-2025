@@ -939,6 +939,106 @@ class S {
       args: [],
     );
   }
+
+  /// `Ahmed Abu Zaid`
+  String get aboZaid {
+    return Intl.message(
+      'Ahmed Abu Zaid',
+      name: 'aboZaid',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Eldah7i7 (Ahmed Ghadnour)`
+  String get elda7i7 {
+    return Intl.message(
+      'Eldah7i7 (Ahmed Ghadnour)',
+      name: 'elda7i7',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `El Gayar`
+  String get elGayar {
+    return Intl.message(
+      'El Gayar',
+      name: 'elGayar',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Lamis El-Hadidy`
+  String get lamis {
+    return Intl.message(
+      'Lamis El-Hadidy',
+      name: 'lamis',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Mona El-Shazly`
+  String get mona {
+    return Intl.message(
+      'Mona El-Shazly',
+      name: 'mona',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Mohamed Ramadan`
+  String get ramadan {
+    return Intl.message(
+      'Mohamed Ramadan',
+      name: 'ramadan',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Marawan Sery`
+  String get sery {
+    return Intl.message(
+      'Marawan Sery',
+      name: 'sery',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Abo Hafeza (Akram Hossney)`
+  String get aboHafeeza {
+    return Intl.message(
+      'Abo Hafeza (Akram Hossney)',
+      name: 'aboHafeeza',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Osta Abdo`
+  String get osta {
+    return Intl.message(
+      'Osta Abdo',
+      name: 'osta',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Abo Treka`
+  String get aboTreka {
+    return Intl.message(
+      'Abo Treka',
+      name: 'aboTreka',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

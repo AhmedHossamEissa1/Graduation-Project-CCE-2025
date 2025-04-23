@@ -7,16 +7,15 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 Future<void> uploadAudioFromRecordingPage(String filePath, RecordingCubit cubit,
-    BuildContext context, isMusic) async {
+    BuildContext context, isMusic,characterId) async {
   ResultViewArgs arguments = ResultViewArgs(
     voiceModel: VoiceModel(
-      path: filePath,
+      originalPath: filePath,
       title: filePath.split("/").last,
     ),
-    isNewPushed: false,
   );
   await cubit.uploadAudioToModel(
-      path: arguments.voiceModel.path, withMusic: isMusic);
+      path: arguments.voiceModel.originalPath, withMusic: isMusic,characterId: characterId );
   final currentState = context.read<RecordingCubit>().state;
   if (currentState is RecordingUploadSuccess) {
     context.pushReplacement(

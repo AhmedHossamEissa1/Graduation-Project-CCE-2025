@@ -6,15 +6,13 @@ class ResultView extends StatelessWidget {
   final VoiceModel voiceModel;
 
   const ResultView(
-      {super.key, required this.voiceModel, this.isNewPushed = false});
-  final bool? isNewPushed;
+      {super.key, required this.voiceModel});
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.transparent,
       body: SafeArea(
         child: ResultViewBody(
-          isNewPushed: isNewPushed,
           voiceModel: voiceModel,
         ),
       ),

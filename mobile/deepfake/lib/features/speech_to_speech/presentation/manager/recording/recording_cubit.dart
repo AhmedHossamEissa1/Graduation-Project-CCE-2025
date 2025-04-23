@@ -31,10 +31,10 @@ class RecordingCubit extends Cubit<RecordingState> {
         super(RecordingInitial());
 
   Future<void> uploadAudioToModel(
-      {required String path, bool withMusic = false}) async {
+      {required String path, bool withMusic = false,required characterId}) async {
     emit(RecordingUploadLoading());
 
-    var resutl = await audioRepo.uploadAudio(path, withMusic);
+    var resutl = await audioRepo.uploadAudio(path, withMusic, characterId);
     resutl.fold((failure) {
       emit(RecordingUploadFailure(errMessage: "Error Uploading Audio"));
     }, (url) {

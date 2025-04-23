@@ -15,50 +15,44 @@ class AudioInnerCard extends StatelessWidget {
   const AudioInnerCard({
     super.key,
     this.voiceModel,
-    this.isNewPushed,
   });
   final VoiceModel? voiceModel;
-  final bool? isNewPushed;
 
   @override
   Widget build(BuildContext context) {
-    return Visibility(
-      visible: !isNewPushed!,
-      child: GestureDetector(
-        onTap: () {
-          GoRouter.of(context).push(
-            AppRouter.kResultView,
-            extra: ResultViewArgs(
-              voiceModel: voiceModel!,
-              isNewPushed: true,
+    return GestureDetector(
+      onTap: () {
+        GoRouter.of(context).push(
+          AppRouter.kResultView,
+          extra: ResultViewArgs(
+            voiceModel: voiceModel!,
+          ),
+        );
+        customScaffold(
+          context,
+          message: S.of(context).return_back,
+          contentType: ContentType.help,
+        );
+        const SizedBox(height: 30);
+      },
+      child: Card(
+        elevation: 0,
+        color: Colors.transparent,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(24),
+          side: const BorderSide(color: Colors.white),
+        ),
+        child: Row(
+          children: [
+            SvgPicture.asset(Assets.assetsImagesSpeechPlayAudio),
+            Text(
+              S.of(context).PlayOriginalAudio,
+              style: Styles.textStyle12,
             ),
-          );
-          customScaffold(
-            context,
-            message: S.of(context).return_back,
-            contentType: ContentType.help,
-          );
-          const SizedBox(height: 30);
-        },
-        child: Card(
-          elevation: 0,
-          color: Colors.transparent,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(24),
-            side: const BorderSide(color: Colors.white),
-          ),
-          child: Row(
-            children: [
-              SvgPicture.asset(Assets.assetsImagesSpeechPlayAudio),
-              Text(
-                S.of(context).PlayOriginalAudio,
-                style: Styles.textStyle12,
-              ),
-              const SizedBox(
-                width: 8,
-              ),
-            ],
-          ),
+            const SizedBox(
+              width: 8,
+            ),
+          ],
         ),
       ),
     );

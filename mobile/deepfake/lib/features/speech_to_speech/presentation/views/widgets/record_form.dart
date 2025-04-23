@@ -9,7 +9,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class RecordForm extends StatelessWidget {
-  const RecordForm({super.key});
+  const RecordForm({super.key, required this.characterId});
+
+  final String characterId;
 
   @override
   Widget build(BuildContext context) {
@@ -59,6 +61,7 @@ class RecordForm extends StatelessWidget {
                 Column(
                   children: [
                     CustomSubmitButtonRecording(
+                      characterId:characterId, 
                       text: S.of(context).convert_without_music,
                       onPressed: () async {
                         await BlocProvider.of<RecordingCubit>(context)
@@ -68,6 +71,7 @@ class RecordForm extends StatelessWidget {
                       color: const Color(0xff61335D),
                     ),
                     CustomSubmitButtonRecording(
+                      characterId: characterId,
                       text: S.of(context).convert_with_music,
                       isMusic: true,
                       onPressed: () async {

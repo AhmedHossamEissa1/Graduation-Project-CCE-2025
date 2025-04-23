@@ -1,23 +1,18 @@
-import 'package:deepfake/core/utils/app_images.dart';
 import 'package:deepfake/core/utils/constants.dart';
 import 'package:deepfake/core/utils/styles.dart';
 import 'package:deepfake/features/speech_to_speech/data/models/audio_model.dart';
 import 'package:deepfake/features/speech_to_speech/presentation/views/widgets/audio_inner_card.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/svg.dart';
 
 class AudioCard extends StatelessWidget {
-  const AudioCard(
-      {super.key,
-      required this.title,
-      required this.onclose,
-      this.voiceModel,
-      this.isNewPushed});
+  const AudioCard({
+    super.key,
+    required this.title,
+    this.voiceModel,
+  });
 
   final String title;
-  final ValueChanged<bool> onclose;
   final VoiceModel? voiceModel;
-  final bool? isNewPushed;
 
   @override
   Widget build(BuildContext context) {
@@ -43,12 +38,11 @@ class AudioCard extends StatelessWidget {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                AudioInnerCard(
-                    isNewPushed: isNewPushed, voiceModel: voiceModel),
-                IconButton(
-                  onPressed: () => onclose(false),
-                  icon: SvgPicture.asset(Assets.assetsImagesSpeechCancelIcon),
-                )
+                AudioInnerCard(voiceModel: voiceModel),
+                // IconButton(
+                //   onPressed: () => onclose(false),
+                //   icon: SvgPicture.asset(Assets.assetsImagesSpeechCancelIcon),
+                // )
               ],
             ),
           ),

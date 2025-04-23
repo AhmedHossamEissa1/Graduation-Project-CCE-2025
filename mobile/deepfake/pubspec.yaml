@@ -31,6 +31,7 @@ dependencies:
   audioplayers: ^6.4.0
   auto_size_text: ^3.0.0
   awesome_snackbar_content: ^0.1.4
+  build_runner: ^2.1.5
   cookie_jar: ^4.0.8
   cupertino_icons: ^1.0.8
   dartz: ^0.10.1
@@ -47,9 +48,10 @@ dependencies:
   form_field_validator: ^1.1.0
   get_it: ^8.0.2
   go_router: ^14.6.1
-  http: ^0.13.5
   hive: ^2.2.3
   hive_flutter: ^1.1.0
+  hive_generator: 2.0.1
+  http: ^0.13.5
   intl: ^0.19.0
   intl_utils: ^2.8.7
   just_audio: ^0.9.42
@@ -57,16 +59,15 @@ dependencies:
   modal_progress_hud_nsn: ^0.5.1
   onboarding: ^4.0.2
   open_file: ^3.5.10
+  package_info_plus: ^8.0.2
   path: ^1.9.0
   path_provider: ^2.1.5
+  permission_handler: ^12.0.0+1
   record: ^5.2.0
   shared_preferences: ^2.5.2
   smooth_page_indicator: ^1.2.0+3
-  speech_to_text_btn: ^0.0.5
-  vosk_flutter: ^0.3.48
-  package_info_plus: ^8.0.2
-  build_runner: ^2.1.5
-  hive_generator: 2.0.1
+  # speech_to_text_btn: ^0.0.5
+  # vosk_flutter: ^0.3.48
 
 dev_dependencies:
   flutter_launcher_icons: "^0.14.1"

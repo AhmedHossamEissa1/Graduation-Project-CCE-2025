@@ -44,8 +44,8 @@ class UploadLoadingToModel extends UploadingState {
 }
 
 class UploadSuccessToModel extends UploadingState {
-  final String url;
-  const UploadSuccessToModel(super.cardId, {required this.url});
+  final String audioPath;
+  const UploadSuccessToModel(super.cardId, {required this.audioPath});
 }
 
 class UploadFailureToModel extends UploadingState {

@@ -13,7 +13,7 @@ class RecordViewBody extends StatefulWidget {
 }
 
 class _RecordViewBodyState extends State<RecordViewBody> {
-  String charName = "";
+  String characterId = "";
 
   @override
   Widget build(BuildContext context) {
@@ -31,12 +31,14 @@ class _RecordViewBodyState extends State<RecordViewBody> {
                   padding: const EdgeInsets.only(left: 16),
                   child: CustomDropdownMenu(
                     onchanged: (value) {
-                      charName = value;
+                      characterId = value;
                     },
                   ),
                 ),
                 kSizedBox16,
-                const RecordForm(),
+                RecordForm(
+                  characterId: characterId ,
+                ),
                 kSizedBox73,
               ],
             ),

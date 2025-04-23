@@ -9,14 +9,14 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 ResultViewArgs uploadingLocalAudio(UploadingState state, BuildContext context) {
   var audioArg = ResultViewArgs(
-    voiceModel: VoiceModel(title: "", path: ""),
-    isNewPushed: false,
+    voiceModel: VoiceModel(title: "", originalPath: ""),
+
   );
   if (state is UploadingSuccess) {
     final voiceModel = state.voiceModel; // Ensure the file is uploaded
     audioArg = ResultViewArgs(
       voiceModel: voiceModel,
-      isNewPushed: false,
+
     );
     BlocProvider.of<UploadingCubit>(context).goToConvert("card2");
   } else if (state is UploadingError) {

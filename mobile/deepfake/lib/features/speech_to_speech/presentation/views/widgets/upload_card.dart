@@ -13,7 +13,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 class UploadCards extends StatelessWidget {
-  const UploadCards({super.key});
+  const UploadCards({super.key, required this.characterId});
+
+  final String characterId;
 
   @override
   Widget build(BuildContext context) {
@@ -35,8 +37,9 @@ class UploadCards extends StatelessWidget {
                   cardModel: getCardSpeechUploadModel(context),
                   customButton: CustomButton(
                     onPressed: () async {
+                      log("without music");
                       await convertAudiofile(
-                          state, context); // ! handle without music
+                          state, context,characterId: characterId); // ! handle without music
                     },
                     text: S.of(context).Convert,
                   ),
@@ -45,6 +48,7 @@ class UploadCards extends StatelessWidget {
                         .of(context)
                         .convert_with_music, //! handle convert in the cubit (with music)
                     onPressed: () async {
+                      log("with music");
                       await convertAudiofile(state, context, withMusic: true);
                     },
                   ),

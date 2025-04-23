@@ -76,7 +76,7 @@ class PlayAudio extends StatelessWidget {
                 onPressed: audioService.handlePlayPause,
               ),
               DownloadAudio(
-                voiceModel: voiceModel,
+                voiceModel: voiceModel!,
               )
             ],
           ),

@@ -1,18 +1,14 @@
 import 'dart:developer';
 
 import 'package:cookie_jar/cookie_jar.dart';
-import 'package:deepfake/core/auth_cubit/auth_cubit.dart';
 import 'package:deepfake/core/dependency_injection/service_locator.dart';
 import 'package:deepfake/core/routing/app_router.dart';
-import 'package:deepfake/core/services/user_methods.dart';
-import 'package:deepfake/core/services/user_model.dart';
 import 'package:deepfake/core/utils/back_end_endpoints.dart';
 import 'package:deepfake/core/widgets/custom_scaffold_massegnger.dart';
 import 'package:dio/dio.dart';
 import 'package:dio_cookie_manager/dio_cookie_manager.dart';
 import 'package:go_router/go_router.dart';
 import 'package:path_provider/path_provider.dart';
-import 'package:hive/hive.dart';
 
 class SignInService {
   void signIn({
@@ -22,10 +18,11 @@ class SignInService {
   }) async {
     final dio = Dio(BaseOptions(baseUrl: 'http://$ip:4000'));
     final dir = await getApplicationDocumentsDirectory();
-    
+
     final cookieJar = getIt<PersistCookieJar>(
         param1: FileStorage(dir.path)); //! do not delete this code
-    dio.interceptors.add(CookieManager(cookieJar)); //! this is the cookie manager
+    dio.interceptors
+        .add(CookieManager(cookieJar)); //! this is the cookie manager
     // CookieJar cookieJar = CookieJar();
     // dio.interceptors.add(CookieManager(cookieJar));
     final cookies =
@@ -34,18 +31,14 @@ class SignInService {
         cookies.map((cookie) => "${cookie.name}=${cookie.value}").join("; ");
 
     try {
-      final response = await dio.post(
-        '/signin',
-        data: {'email': email, 'password': password},
-        options: Options(
-          headers: {
-              'Content-Type': 'application/json',
+      final response = await dio.post('/signin',
+          data: {'email': email, 'password': password},
+          options: Options(headers: {
+            'Content-Type': 'application/json',
             'Accept': 'application/json',
             'Cookie': cookieHeader, // Manually add cookies
-          }
-        )
-      );
-     log("Cookies before request: ${await cookieJar.loadForRequest(Uri.parse('http://$ip:4000'))}");
+          }));
+      log("Cookies before request: ${await cookieJar.loadForRequest(Uri.parse('http://$ip:4000'))}");
 
       if (response.statusCode == 200) {
         print(response.data);

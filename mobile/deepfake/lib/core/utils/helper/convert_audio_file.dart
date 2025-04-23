@@ -6,17 +6,24 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 Future<void> convertAudiofile(UploadingState state, BuildContext context,
-    {bool withMusic = false}) async {
-  var agument = uploadingLocalAudio(state, context);
-  if (agument.voiceModel.title != "" && agument.voiceModel.path != "") {
+    {bool withMusic = false, characterId}) async {
+  var argument = uploadingLocalAudio(state, context);
+  if (argument.voiceModel.title != "" &&
+      argument.voiceModel.originalPath != "") {
     await context.read<UploadingCubit>().uploadAudioToModel(
-        path: agument.voiceModel.path, cardId: "card2", withMusic: withMusic);
+        path: argument.voiceModel.originalPath,
+        cardId: "card2",
+        withMusic: withMusic,
+        characterId: characterId);
   }
   final currentState = context.read<UploadingCubit>().state;
   if (currentState is UploadSuccessToModel) {
+    String filePath = currentState.audioPath;
+    argument.voiceModel.newVoicePath =
+        filePath; // Update the path in the argument to output the file path
     GoRouter.of(context).push(
         // Navigate to Result View with the file path
         AppRouter.kResultView,
-        extra: agument);
+        extra: argument);
   }
 }

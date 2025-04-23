@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:deepfake/core/utils/constants.dart';
 import 'package:deepfake/core/widgets/custom_appbar.dart';
 import 'package:deepfake/features/speech_to_speech/presentation/views/widgets/custom_dropdown_menu.dart';
@@ -16,7 +18,7 @@ class _SpeechViewBodyState extends State<SpeechViewBody> {
   GlobalKey<FormState> formKey = GlobalKey<FormState>();
 
   AutovalidateMode autovalidateMode = AutovalidateMode.disabled;
-  String charName = "";
+  String charId = "1";
 
   @override
   Widget build(BuildContext context) {
@@ -35,11 +37,14 @@ class _SpeechViewBodyState extends State<SpeechViewBody> {
                   padding: const EdgeInsets.only(left: 8, right: 8),
                   child: CustomDropdownMenu(
                     onchanged: (value) {
-                      charName = value;
+                      charId = value;
+                      log(value.toString());
                     },
                   ),
                 ),
-                const MainCards(),
+                MainCards(
+                  characterId: charId,
+                ),
               ],
             ),
           ),

@@ -16,4 +16,6 @@ class BackEndEndpoints {
   static const String uploadMusic = '$baseUrl/music'; //? edit endpoint
   static const String uploadAudio = '$baseUrl/audio';
   static const String checkAuth = '/checkAuth';
+  static const String speechToSpeech = '/speechToSpeech';
+
 }

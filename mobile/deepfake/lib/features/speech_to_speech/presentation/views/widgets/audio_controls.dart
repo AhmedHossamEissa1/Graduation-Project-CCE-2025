@@ -15,9 +15,7 @@ class AudioControls extends StatefulWidget {
   const AudioControls({
     super.key,
     required this.voiceModel,
-    this.isNewPushed,
   });
-  final bool? isNewPushed;
   @override
   State<AudioControls> createState() => _AudioControlsState();
 }
@@ -30,7 +28,7 @@ class _AudioControlsState extends State<AudioControls>
   Duration duration = Duration.zero;
   bool isLoading = true;
   String? errorMessage;
-  bool isAudioVisible = true;
+  // bool isAudioVisible = true;
 
   StreamSubscription<Duration>? positionSubscription;
   StreamSubscription<Duration?>? durationSubscription;
@@ -43,11 +41,11 @@ class _AudioControlsState extends State<AudioControls>
     initializePlayer();
   }
 
-  void toggleAudioCardVisibility() {
-    setState(() {
-      isAudioVisible = !isAudioVisible;
-    });
-  }
+  // void toggleAudioCardVisibility() {
+  //   setState(() {
+  //     isAudioVisible = !isAudioVisible;
+  //   });
+  // }
 
   void initializePlayer() async {
     player = getIt.get<AudioPlayer>();
@@ -82,17 +80,17 @@ class _AudioControlsState extends State<AudioControls>
           player.seek(Duration.zero);
         }
       });
+       
+  await player.setAudioSource(
+    AudioSource.uri(
+      Uri.parse( widget.voiceModel.newVoicePath!),
+      tag: MediaItem(
+        id: '2',
+        title: _extractFileNameFromPath(widget.voiceModel.newVoicePath!),
+      ),
+    ),
+  );
 
-      // Now load the audio with error handling
-      await player.setAudioSource(
-        AudioSource.uri(
-          Uri.parse(widget.voiceModel.path),
-          tag: MediaItem(
-            id: '1',
-            title: _extractFileNameFromPath(widget.voiceModel.path),
-          ),
-        ),
-      );
 
       // Extract metadata after successful loading
       // _extractMetadata();
@@ -113,21 +111,6 @@ class _AudioControlsState extends State<AudioControls>
     }
   }
 
-  // void _extractMetadata() {
-  //   // Try to get metadata from the currently loaded media
-  //   final currentItem = player.sequenceState?.currentSource?.tag as MediaItem?;
-
-  //   if (currentItem != null && currentItem.title.isNotEmpty) {
-  //     setState(() {
-  //       audioTitle = currentItem.title;
-  //     });
-  //   } else {
-  //     // Fallback: extract filename from path
-  //     setState(() {
-  //       audioTitle = _extractFileNameFromPath(widget.filePath);
-  //     });
-  //   }
-  // }
 
   String _extractFileNameFromPath(String path) {
     // Extract filename from URL or file path
@@ -176,18 +159,9 @@ class _AudioControlsState extends State<AudioControls>
 
     return Column(
       children: [
-        Visibility(
-          visible: isAudioVisible,
-          child: AudioCard(
-            isNewPushed: widget.isNewPushed,
-            voiceModel: widget.voiceModel,
-            onclose: (value) {
-              setState(() {
-                isAudioVisible = value;
-              });
-            },
-            title: widget.voiceModel.title,
-          ),
+        AudioCard(
+          voiceModel: widget.voiceModel,
+          title: widget.voiceModel.title,
         ),
         kSizedBox16,
         kSizedBox16,

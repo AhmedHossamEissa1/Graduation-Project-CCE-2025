@@ -2,13 +2,16 @@ import 'package:deepfake/features/speech_to_speech/presentation/views/widgets/up
 import 'package:flutter/material.dart';
 
 class MainCards extends StatelessWidget {
-  const MainCards({super.key});
+  const MainCards({super.key, required this.characterId});
+  final String characterId;
 
   @override
   Widget build(BuildContext context) {
-    return const Padding(
-      padding: EdgeInsets.only(left: 16, right: 16),
-      child: UploadCards(),
+    return Padding(
+      padding: const EdgeInsets.only(left: 16, right: 16),
+      child: UploadCards(
+        characterId: characterId,
+      ),
     );
   }
 }
