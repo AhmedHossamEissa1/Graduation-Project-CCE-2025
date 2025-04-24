@@ -136,10 +136,10 @@ class MessageLookup extends MessageLookupByLibrary {
         "phoneNumber": MessageLookupByLibrary.simpleMessage("الهاتف المحمول"),
         "profile": MessageLookupByLibrary.simpleMessage("الحساب"),
         "ramadan": MessageLookupByLibrary.simpleMessage("محمد رمضان"),
+        "real": MessageLookupByLibrary.simpleMessage("حقيقي!"),
         "realButton": MessageLookupByLibrary.simpleMessage("حقيقي"),
         "record_first":
             MessageLookupByLibrary.simpleMessage("قم بتسجيل الصوت اولا"),
-        "reel": MessageLookupByLibrary.simpleMessage("حقيقي!"),
         "rememberme":
             MessageLookupByLibrary.simpleMessage("تذكرني المرة القادمة"),
         "restartGame":

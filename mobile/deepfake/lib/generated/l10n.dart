@@ -360,11 +360,11 @@ class S {
     );
   }
 
-  /// `Reel!`
-  String get reel {
+  /// `Real!`
+  String get real {
     return Intl.message(
-      'Reel!',
-      name: 'reel',
+      'Real!',
+      name: 'real',
       desc: '',
       args: [],
     );

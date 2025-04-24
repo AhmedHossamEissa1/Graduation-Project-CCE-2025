@@ -141,7 +141,7 @@ class _AudioFileWidgetState extends State<AudioFileWidget> {
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: Text(
-                  widget.isFake ? S.of(context).fake : S.of(context).reel,
+                  widget.isFake ? S.of(context).fake : S.of(context).real,
                   style: const TextStyle(
                       color: Colors.white,
                       fontSize: 14,

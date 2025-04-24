@@ -139,10 +139,10 @@ class MessageLookup extends MessageLookupByLibrary {
         "phoneNumber": MessageLookupByLibrary.simpleMessage("Phone Number"),
         "profile": MessageLookupByLibrary.simpleMessage("Profile"),
         "ramadan": MessageLookupByLibrary.simpleMessage("Mohamed Ramadan"),
+        "real": MessageLookupByLibrary.simpleMessage("Real!"),
         "realButton": MessageLookupByLibrary.simpleMessage("Real"),
         "record_first":
             MessageLookupByLibrary.simpleMessage("Record Audio First"),
-        "reel": MessageLookupByLibrary.simpleMessage("Reel!"),
         "rememberme": MessageLookupByLibrary.simpleMessage("Remember Me"),
         "restartGame": MessageLookupByLibrary.simpleMessage("Restart Game"),
         "results": MessageLookupByLibrary.simpleMessage("Results"),
