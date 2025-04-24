@@ -79,6 +79,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "aboTreka": MessageLookupByLibrary.simpleMessage("ابو تريكة"),
         "aboZaid": MessageLookupByLibrary.simpleMessage("احمد ابو زيد"),
         "about": MessageLookupByLibrary.simpleMessage("وصف التطبيق"),
+        "alreadyHaveAccount":
+            MessageLookupByLibrary.simpleMessage("لديك حساب ؟"),
         "amrAdeeb": MessageLookupByLibrary.simpleMessage("عمرو اديب"),
         "anwarElsadat": MessageLookupByLibrary.simpleMessage("انور السادات"),
         "canYouDetecttheAudioDeepfake": MessageLookupByLibrary.simpleMessage(
@@ -104,7 +106,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("انشاء حساب جديد"),
         "darkMode": MessageLookupByLibrary.simpleMessage("الوضع الداكن"),
         "detect": MessageLookupByLibrary.simpleMessage("فحص"),
-        "donthaveaccount":
+        "dontHaveAccount":
             MessageLookupByLibrary.simpleMessage("لا تملك حساب؟   "),
         "egypt": MessageLookupByLibrary.simpleMessage("مصر"),
         "elGayar": MessageLookupByLibrary.simpleMessage("الجيار"),
@@ -150,6 +152,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "scoreText": m1,
         "secondname": MessageLookupByLibrary.simpleMessage("الاسم الثاني"),
         "sery": MessageLookupByLibrary.simpleMessage("مروان سيري"),
+        "signin": MessageLookupByLibrary.simpleMessage("تسجيل دخول"),
         "signup": MessageLookupByLibrary.simpleMessage("انشاء حساب جديد"),
         "signwithgoogle":
             MessageLookupByLibrary.simpleMessage("التسجيل باستخدام جوجل"),

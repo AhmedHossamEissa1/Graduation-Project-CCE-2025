@@ -590,11 +590,31 @@ class S {
     );
   }
 
-  /// `Dont have an Account`
-  String get donthaveaccount {
+  /// `Sign In`
+  String get signin {
     return Intl.message(
-      'Dont have an Account',
-      name: 'donthaveaccount',
+      'Sign In',
+      name: 'signin',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Dont have an Account? `
+  String get dontHaveAccount {
+    return Intl.message(
+      'Dont have an Account? ',
+      name: 'dontHaveAccount',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `already have an account? `
+  String get alreadyHaveAccount {
+    return Intl.message(
+      'already have an account? ',
+      name: 'alreadyHaveAccount',
       desc: '',
       args: [],
     );

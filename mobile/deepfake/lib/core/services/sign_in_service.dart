@@ -1,3 +1,4 @@
+import 'dart:io';
 import 'dart:developer';
 
 import 'package:cookie_jar/cookie_jar.dart';
@@ -23,8 +24,7 @@ class SignInService {
         param1: FileStorage(dir.path)); //! do not delete this code
     dio.interceptors
         .add(CookieManager(cookieJar)); //! this is the cookie manager
-    // CookieJar cookieJar = CookieJar();
-    // dio.interceptors.add(CookieManager(cookieJar));
+
     final cookies =
         await cookieJar.loadForRequest(Uri.parse('http://$ip:4000'));
     String cookieHeader =
@@ -54,7 +54,17 @@ class SignInService {
         customScaffold(context, message: response.data.toString());
       }
     } on DioException catch (e) {
-      customScaffold(context, message: "Fail Sign In");
+      if (e.type == DioExceptionType.connectionTimeout ||
+          e.type == DioExceptionType.sendTimeout ||
+          e.type == DioExceptionType.receiveTimeout ||
+          e.type == DioExceptionType.connectionError ||
+          e.error is SocketException) {
+        customScaffold(context, message: "No internet connection");
+      } else {
+        customScaffold(context, message: "Failed to sign in");
+      }
+    } catch (e) {
+      customScaffold(context, message: "Something went wrong");
     }
   }
 }

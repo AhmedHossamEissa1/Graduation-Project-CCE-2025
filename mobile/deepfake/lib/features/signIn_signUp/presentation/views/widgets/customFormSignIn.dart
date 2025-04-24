@@ -85,7 +85,7 @@ class _CustomformsigninState extends State<Customformsignin> {
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Text(S.of(context).donthaveaccount,
+                Text(S.of(context).dontHaveAccount,
                     style: const TextStyle(color: Color(0xff0F1D45))),
                 const Signupgesturedetecture(view: AppRouter.kSignUpView),
               ],

@@ -9,6 +9,7 @@ import 'package:deepfake/features/signIn_signUp/presentation/views/widgets/count
 import 'package:deepfake/features/signIn_signUp/presentation/views/widgets/customTextFieldNames.dart';
 import 'package:deepfake/features/signIn_signUp/presentation/views/widgets/emailForm.dart';
 import 'package:deepfake/features/signIn_signUp/presentation/views/widgets/passwordForm.dart';
+import 'package:deepfake/features/signIn_signUp/presentation/views/widgets/signInGestureDetector.dart';
 import 'package:deepfake/features/signIn_signUp/presentation/views/widgets/signUpGestureDetecture.dart';
 import 'package:deepfake/features/signIn_signUp/presentation/views/widgets/sign_up_with_google_button.dart';
 import 'package:deepfake/generated/l10n.dart';
@@ -158,10 +159,10 @@ class CustomformsignUp extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     Text(
-                      S.of(context).donthaveaccount,
+                      S.of(context).alreadyHaveAccount,
                       style: const TextStyle(color: Color(0xff0F1D45)),
                     ),
-                    const Signupgesturedetecture(
+                    const SignIngesturedetecture(
                       view: AppRouter.kSignInView,
                     ),
                   ],
