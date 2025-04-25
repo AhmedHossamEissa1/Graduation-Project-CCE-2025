@@ -1,17 +1,15 @@
+import 'package:auto_size_text/auto_size_text.dart';
 import 'package:deepfake/core/utils/constants.dart';
 import 'package:deepfake/core/utils/styles.dart';
 import 'package:deepfake/features/speech_to_speech/data/models/audio_model.dart';
-import 'package:deepfake/features/speech_to_speech/presentation/views/widgets/audio_inner_card.dart';
 import 'package:flutter/material.dart';
 
 class AudioCard extends StatelessWidget {
   const AudioCard({
     super.key,
-    required this.title,
     this.voiceModel,
   });
 
-  final String title;
   final VoiceModel? voiceModel;
 
   @override
@@ -24,31 +22,43 @@ class AudioCard extends StatelessWidget {
         ),
         gradient: isDarkMode ? kGradientCardDarkMode : kGradientCardLightMode,
       ),
-      child: Column(
+      child: Row(
         children: [
-          kSizedBox16,
-          Text(
-            title,
-            // title.split(".")[0],
-            style: Styles.textStyle16Bold,
+          const SizedBox(
+            height: 64,
           ),
           kSizedBox16,
-          Padding(
-            padding: const EdgeInsets.only(left: 8, right: 16),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                AudioInnerCard(voiceModel: voiceModel),
-                // IconButton(
-                //   onPressed: () => onclose(false),
-                //   icon: SvgPicture.asset(Assets.assetsImagesSpeechCancelIcon),
-                // )
-              ],
-            ),
+          AutoSizeText(
+            maxLines: 1,
+            voiceModel == null
+                ? "audio_error"
+                : _getName(voiceModel!.newVoicePath!),
+            // title.split(".")[0],
+            style: Styles.textStyle12,
+            overflow: TextOverflow.ellipsis,
+          ),
+          kSizedBox16,
+          const Padding(
+            padding: EdgeInsets.only(left: 8, right: 16),
+            // child: Row(
+            //   mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            //   children: [
+            //     // AudioInnerCard(voiceModel: voiceModel),
+            //     // IconButton(
+            //     //   onPressed: () => onclose(false),
+            //     //   icon: SvgPicture.asset(Assets.assetsImagesSpeechCancelIcon),
+            //     // )
+            //   ],
+            // ),
           ),
           kSizedBox16,
         ],
       ),
     );
   }
+}
+
+_getName(String path) {
+  final parts = path.split('/');
+  return parts.isNotEmpty ? parts.last : path;
 }

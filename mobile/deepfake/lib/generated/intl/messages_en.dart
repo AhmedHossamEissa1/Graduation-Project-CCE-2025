@@ -69,8 +69,8 @@ class MessageLookup extends MessageLookupByLibrary {
             "Convert Text to Voice With AI"),
         "TextToSpeechHomeCardTitle":
             MessageLookupByLibrary.simpleMessage("Text To Speech"),
-        "UploadWarning":
-            MessageLookupByLibrary.simpleMessage("Upload Audio First"),
+        "UploadWarning": MessageLookupByLibrary.simpleMessage(
+            "Upload Audio First, Press on the Icon to Upload or Record"),
         "Uploading": MessageLookupByLibrary.simpleMessage("Uploading..."),
         "UploadingSuccess":
             MessageLookupByLibrary.simpleMessage("Uploading Success"),
@@ -169,6 +169,8 @@ class MessageLookup extends MessageLookupByLibrary {
             "Are you sure you want to log out?"),
         "termssignup": MessageLookupByLibrary.simpleMessage(
             "I am 13 years of age or older and agree to the terms of the Deepfake Subscriber Agreement and the Deepfake Privacy Policy."),
+        "uploadAgian": MessageLookupByLibrary.simpleMessage(
+            "Upload New or the same Audio again to convert it"),
         "watchVideo": MessageLookupByLibrary.simpleMessage(
             "Learn how to use the app here"),
         "welcometotheAudioDeepfakeChallenge":

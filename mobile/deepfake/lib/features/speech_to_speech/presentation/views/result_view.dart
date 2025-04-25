@@ -5,8 +5,8 @@ import 'package:flutter/material.dart';
 class ResultView extends StatelessWidget {
   final VoiceModel voiceModel;
 
-  const ResultView(
-      {super.key, required this.voiceModel});
+  const ResultView({super.key, required this.voiceModel});
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(

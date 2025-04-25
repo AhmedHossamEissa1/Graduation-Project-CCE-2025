@@ -210,10 +210,10 @@ class S {
     );
   }
 
-  /// `Upload Audio First`
+  /// `Upload Audio First, Press on the Icon to Upload or Record`
   String get UploadWarning {
     return Intl.message(
-      'Upload Audio First',
+      'Upload Audio First, Press on the Icon to Upload or Record',
       name: 'UploadWarning',
       desc: '',
       args: [],
@@ -1055,6 +1055,16 @@ class S {
     return Intl.message(
       'Abo Treka',
       name: 'aboTreka',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Upload New or the same Audio again to convert it`
+  String get uploadAgian {
+    return Intl.message(
+      'Upload New or the same Audio again to convert it',
+      name: 'uploadAgian',
       desc: '',
       args: [],
     );

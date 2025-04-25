@@ -15,7 +15,7 @@
     "Download" : "Download",
     "Warning":  "Oh no!",
     "RecordWarining": "Record Audio First",
-    "UploadWarning": "Upload Audio First",
+    "UploadWarning": "Upload Audio First, Press on the Icon to Upload or Record",
     "PlayOriginalAudio": "Play Original Audio",
     "UploadingSuccess": "Uploading Success",
     "Uploading": "Uploading...",
@@ -99,7 +99,8 @@
   "sery": "Marawan Sery",
   "aboHafeeza": "Abo Hafeza (Akram Hossney)",
   "osta": "Osta Abdo",
-  "aboTreka": "Abo Treka"
+  "aboTreka": "Abo Treka",
+  "uploadAgian": "Upload New or the same Audio again to convert it"
 
 
 

@@ -39,6 +39,9 @@ class _SpeechViewBodyState extends State<SpeechViewBody> {
                     onchanged: (value) {
                       charId = value;
                       log(value.toString());
+                      setState(() {
+                        charId = value;
+                      });
                     },
                   ),
                 ),

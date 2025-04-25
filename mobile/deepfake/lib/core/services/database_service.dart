@@ -5,5 +5,5 @@ abstract class DatabaseService {
       {required String path,
       required FormData formData,
       required bool withMusic,
-      required String character_id});
+      required String characterId});
 }

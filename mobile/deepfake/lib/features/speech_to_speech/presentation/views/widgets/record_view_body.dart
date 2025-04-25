@@ -32,6 +32,9 @@ class _RecordViewBodyState extends State<RecordViewBody> {
                   child: CustomDropdownMenu(
                     onchanged: (value) {
                       characterId = value;
+                      setState(() {
+                        characterId = value;
+                      });
                     },
                   ),
                 ),

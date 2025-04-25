@@ -85,7 +85,7 @@ class _AudioControlsState extends State<AudioControls>
     AudioSource.uri(
       Uri.parse( widget.voiceModel.newVoicePath!),
       tag: MediaItem(
-        id: '2',
+        id: '1',
         title: _extractFileNameFromPath(widget.voiceModel.newVoicePath!),
       ),
     ),
@@ -161,7 +161,6 @@ class _AudioControlsState extends State<AudioControls>
       children: [
         AudioCard(
           voiceModel: widget.voiceModel,
-          title: widget.voiceModel.title,
         ),
         kSizedBox16,
         kSizedBox16,

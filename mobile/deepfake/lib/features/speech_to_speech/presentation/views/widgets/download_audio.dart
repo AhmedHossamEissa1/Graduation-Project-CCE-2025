@@ -1,13 +1,15 @@
+import 'dart:developer';
 import 'dart:io';
-import 'package:flutter/material.dart';
-import 'package:path/path.dart' as p;
-import 'package:path_provider/path_provider.dart';
-import 'package:flutter_svg/svg.dart';
+
+import 'package:deepfake/core/utils/app_images.dart';
+import 'package:deepfake/core/utils/constants.dart';
+import 'package:deepfake/core/utils/styles.dart';
 import 'package:deepfake/features/speech_to_speech/data/models/audio_model.dart';
 import 'package:deepfake/generated/l10n.dart';
-import 'package:deepfake/core/utils/styles.dart';
-import 'package:deepfake/core/utils/constants.dart';
-import 'package:deepfake/core/utils/app_images.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
+import 'package:path/path.dart' as p;
+import 'package:path_provider/path_provider.dart';
 
 class DownloadAudio extends StatelessWidget {
   final VoiceModel voiceModel;
@@ -33,6 +35,7 @@ class DownloadAudio extends StatelessWidget {
               try {
                 // 1) Read the converted file from app directory
                 final inputFile = File(voiceModel.newVoicePath!);
+                log('Input file path: ${voiceModel.newVoicePath}');
                 if (!await inputFile.exists()) {
                   throw Exception('Converted audio not found');
                 }

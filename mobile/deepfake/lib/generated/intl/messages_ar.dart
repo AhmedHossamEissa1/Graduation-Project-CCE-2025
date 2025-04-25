@@ -68,8 +68,8 @@ class MessageLookup extends MessageLookupByLibrary {
             "حول النص الي صوت باستخدان الذكاء الاصطناعي"),
         "TextToSpeechHomeCardTitle":
             MessageLookupByLibrary.simpleMessage("نص الي صوت"),
-        "UploadWarning":
-            MessageLookupByLibrary.simpleMessage("قم برفع الصوت أولاً"),
+        "UploadWarning": MessageLookupByLibrary.simpleMessage(
+            "قم برفع الصوت أولاً ، اضغط على الأيقونة للرفع أو التسجيل"),
         "Uploading": MessageLookupByLibrary.simpleMessage("جاري الرفع..."),
         "UploadingSuccess":
             MessageLookupByLibrary.simpleMessage("تم الرفع بنجاح"),
@@ -168,6 +168,8 @@ class MessageLookup extends MessageLookupByLibrary {
             "هل انت متاكد من انك تريد تسجيل خروج؟"),
         "termssignup": MessageLookupByLibrary.simpleMessage(
             "انا أبلغ من العمر ثلاثة عشر عامًا أو أكثر وأوافق على شروط اتفاقية مشترك التزييف الاصطناعي وسياسة الخصوصية الخاصة بالتزييف الاصطناعي."),
+        "uploadAgian": MessageLookupByLibrary.simpleMessage(
+            "قم برفع صوت جديد أو نفس الصوت مرة أخرى لتحويله"),
         "watchVideo": MessageLookupByLibrary.simpleMessage(
             "تعرف على كيفية استخدام التطبيق هنا"),
         "welcometotheAudioDeepfakeChallenge":

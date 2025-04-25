@@ -7,8 +7,8 @@ import 'package:deepfake/core/services/database_service.dart';
 import 'package:deepfake/core/utils/back_end_endpoints.dart';
 import 'package:dio/dio.dart';
 import 'package:dio_cookie_manager/dio_cookie_manager.dart';
-import 'package:path_provider/path_provider.dart';
 import 'package:path/path.dart' as p;
+import 'package:path_provider/path_provider.dart';
 
 class PostgerlService implements DatabaseService {
   @override
@@ -16,7 +16,7 @@ class PostgerlService implements DatabaseService {
     required String path,
     required FormData formData,
     required bool withMusic,
-    required String character_id,
+    required String characterId,
   }) async {
     final dio = getIt.get<Dio>()
       ..options = BaseOptions(
@@ -31,41 +31,56 @@ class PostgerlService implements DatabaseService {
     dio.interceptors.add(CookieManager(cookieJar));
 
     try {
-      formData.fields.add(MapEntry('character_id', character_id));
+      log('character id: $characterId');
+      final file = await MultipartFile.fromFile(
+        path,
+        filename: p.basename(path),
+      );
+      final formData = FormData.fromMap({
+        'source': file,
+        'character_id': characterId,
+      });
 
-      final Response response;
-      // if (!withMusic) {
-        response = await dio.post<List<int>>(
-          BackEndEndpoints.speechToSpeech,
-          data: formData,
-          options: Options(
-            headers: {
-              'Accept': 'application/octet-stream',
-            },
-           responseType: ResponseType.bytes
-          ),
-        );
+      final response = await dio.post<List<int>>(
+        BackEndEndpoints.speechToSpeech,
+        data: formData,
+        options: Options(
+          headers: {
+            'Accept': 'application/octet-stream',
+          },
+          responseType: ResponseType.bytes,
+        ),
+      );
 
-      // }
+      String? fileName = _getFileNameFromResponse(response) ??
+          'converted_audio_${DateTime.now().millisecondsSinceEpoch}.wav';
 
-      final outputPath = p.join(dir.path, 'output_audio.wav');
+      log('Returned filename: $fileName');
+
+      final outputPath = p.join(dir.path, fileName);
       await File(outputPath).writeAsBytes(response.data!);
-
-
       return outputPath;
     } on DioException catch (e) {
-      log('Error: ${e.message}');
+      log('Dio error: ${e.message}');
       rethrow;
     }
   }
 }
 
-
-      //       // Save the audio file to a local directory
-      //       final audioFilePath = '$path/output_audio.mp3';
-      //       final file = File(audioFilePath);
-      //       await file.writeAsBytes(response.data);
-
-      //       return audioFilePath;
-      //   ),
-      // );
+String? _getFileNameFromResponse(Response response) {
+  try {
+    final contentDisp = response.headers['content-disposition']?.first;
+    if (contentDisp != null) {
+      final filename = contentDisp
+          .split(';')
+          .firstWhere((e) => e.trim().startsWith('filename='))
+          .split('=')[1]
+          .replaceAll('"', '')
+          .trim();
+      return filename.replaceAll(RegExp(r'[^a-zA-Z0-9\-_.]'), '_');
+    }
+  } catch (e) {
+    log('Filename parse error: $e');
+  }
+  return null;
+}

@@ -1,8 +1,10 @@
 import 'package:deepfake/core/utils/app_images.dart';
+import 'package:deepfake/core/utils/entities/user_entity.dart';
 import 'package:deepfake/core/utils/styles.dart';
 import 'package:deepfake/generated/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:hive/hive.dart';
 
 class ProfileDataRow extends StatelessWidget {
   const ProfileDataRow({super.key});
@@ -10,7 +12,6 @@ class ProfileDataRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     double screenWidth = MediaQuery.of(context).size.width;
-
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
@@ -27,42 +28,66 @@ class ProfileDataRow extends StatelessWidget {
                   child: Image.asset(Assets.assetsImagesAboutAhmedHossam),
                 ),
                 Positioned(
-                    bottom: 0, // Adjust positioning
-                    right: 0, // Adjust positioning
-                    child: CircleAvatar(
-                      radius: 14, // Adjust size for the icon container
-                      backgroundColor: Colors.white,
-                      child: GestureDetector(
-                        onTap: () {},
-                        child: SvgPicture.asset(Assets.assetsImagesEdit),
-                      ),
-                    )),
+                  bottom: 0,
+                  right: 0,
+                  child: CircleAvatar(
+                    radius: 14,
+                    backgroundColor: Colors.white,
+                    child: GestureDetector(
+                      onTap: () {},
+                      child: SvgPicture.asset(Assets.assetsImagesEdit),
+                    ),
+                  ),
+                ),
               ],
             ),
             SizedBox(
               width: screenWidth * 0.06,
             ),
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  "Ahmed Hossam",
-                  style:
-                      Styles.textStyle16.copyWith(fontWeight: FontWeight.w400),
-                ),
-                Text(
-                  S.of(context).egypt,
-                  style: Styles.textStyle16.copyWith(
-                    fontWeight: FontWeight.w400,
-                  ),
-                ),
-              ],
+            FutureBuilder<String>(
+              future: getUserData(),
+              builder: (context, snapshot) {
+                // Display loading indicator while waiting
+                if (snapshot.connectionState == ConnectionState.waiting) {
+                  return Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        "Loading...",
+                        style: Styles.textStyle16
+                            .copyWith(fontWeight: FontWeight.w400),
+                      ),
+                      Text(
+                        S.of(context).egypt,
+                        style: Styles.textStyle16.copyWith(
+                          fontWeight: FontWeight.w400,
+                        ),
+                      ),
+                    ],
+                  );
+                }
+
+                // Display name if data is available
+                return Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      snapshot.data ?? "User",
+                      style: Styles.textStyle16
+                          .copyWith(fontWeight: FontWeight.w400),
+                    ),
+                    Text(
+                      S.of(context).egypt,
+                      style: Styles.textStyle16.copyWith(
+                        fontWeight: FontWeight.w400,
+                      ),
+                    ),
+                  ],
+                );
+              },
             ),
           ],
         ),
-        // SizedBox(
-        //   width: screenWidth * 0.2,
-        // ),
         GestureDetector(
           onTap: () {},
           child: IconButton(
@@ -74,5 +99,12 @@ class ProfileDataRow extends StatelessWidget {
         ),
       ],
     );
+  }
+
+  Future<String> getUserData() async {
+    var box = await Hive.openBox<UserEntity>('userBox');
+    String firstName = box.get('user')?.firstName ?? "";
+    String lastName = box.get('user')?.lastName ?? "";
+    return "$firstName $lastName".trim();
   }
 }
