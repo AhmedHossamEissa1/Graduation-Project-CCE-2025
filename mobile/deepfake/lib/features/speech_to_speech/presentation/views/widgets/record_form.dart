@@ -53,38 +53,37 @@ class RecordForm extends StatelessWidget {
               },
             ),
             kSizedBox73,
-            kSizedBox73,
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            const Row(
+              mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                const RecordPlayControls(),
+                RecordPlayControls(),
                 Column(
-                  children: [
-                    CustomSubmitButtonRecording(
-                      characterId:characterId, 
-                      text: S.of(context).convert_without_music,
-                      onPressed: () async {
-                        await BlocProvider.of<RecordingCubit>(context)
-                            .stopRecording();
-                        //  await BlocProvider.of<RecordingCubit>(context).close();
-                      },
-                      color: const Color(0xff61335D),
-                    ),
-                    CustomSubmitButtonRecording(
-                      characterId: characterId,
-                      text: S.of(context).convert_with_music,
-                      isMusic: true,
-                      onPressed: () async {
-                        await BlocProvider.of<RecordingCubit>(context)
-                            .stopRecording();
-                        //  await BlocProvider.of<RecordingCubit>(context).close();
-                      },
-                      color: const Color(0xff61335D),
-                    ),
-                  ],
+                  children: [],
                 )
               ],
             ),
+            CustomSubmitButtonRecording(
+              characterId: characterId,
+              text: S.of(context).convert_without_music,
+              onPressed: () async {
+                await BlocProvider.of<RecordingCubit>(context).stopRecording();
+                //  await BlocProvider.of<RecordingCubit>(context).close();
+              },
+              color: const Color(0xff61335D),
+            ),
+            kSizedBox16,
+            CustomSubmitButtonRecording(
+              characterId: characterId,
+              text: S.of(context).convert_with_music,
+              isMusic: true,
+              onPressed: () async {
+                await BlocProvider.of<RecordingCubit>(context).stopRecording();
+                //  await BlocProvider.of<RecordingCubit>(context).close();
+              },
+              color: const Color(0xff61335D),
+            ),
+            kSizedBox16,
+            kSizedBox16,
           ],
         ),
       ),

@@ -13,7 +13,7 @@ class RecordViewBody extends StatefulWidget {
 }
 
 class _RecordViewBodyState extends State<RecordViewBody> {
-  String characterId = "";
+  String characterId = "1"; // Default character ID
 
   @override
   Widget build(BuildContext context) {

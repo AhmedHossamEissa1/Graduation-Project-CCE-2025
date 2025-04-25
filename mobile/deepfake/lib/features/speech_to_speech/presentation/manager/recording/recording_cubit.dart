@@ -37,8 +37,8 @@ class RecordingCubit extends Cubit<RecordingState> {
     var resutl = await audioRepo.uploadAudio(path, withMusic, characterId);
     resutl.fold((failure) {
       emit(RecordingUploadFailure(errMessage: "Error Uploading Audio"));
-    }, (url) {
-      emit(RecordingUploadSuccess(url: url));
+    }, (audioPath) {
+      emit(RecordingUploadSuccess(audioPath: audioPath));
     });
   }
 

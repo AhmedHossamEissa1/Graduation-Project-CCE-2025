@@ -36,9 +36,9 @@ class RecordingError extends RecordingState {
 class RecordingUploadLoading extends RecordingState {}
 
 class RecordingUploadSuccess extends RecordingState {
-  final String url;
+  final String audioPath;
 
-  RecordingUploadSuccess({required this.url});
+  RecordingUploadSuccess({required this.audioPath});
 }
 
 class RecordingUploadFailure extends RecordingState {
