@@ -23,55 +23,93 @@ export default function Speech() {
   const handleConvert = async (e) => {
     e.preventDefault(); // ✅ Stop the page refresh
 
-    if (mode !== "speech-to-speech") {
-      alert("Conversion only available in speech-to-speech mode.");
-      return;
-    }
-
+    
     if (!audioURL) {
       alert("Audio is missing. Please upload a file.");
       return;
     }
-
+    
     if (!selectedCharacterId) {
       alert("Please select a character.");
       return;
     }
-
-    try {
-      setIsLoading(true); // 👈 Show spinner
-
-      const response = await fetch(audioURL);
-      const blob = await response.blob();
-
-      const formData = new FormData();
-      formData.append("source", blob, "source.wav");
-      formData.append("character_id", selectedCharacterId);
-
-      // const API_URL = "https://f206-35-199-190-41.ngrok-free.app/convert";
-      const API_URL = "http://localhost:4000/speechToSpeech";
-
-      const convertResponse = await fetch(API_URL, {
-        method: "POST",
-        body: formData,
-        credentials: "include",
-      });
-
-      if (!convertResponse.ok) {
-        const errorText = await convertResponse.text();
-        console.error("API error:", errorText);
-        throw new Error("Failed to convert audio: " + errorText);
+    
+    if (mode !== "speech-to-speech") {
+      try {
+        setIsLoading(true); // 👈 Show spinner
+  
+        const response = await fetch(audioURL);
+        const blob = await response.blob();
+  
+        const formData = new FormData();
+        formData.append("music", blob, "input_music.wav");
+        formData.append("character_id", selectedCharacterId);
+        formData.append("mode", mode);
+  
+        // const API_URL = "https://f206-35-199-190-41.ngrok-free.app/convert";
+        const API_URL = "http://localhost:4000/speechToSpeech";
+  
+        const convertResponse = await fetch(API_URL, {
+          method: "POST",
+          body: formData,
+          credentials: "include",
+        });
+  
+        if (!convertResponse.ok) {
+          const errorText = await convertResponse.text();
+          console.error("API error:", errorText);
+          throw new Error("Failed to convert audio: " + errorText);
+        }
+  
+        const convertedBlob = await convertResponse.blob();
+        const convertedUrl = URL.createObjectURL(convertedBlob);
+  
+        setConvertedAudioURL(convertedUrl); // 🎧 Set audio URL for playback
+      } catch (error) {
+        console.error("Conversion error:", error);
+        alert("An error occurred during conversion.");
+      } finally {
+        setIsLoading(false); // ✅ Hide spinner no matter what
       }
+    }
 
-      const convertedBlob = await convertResponse.blob();
-      const convertedUrl = URL.createObjectURL(convertedBlob);
-
-      setConvertedAudioURL(convertedUrl); // 🎧 Set audio URL for playback
-    } catch (error) {
-      console.error("Conversion error:", error);
-      alert("An error occurred during conversion.");
-    } finally {
-      setIsLoading(false); // ✅ Hide spinner no matter what
+    else{
+      try {
+        setIsLoading(true); // 👈 Show spinner
+  
+        const response = await fetch(audioURL);
+        const blob = await response.blob();
+  
+        const formData = new FormData();
+        formData.append("source", blob, "source.wav");
+        formData.append("character_id", selectedCharacterId);
+        formData.append("mode", mode);
+  
+        // const API_URL = "https://f206-35-199-190-41.ngrok-free.app/convert";
+        const API_URL = "http://localhost:4000/speechToSpeech";
+  
+        const convertResponse = await fetch(API_URL, {
+          method: "POST",
+          body: formData,
+          credentials: "include",
+        });
+  
+        if (!convertResponse.ok) {
+          const errorText = await convertResponse.text();
+          console.error("API error:", errorText);
+          throw new Error("Failed to convert audio: " + errorText);
+        }
+  
+        const convertedBlob = await convertResponse.blob();
+        const convertedUrl = URL.createObjectURL(convertedBlob);
+  
+        setConvertedAudioURL(convertedUrl); // 🎧 Set audio URL for playback
+      } catch (error) {
+        console.error("Conversion error:", error);
+        alert("An error occurred during conversion.");
+      } finally {
+        setIsLoading(false); // ✅ Hide spinner no matter what
+      }
     }
   };
 
@@ -143,7 +181,7 @@ export default function Speech() {
                     />
                   ) : (
                     <CustomButton
-                      text={t("convert")}
+                      text={t("convertAudio")}
                       handlRegister={handleConvert}
                     />
                   )}

@@ -307,23 +307,32 @@ app.post("/tts", async (req, res) => {
 
 });
 
+// configure multer to accept exactly one file under "source" OR "music"
+const uploadEither = upload.fields([
+    { name: "source", maxCount: 1 },
+    { name: "music",  maxCount: 1 },
+  ]);
 
-
-app.post("/speechToSpeech",upload.single('source'), async (req, res, next) => {
+app.post("/speechToSpeech",uploadEither, async (req, res, next) => {
     try {
         console.log(req.body);
-        console.log(req.file);
-        if (!req.file) {
-            return res.status(400).json({ message: "No audio file uploaded" });
-        }
+        const fileData =
+        req.files.source?.[0]  // when mode==="speech-to-speech"
+        ?? req.files.music?.[0]; // when mode==="speech-to-music"
+    
+      if (!fileData) {
+        return res.status(400).json({ message: "No audio file uploaded" });
+      }
         
 
         // console.log("From Speech to Speech ......",req.user);
-        const filePath = req.file.path;
+        const filePath = fileData.path;
 
         const id = req.user.id;
     
         const character_id = req.body.character_id;
+
+        const mode = req.body.mode;
         // Placeholder: Process the audio file as needed
         console.log("Audio file uploaded:", filePath);
 
@@ -332,30 +341,51 @@ app.post("/speechToSpeech",upload.single('source'), async (req, res, next) => {
         // Read the uploaded file
         const fileStream = fs.createReadStream(filePath);
 
-        // Create a FormData object to send to the Python API
-        const formData = new FormData();
-        formData.append("source", fileStream, req.file.originalname);
-        formData.append("character_id", character_id);
-
-        // NEVER FORGET TO CHANGE THE URL OF THE API EVERY RUN !!!!!!
-        const apiRes = await axios.post(
-          "https://64b9-34-125-43-4.ngrok-free.app/convert",
-          formData,
-          {
-            headers: formData.getHeaders(), // Include headers from FormData
-            responseType: "arraybuffer",
-          }
-        );
-
-        // Clean up the uploaded file if not needed after processing
-        fs.unlinkSync(filePath);
-
+        if (mode == "speech-to-speech"){ // Without Music
+            // Create a FormData object to send to the Python API
+            const formData = new FormData();
+            formData.append("source", fileStream, fileData.originalname);
+            formData.append("character_id", character_id);
+    
+            // NEVER FORGET TO CHANGE THE URL OF THE API EVERY RUN !!!!!!
+            const apiRes = await axios.post(
+                "https://64a1-35-197-143-234.ngrok-free.app/convert",
+                formData,
+                {
+                    headers: formData.getHeaders(), // Include headers from FormData
+                    responseType: "arraybuffer",
+                }
+            );
+            
+                res.setHeader('Content-Type', 'audio/wav');
+                res.send(Buffer.from(apiRes.data));  // send the buffered audio
+            }
+            else{
+                // Create a FormData object to send to the Python API
+                const formData = new FormData();
+                formData.append("music", fileStream, fileData.originalname);
+                formData.append("character_id", character_id);
+                
+                // NEVER FORGET TO CHANGE THE URL OF THE API EVERY RUN !!!!!!
+                const apiRes = await axios.post(
+                    "https://b0ad-34-126-150-106.ngrok-free.app/convert_music",
+                    formData,
+                    {
+                        headers: formData.getHeaders(), // Include headers from FormData
+                        responseType: "arraybuffer",
+                    }
+                );
+                res.setHeader('Content-Type', 'audio/wav');
+                res.send(Buffer.from(apiRes.data));  // send the buffered audio
+            }
+            
+            
+            // Clean up the uploaded file if not needed after processing
+            fs.unlinkSync(filePath);
+            
         const result =  await db.query("INSERT INTO converted_audios(user_id, character_id) VALUES($1, $2) RETURNING *;", [id, character_id]);
 
         console.log(result.rows[0]);
-
-        res.setHeader('Content-Type', 'audio/wav');
-        res.send(Buffer.from(apiRes.data));  // send the buffered audio
 
         } catch (error) {
             console.error("Error handling audio file:", error);
