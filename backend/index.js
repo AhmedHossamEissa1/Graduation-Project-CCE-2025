@@ -111,6 +111,7 @@ app.post("/predict", upload.single('audio') ,async(req, res) => {
         const fileName = file[0]
         const audioType = file[1]
         const uploadTime = req.body.uploadTime;
+        console.log(uploadTime);
         const id = req.user.id;
     
         // Placeholder: Process the audio file as needed

@@ -62,6 +62,7 @@ export default function Detection() {
     const formData = new FormData();
     formData.append("audio", selectedFile);
     const uploadDateTime = new Date().toLocaleString();
+    formData.append("uploadTime", uploadDateTime);
 
     fetch(BackendEndPoints.base_url + BackendEndPoints.prediction, {
       method: "POST",
