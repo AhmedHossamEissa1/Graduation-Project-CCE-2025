@@ -105,6 +105,8 @@ class ProfileDataRow extends StatelessWidget {
     var box = await Hive.openBox<UserEntity>('userBox');
     String firstName = box.get('user')?.firstName ?? "";
     String lastName = box.get('user')?.lastName ?? "";
-    return "$firstName $lastName".trim();
+    String capitalize(String s) =>
+        s.isNotEmpty ? '${s[0].toUpperCase()}${s.substring(1)}' : s;
+    return "${capitalize(firstName)} ${capitalize(lastName)}".trim();
   }
 }
