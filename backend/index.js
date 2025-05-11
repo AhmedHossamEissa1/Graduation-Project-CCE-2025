@@ -369,12 +369,12 @@ app.post("/speechToSpeech",uploadEither, async (req, res, next) => {
                 
                 // NEVER FORGET TO CHANGE THE URL OF THE API EVERY RUN !!!!!!
                 const apiRes = await axios.post(
-                    "https://b0ad-34-126-150-106.ngrok-free.app/convert_music",
-                    formData,
-                    {
-                        headers: formData.getHeaders(), // Include headers from FormData
-                        responseType: "arraybuffer",
-                    }
+                  "https://cc4f-35-203-142-74.ngrok-free.app/convert_music",
+                  formData,
+                  {
+                    headers: formData.getHeaders(), // Include headers from FormData
+                    responseType: "arraybuffer",
+                  }
                 );
                 res.setHeader('Content-Type', 'audio/wav');
                 res.send(Buffer.from(apiRes.data));  // send the buffered audio

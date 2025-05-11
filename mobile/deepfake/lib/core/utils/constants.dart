@@ -80,3 +80,6 @@ final CustomCardModel kCardUploadRecordModel = CustomCardModel(
       "Record yourself directly from your browser. The AI voice you select will imitate your speaking style, including cadence, vocal range, speed, and intonation.",
   title: "From live audio recording",
 );
+
+const kspeechtospeechMode = "speech-to-speech";
+const kspeechtoMusic = "speech-to-music";
