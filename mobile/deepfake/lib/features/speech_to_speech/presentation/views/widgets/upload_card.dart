@@ -52,7 +52,7 @@ class UploadCards extends StatelessWidget {
                         .convert_with_music, //! handle convert in the cubit (with music)
                     onPressed: () async {
                       log("with music");
-                      await convertAudiofile(characterId: characterId,state, context, withMusic: true);
+                      await convertAudiofile(state, context, withMusic: true);
                     },
                   ),
                 ),
