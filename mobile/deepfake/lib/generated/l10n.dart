@@ -1079,6 +1079,16 @@ class S {
       args: [],
     );
   }
+
+  /// `Upload File, Problem occurred with Model , Please try again`
+  String get uploadFile {
+    return Intl.message(
+      'Upload File, Problem occurred with Model , Please try again',
+      name: 'uploadFile',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

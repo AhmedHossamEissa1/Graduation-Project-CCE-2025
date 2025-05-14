@@ -101,7 +101,8 @@
   "osta": "Osta Abdo",
   "aboTreka": "Abo Treka",
   "uploadAgian": "Upload New or the same Audio again to convert it",
-  "wait" : "Please Wait, the AI is processing your audio, this may take a few minutes"
+  "wait" : "Please Wait, the AI is processing your audio, this may take a few minutes",
+  "uploadFile": "Upload File, Problem occurred with Model , Please try again"
 
 
 
