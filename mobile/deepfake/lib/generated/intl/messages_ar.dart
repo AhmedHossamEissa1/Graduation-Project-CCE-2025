@@ -170,6 +170,8 @@ class MessageLookup extends MessageLookupByLibrary {
             "انا أبلغ من العمر ثلاثة عشر عامًا أو أكثر وأوافق على شروط اتفاقية مشترك التزييف الاصطناعي وسياسة الخصوصية الخاصة بالتزييف الاصطناعي."),
         "uploadAgian": MessageLookupByLibrary.simpleMessage(
             "قم برفع صوت جديد أو نفس الصوت مرة أخرى لتحويله"),
+        "wait": MessageLookupByLibrary.simpleMessage(
+            "يرجى الانتظار، الذكاء الاصطناعي يقوم بمعالجة الصوت الخاص بك، قد يستغرق هذا بضع دقائق"),
         "watchVideo": MessageLookupByLibrary.simpleMessage(
             "تعرف على كيفية استخدام التطبيق هنا"),
         "welcometotheAudioDeepfakeChallenge":

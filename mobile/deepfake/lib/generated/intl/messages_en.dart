@@ -171,6 +171,8 @@ class MessageLookup extends MessageLookupByLibrary {
             "I am 13 years of age or older and agree to the terms of the Deepfake Subscriber Agreement and the Deepfake Privacy Policy."),
         "uploadAgian": MessageLookupByLibrary.simpleMessage(
             "Upload New or the same Audio again to convert it"),
+        "wait": MessageLookupByLibrary.simpleMessage(
+            "Please Wait, the AI is processing your audio, this may take a few minutes"),
         "watchVideo": MessageLookupByLibrary.simpleMessage(
             "Learn how to use the app here"),
         "welcometotheAudioDeepfakeChallenge":

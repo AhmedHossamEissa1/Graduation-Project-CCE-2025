@@ -1,6 +1,7 @@
 import 'dart:developer';
 
 import 'package:deepfake/core/routing/app_router.dart';
+import 'package:deepfake/core/utils/styles.dart';
 import 'package:deepfake/generated/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
@@ -12,6 +13,7 @@ class CustomPopupMenu extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isDarkMode = Theme.of(context).brightness == Brightness.dark;
     return PopupMenuButton<int>(
       offset: const Offset(12, 45),
       icon: const Icon(
@@ -28,7 +30,12 @@ class CustomPopupMenu extends StatelessWidget {
           value: 0,
           child: ListTile(
             leading: const Icon(Icons.music_note, color: Colors.black),
-            title: Text(S.of(context).DetectionHomeCardTitle),
+            title: Text(
+              S.of(context).DetectionHomeCardTitle,
+              style: Styles.textStyle12.copyWith(
+                color: isDarkMode ? Colors.black : Colors.white,
+              ),
+            ),
           ),
         ),
         PopupMenuItem(

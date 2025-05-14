@@ -2,6 +2,8 @@ import 'dart:developer';
 
 import 'package:deepfake/core/routing/app_router.dart';
 import 'package:deepfake/core/utils/constants.dart';
+import 'package:deepfake/core/utils/helper/build_error_bar.dart';
+import 'package:deepfake/core/utils/helper/build_success_snackbar.dart';
 import 'package:deepfake/core/utils/helper/convert_audio_file.dart';
 import 'package:deepfake/core/utils/helper/get_cards.dart';
 import 'package:deepfake/core/widgets/custom_buttons.dart';
@@ -38,9 +40,9 @@ class UploadCards extends StatelessWidget {
                   cardModel: getCardSpeechUploadModel(context),
                   customButton: CustomButton(
                     onPressed: () async {
-                      log("without music");
-                      log("characterId when I press convert: $characterId");
-                      
+                      // log("without music");
+                      // log("characterId when I press convert: $characterId");
+                      buildSucessSnackBar(context, S.of(context).wait,color: kWarningColor);
                       await convertAudiofile(state, context,
                           characterId: characterId); // ! handle without music
                     },
@@ -52,6 +54,8 @@ class UploadCards extends StatelessWidget {
                         .convert_with_music, //! handle convert in the cubit (with music)
                     onPressed: () async {
                       log("with music");
+                    buildSucessSnackBar(context, S.of(context).wait,
+                          color: kWarningColor);
                       await convertAudiofile(state, context, withMusic: true);
                     },
                   ),

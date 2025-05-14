@@ -1,6 +1,7 @@
 import 'dart:developer';
 
 import 'package:deepfake/core/utils/constants.dart';
+import 'package:deepfake/core/utils/helper/build_success_snackbar.dart';
 import 'package:deepfake/core/utils/helper/upload_audio_from_recording_page.dart';
 import 'package:deepfake/core/utils/styles.dart';
 import 'package:deepfake/core/widgets/custom_scaffold_massegnger.dart';
@@ -72,6 +73,8 @@ class CustomSubmitButtonRecording extends StatelessWidget {
                   // Navigate to the next screen
                   if (context.mounted) {
                     // log("hsahjdaskfjdd");
+                buildSucessSnackBar(context, S.of(context).wait,
+                        color: kWarningColor);
                     await uploadAudioFromRecordingPage(
                         filePath, cubit, context, isMusic, characterId);
                   }

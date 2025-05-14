@@ -1069,6 +1069,16 @@ class S {
       args: [],
     );
   }
+
+  /// `Please Wait, the AI is processing your audio, this may take a few minutes`
+  String get wait {
+    return Intl.message(
+      'Please Wait, the AI is processing your audio, this may take a few minutes',
+      name: 'wait',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {
