@@ -12,9 +12,7 @@ import 'package:deepfake/generated/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-
 import 'package:hive/hive.dart';
-import 'package:deepfake/core/utils/models/user_model/user_model.dart';
 
 class HomeViewBody extends StatelessWidget {
   const HomeViewBody({super.key});
@@ -74,12 +72,6 @@ class HomeViewBody extends StatelessWidget {
             img: Assets.assetsImagesSpeak,
             title: S.of(context).SpeechToSpeechHomeCardTitle,
             description: S.of(context).SpeechToSpeechHomeCardDescription,
-          ),
-          CustomHomeCard(
-            onTap: () => verifyAuth(context, AppRouter.kSpeechToTextView),
-            img: Assets.assetsImagesSpeak,
-            title: S.of(context).speech_to_text,
-            description: S.of(context).speech_to_text_description,
           ),
           CustomHomeCard(
             onTap: () => verifyAuth(context, AppRouter.kTextToSpeech),
