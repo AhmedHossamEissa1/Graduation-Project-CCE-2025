@@ -16,7 +16,7 @@ class RecordViewBodyBlocConsumer extends StatelessWidget {
     return BlocConsumer<RecordingCubit, RecordingState>(
       listener: (context, state) {
         if (state is RecordingUploadSuccess) {
-          buildSucessSnackBar(context, "sucess");
+          buildSuccessSnackBar(context, "success");
         }
         if (state is RecordingUploadFailure) {
           buildErrorBar(context, state.errMessage);

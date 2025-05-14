@@ -11,10 +11,19 @@ class RecordButtonBody extends StatelessWidget {
   final String text;
   @override
   Widget build(BuildContext context) {
+    final isDarkMode = Theme.of(context).brightness == Brightness.dark;
     return Row(
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
-        SvgPicture.asset(Assets.assetsImagesSpeechLiveRecord),
+        SvgPicture.asset(
+          Assets.assetsImagesSpeechLiveRecord,
+          colorFilter: isDarkMode
+              ? const ColorFilter.mode(
+                  Color(0xff0F1D45),
+                  BlendMode.srcIn,
+                )
+              : null,
+        ),
         const SizedBox(
           width: 8,
         ),

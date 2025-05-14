@@ -7,24 +7,22 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
-
-
-Future<void> convertAudiofile(UploadingState state, BuildContext context,
+Future<void> convertAudioFile(UploadingState state, BuildContext context,
     {bool withMusic = false, characterId}) async {
   var argument = uploadingLocalAudio(state, context);
   log("characterId: $characterId");
   log("argument.voiceModel.newVoicePath: ${argument.voiceModel.newVoicePath}");
   log("argument.voiceModel.originalPath: ${argument.voiceModel.originalPath}");
 
-    if (argument.voiceModel.title != "" &&
-        argument.voiceModel.originalPath != "") {
-      await context.read<UploadingCubit>().uploadAudioToModel(
-          path: argument.voiceModel.originalPath,
-          cardId: "card2",
-          withMusic: withMusic,
-          characterId: characterId);
-    }
-  
+  if (argument.voiceModel.title != "" &&
+      argument.voiceModel.originalPath != "") {
+    await context.read<UploadingCubit>().uploadAudioToModel(
+        path: argument.voiceModel.originalPath,
+        cardId: "card2",
+        withMusic: withMusic,
+        characterId: characterId);
+  }
+
   final currentState = context.read<UploadingCubit>().state;
   if (currentState is UploadSuccessToModel) {
     String filePath = currentState.audioPath;

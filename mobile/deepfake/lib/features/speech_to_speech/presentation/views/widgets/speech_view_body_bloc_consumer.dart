@@ -17,7 +17,7 @@ class SpeechViewBodyBlocConsumer extends StatelessWidget {
     return BlocConsumer<UploadingCubit, UploadingState>(
       listener: (context, state) {
         if (state is UploadSuccessToModel) {
-          buildSucessSnackBar(context, "sucess");
+          buildSuccessSnackBar(context, "success");
         }
         if (state is UploadFailureToModel) {
           buildErrorBar(context, state.errMessage);

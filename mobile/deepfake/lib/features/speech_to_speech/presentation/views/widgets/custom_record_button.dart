@@ -68,7 +68,7 @@ class ButtonBody extends StatelessWidget {
         ),
         child: ElevatedButton(
           style: ElevatedButton.styleFrom(
-            backgroundColor: color, // Set the background color
+            backgroundColor: color,
             elevation: 0, // Disable default elevation to avoid stacking shadows
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(8),

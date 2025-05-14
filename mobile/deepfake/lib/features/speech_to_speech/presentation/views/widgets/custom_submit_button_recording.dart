@@ -23,7 +23,8 @@ class CustomSubmitButtonRecording extends StatelessWidget {
     this.color = kPrimaryColor,
     required this.onPressed,
     required this.text,
-    this.isMusic = false,required this.characterId,
+    this.isMusic = false,
+    required this.characterId,
   });
 
   final List<BoxShadow>? shadows;
@@ -73,7 +74,7 @@ class CustomSubmitButtonRecording extends StatelessWidget {
                   // Navigate to the next screen
                   if (context.mounted) {
                     // log("hsahjdaskfjdd");
-                buildSucessSnackBar(context, S.of(context).wait,
+                    buildSuccessSnackBar(context, S.of(context).wait,
                         color: kWarningColor);
                     await uploadAudioFromRecordingPage(
                         filePath, cubit, context, isMusic, characterId);

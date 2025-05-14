@@ -15,6 +15,7 @@ class RecordForm extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    var isDarkMode = Theme.of(context).brightness == Brightness.dark;
     return Container(
       width: double.infinity,
       decoration: BoxDecoration(
@@ -69,7 +70,9 @@ class RecordForm extends StatelessWidget {
                 await BlocProvider.of<RecordingCubit>(context).stopRecording();
                 //  await BlocProvider.of<RecordingCubit>(context).close();
               },
-              color: const Color(0xff61335D),
+              color: isDarkMode
+                  ? const Color.fromARGB(255, 35, 35, 35)
+                  : const Color(0xff61335D),
             ),
             kSizedBox16,
             CustomSubmitButtonRecording(
@@ -80,7 +83,9 @@ class RecordForm extends StatelessWidget {
                 await BlocProvider.of<RecordingCubit>(context).stopRecording();
                 //  await BlocProvider.of<RecordingCubit>(context).close();
               },
-              color: const Color(0xff61335D),
+              color: isDarkMode
+                  ? const Color.fromARGB(255, 35, 35, 35)
+                  : const Color(0xff61335D),
             ),
             kSizedBox16,
             kSizedBox16,
