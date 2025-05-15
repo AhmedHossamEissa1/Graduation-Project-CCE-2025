@@ -1,0 +1,16 @@
+
+  #snackbar {
+    visibility: hidden;
+    min-width: 600px;
+    background: #810b0b; color: #fff;
+    text-align: center; border-radius: 4px;
+    padding: 12px; position: fixed;
+    bottom: 24px; left: 50%;
+    transform: translateX(-50%);
+    transition: visibility 0s, opacity 0.3s;
+    opacity: 0;
+    font-size: larger;
+  }
+  #snackbar.show {
+    visibility: visible; opacity: 1;
+  }

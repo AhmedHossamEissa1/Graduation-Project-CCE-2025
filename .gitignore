@@ -141,6 +141,7 @@ dist
 /node_modules
 /.pnp
 .pnp.js
+model/venv/
 
 # testing
 /coverage
