@@ -42,7 +42,6 @@ export default function Detection() {
 
     //!write function to get detected voices
     checkAuth();
-
   }, [navigate]);
 
   // Fetch stored voices when authorized
@@ -59,17 +58,18 @@ export default function Detection() {
         if (!response.ok) throw new Error("Failed to fetch stored voices");
         const data = await response.json();
         const normalized = data.map((row) => ({
-        // id: idx,  // or row.some_db_id if you have one
-        fileName: row.file_name,
-        prediction: row.detection_value,
-        confidence: row.confidence_score,
-        date: new Date(row.date).toLocaleString(),
-      }));
+          fileName: row.file_name,
+          prediction: row.detection_value,
+          confidence: row.confidence_score,
+          date: new Date(row.date).toLocaleString(),
+        }));
 
-      setResults(normalized);
-    } catch (error) {
-      console.error(error);
-    }
+        // Sort by date descending
+        normalized.sort((a, b) => new Date(b.date) - new Date(a.date));
+        setResults(normalized);
+      } catch (error) {
+        console.error(error);
+      }
     };
 
     if (isAuthorized) {
@@ -116,7 +116,11 @@ export default function Detection() {
           fileName: selectedFile.name,
           date: uploadDateTime,
         };
-        setResults((prev) => [...prev, newResult]);
+        setResults((prev) => {
+          const updated = [...prev, newResult];
+          // Sort by date descending
+          return updated.sort((a, b) => new Date(b.date) - new Date(a.date));
+        });
       })
       .catch((error) => {
         setResults((prev) => [

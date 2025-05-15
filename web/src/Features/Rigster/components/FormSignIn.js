@@ -1,89 +1,92 @@
-import React, { useState, useRef } from "react";
-import "../styles/sign_in.css";
-import email from "../../../assets/images/email.svg";
-import lock from "../../../assets/images/lock.svg";
-import hide from "../../../assets/images/hide.svg";
+import { useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import QRCode from '../../../assets/images/qr.png'
-import GoogleIcon from '../../../assets/images/google.png' // added by "Nour"
+import email from "../../../assets/images/email.svg";
 import eyeShow from "../../../assets/images/eye_close_up_svgrepo.svg";
+import GoogleIcon from "../../../assets/images/google.png"; // added by "Nour"
+import hide from "../../../assets/images/hide.svg";
+import lock from "../../../assets/images/lock.svg";
+import QRCode from "../../../assets/images/qr.png";
+import "../styles/sign_in.css";
 // eye - close - up - svgrepo - com;
 import { BackendEndPoints } from "../../../core/backend_end_points/backend_end_points";
 
+export default function FromSignIn() {
+  const navigate = useNavigate();
+  const emailRef = useRef(null);
+  const passwordRef = useRef(null);
 
-export default function FromSignIn()
-{
-    const navigate = useNavigate();
-    const emailRef = useRef(null);
-    const passwordRef = useRef(null);
+  const handleSignUp = () => {
+    navigate("/sign-up");
+  };
 
-          const handleSignUp = () => {
-            navigate("/sign-up");
-          };
+  const handleGoogleLogin = () => {
+    window.location.href = "http://localhost:4000/google"; // Redirect to backend OAuth route
+  };
 
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    const formData = new FormData(e.target);
 
-          const handleGoogleLogin = () => {
-            window.location.href = "http://localhost:4000/google"; // Redirect to backend OAuth route
-          };
+    const emailValue = formData.get("email")?.trim();
+    const password = formData.get("password")?.trim();
 
-          const handleSubmit = async (e) => {
-            e.preventDefault();
-            const formData = new FormData(e.target);
-        
-            try
-            {
-              const response = await fetch(BackendEndPoints.base_url + BackendEndPoints.sign_in, {
-                method: "POST",
-                headers: {
-                  "Content-Type": "application/x-www-form-urlencoded",
-                },
-                credentials: "include",
-                body: new URLSearchParams(formData),
+    // Email regex (simple version)
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+    if (!emailValue || !emailRegex.test(emailValue)) {
+      alert("Please enter a valid email address.");
+      if (emailRef.current) emailRef.current.value = "";
+      return;
+    }
+    if (!password || password.length < 6) {
+      alert("Password is required and should be at least 6 characters.");
+      if (passwordRef.current) passwordRef.current.value = "";
+      return;
+    }
 
-                
-              });
+    try {
+      const response = await fetch(
+        BackendEndPoints.base_url + BackendEndPoints.sign_in,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/x-www-form-urlencoded",
+          },
+          credentials: "include",
+          body: new URLSearchParams(formData),
+        }
+      );
 
-              if (response.ok) {
-                // Status code is in the range 200–299
-                const result = await response.text();
-                console.log("Success:", result);
-                alert(result);
-                navigate("/");
-              } else {
-                // Handle errors (status code outside 200–299)
-                console.error("Error:", response.status, response.statusText);
-                const errorMessage = await response.text();
-                console.error("Server Message:", errorMessage);
-                alert(errorMessage);
+      if (response.ok) {
+        const result = await response.text();
+        console.log("Success:", result);
+        alert(result);
+        navigate("/");
+      } else {
+        console.error("Error:", response.status, response.statusText);
+        const errorMessage = await response.text();
+        console.error("Server Message:", errorMessage);
+        alert(errorMessage);
 
-                // Clear the input fields
-                if (emailRef.current) emailRef.current.value = "";
-                if (passwordRef.current) passwordRef.current.value = "";
-              }
+        // Clear the input fields
+        if (emailRef.current) emailRef.current.value = "";
+        if (passwordRef.current) passwordRef.current.value = "";
+      }
+    } catch (error) {
+      console.error("Error during fetch:", error);
+      alert(
+        "An error occurred. Please try again, check your internet connection."
+      );
+      return;
+    }
+  };
 
-            }catch (error) {
-              console.error("Error during fetch:", error);
-              alert("An error occurred. Please try again, check your internet connection.");
-              return;
-            }
-        
-            // const result = await response.text();
-            // console.log(result);
-                    // Check the status code
-
-        };
-    
   const [showPassword, setShowPassword] = useState(false);
 
   // Toggle password visibility
   const togglePasswordVisibility = () => {
     setShowPassword(!showPassword);
   };
-
-
-
-
 
   return (
     <div className="signup">
@@ -140,7 +143,7 @@ export default function FromSignIn()
             </div>
 
             <button class="submit-button">Continue</button>
-            <button class="submit-button" onClick={handleGoogleLogin}> 
+            <button class="submit-button" onClick={handleGoogleLogin}>
               <img src={GoogleIcon} alt="Google Icon" class="icon" />
               Login With Google
             </button>

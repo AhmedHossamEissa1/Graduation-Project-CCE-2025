@@ -1,17 +1,15 @@
-import React, { useState, useRef } from "react";
+import { useRef, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import email from "../../../assets/images/email.svg";
+import GoogleIcon from "../../../assets/images/google.png"; // added by "Nour"
 import hide from "../../../assets/images/hide.svg";
 import lock from "../../../assets/images/lock.svg";
 import unhide from "../../../assets/images/unhide.png";
-import GoogleIcon from '../../../assets/images/google.png' // added by "Nour"
-import "../styles/sign_up.css";
-import { useNavigate } from "react-router-dom";
-import countries from "./countries";
 import { BackendEndPoints } from "../../../core/backend_end_points/backend_end_points";
-
+import "../styles/sign_up.css";
+import countries from "./countries";
 
 export default function FormSignUp() {
-  
   const navigate = useNavigate();
   const firstNameRef = useRef(null);
   const lastNameRef = useRef(null);
@@ -31,8 +29,43 @@ export default function FormSignUp() {
     e.preventDefault();
     const formData = new FormData(e.target);
 
-    try
-    {
+    // Frontend validation
+    const firstName = formData.get("first-name")?.trim();
+    const lastName = formData.get("last-name")?.trim();
+    const emailValue = formData.get("email")?.trim();
+    const password = formData.get("password")?.trim();
+    const country = formData.get("country");
+    const accepted = formData.get("check");
+
+    // Email regex (simple version)
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!firstName) {
+      alert("First name is required.");
+      return;
+    }
+    if (!lastName) {
+      alert("Last name is required.");
+      return;
+    }
+    if (!emailValue || !emailRegex.test(emailValue)) {
+      alert("Please enter a valid email address.");
+      return;
+    }
+    if (!password || password.length < 6) {
+      alert("Password is required and should be at least 6 characters.");
+      return;
+    }
+    if (!country) {
+      alert("Please select your country.");
+      return;
+    }
+    if (!accepted) {
+      alert("You must accept the terms to continue.");
+      return;
+    }
+
+    try {
       const response = await fetch(
         BackendEndPoints.base_url + BackendEndPoints.sign_up,
         {
@@ -43,44 +76,31 @@ export default function FormSignUp() {
           body: new URLSearchParams(formData),
           credentials: "include",
         }
-
       );
-          // Check the status code
-      if (response.ok)
-      {
-        // Status code is in the range 200–299
+      if (response.ok) {
         const result = await response.text();
         console.log("Success:", result);
         navigate("/");
-      } else
-      {
-        // Handle errors (status code outside 200–299)
+      } else {
         console.error("Error:", response.status, response.statusText);
         const errorMessage = await response.text();
         console.error("Server Message:", errorMessage);
         alert(errorMessage);
       }
-
     } catch (error) {
       console.error("Error:", error);
-      alert("An error occurred while processing your request, check your internet connection.");
+      alert(
+        "An error occurred while processing your request, check your internet connection."
+      );
       return;
     }
 
-    // const result = await response.text();
-    // console.log(result);
-
-
-      
-      // Clear the input fields
-      if (firstNameRef.current) firstNameRef.current.value= "";
-      if (lastNameRef.current) lastNameRef.current.value= "";
-      if (emailRef.current) emailRef.current.value = "";
-      if (passwordRef.current) passwordRef.current.value = "";
-    
+    // Clear the input fields
+    if (firstNameRef.current) firstNameRef.current.value = "";
+    if (lastNameRef.current) lastNameRef.current.value = "";
+    if (emailRef.current) emailRef.current.value = "";
+    if (passwordRef.current) passwordRef.current.value = "";
   };
-
-
 
   // Toggle password visibility
   const togglePasswordVisibility = () => {
@@ -91,8 +111,7 @@ export default function FormSignUp() {
     <div className="signup">
       <form onSubmit={handleSubmit} className="signup-form">
         <div className="signup-container">
-        
-            <div className="input-container">
+          <div className="input-container">
             <label htmlFor="first-name" className="floating-label">
               First Name<span>*</span>
             </label>
@@ -108,19 +127,19 @@ export default function FormSignUp() {
           </div>
 
           <div className="input-container">
-          <label htmlFor="Last-name" className="floating-label">
-            Last Name<span>*</span>
-          </label>
-          <div className="input-with-icon">
-            <input
-              type="text"
-              id="last-name"
-              name="last-name"
-              placeholder="Enter your Last Name"
-              ref={lastNameRef}
-            />
+            <label htmlFor="Last-name" className="floating-label">
+              Last Name<span>*</span>
+            </label>
+            <div className="input-with-icon">
+              <input
+                type="text"
+                id="last-name"
+                name="last-name"
+                placeholder="Enter your Last Name"
+                ref={lastNameRef}
+              />
+            </div>
           </div>
-        </div>
 
           <div className="input-container">
             <label htmlFor="email" className="floating-label">
@@ -176,7 +195,7 @@ export default function FormSignUp() {
             </label>
             <select id="country" name="country" defaultValue="">
               <option value="" disabled>
-              Select your country
+                Select your country
               </option>
               {countries.map((country) => (
                 <option key={country} value={country}>
@@ -187,7 +206,12 @@ export default function FormSignUp() {
           </div>
 
           <div className="checkbox-container">
-            <input type="checkbox" id="terms" name="check" value="accepted"></input>
+            <input
+              type="checkbox"
+              id="terms"
+              name="check"
+              value="accepted"
+            ></input>
             <label htmlFor="terms">
               "I Am 13 Years Of Age Or Older And Agree To The Terms Of The Steam
               Subscriber Agreement And The Valve Privacy Policy."
@@ -195,18 +219,17 @@ export default function FormSignUp() {
           </div>
 
           <button className="submit-button">Continue</button>
-          <button class="submit-button" onClick={handleGoogleSingUp}> 
+          <button class="submit-button" onClick={handleGoogleSingUp}>
             <img src={GoogleIcon} alt="Google Icon" class="icon" />
-              Sign Up With Google
+            Sign Up With Google
           </button>
 
-
           <div className="goto-signup">
-              Already Have an account?{" "}
-              <span onClick={handleSignIn} style={{ cursor: "pointer" }}>
-                Sign In
-              </span>
-            </div>
+            Already Have an account?{" "}
+            <span onClick={handleSignIn} style={{ cursor: "pointer" }}>
+              Sign In
+            </span>
+          </div>
         </div>
       </form>
     </div>
