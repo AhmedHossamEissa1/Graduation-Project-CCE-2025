@@ -2,11 +2,11 @@ import 'dart:developer';
 
 import 'package:deepfake/core/routing/app_router.dart';
 import 'package:deepfake/core/utils/constants.dart';
+import 'package:deepfake/core/utils/helper/build_success_snackbar.dart';
 import 'package:deepfake/core/utils/helper/convert_audio_file.dart';
 import 'package:deepfake/core/utils/helper/get_cards.dart';
 import 'package:deepfake/core/widgets/custom_buttons.dart';
 import 'package:deepfake/core/widgets/custom_card.dart';
-import 'package:deepfake/features/speech_to_speech/data/models/audio_model.dart';
 import 'package:deepfake/features/speech_to_speech/presentation/manager/uploading/uploading_cubit.dart';
 import 'package:deepfake/generated/l10n.dart';
 import 'package:flutter/material.dart';
@@ -38,10 +38,11 @@ class UploadCards extends StatelessWidget {
                   cardModel: getCardSpeechUploadModel(context),
                   customButton: CustomButton(
                     onPressed: () async {
-                      log("without music");
-                      log("characterId when I press convert: $characterId");
-                      
-                      await convertAudiofile(state, context,
+                      // log("without music");
+                      // log("characterId when I press convert: $characterId");
+                      buildSuccessSnackBar(context, S.of(context).wait,
+                          color: kWarningColor);
+                      await convertAudioFile(state, context,
                           characterId: characterId); // ! handle without music
                     },
                     text: S.of(context).Convert,
@@ -52,7 +53,9 @@ class UploadCards extends StatelessWidget {
                         .convert_with_music, //! handle convert in the cubit (with music)
                     onPressed: () async {
                       log("with music");
-                      await convertAudiofile(state, context, withMusic: true);
+                      buildSuccessSnackBar(context, S.of(context).wait,
+                          color: kWarningColor);
+                      await convertAudioFile(state, context, withMusic: true);
                     },
                   ),
                 ),

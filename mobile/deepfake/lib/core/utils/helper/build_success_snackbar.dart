@@ -1,10 +1,11 @@
 import 'package:deepfake/core/utils/styles.dart';
 import 'package:flutter/material.dart';
 
-void buildSucessSnackBar(BuildContext context, String text) {
+void buildSuccessSnackBar(BuildContext context, String text,
+    {Color color = Colors.green}) {
   ScaffoldMessenger.of(context).showSnackBar(
     SnackBar(
-      backgroundColor: const Color(0xff2D6A4F),
+      backgroundColor: color,
       content: Text(
         text,
         style: Styles.textStyle16Bold,

@@ -28,6 +28,7 @@ const kDisabledColor = Color(0xffA8A8A8);
 const kAbledColor = Color(0xffF8F8F8);
 const kTextSoundColor = Color(0xff464646);
 const kedgesRegestration = Color(0xff0F1D45);
+const kWarningColor = Color(0x00ff9966);
 
 //gradients
 const kGradientCardLightMode = LinearGradient(
@@ -80,3 +81,5 @@ final CustomCardModel kCardUploadRecordModel = CustomCardModel(
       "Record yourself directly from your browser. The AI voice you select will imitate your speaking style, including cadence, vocal range, speed, and intonation.",
   title: "From live audio recording",
 );
+const kspeechtospeechMode = "speech-to-speech";
+const kspeechtoMusic = "speech-to-music";

@@ -13,11 +13,10 @@
 
 
 <uses-permission android:name="android.permission.READ_MEDIA_AUDIO"/>
-
     <application
-     android:requestLegacyExternalStorage="true"
+         android:requestLegacyExternalStorage="true"
     android:enableOnBackInvokedCallback="true"
-        android:label="Deep Fake"
+        android:label="deepfake"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity
@@ -59,7 +58,7 @@
             <data android:mimeType="text/plain"/>
         </intent>
     </queries>
-    <queries>
+        <queries>
     <intent>
         <action android:name="android.speech.RecognitionService" />
     </intent>

@@ -36,7 +36,6 @@ abstract class AppRouter {
   static const kRecordView = '/recordView';
   static const kTextToSpeech = '/textToSpeech';
   static const kSplashView = '/splashView';
-  static const kSpeechToTextView = '/speechToTextView';
 
   static final router = GoRouter(
     initialLocation: kSignInView, // default start
@@ -118,11 +117,7 @@ abstract class AppRouter {
         path: kProfileView,
         builder: (context, state) => const ProfileView(),
       ),
-      // GoRoute(
-      //   path: kSpeechToTextView,
-      //   builder: (context, state) =>
-      //       const SpeechToTextView(), // default for splash screen
-      // ),
+
     ],
   );
 }

@@ -5,6 +5,7 @@ import 'dart:io';
 import 'package:bloc/bloc.dart';
 import 'package:deepfake/core/dependency_injection/service_locator.dart';
 import 'package:deepfake/features/speech_to_speech/domain/audio_repo.dart';
+import 'package:deepfake/generated/l10n.dart';
 import 'package:just_audio/just_audio.dart';
 import 'package:meta/meta.dart';
 import 'package:path/path.dart' as p;
@@ -36,7 +37,7 @@ class RecordingCubit extends Cubit<RecordingState> {
 
     var resutl = await audioRepo.uploadAudio(path, withMusic, characterId);
     resutl.fold((failure) {
-      emit(RecordingUploadFailure(errMessage: "Error Uploading Audio"));
+      emit(RecordingUploadFailure(errMessage: S.current.uploadFile));
     }, (audioPath) {
       emit(RecordingUploadSuccess(audioPath: audioPath));
     });

@@ -14,6 +14,7 @@ import multer from "multer";
 import FormData from "form-data";
 
 
+
 const app = express();
 const port = 4000;
 const saltRounds = 10;
@@ -350,12 +351,12 @@ app.post("/speechToSpeech",uploadEither, async (req, res, next) => {
     
             // NEVER FORGET TO CHANGE THE URL OF THE API EVERY RUN !!!!!!
             const apiRes = await axios.post(
-                "https://64a1-35-197-143-234.ngrok-free.app/convert",
-                formData,
-                {
-                    headers: formData.getHeaders(), // Include headers from FormData
-                    responseType: "arraybuffer",
-                }
+              "https://73f5-34-143-163-90.ngrok-free.app/convert",
+              formData,
+              {
+                headers: formData.getHeaders(), // Include headers from FormData
+                responseType: "arraybuffer",
+              }
             );
             
                 res.setHeader('Content-Type', 'audio/wav');
@@ -369,12 +370,12 @@ app.post("/speechToSpeech",uploadEither, async (req, res, next) => {
                 
                 // NEVER FORGET TO CHANGE THE URL OF THE API EVERY RUN !!!!!!
                 const apiRes = await axios.post(
-                    "https://b0ad-34-126-150-106.ngrok-free.app/convert_music",
-                    formData,
-                    {
-                        headers: formData.getHeaders(), // Include headers from FormData
-                        responseType: "arraybuffer",
-                    }
+                  "https://03dc-34-82-144-1.ngrok-free.app/convert_music",
+                  formData,
+                  {
+                    headers: formData.getHeaders(), // Include headers from FormData
+                    responseType: "arraybuffer",
+                  }
                 );
                 res.setHeader('Content-Type', 'audio/wav');
                 res.send(Buffer.from(apiRes.data));  // send the buffered audio

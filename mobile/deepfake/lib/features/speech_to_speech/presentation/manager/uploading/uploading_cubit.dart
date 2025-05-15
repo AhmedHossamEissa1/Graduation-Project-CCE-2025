@@ -4,6 +4,7 @@ import 'package:bloc/bloc.dart';
 import 'package:deepfake/core/utils/helper/pick_audio.dart';
 import 'package:deepfake/features/speech_to_speech/data/models/audio_model.dart';
 import 'package:deepfake/features/speech_to_speech/domain/audio_repo.dart';
+import 'package:deepfake/generated/l10n.dart';
 import 'package:meta/meta.dart';
 
 part 'uploading_state.dart';
@@ -51,7 +52,7 @@ class UploadingCubit extends Cubit<UploadingState> {
 
     var resutl = await audioRepo.uploadAudio(path, withMusic,characterId);
     resutl.fold((failure) {
-      emit(UploadFailureToModel("Error Uploading Audio", cardId));
+      emit(UploadFailureToModel("Error Uploading Audio", S.current.uploadFile));
     }, (audioPath) {
       emit(UploadSuccessToModel(cardId, audioPath: audioPath));
     });
