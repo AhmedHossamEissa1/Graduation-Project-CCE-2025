@@ -109,7 +109,7 @@ export default function TextToSpeech() {
         />
         <div className="button-container">
           <CustomButton
-            text={isLoading ? t("converting") : t("convert")}
+            text={isLoading ? t("converting") : t("convert_tts")}
             handlRegister={handleConvert}
             disabled={isLoading}
           />

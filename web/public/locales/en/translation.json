@@ -26,6 +26,7 @@
   "convert": "Convert Without Music",
   "convertAudio": "Convert",
   "convert_music": "Convert With Music",
+  "convert_tts": "Convert",
   "play": "Play",
   "upload": "Upload...",
   "record": "Record",
