@@ -25,10 +25,10 @@ wav2vec_model = Wav2Vec2ForSequenceClassification.from_pretrained(
 )
 # Path Nour
 # D:\\Graduation Project AI models\\Detection model\\best_wav2vec_model (1).pth
-
+#emad #/home/mohamed/Downloads/Detection model/best_wav2vec_model (1).pth
 #Daktara Path
-#D:\\Detection model\\Detection model\\best_wav2vec_model (1).pth
-wav2vec_model.load_state_dict(torch.load("D:\\Graduation Project AI models\\Detection model\\best_wav2vec_model (1).pth", map_location=device))
+#D:\\Detection model\\Detection model\\best_wav2vec_model (1).pth   
+wav2vec_model.load_state_dict(torch.load("/home/mohamed/Downloads/Detection model/best_wav2vec_model (1).pth", map_location=device))
 wav2vec_model.to(device)
 wav2vec_model.eval()
 
@@ -89,10 +89,11 @@ class CNNModel(torch.nn.Module):
 
 # Daktara Path
 #D:\\Detection model\\Detection model\\best_cnn_model (1).pth
-
+#emad
+#/home/mohamed/Downloads/Detection model/best_cnn_model (1).pth
 # Load CNN model
 cnn_model = CNNModel(num_classes=2)
-cnn_model.load_state_dict(torch.load("D:\\Graduation Project AI models\\Detection model\\best_cnn_model (1).pth", map_location=device))
+cnn_model.load_state_dict(torch.load("/home/mohamed/Downloads/Detection model/best_cnn_model (1).pth", map_location=device))
 cnn_model.to(device)
 cnn_model.eval()
 
