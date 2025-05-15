@@ -31,40 +31,53 @@ export default function FormSignUp() {
     e.preventDefault();
     const formData = new FormData(e.target);
 
-    const response = await fetch(
-      BackendEndPoints.base_url + BackendEndPoints.sign_up,
+    try
+    {
+      const response = await fetch(
+        BackendEndPoints.base_url + BackendEndPoints.sign_up,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/x-www-form-urlencoded",
+          },
+          body: new URLSearchParams(formData),
+          credentials: "include",
+        }
+
+      );
+          // Check the status code
+      if (response.ok)
       {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/x-www-form-urlencoded",
-        },
-        body: new URLSearchParams(formData),
-        credentials: "include",
+        // Status code is in the range 200–299
+        const result = await response.text();
+        console.log("Success:", result);
+        navigate("/");
+      } else
+      {
+        // Handle errors (status code outside 200–299)
+        console.error("Error:", response.status, response.statusText);
+        const errorMessage = await response.text();
+        console.error("Server Message:", errorMessage);
+        alert(errorMessage);
       }
-    );
+
+    } catch (error) {
+      console.error("Error:", error);
+      alert("An error occurred while processing your request, check your internet connection.");
+      return;
+    }
 
     // const result = await response.text();
     // console.log(result);
 
-    // Check the status code
-    if (response.ok) { 
-      // Status code is in the range 200–299
-      const result = await response.text();
-      console.log("Success:", result);
-      navigate("/");
-    } else {
-      // Handle errors (status code outside 200–299)
-      console.error("Error:", response.status, response.statusText);
-      const errorMessage = await response.text();
-      console.error("Server Message:", errorMessage);
-      alert(errorMessage);
+
       
       // Clear the input fields
       if (firstNameRef.current) firstNameRef.current.value= "";
       if (lastNameRef.current) lastNameRef.current.value= "";
       if (emailRef.current) emailRef.current.value = "";
       if (passwordRef.current) passwordRef.current.value = "";
-    }
+    
   };
 
 

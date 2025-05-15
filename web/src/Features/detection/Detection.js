@@ -1,14 +1,14 @@
-import React, { useRef, useState, useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
+import { useNavigate } from "react-router-dom";
 import loadingIndicator from "../../assets/images/loading.svg";
 import upload from "../../assets/images/upload.svg";
+import { BackendEndPoints } from "../../core/backend_end_points/backend_end_points";
 import Card from "./components/CardDetect";
 import DetectionNavBar from "./components/DetectionNavBar";
 import VoiceResults from "./components/VoiceResults";
 import "./styles/body.css";
 import "./styles/card.css";
-import { useTranslation } from "react-i18next";
-import { useNavigate } from "react-router-dom";
-import { BackendEndPoints } from "../../core/backend_end_points/backend_end_points";
 
 export default function Detection() {
   const { t } = useTranslation();
@@ -32,15 +32,44 @@ export default function Detection() {
         }
 
         const data = await response.json();
-        console.log(data)
+        console.log(data);
         setIsAuthorized(true);
       } catch (error) {
         setIsAuthorized(false);
         navigate("/sign-in");
       }
     };
+
+    //!write function to get detected voices
     checkAuth();
+
   }, [navigate]);
+
+  // Fetch stored voices when authorized
+  useEffect(() => {
+    const fetchStoredVoices = async () => {
+      try {
+        const response = await fetch(
+          BackendEndPoints.base_url + BackendEndPoints.prediction,
+          {
+            method: "GET",
+            credentials: "include",
+          }
+        );
+        if (!response.ok) throw new Error("Failed to fetch stored voices");
+        const data = await response.json();
+        // Assuming data is an array of results with the same structure as your results
+        setResults(data);
+      } catch (error) {
+        // Optionally handle error
+        console.error(error);
+      }
+    };
+
+    if (isAuthorized) {
+      fetchStoredVoices();
+    }
+  }, [isAuthorized]);
 
   const handleFileSelect = () => {
     fileInputRef.current.click();
@@ -51,7 +80,7 @@ export default function Detection() {
     if (file) {
       setSelectedFile(file);
       // Clear previous results when new file is selected
-      setResults([]);
+      // setResults([]);
     }
   };
 

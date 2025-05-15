@@ -30,7 +30,7 @@ export default function Speech() {
     }
     
     if (!selectedCharacterId) {
-      alert("Please select a character.");
+      alert(t("selectCharacter"));
       return;
     }
     
@@ -93,20 +93,37 @@ export default function Speech() {
           body: formData,
           credentials: "include",
         });
-  
-        if (!convertResponse.ok) {
-          const errorText = await convertResponse.text();
-          console.error("API error:", errorText);
-          throw new Error("Failed to convert audio: " + errorText);
+        
+        if (convertResponse.status === 500) {
+          alert(t("errorModel"));
+          return;
+        }
+
+        if (!convertResponse.ok)
+        {
+
+            const errorText = await convertResponse.text();
+            console.error("API error:", errorText);
+            throw new Error("Failed to convert audio: " + errorText);
+          
         }
   
         const convertedBlob = await convertResponse.blob();
         const convertedUrl = URL.createObjectURL(convertedBlob);
   
         setConvertedAudioURL(convertedUrl); // 🎧 Set audio URL for playback
-      } catch (error) {
-        console.error("Conversion error:", error);
-        alert("An error occurred during conversion.");
+      } catch (error)
+      {
+        if (error.message.includes("404") || error.message.includes("500")) {
+          alert(t("errorModel"));
+          console.log("Model error:");
+        }
+        else
+        {
+          console.error("Conversion error:", error);
+          alert("An error occurred during conversion.");
+          
+        }
       } finally {
         setIsLoading(false); // ✅ Hide spinner no matter what
       }
@@ -144,10 +161,10 @@ export default function Speech() {
             {audioURL && (
               <div className="audio-playback">
                 <h4 style={{ textAlign: "center", color: "white" }}>
-                  {t("recordering.wav")}
+                  {/* {t("recordering.wav")} */}
                 </h4>
                 <audio controls src={audioURL} />
-                <button
+                <button 
                   className="custom-button"
                   onClick={() => {
                     setAudioURL("");

@@ -28,6 +28,7 @@
   -ms-border-radius:8px ;
   -o-border-radius:8px ;
   max-width:724px;
+  margin-bottom: 10px;
 }
 .first {
     display: flex;

@@ -30,35 +30,48 @@ export default function FromSignIn()
             e.preventDefault();
             const formData = new FormData(e.target);
         
-            const response = await fetch(BackendEndPoints.base_url+BackendEndPoints.sign_in, {
+            try
+            {
+              const response = await fetch(BackendEndPoints.base_url + BackendEndPoints.sign_in, {
                 method: "POST",
                 headers: {
-                    "Content-Type": "application/x-www-form-urlencoded",
+                  "Content-Type": "application/x-www-form-urlencoded",
                 },
                 credentials: "include",
                 body: new URLSearchParams(formData),
-            });
+
+
+                
+              });
+
+              if (response.ok) {
+                // Status code is in the range 200–299
+                const result = await response.text();
+                console.log("Success:", result);
+                alert(result);
+                navigate("/");
+              } else {
+                // Handle errors (status code outside 200–299)
+                console.error("Error:", response.status, response.statusText);
+                const errorMessage = await response.text();
+                console.error("Server Message:", errorMessage);
+                alert(errorMessage);
+
+                // Clear the input fields
+                if (emailRef.current) emailRef.current.value = "";
+                if (passwordRef.current) passwordRef.current.value = "";
+              }
+
+            }catch (error) {
+              console.error("Error during fetch:", error);
+              alert("An error occurred. Please try again, check your internet connection.");
+              return;
+            }
         
             // const result = await response.text();
             // console.log(result);
                     // Check the status code
-        if (response.ok) { 
-          // Status code is in the range 200–299
-          const result = await response.text();
-          console.log("Success:", result);
-          alert(result);
-          navigate("/");
-      } else {
-          // Handle errors (status code outside 200–299)
-          console.error("Error:", response.status, response.statusText);
-          const errorMessage = await response.text();
-          console.error("Server Message:", errorMessage);
-          alert(errorMessage);
-          
-          // Clear the input fields
-          if (emailRef.current) emailRef.current.value = "";
-          if (passwordRef.current) passwordRef.current.value = "";
-      }
+
         };
     
   const [showPassword, setShowPassword] = useState(false);

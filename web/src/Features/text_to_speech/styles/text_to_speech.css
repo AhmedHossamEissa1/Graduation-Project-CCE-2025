@@ -4,10 +4,12 @@
   flex-direction: column;
   gap: 15px;
   margin: 0 10% 50px;
-  align-items: center;
+  /* align-items: center; */
   position: relative; /* For positioning the overlay */
 }
-
+.text-to-speech-container:first-child{
+  width: 80%;
+}
 /* Multiline text area styling */
 .text-to-speech-container textarea {
   width: 100%;

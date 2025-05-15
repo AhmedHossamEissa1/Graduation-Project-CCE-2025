@@ -24,9 +24,9 @@
     gap: 10px;
 }
 .speech-from {
-    border: 1px solid #f8f8f8;
+    /* border: 1px solid #f8f8f8; */
     padding-left: 5px;
-    width: 35%;
+    width: 80%;
 }
 .speech-from img{
     transform: translateY(7px);
@@ -69,6 +69,14 @@ line-height: 100%;
 text-transform: capitalize;
 color: black;
 padding-bottom: 5px;
+}
+
+.audio-playback{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    flex-direction: column;
 }
 
 .cards {

@@ -107,7 +107,13 @@
   "sery": "Marawan Sery",
   "aboHafeeza": "Abo Hafeza (Akram Hossney)",
   "osta": "Osta Abdo",
-  "uploadAnother": "Upload Another Audio"
+  "uploadAnother": "Upload Another Audio",
+  "checkInternetConnection": "Please check your internet connection",
+  "errorModel": "Error connecting to the model, please try again later",
+  "pleaseWait": "Please wait, while converting your audio, this might take a few Minutes!!! ⏳",
+  "pleaseEnterText": "Please Enter Your Text, you can't convert empty text 😒😡",
+  "selectCharacter": "Please Select Character"
+  
 
 
   

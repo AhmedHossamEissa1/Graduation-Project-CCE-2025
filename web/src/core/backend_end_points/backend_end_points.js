@@ -8,4 +8,5 @@ export const BackendEndPoints = {
   sign_in: "/signin",
   sign_up: "/signup",
   prediction: "/predict",
+  
 };
