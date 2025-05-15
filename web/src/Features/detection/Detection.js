@@ -50,7 +50,7 @@ export default function Detection() {
     const fetchStoredVoices = async () => {
       try {
         const response = await fetch(
-          BackendEndPoints.base_url + BackendEndPoints.prediction,
+          BackendEndPoints.base_url + BackendEndPoints.getUser_Data,
           {
             method: "GET",
             credentials: "include",
@@ -58,12 +58,18 @@ export default function Detection() {
         );
         if (!response.ok) throw new Error("Failed to fetch stored voices");
         const data = await response.json();
-        // Assuming data is an array of results with the same structure as your results
-        setResults(data);
-      } catch (error) {
-        // Optionally handle error
-        console.error(error);
-      }
+        const normalized = data.map((row) => ({
+        // id: idx,  // or row.some_db_id if you have one
+        fileName: row.file_name,
+        prediction: row.detection_value,
+        confidence: row.confidence_score,
+        date: new Date(row.date).toLocaleString(),
+      }));
+
+      setResults(normalized);
+    } catch (error) {
+      console.error(error);
+    }
     };
 
     if (isAuthorized) {

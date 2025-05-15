@@ -138,10 +138,8 @@ app.post("/predict", upload.single('audio') ,async(req, res) => {
         const result = await db.query("SELECT * FROM detected_audios WHERE file_name = $1 AND user_id = $2;",[fileName, id] );
         if (result.rows.length == 0){
 
-            const database = await db.query("INSERT INTO detected_audios(file_name, audio_data, audio_type, detection_value, date, user_id) VALUES($1, $2, $3, $4, $5, $6)", [fileName, audioData, audioType, response.data.prediction, uploadTime, id] );
+            const database = await db.query("INSERT INTO detected_audios(file_name, audio_data, audio_type, detection_value, date, confidence_score,user_id) VALUES($1, $2, $3, $4, $5, $6, $7)", [fileName, audioData, audioType, response.data.prediction, uploadTime, response.data.confidence_score,id] );
         }
-
-        
 
 
         console.log(response.data);
@@ -152,6 +150,20 @@ app.post("/predict", upload.single('audio') ,async(req, res) => {
             res.status(500).json({ message: "Internal Server Error" });
         }
 });
+
+
+app.get("/userData", async(req,res) => {
+    try {
+        const result = await db.query("SELECT file_name, detection_value, date, confidence_score FROM detected_audios WHERE user_id = $1 ORDER BY date DESC LIMIT(5);", [req.user.id]);
+        console.log(result.rows);
+        return res.json(result.rows);
+
+    } catch (error) {
+        console.log("error");
+        res.status(500).json({message: "Server Error"});
+    }
+});
+
 
 
 // To be Deleted When Flutter Already ADD Sign In and Sign Up

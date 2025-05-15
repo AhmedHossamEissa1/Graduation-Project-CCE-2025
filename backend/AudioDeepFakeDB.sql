@@ -19,6 +19,7 @@ CREATE TABLE detected_audios (
 	audio_type CHAR(5),
 	detection_value real_fake NOT NULL,
 	date TIMESTAMPTZ NOT NULL,
+	confidence_score NUMERIC(3,2) NOT NULL,
 	user_id INTEGER REFERENCES users(id) NOT NULL
 );
 
