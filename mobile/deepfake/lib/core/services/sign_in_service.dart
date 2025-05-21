@@ -1,18 +1,19 @@
-import 'dart:io';
 import 'dart:developer';
+import 'dart:io';
 
 import 'package:cookie_jar/cookie_jar.dart';
 import 'package:deepfake/core/dependency_injection/service_locator.dart';
 import 'package:deepfake/core/routing/app_router.dart';
 import 'package:deepfake/core/utils/back_end_endpoints.dart';
 import 'package:deepfake/core/widgets/custom_scaffold_massegnger.dart';
+import 'package:deepfake/generated/l10n.dart';
 import 'package:dio/dio.dart';
 import 'package:dio_cookie_manager/dio_cookie_manager.dart';
 import 'package:go_router/go_router.dart';
 import 'package:path_provider/path_provider.dart';
 
 class SignInService {
-  void signIn({
+  Future<bool> signIn({
     required context,
     required email,
     required password,
@@ -59,12 +60,18 @@ class SignInService {
           e.type == DioExceptionType.receiveTimeout ||
           e.type == DioExceptionType.connectionError ||
           e.error is SocketException) {
-        customScaffold(context, message: "No internet connection");
+        customScaffold(context, message: S.of(context).noInternet);
+        // customScaffold(context, message: S.of(context).noInternet);
+        return false;
       } else {
-        customScaffold(context, message: "Failed to sign in");
+        // customScaffold(context, message: "Failed to sign in");
+        customScaffold(context, message: S.of(context).checkEmailPassword);
+         return false;
       }
     } catch (e) {
-      customScaffold(context, message: "Something went wrong");
+      customScaffold(context, message: S.of(context).wrong);
+       return false;
     }
+    return true;
   }
 }

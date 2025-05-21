@@ -91,6 +91,8 @@ class MessageLookup extends MessageLookupByLibrary {
                 "Can you identify if this audio is real or fake?"),
         "challengetheAIandtestyourskills": MessageLookupByLibrary.simpleMessage(
             "Challenge the AI and test your skills!?"),
+        "checkEmailPassword": MessageLookupByLibrary.simpleMessage(
+            "Please check your email or password"),
         "clearAll": MessageLookupByLibrary.simpleMessage("Clear All"),
         "confirmLogout": MessageLookupByLibrary.simpleMessage("Confirm Logout"),
         "contactUs": MessageLookupByLibrary.simpleMessage("Contact Us"),
@@ -113,6 +115,10 @@ class MessageLookup extends MessageLookupByLibrary {
         "elda7i7":
             MessageLookupByLibrary.simpleMessage("Eldah7i7 (Ahmed Ghadnour)"),
         "email": MessageLookupByLibrary.simpleMessage("Email"),
+        "emailRequired":
+            MessageLookupByLibrary.simpleMessage("Email is required"),
+        "emailValid": MessageLookupByLibrary.simpleMessage(
+            "Please enter a valid email address"),
         "enterTheText": MessageLookupByLibrary.simpleMessage("Enter The Text"),
         "fake": MessageLookupByLibrary.simpleMessage("Fake!"),
         "fakeButton": MessageLookupByLibrary.simpleMessage("Fake"),
@@ -130,10 +136,18 @@ class MessageLookup extends MessageLookupByLibrary {
         "medhatShalaby": MessageLookupByLibrary.simpleMessage("Medhat Shalaby"),
         "mona": MessageLookupByLibrary.simpleMessage("Mona El-Shazly"),
         "no": MessageLookupByLibrary.simpleMessage("No"),
+        "noInternet": MessageLookupByLibrary.simpleMessage(
+            "No Internet Connection, Please check your internet connection"),
         "not_Authorized":
             MessageLookupByLibrary.simpleMessage("Not Autherized"),
         "osta": MessageLookupByLibrary.simpleMessage("Osta Abdo"),
         "password": MessageLookupByLibrary.simpleMessage("Password"),
+        "passwordLimit": MessageLookupByLibrary.simpleMessage(
+            "Password must have at least one special character (@#\$%^&+=)"),
+        "passwordRequired":
+            MessageLookupByLibrary.simpleMessage("Password is required"),
+        "passwordValid": MessageLookupByLibrary.simpleMessage(
+            "Password must be at least 8 characters long"),
         "paymentMethods":
             MessageLookupByLibrary.simpleMessage("Payment Methods"),
         "phoneNumber": MessageLookupByLibrary.simpleMessage("Phone Number"),
@@ -180,6 +194,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "welcometotheAudioDeepfakeChallenge":
             MessageLookupByLibrary.simpleMessage(
                 "Welcome to the Audio Deepfake Challenge!\n"),
+        "wrong": MessageLookupByLibrary.simpleMessage("Something went wrong"),
         "yes": MessageLookupByLibrary.simpleMessage("Yes")
       };
 }

@@ -29,15 +29,26 @@ class _CustomformsigninState extends State<Customformsignin> {
   bool isLoading = false;
 
   Future<void> signIn(BuildContext context) async {
+    isLoading = true;
+    setState(() {});
     if (globalKey.currentState!.validate()) {
       final String email = emailController.text.trim();
       final String password = passwordController.text.trim();
 
       SignInService service = SignInService();
-      service.signIn(context: context, email: email, password: password);
+      bool checkLoading =await service.signIn(context: context, email: email, password: password);
       // UserModel? user = await getUser();
       // log(user.toString());
+      if (!checkLoading) {
+        isLoading = false;
+        setState(() {});
+      }else{
+        isLoading = false;
+        setState(() {});
+      } 
     }
+    isLoading = false;
+    setState(() {});
   }
 
   @override

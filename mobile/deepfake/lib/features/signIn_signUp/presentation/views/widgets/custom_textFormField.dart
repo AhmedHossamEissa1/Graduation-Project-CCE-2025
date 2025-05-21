@@ -1,4 +1,5 @@
 import 'package:deepfake/core/utils/constants.dart';
+import 'package:deepfake/generated/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:form_field_validator/form_field_validator.dart';
 
@@ -40,19 +41,19 @@ class _CustomTextFormfieldState extends State<CustomTextFormfield> {
         if (widget.flag! == true) {
           // Password validation
           return MultiValidator([
-            RequiredValidator(errorText: 'Password is required'),
-            MinLengthValidator(8,
-                errorText: 'Password must be at least 8 characters long'),
+            RequiredValidator(errorText: S.of(context).passwordRequired),
+            MinLengthValidator(8, errorText: S.of(context).passwordValid),
             PatternValidator(r'(?=.*?[#?!@$%^&*-])',
-                errorText: 'Password must have at least one special character'),
+                errorText: S.of(context).passwordLimit),
           ])(value);
         } else if (widget.flag! == false) {
           // Email validation
           return MultiValidator([
-            RequiredValidator(errorText: 'Email is required'),
-            EmailValidator(errorText: 'Enter a valid email address'),
+            RequiredValidator(errorText: S.of(context).emailRequired),
+            EmailValidator(errorText: S.of(context).emailValid),
           ])(value);
         }
+        return null;
       },
       decoration: InputDecoration(
         suffixIcon: GestureDetector(

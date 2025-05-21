@@ -102,7 +102,15 @@
   "aboTreka": "Abo Treka",
   "uploadAgian": "Upload New or the same Audio again to convert it",
   "wait" : "Please Wait, the AI is processing your audio, this may take a few minutes",
-  "uploadFile": "Upload File, Problem occurred with Model , Please try again"
+  "uploadFile": "Upload File, Problem occurred with Model , Please try again",
+  "noInternet": "No Internet Connection, Please check your internet connection",
+  "checkEmailPassword": "Please check your email or password",
+  "wrong": "Something went wrong",
+  "emailRequired": "Email is required",
+  "passwordRequired": "Password is required",
+  "emailValid": "Please enter a valid email address",
+  "passwordValid": "Password must be at least 8 characters long",
+  "passwordLimit": "Password must have at least one special character (@#$%^&+=)"
 
 
 

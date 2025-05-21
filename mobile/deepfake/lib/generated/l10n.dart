@@ -1089,6 +1089,86 @@ class S {
       args: [],
     );
   }
+
+  /// `No Internet Connection, Please check your internet connection`
+  String get noInternet {
+    return Intl.message(
+      'No Internet Connection, Please check your internet connection',
+      name: 'noInternet',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Please check your email or password`
+  String get checkEmailPassword {
+    return Intl.message(
+      'Please check your email or password',
+      name: 'checkEmailPassword',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Something went wrong`
+  String get wrong {
+    return Intl.message(
+      'Something went wrong',
+      name: 'wrong',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Email is required`
+  String get emailRequired {
+    return Intl.message(
+      'Email is required',
+      name: 'emailRequired',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Password is required`
+  String get passwordRequired {
+    return Intl.message(
+      'Password is required',
+      name: 'passwordRequired',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Please enter a valid email address`
+  String get emailValid {
+    return Intl.message(
+      'Please enter a valid email address',
+      name: 'emailValid',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Password must be at least 8 characters long`
+  String get passwordValid {
+    return Intl.message(
+      'Password must be at least 8 characters long',
+      name: 'passwordValid',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Password must have at least one special character (@#$%^&+=)`
+  String get passwordLimit {
+    return Intl.message(
+      'Password must have at least one special character (@#\$%^&+=)',
+      name: 'passwordLimit',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

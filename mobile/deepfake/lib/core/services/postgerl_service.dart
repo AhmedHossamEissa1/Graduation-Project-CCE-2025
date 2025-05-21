@@ -2,7 +2,9 @@ import 'dart:developer';
 import 'dart:io';
 
 import 'package:cookie_jar/cookie_jar.dart';
+import 'package:dartz/dartz.dart';
 import 'package:deepfake/core/dependency_injection/service_locator.dart';
+import 'package:deepfake/core/errors/failure.dart';
 import 'package:deepfake/core/services/database_service.dart';
 import 'package:deepfake/core/utils/back_end_endpoints.dart';
 import 'package:deepfake/core/utils/constants.dart';
@@ -13,7 +15,7 @@ import 'package:path_provider/path_provider.dart';
 
 class PostgerlService implements DatabaseService {
   @override
-  Future<String> uploadAudio({
+  Future<Either<ServerFailure, String>> uploadAudio({
     required String path,
     required FormData formData,
     required bool withMusic,
@@ -85,10 +87,10 @@ class PostgerlService implements DatabaseService {
 
       final outputPath = p.join(dir.path, fileName);
       await File(outputPath).writeAsBytes(response.data!);
-      return outputPath;
+      return Right(outputPath);
     } on DioException catch (e) {
       log('Dio error: ${e.message}');
-      rethrow;
+      return Left(ServerFailure(message: e.message ?? 'Unknown error'));
     }
   }
 }

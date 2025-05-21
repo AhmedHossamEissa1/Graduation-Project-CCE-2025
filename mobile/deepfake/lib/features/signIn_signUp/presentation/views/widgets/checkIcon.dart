@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 class CheckIcon extends StatefulWidget {
   final ValueNotifier<bool> controller; // Required controller
 
-  CheckIcon({super.key, required this.controller});
+  const CheckIcon({super.key, required this.controller});
 
   @override
   State<CheckIcon> createState() => _CheckIconState();

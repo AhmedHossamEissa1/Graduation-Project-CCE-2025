@@ -32,8 +32,8 @@ class SignInViewBody extends StatelessWidget {
                 8,
               ),
             ),
-            child: Padding(
-              padding: const EdgeInsets.only(right: 15, left: 15, top: 40),
+            child: const Padding(
+              padding: EdgeInsets.only(right: 15, left: 15, top: 40),
               child: Customformsignin(),
             ),
           )

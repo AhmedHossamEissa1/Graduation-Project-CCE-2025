@@ -90,6 +90,8 @@ class MessageLookup extends MessageLookupByLibrary {
                 "هل يمكنك تحديد ما إذا كان هذا الصوت حقيقيًا أم مزيفًا؟"),
         "challengetheAIandtestyourskills": MessageLookupByLibrary.simpleMessage(
             "تحدي الذكاء الاصطناعي واختبر مهاراتك!؟"),
+        "checkEmailPassword": MessageLookupByLibrary.simpleMessage(
+            "الرجاء التحقق من البريد الإلكتروني أو كلمة المرور"),
         "clearAll": MessageLookupByLibrary.simpleMessage("مسح الكل"),
         "confirmLogout":
             MessageLookupByLibrary.simpleMessage("تاكيد تسجيل الخروج"),
@@ -112,6 +114,10 @@ class MessageLookup extends MessageLookupByLibrary {
         "elGayar": MessageLookupByLibrary.simpleMessage("الجيار"),
         "elda7i7": MessageLookupByLibrary.simpleMessage("الدحيح(أحمد الغدنور)"),
         "email": MessageLookupByLibrary.simpleMessage("البريد الالكتورني"),
+        "emailRequired":
+            MessageLookupByLibrary.simpleMessage("البريد الإلكتروني مطلوب"),
+        "emailValid":
+            MessageLookupByLibrary.simpleMessage("البريد الإلكتروني غير صالح"),
         "enterTheText": MessageLookupByLibrary.simpleMessage("ادخل النص"),
         "fake": MessageLookupByLibrary.simpleMessage("مزور!"),
         "fakeButton": MessageLookupByLibrary.simpleMessage("مزييف"),
@@ -129,9 +135,17 @@ class MessageLookup extends MessageLookupByLibrary {
         "medhatShalaby": MessageLookupByLibrary.simpleMessage("مدحت شلبي"),
         "mona": MessageLookupByLibrary.simpleMessage("منى الشاذلي"),
         "no": MessageLookupByLibrary.simpleMessage("لا"),
+        "noInternet": MessageLookupByLibrary.simpleMessage(
+            "لا يوجد اتصال بالانترنت, يرجى التحقق من اتصالك بالانترنت"),
         "not_Authorized": MessageLookupByLibrary.simpleMessage("غير مصرح"),
         "osta": MessageLookupByLibrary.simpleMessage("الاسطى عبدو"),
         "password": MessageLookupByLibrary.simpleMessage("كلمة المرور"),
+        "passwordLimit": MessageLookupByLibrary.simpleMessage(
+            "يجب أن تحتوي كلمة المرور على حرف خاص واحد على الأقل (@#\$%^&+=)"),
+        "passwordRequired":
+            MessageLookupByLibrary.simpleMessage("كلمة المرور مطلوبة"),
+        "passwordValid": MessageLookupByLibrary.simpleMessage(
+            "كلمة المرور غير صالحة يجب أن تكون 8 أحرف على الأقل"),
         "paymentMethods": MessageLookupByLibrary.simpleMessage("طرق الدفع"),
         "phoneNumber": MessageLookupByLibrary.simpleMessage("الهاتف المحمول"),
         "profile": MessageLookupByLibrary.simpleMessage("الحساب"),
@@ -177,6 +191,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "welcometotheAudioDeepfakeChallenge":
             MessageLookupByLibrary.simpleMessage(
                 "مرحبًا بك في تحدي التزييف الصوتي العميق!\n"),
+        "wrong": MessageLookupByLibrary.simpleMessage("حدث خطأ ما"),
         "yes": MessageLookupByLibrary.simpleMessage("نعم")
       };
 }

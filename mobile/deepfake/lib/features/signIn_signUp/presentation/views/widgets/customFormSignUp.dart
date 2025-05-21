@@ -10,7 +10,6 @@ import 'package:deepfake/features/signIn_signUp/presentation/views/widgets/custo
 import 'package:deepfake/features/signIn_signUp/presentation/views/widgets/emailForm.dart';
 import 'package:deepfake/features/signIn_signUp/presentation/views/widgets/passwordForm.dart';
 import 'package:deepfake/features/signIn_signUp/presentation/views/widgets/signInGestureDetector.dart';
-import 'package:deepfake/features/signIn_signUp/presentation/views/widgets/signUpGestureDetecture.dart';
 import 'package:deepfake/features/signIn_signUp/presentation/views/widgets/sign_up_with_google_button.dart';
 import 'package:deepfake/generated/l10n.dart';
 import 'package:flutter/material.dart';

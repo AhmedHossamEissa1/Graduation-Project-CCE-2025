@@ -20,15 +20,21 @@ class AudioRepoImpl implements AudioRepo {
         filename: b.basename(filePath),
       ),
     });
-try {
+
   log("audio returned from the model in the repo");
   var result = await databaseService.uploadAudio(
       formData: formData, path: filePath, withMusic: withMusic,characterId: character_id);
-  return Right(result);
-} on DioException catch (e) {
-  log('DioException: ${e.message}, Response: ${e.response?.data}, Status: ${e.response?.statusCode}');
-  return Left(ServerFailure(message: e.message.toString()));
+  result.fold(
+    (failure) {
+      log("audio returned from the model in the repo");
+      return Left(failure);
+    },
+    (audio) {
+      log("audio returned from the model in the repo");
+      return Right(audio);
+    },
+  );
+  return result;
 
-    }
   }
 }
