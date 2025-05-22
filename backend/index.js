@@ -164,6 +164,18 @@ app.get("/userData", async(req,res) => {
     }
 });
 
+app.get("/userDataWithAudio", async(req,res) => {
+    try {
+        const result = await db.query("SELECT * FROM detected_audios WHERE user_id = $1 ORDER BY date DESC LIMIT(5);", [req.user.id]);
+        console.log(result.rows);
+        return res.json(result.rows);
+
+    } catch (error) {
+        console.log("error");
+        res.status(500).json({message: "Server Error"});
+    }
+});
+
 
 
 // To be Deleted When Flutter Already ADD Sign In and Sign Up
