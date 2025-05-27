@@ -67,6 +67,7 @@ class _DetectionViewBodyState extends State<DetectionViewBody> {
                     ),
                     SizedBox(height: screenHeight * 0.025),
                     const ResultsClearall(),
+                      //here !!!!
                      DetectionListView(),
                   ],
                 ),
