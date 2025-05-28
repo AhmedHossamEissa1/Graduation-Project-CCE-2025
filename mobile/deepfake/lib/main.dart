@@ -18,7 +18,7 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Hive.initFlutter();
   await setupDependencies();
-  Hive.registerAdapter(UserEntityAdapter());
+  // Hive.registerAdapter(UserEntityAdapter());
 
   setUpServiceLocator();
   Bloc.observer = SimpleBlocObserver();

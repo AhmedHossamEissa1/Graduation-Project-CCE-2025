@@ -28,15 +28,15 @@ class CheckAuthService {
 
     try {
       final response = await dio.get(BackEndEndpoints.checkAuth);
-      log("response status code ${response.statusCode}");
-      log("response data ${response.data}");
+      // log("response status code ${response.statusCode}");
+      // log("response data ${response.data}");
       String jsonString = jsonEncode(response.data);
 
       UserModel userModel = UserModel.fromJson(jsonString);
-      log("user model ${userModel.user?.email}");
+      // log("user model ${userModel.user?.email}");
       UserEntity userEntity = userModel.toEntity(userModel);
-      log("user entity ${userEntity.firstName}");
-       log("Cookies before request: ${await cookieJar.loadForRequest(Uri.parse('http://10.0.2.2:4000'))}");
+      // log("user entity ${userEntity.firstName}");
+      //  log("Cookies before request: ${await cookieJar.loadForRequest(Uri.parse('http://10.0.2.2:4000'))}");
 
       return userEntity;
     } on DioException catch (e) {
