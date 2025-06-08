@@ -1,10 +1,9 @@
-import 'dart:convert';
 import 'package:deepfake/core/utils/entities/user_entity.dart';
 import 'package:deepfake/core/widgets/custom_appbar.dart';
 import 'package:deepfake/features/speech_to_speech/presentation/views/widgets/main_background.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:just_audio/just_audio.dart';
+
 import '../../../../../core/utils/constants.dart';
 import '../../../../../generated/l10n.dart';
 import '../../../../games/presentation/views/widgets/sound_player.dart';
@@ -22,7 +21,6 @@ class TextToSpeechViewBody extends StatefulWidget {
 class _TextToSpeechViewBodyState extends State<TextToSpeechViewBody> {
   final TextEditingController controller = TextEditingController();
   // We'll use our SoundPlayer widget for playback, so we don't need to re-implement player controls here.
-  double _sliderValue = 0.0;
   bool isPlaying = false;
   bool isPressed = false;
   String selectedCharacterId = "1"; // Default character ID
@@ -93,15 +91,19 @@ class _TextToSpeechViewBodyState extends State<TextToSpeechViewBody> {
                                           controller: controller,
                                           maxLines: 10,
                                           decoration: InputDecoration(
-                                            hintText: S.of(context).enterTheText,
-                                            hintStyle: const TextStyle(color: Colors.grey),
+                                            hintText:
+                                                S.of(context).enterTheText,
+                                            hintStyle: const TextStyle(
+                                                color: Colors.grey),
                                             border: InputBorder.none,
                                           ),
                                         ),
                                       ),
                                     ),
                                     Align(
-                                      alignment: Localizations.localeOf(context).languageCode == 'ar'
+                                      alignment: Localizations.localeOf(context)
+                                                  .languageCode ==
+                                              'ar'
                                           ? Alignment.bottomRight
                                           : Alignment.bottomLeft,
                                       child: ElevatedButton(
@@ -109,9 +111,11 @@ class _TextToSpeechViewBodyState extends State<TextToSpeechViewBody> {
                                           foregroundColor: Colors.white,
                                           backgroundColor: Colors.black,
                                           shape: RoundedRectangleBorder(
-                                            borderRadius: BorderRadius.circular(12),
+                                            borderRadius:
+                                                BorderRadius.circular(12),
                                           ),
-                                          padding: const EdgeInsets.symmetric(horizontal: 20),
+                                          padding: const EdgeInsets.symmetric(
+                                              horizontal: 20),
                                         ),
                                         onPressed: () {
                                           setState(() {

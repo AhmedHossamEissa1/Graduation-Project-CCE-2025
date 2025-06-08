@@ -32,7 +32,9 @@ class RecordingCubit extends Cubit<RecordingState> {
         super(RecordingInitial());
 
   Future<void> uploadAudioToModel(
-      {required String path, bool withMusic = false,required characterId}) async {
+      {required String path,
+      bool withMusic = false,
+      required characterId}) async {
     emit(RecordingUploadLoading());
 
     var resutl = await audioRepo.uploadAudio(path, withMusic, characterId);
@@ -52,12 +54,17 @@ class RecordingCubit extends Cubit<RecordingState> {
     }
   }
 
-  // Toggle playback: play if not playing, stop if playing
+  // Toggle playback: play if not playing, pause if playing
   Future<void> togglePlayback() async {
-    if (_isPlaying) {
-      await stopPlayback();
-    } else {
-      await playRecording();
+    if (state is RecordingPlaying) {
+      // Currently playing, so pause it
+      await pausePlayback();
+    } else if (state is RecordingPaused) {
+      // Currently paused, so resume it
+      await resumeOrPlayRecording();
+    } else if (state is RecordingComplete) {
+      // Recording is complete, start playing from beginning
+      await resumeOrPlayRecording();
     }
   }
 
@@ -149,6 +156,60 @@ class RecordingCubit extends Cubit<RecordingState> {
     } catch (e, stackTrace) {
       log("Stop Playback Error", error: e, stackTrace: stackTrace);
       emit(RecordingError("Stop playback failed: ${e.toString()}"));
+    }
+  }
+
+  Future<void> pausePlayback() async {
+    try {
+      if (!_isPlaying) return;
+
+      await _audioPlayer.pause();
+      _isPlaying = false;
+
+      if (_currentFilePath != null) {
+        emit(RecordingPaused(filePath: _currentFilePath!));
+      }
+    } catch (e, stackTrace) {
+      log("Pause Playback Error", error: e, stackTrace: stackTrace);
+      emit(RecordingError("Pause playback failed: ${e.toString()}"));
+    }
+  }
+
+  Future<void> resumeOrPlayRecording([String? filePath]) async {
+    try {
+      filePath ??= _currentFilePath;
+      if (filePath == null || !File(filePath).existsSync()) {
+        emit(RecordingError("No valid recording available"));
+        return;
+      }
+
+      // Check if we're resuming from a paused state
+      if (state is RecordingPaused &&
+          _audioPlayer.processingState == ProcessingState.ready) {
+        // Just resume playback
+        await _audioPlayer.play();
+        _isPlaying = true;
+        emit(RecordingPlaying(filePath));
+      } else {
+        // Start fresh playback
+        await _stopAnyPlayback();
+        await _audioPlayer.setFilePath(filePath);
+
+        _playerStateSubscription =
+            _audioPlayer.playerStateStream.listen((playerState) {
+          if (playerState.processingState == ProcessingState.completed) {
+            _isPlaying = false;
+            emit(RecordingComplete(filePath!));
+          }
+        });
+
+        await _audioPlayer.play();
+        _isPlaying = true;
+        emit(RecordingPlaying(filePath));
+      }
+    } catch (e, stackTrace) {
+      log("Resume/Play Recording Error", error: e, stackTrace: stackTrace);
+      emit(RecordingError("Resume/Play recording failed: ${e.toString()}"));
     }
   }
 
