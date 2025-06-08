@@ -11,14 +11,16 @@ import 'tts_state.dart';
 import '../../../../../core/utils/entities/user_entity.dart';
 
 class TtsCubit extends Cubit<TtsState> {
-  final Dio _dio = Dio();
 
   TtsCubit() : super(TtsState.initial());
 
   Future<void> sendTextToSpeechAPI(
       String characterId, String text, UserEntity user) async {
     // Create Dio instance with cookie management (same as CheckAuthService)
-    final dio = Dio(BaseOptions(baseUrl: BackEndEndpoints.baseUrl));
+        final dio = getIt.get<Dio>()
+      ..options = BaseOptions(
+        baseUrl: BackEndEndpoints.baseUrl,
+      );
     final dir = await getApplicationDocumentsDirectory();
     final cookieJar = getIt<PersistCookieJar>(param1: FileStorage(dir.path));
     dio.interceptors.add(CookieManager(cookieJar));

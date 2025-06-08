@@ -4,6 +4,7 @@ import 'dart:io';
 
 import 'package:cookie_jar/cookie_jar.dart';
 import 'package:deepfake/core/dependency_injection/service_locator.dart';
+import 'package:deepfake/core/utils/back_end_endpoints.dart';
 import 'package:deepfake/core/utils/helper/return_date_now.dart';
 import 'package:dio/dio.dart';
 import 'package:dio_cookie_manager/dio_cookie_manager.dart';
@@ -11,11 +12,16 @@ import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 
 class DetectionService {
-  final String ip;
   late Dio dio;
 
-  DetectionService(this.ip) {
-    dio = Dio(BaseOptions(baseUrl: "http://$ip:4000"));
+  DetectionService() {
+        dio = getIt.get<Dio>()
+      ..options = BaseOptions(
+        baseUrl: BackEndEndpoints.baseUrl, // Using BackEndEndpoints.baseUrl
+        connectTimeout: const Duration(seconds: 10),
+        receiveTimeout: const Duration(minutes: 3),
+        // responseType: ResponseType.bytes, // Consider if you need bytes or default (JSON)
+      );
   }
 
   Future<String?> uploadAudioFile(String filePath) async {
@@ -25,7 +31,7 @@ class DetectionService {
       dio.interceptors.add(CookieManager(cookieJar));
 
       final cookies =
-          await cookieJar.loadForRequest(Uri.parse('http://$ip:4000'));
+          await cookieJar.loadForRequest(Uri.parse(BackEndEndpoints.baseUrl));
       final cookieHeader =
           cookies.map((cookie) => "${cookie.name}=${cookie.value}").join("; ");
 

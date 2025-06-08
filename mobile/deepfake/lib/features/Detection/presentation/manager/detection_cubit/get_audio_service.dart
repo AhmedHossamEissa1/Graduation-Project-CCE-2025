@@ -1,5 +1,4 @@
 import 'dart:developer';
-import 'dart:io';
 
 import 'package:cookie_jar/cookie_jar.dart';
 import 'package:deepfake/core/dependency_injection/service_locator.dart';
@@ -11,7 +10,10 @@ import 'package:path_provider/path_provider.dart';
 
 class GetAudioService {
   Future<List<AudioModel>> fetchAudios() async {
-    final dio = Dio(BaseOptions(baseUrl: 'http://$ip:4000'));
+        final dio = getIt.get<Dio>()
+      ..options = BaseOptions(
+        baseUrl: BackEndEndpoints.baseUrl,
+      );
     final dir = await getApplicationDocumentsDirectory();
 
     final cookieJar = getIt<PersistCookieJar>(param1: FileStorage(dir.path));

@@ -1,4 +1,5 @@
 import 'dart:developer';
+import 'package:deepfake/core/dependency_injection/service_locator.dart';
 import 'package:dio/dio.dart';
 import 'package:dio_cookie_manager/dio_cookie_manager.dart';
 import 'package:flutter/material.dart';
@@ -57,7 +58,7 @@ class _DetectionListViewState extends State<DetectionListView> {
       final dir = await getApplicationDocumentsDirectory();
       final cookieJar = PersistCookieJar(storage: FileStorage(dir.path));
 
-      final dio = Dio()
+      final dio = getIt.get<Dio>()
         ..options.baseUrl = BackEndEndpoints.baseUrl
         ..interceptors.add(CookieManager(cookieJar));
 

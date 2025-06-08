@@ -1,9 +1,8 @@
 import 'dart:typed_data';
-import 'dart:convert';
 import 'dart:developer';
+import 'package:deepfake/core/dependency_injection/service_locator.dart';
 import 'package:dio/dio.dart';
 
-final Dio dio = Dio();
 
 class AudioData {
   final Uint8List audioData;
@@ -13,6 +12,7 @@ class AudioData {
 }
 
 Future<List<AudioData>> fetchAudios() async {
+  final dio = getIt.get<Dio>();
   try {
     final response = await dio.get(
       'http://10.0.2.2:4000/game',
