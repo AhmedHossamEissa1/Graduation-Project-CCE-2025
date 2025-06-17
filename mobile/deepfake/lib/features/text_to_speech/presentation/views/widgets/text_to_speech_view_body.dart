@@ -25,16 +25,6 @@ class _TextToSpeechViewBodyState extends State<TextToSpeechViewBody> {
   bool isPressed = false;
   String selectedCharacterId = "1"; // Default character ID
 
-  // User information (adjust with actual user details)
-  // final UserEntity user = UserEntity(
-  //   id: 6,
-  //   country: 'Egypt',
-  //   firstName: 'mohame',
-  //   lastName: 'emad',
-  //   email: 'mo@gmail.com',
-  //   authorizedMessage: 'Authorized',
-  //   password: '\$2b\$10\$wSnO9LU07uKdKVVE6Q9.TO0wJBxS/NjgBA7sHcvuYr0PihkwfNQcG',
-  // );
 
   @override
   Widget build(BuildContext context) {
@@ -65,7 +55,8 @@ class _TextToSpeechViewBodyState extends State<TextToSpeechViewBody> {
                               child: CustomDropdownMenuTTS(
                                 onchanged: (String value) {
                                   setState(() {
-                                    selectedCharacterId = value;
+                                   returnCharacterID(value, context);
+
                                   });
                                 },
                               ),
@@ -163,6 +154,21 @@ class _TextToSpeechViewBodyState extends State<TextToSpeechViewBody> {
         },
       ),
     );
+  }
+
+  void returnCharacterID(String value, BuildContext context) {
+    if (value == S.of(context).anwarElsadat) {
+      selectedCharacterId = "1";
+    } else if (value == S.of(context).amrAdeeb) {
+      selectedCharacterId = "2";
+    } else if (value == S.of(context).medhatShalaby) {
+      selectedCharacterId = "3";
+    } else if (value == S.of(context).ibrahimFayek) {
+      selectedCharacterId = "4";
+    }
+    else {
+      selectedCharacterId = "1"; // Default to the first character if none match
+    }
   }
 
   @override

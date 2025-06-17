@@ -15,6 +15,7 @@ class TtsCubit extends Cubit<TtsState> {
   TtsCubit() : super(TtsState.initial());
 
   Future<void> sendTextToSpeechAPI(String characterId, String text) async {
+    log("characterId: $characterId");
     // Create Dio instance with cookie management (same as CheckAuthService)
     final dio = getIt.get<Dio>()
       ..options = BaseOptions(
@@ -32,9 +33,19 @@ class TtsCubit extends Cubit<TtsState> {
     log("cookies in game");
     log("Cookies before request: ${await cookieJar.loadForRequest(Uri.parse(BackEndEndpoints.baseUrl))}");
 
+    // Add validation and error handling for characterId parsing
+      int parsedCharacterId;
+    try {
+      parsedCharacterId = int.parse(characterId);
+    } catch (e) {
+      log("Error parsing characterId: $characterId. Error: $e");
+      _handleError('Invalid character ID: $characterId');
+      return;
+    }
+
     final data = {
       'text': text,
-      'character_id': int.parse(characterId),
+      'character_id': parsedCharacterId,
     };
 
     try {
@@ -76,3 +87,6 @@ class TtsCubit extends Cubit<TtsState> {
     ));
   }
 }
+
+
+
