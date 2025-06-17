@@ -14,4 +14,5 @@ class BackEndEndpoints {
   static const String uploadAudio = '$baseUrl/audio';
   static const String checkAuth = '/checkAuth';
   static const String speechToSpeech = '/speechToSpeech';
+  static const String textToSpeech = '$baseUrl/tts';
 }

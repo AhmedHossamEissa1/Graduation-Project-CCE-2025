@@ -26,15 +26,15 @@ class _TextToSpeechViewBodyState extends State<TextToSpeechViewBody> {
   String selectedCharacterId = "1"; // Default character ID
 
   // User information (adjust with actual user details)
-  final UserEntity user = UserEntity(
-    id: 6,
-    country: 'Egypt',
-    firstName: 'mohame',
-    lastName: 'emad',
-    email: 'mo@gmail.com',
-    authorizedMessage: 'Authorized',
-    password: '\$2b\$10\$wSnO9LU07uKdKVVE6Q9.TO0wJBxS/NjgBA7sHcvuYr0PihkwfNQcG',
-  );
+  // final UserEntity user = UserEntity(
+  //   id: 6,
+  //   country: 'Egypt',
+  //   firstName: 'mohame',
+  //   lastName: 'emad',
+  //   email: 'mo@gmail.com',
+  //   authorizedMessage: 'Authorized',
+  //   password: '\$2b\$10\$wSnO9LU07uKdKVVE6Q9.TO0wJBxS/NjgBA7sHcvuYr0PihkwfNQcG',
+  // );
 
   @override
   Widget build(BuildContext context) {
@@ -124,7 +124,7 @@ class _TextToSpeechViewBodyState extends State<TextToSpeechViewBody> {
                                           ttsCubit.sendTextToSpeechAPI(
                                             selectedCharacterId,
                                             controller.text,
-                                            user,
+                                            // user,
                                           );
                                         },
                                         child: Text(S.of(context).convert),

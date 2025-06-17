@@ -1,23 +1,22 @@
 import 'dart:convert';
 import 'dart:developer';
+
 import 'package:cookie_jar/cookie_jar.dart';
 import 'package:dio/dio.dart';
 import 'package:dio_cookie_manager/dio_cookie_manager.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:path_provider/path_provider.dart';
+
 import '../../../../../core/dependency_injection/service_locator.dart';
 import '../../../../../core/utils/back_end_endpoints.dart';
 import 'tts_state.dart';
-import '../../../../../core/utils/entities/user_entity.dart';
 
 class TtsCubit extends Cubit<TtsState> {
-
   TtsCubit() : super(TtsState.initial());
 
-  Future<void> sendTextToSpeechAPI(
-      String characterId, String text, UserEntity user) async {
+  Future<void> sendTextToSpeechAPI(String characterId, String text) async {
     // Create Dio instance with cookie management (same as CheckAuthService)
-        final dio = getIt.get<Dio>()
+    final dio = getIt.get<Dio>()
       ..options = BaseOptions(
         baseUrl: BackEndEndpoints.baseUrl,
       );
@@ -26,25 +25,23 @@ class TtsCubit extends Cubit<TtsState> {
     dio.interceptors.add(CookieManager(cookieJar));
 
     final cookies =
-    await cookieJar.loadForRequest(Uri.parse('http://10.0.2.2:4000'));
+        await cookieJar.loadForRequest(Uri.parse(BackEndEndpoints.baseUrl));
     String cookieHeader =
-    cookies.map((cookie) => "${cookie.name}=${cookie.value}").join("; ");
+        cookies.map((cookie) => "${cookie.name}=${cookie.value}").join("; ");
 
     log("cookies in game");
-    log("Cookies before request: ${await cookieJar.loadForRequest(Uri.parse('http://10.0.2.2:4000'))}");
-
-
+    log("Cookies before request: ${await cookieJar.loadForRequest(Uri.parse(BackEndEndpoints.baseUrl))}");
 
     final data = {
       'text': text,
-      'character_id': 2,
+      'character_id': int.parse(characterId),
     };
 
     try {
       emit(state.copyWith(isLoading: true, errorMessage: null));
 
       final response = await dio.post(
-        'http://10.0.2.2:4000/tts',
+        BackEndEndpoints.textToSpeech,
         data: data,
         options: Options(
           headers: {
@@ -71,6 +68,7 @@ class TtsCubit extends Cubit<TtsState> {
       _handleError('Failed to generate speech: ${e.message}');
     }
   }
+
   void _handleError(String message) {
     emit(state.copyWith(
       isLoading: false,
