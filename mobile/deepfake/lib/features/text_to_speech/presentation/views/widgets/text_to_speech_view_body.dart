@@ -1,4 +1,5 @@
-import 'package:deepfake/core/utils/entities/user_entity.dart';
+import 'dart:developer';
+
 import 'package:deepfake/core/widgets/custom_appbar.dart';
 import 'package:deepfake/features/speech_to_speech/presentation/views/widgets/main_background.dart';
 import 'package:flutter/material.dart';
@@ -24,7 +25,6 @@ class _TextToSpeechViewBodyState extends State<TextToSpeechViewBody> {
   bool isPlaying = false;
   bool isPressed = false;
   String selectedCharacterId = "1"; // Default character ID
-
 
   @override
   Widget build(BuildContext context) {
@@ -55,8 +55,10 @@ class _TextToSpeechViewBodyState extends State<TextToSpeechViewBody> {
                               child: CustomDropdownMenuTTS(
                                 onchanged: (String value) {
                                   setState(() {
-                                   returnCharacterID(value, context);
+                                    log("value before function is $value");
+                                    returnCharacterID(value, context);
 
+                                    log("selectedCharacterId after function is $selectedCharacterId");
                                   });
                                 },
                               ),
@@ -158,15 +160,16 @@ class _TextToSpeechViewBodyState extends State<TextToSpeechViewBody> {
 
   void returnCharacterID(String value, BuildContext context) {
     if (value == S.of(context).anwarElsadat) {
+      log("value is $value and character is ${S.of(context).anwarElsadat}");
       selectedCharacterId = "1";
     } else if (value == S.of(context).amrAdeeb) {
       selectedCharacterId = "2";
     } else if (value == S.of(context).medhatShalaby) {
       selectedCharacterId = "3";
     } else if (value == S.of(context).ibrahimFayek) {
+      log("value is $value and character is ${S.of(context).ibrahimFayek}");
       selectedCharacterId = "4";
-    }
-    else {
+    } else {
       selectedCharacterId = "1"; // Default to the first character if none match
     }
   }

@@ -15,7 +15,7 @@ class TtsCubit extends Cubit<TtsState> {
   TtsCubit() : super(TtsState.initial());
 
   Future<void> sendTextToSpeechAPI(String characterId, String text) async {
-    log("characterId: $characterId");
+    log("characterId: in the function of conversion $characterId");
     // Create Dio instance with cookie management (same as CheckAuthService)
     final dio = getIt.get<Dio>()
       ..options = BaseOptions(
@@ -50,7 +50,9 @@ class TtsCubit extends Cubit<TtsState> {
 
     try {
       emit(state.copyWith(isLoading: true, errorMessage: null));
-
+      log("Sending request to text-to-speech API with data: $data");
+      log("characterID when sending request: $characterId");
+      log("data . character_id: ${data['character_id']}");
       final response = await dio.post(
         BackEndEndpoints.textToSpeech,
         data: data,
