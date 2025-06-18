@@ -112,12 +112,7 @@
   "errorModel": "Error connecting to the model, please try again later",
   "pleaseWait": "Please wait, while converting your audio, this might take a few Minutes!!! ⏳",
   "pleaseEnterText": "Please Enter Your Text, you can't convert empty text 😒😡",
-  "selectCharacter": "Please Select Character"
-  
-
-
-  
-
-
-
+  "selectCharacter": "Please Select Character",
+  "correct_guess": "Correct! You predicted right.",
+  "incorrect_guess": "Incorrect. Try again!"
 }

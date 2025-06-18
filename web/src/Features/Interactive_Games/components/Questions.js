@@ -12,6 +12,7 @@ export default function Questions() {
   const [isAuthorized, setIsAuthorized] = useState(null);
   const [correctType, setCorrectType] = useState("");
   const [gameOver, setGameOver] = useState(false);
+  const [feedback, setFeedback] = useState(null);
   const { t } = useTranslation();
   const navigate = useNavigate();
 
@@ -69,10 +70,14 @@ export default function Questions() {
   // };
 
   const handleChoice = (userChoice) => {
-    setRound((prevRound) => prevRound + 1);
     if (userChoice === correctType) {
       setScore((prevScore) => prevScore + 1);
+      setFeedback({ message: t("correct_guess"), color: "green" });
+    } else {
+      setFeedback({ message: t("incorrect_guess"), color: "red" });
     }
+    setTimeout(() => setFeedback(null), 1500); // Hide feedback after 1.5 seconds
+    setRound((prevRound) => prevRound + 1);
   };
 
   if (isAuthorized === null) {
@@ -116,6 +121,11 @@ export default function Questions() {
               <p>Loading audio...</p>
             )}
           </div>
+          {feedback && (
+            <div style={{ color: feedback.color, fontWeight: "bold", marginTop: "1em", textAlign: "center", fontSize: "1.2em" }}>
+              {feedback.message}
+            </div>
+          )}
           <div className="reset">
             <Reset onReset={() => window.location.reload()} />
           </div>

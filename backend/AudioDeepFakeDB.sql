@@ -64,12 +64,23 @@ CREATE TABLE interactive_game (
 -- );
 
 -- Insertion Value to Test SingIn -- 
-INSERT INTO users (first_name, last_name, email, password)
-VALUES ('Nour', 'Nafady', 'nour@gmail.com', 12345);
+-- INSERT INTO users (first_name, last_name, email, password)
+-- VALUES ('Nour', 'Nafady', 'nour@gmail.com', 12345);
 
 -- Code to inset audios in the game
+
 INSERT INTO game_audios (file_name, audio_data, typeOfAudio)
-VALUES ('audio1.mp3', pg_read_binary_file('/path/to/audio.mp3'), 'Real' or 'Fake');
+VALUES ('Hello my name is Ast.wav', pg_read_binary_file('E:\Graduation Project\Audios to Test Detection\Game Audios\data\Fake\Hello my name is Ast.wav'),'Fake'),
+('LA_E_1002947.wav', pg_read_binary_file('E:\Graduation Project\Audios to Test Detection\Game Audios\data\Fake\LA_E_1002947.wav'),'Fake'),
+('LA_E_1004067.wav', pg_read_binary_file('E:\Graduation Project\Audios to Test Detection\Game Audios\data\Fake\LA_E_1004067.wav'),'Fake'),
+('LA_T_1001114.wav', pg_read_binary_file('E:\Graduation Project\Audios to Test Detection\Game Audios\data\Fake\LA_T_1001114.wav'),'Fake'),
+('The election was a disast 1.wav', pg_read_binary_file('E:\Graduation Project\Audios to Test Detection\Game Audios\data\Fake\The election was a disast 1.wav'),'Fake'),
+('PA_T_0000001.wav', pg_read_binary_file('E:\Graduation Project\Audios to Test Detection\Game Audios\data\Real\PA_T_0000001.wav'),'Real'),
+('PA_T_0000024.wav', pg_read_binary_file('E:\Graduation Project\Audios to Test Detection\Game Audios\data\Real\PA_T_0000024.wav'),'Real'),
+('PA_T_0000059.wav', pg_read_binary_file('E:\Graduation Project\Audios to Test Detection\Game Audios\data\Real\PA_T_0000059.wav'),'Real'),
+('PA_T_0000117.wav', pg_read_binary_file('E:\Graduation Project\Audios to Test Detection\Game Audios\data\Real\PA_T_0000117.wav'),'Real'),
+('PA_T_0000118.wav', pg_read_binary_file('E:\Graduation Project\Audios to Test Detection\Game Audios\data\Real\PA_T_0000118.wav'),'Real');
+
 
 
 -- Code to Modify Converted_audios Table 
@@ -79,4 +90,4 @@ ALTER TABLE converted_audios
 --DROP COLUMN conveted_audio_name;
 --DROP COLUMN converted_audio_data;
 --DROP COLUMN date;
---ADD character_id INTEGER;
+ADD character_id INTEGER;
