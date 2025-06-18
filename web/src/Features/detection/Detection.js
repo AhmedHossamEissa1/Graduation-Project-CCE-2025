@@ -118,7 +118,7 @@ export default function Detection() {
           confidence: data.confidence_score,
           fileName: selectedFile.name,
           date: uploadDateTime,
-          audioUrl: URL.createObjectURL(selectedFile), // Add audio URL for playback
+          // audioUrl: URL.createObjectURL(selectedFile), // Add audio URL for playback
         };
         setResults((prev) => {
           const updated = [...prev, newResult];
@@ -172,23 +172,23 @@ export default function Detection() {
           display={"block"}
         />
 
-        {/* Show audio player after detection */}
-        {detectedAudioFile && (
-          <div style={{ textAlign: "center", margin: "1em 0" }}>
-            <audio controls src={URL.createObjectURL(detectedAudioFile)} />
-          </div>
-        )}
-
+        
         <VoiceResults results={results} onClearResults={handleClearResults} />
-
+        
         <input
-          type="file"
+        type="file"
           ref={fileInputRef}
           style={{ display: "none" }}
           accept=".wav"
           onChange={handleFileChange}
-        />
-      </div>
+          />
+          </div>
+          {/* Show audio player after detection */}
+          {detectedAudioFile && (
+            <div style={{ textAlign: "center", margin: "1em 0" }}>
+              <audio controls src={URL.createObjectURL(detectedAudioFile)} />
+            </div>
+          )}
     </div>
   );
 }
