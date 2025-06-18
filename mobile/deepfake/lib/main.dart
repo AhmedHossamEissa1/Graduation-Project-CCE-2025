@@ -5,7 +5,6 @@ import 'package:deepfake/core/utils/cubits/dark_cubit/dark_cubit.dart';
 import 'package:deepfake/core/utils/cubits/dark_cubit/dark_stataes.dart';
 import 'package:deepfake/core/utils/cubits/language_cubit/language_cubit.dart';
 import 'package:deepfake/core/utils/cubits/language_cubit/language_states.dart';
-import 'package:deepfake/core/utils/entities/user_entity.dart';
 import 'package:deepfake/core/utils/simple_bloc_observer.dart';
 import 'package:deepfake/core/widgets/gradient_background.dart';
 import 'package:deepfake/generated/l10n.dart';
@@ -18,7 +17,7 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Hive.initFlutter();
   await setupDependencies();
-  Hive.registerAdapter(UserEntityAdapter());
+  // Hive.registerAdapter(UserEntityAdapter());
 
   setUpServiceLocator();
   Bloc.observer = SimpleBlocObserver();

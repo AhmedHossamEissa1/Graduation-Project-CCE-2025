@@ -19,7 +19,13 @@ class SignUpService {
     required password,
     required country,
   }) async {
-    final dio = Dio(BaseOptions(baseUrl: 'http://$ip:4000'));
+    final dio = getIt.get<Dio>()
+      ..options = BaseOptions(
+        baseUrl: BackEndEndpoints.baseUrl, // Using BackEndEndpoints.baseUrl
+        connectTimeout: const Duration(seconds: 10),
+        receiveTimeout: const Duration(minutes: 3),
+        // responseType: ResponseType.bytes, // Consider if you need bytes or default (JSON)
+      );
     final dir = await getApplicationDocumentsDirectory();
 
     final cookieJar = getIt<PersistCookieJar>(

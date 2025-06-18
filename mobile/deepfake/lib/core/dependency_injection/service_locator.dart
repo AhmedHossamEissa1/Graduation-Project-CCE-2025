@@ -8,6 +8,7 @@ import 'package:deepfake/core/utils/helper/audio_service.dart';
 import 'package:deepfake/features/speech_to_speech/data/repos/audio_repo_impl.dart';
 import 'package:deepfake/features/speech_to_speech/domain/audio_repo.dart';
 import 'package:dio/dio.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:get_it/get_it.dart';
 import 'package:just_audio/just_audio.dart';
 import 'package:record/record.dart';
@@ -31,6 +32,14 @@ void setUpServiceLocator() {
   getIt.registerSingleton<CheckAuthService>(CheckAuthService());
   getIt.registerSingleton<AuthRepo>(AuthRepoImple(
     checkAuthService: getIt.get<CheckAuthService>(),
+  ));
+
+  getIt.registerSingleton<FlutterSecureStorage>(const FlutterSecureStorage(
+    aOptions: AndroidOptions(
+      encryptedSharedPreferences: true,
+    ),
+    iOptions: IOSOptions(
+        accessibility: KeychainAccessibility.first_unlock_this_device),
   ));
 }
 

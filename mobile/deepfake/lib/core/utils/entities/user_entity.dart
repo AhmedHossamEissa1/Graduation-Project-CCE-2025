@@ -1,29 +1,30 @@
-import 'package:hive/hive.dart';
+// import 'package:hive/hive.dart';
 import 'package:deepfake/core/utils/models/user_model/user_model.dart';
 
-part 'user_entity.g.dart';
+// part 'user_entity.g.dart';
 
-@HiveType(typeId: 0) // Ensure this is a unique ID for this entity
-class UserEntity extends HiveObject {
-  @HiveField(0)
+// @HiveType(typeId: 0) // Ensure this is a unique ID for this entity
+// class UserEntity extends HiveObject {
+class UserEntity {
+  // @HiveField(0)
   final int? id;
 
-  @HiveField(1)
+  // @HiveField(1)
   final String? firstName;
 
-  @HiveField(2)
+  // @HiveField(2)
   final String? lastName;
 
-  @HiveField(3)
+  // @HiveField(3)
   final String? email;
 
-  @HiveField(4)
+  // @HiveField(4)
   final String? country;
 
-  @HiveField(5)
+  // @HiveField(5)
   final String? authorizedMessage;
 
-  @HiveField(6)
+  // @HiveField(6)
   final String? password;
 
   UserEntity({
@@ -59,5 +60,17 @@ class UserEntity extends HiveObject {
       'authorizedMessage': authorizedMessage,
       'password': password,
     };
+  }
+
+  factory UserEntity.fromJson(Map<String, dynamic> json) {
+    return UserEntity(
+      id: json['id'],
+      firstName: json['firstName'],
+      lastName: json['lastName'],
+      email: json['email'],
+      country: json['country'],
+      authorizedMessage: json['authorizedMessage'],
+      password: json['password'],
+    );
   }
 }

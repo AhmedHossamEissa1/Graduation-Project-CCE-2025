@@ -1,6 +1,5 @@
 import 'package:deepfake/core/utils/styles.dart';
 import 'package:deepfake/features/Detection/presentation/manager/detection_cubit/detection_cubit.dart';
-import 'package:deepfake/features/Detection/presentation/views/widgets/detection_list_view.dart';
 import 'package:deepfake/generated/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -36,7 +35,6 @@ class ResultsClearall extends StatelessWidget {
           ],
         ),
         SizedBox(height: screenHeight * 0.03),
-       
       ],
     );
   }

@@ -1,10 +1,10 @@
-import 'dart:convert';
-import 'package:deepfake/core/utils/entities/user_entity.dart';
+import 'dart:developer';
+
 import 'package:deepfake/core/widgets/custom_appbar.dart';
 import 'package:deepfake/features/speech_to_speech/presentation/views/widgets/main_background.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:just_audio/just_audio.dart';
+
 import '../../../../../core/utils/constants.dart';
 import '../../../../../generated/l10n.dart';
 import '../../../../games/presentation/views/widgets/sound_player.dart';
@@ -22,21 +22,9 @@ class TextToSpeechViewBody extends StatefulWidget {
 class _TextToSpeechViewBodyState extends State<TextToSpeechViewBody> {
   final TextEditingController controller = TextEditingController();
   // We'll use our SoundPlayer widget for playback, so we don't need to re-implement player controls here.
-  double _sliderValue = 0.0;
   bool isPlaying = false;
   bool isPressed = false;
   String selectedCharacterId = "1"; // Default character ID
-
-  // User information (adjust with actual user details)
-  final UserEntity user = UserEntity(
-    id: 6,
-    country: 'Egypt',
-    firstName: 'mohame',
-    lastName: 'emad',
-    email: 'mo@gmail.com',
-    authorizedMessage: 'Authorized',
-    password: '\$2b\$10\$wSnO9LU07uKdKVVE6Q9.TO0wJBxS/NjgBA7sHcvuYr0PihkwfNQcG',
-  );
 
   @override
   Widget build(BuildContext context) {
@@ -67,7 +55,10 @@ class _TextToSpeechViewBodyState extends State<TextToSpeechViewBody> {
                               child: CustomDropdownMenuTTS(
                                 onchanged: (String value) {
                                   setState(() {
-                                    selectedCharacterId = value;
+                                    log("value before function is $value");
+                                    returnCharacterID(value, context);
+
+                                    log("selectedCharacterId after function is $selectedCharacterId");
                                   });
                                 },
                               ),
@@ -93,15 +84,19 @@ class _TextToSpeechViewBodyState extends State<TextToSpeechViewBody> {
                                           controller: controller,
                                           maxLines: 10,
                                           decoration: InputDecoration(
-                                            hintText: S.of(context).enterTheText,
-                                            hintStyle: const TextStyle(color: Colors.grey),
+                                            hintText:
+                                                S.of(context).enterTheText,
+                                            hintStyle: const TextStyle(
+                                                color: Colors.grey),
                                             border: InputBorder.none,
                                           ),
                                         ),
                                       ),
                                     ),
                                     Align(
-                                      alignment: Localizations.localeOf(context).languageCode == 'ar'
+                                      alignment: Localizations.localeOf(context)
+                                                  .languageCode ==
+                                              'ar'
                                           ? Alignment.bottomRight
                                           : Alignment.bottomLeft,
                                       child: ElevatedButton(
@@ -109,9 +104,11 @@ class _TextToSpeechViewBodyState extends State<TextToSpeechViewBody> {
                                           foregroundColor: Colors.white,
                                           backgroundColor: Colors.black,
                                           shape: RoundedRectangleBorder(
-                                            borderRadius: BorderRadius.circular(12),
+                                            borderRadius:
+                                                BorderRadius.circular(12),
                                           ),
-                                          padding: const EdgeInsets.symmetric(horizontal: 20),
+                                          padding: const EdgeInsets.symmetric(
+                                              horizontal: 20),
                                         ),
                                         onPressed: () {
                                           setState(() {
@@ -120,7 +117,7 @@ class _TextToSpeechViewBodyState extends State<TextToSpeechViewBody> {
                                           ttsCubit.sendTextToSpeechAPI(
                                             selectedCharacterId,
                                             controller.text,
-                                            user,
+                                            // user,
                                           );
                                         },
                                         child: Text(S.of(context).convert),
@@ -159,6 +156,22 @@ class _TextToSpeechViewBodyState extends State<TextToSpeechViewBody> {
         },
       ),
     );
+  }
+
+  void returnCharacterID(String value, BuildContext context) {
+    if (value == S.of(context).anwarElsadat) {
+      log("value is $value and character is ${S.of(context).anwarElsadat}");
+      selectedCharacterId = "1";
+    } else if (value == S.of(context).amrAdeeb) {
+      selectedCharacterId = "2";
+    } else if (value == S.of(context).medhatShalaby) {
+      selectedCharacterId = "3";
+    } else if (value == S.of(context).ibrahimFayek) {
+      log("value is $value and character is ${S.of(context).ibrahimFayek}");
+      selectedCharacterId = "4";
+    } else {
+      selectedCharacterId = "1"; // Default to the first character if none match
+    }
   }
 
   @override

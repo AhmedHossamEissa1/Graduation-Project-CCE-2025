@@ -1,4 +1,4 @@
-// const String ip = '10.0.2.2';
+//  const String ip = '10.0.2.2';
 // emad
 const String ip = '192.168.1.5';
 
@@ -14,4 +14,5 @@ class BackEndEndpoints {
   static const String uploadAudio = '$baseUrl/audio';
   static const String checkAuth = '/checkAuth';
   static const String speechToSpeech = '/speechToSpeech';
+  static const String textToSpeech = '$baseUrl/tts';
 }

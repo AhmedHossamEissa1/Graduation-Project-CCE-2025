@@ -64,7 +64,7 @@ class BuildDetectionCard extends StatelessWidget {
                       BlocProvider.of<LoadPageCubit>(context).setLoading(true);
 
                       try {
-                        final detectionService = DetectionService(ip);
+                        final detectionService = DetectionService();
                         final prediction =
                             await detectionService.uploadAudioFile(filePath!);
 

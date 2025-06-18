@@ -44,7 +44,7 @@ class PostgerlService implements DatabaseService {
         final formData = FormData.fromMap({
           'source': file,
           'character_id': characterId,
-          'mode': kspeechtospeechMode,
+          'mode': kSpeechToSpeechMode,
         });
 
         response = await dio.post<List<int>>(
@@ -65,7 +65,7 @@ class PostgerlService implements DatabaseService {
         final formData = FormData.fromMap({
           'source': file,
           'character_id': characterId,
-          'mode': kspeechtoMusic,
+          'mode': kSpeechtoMusic,
         });
 
         response = await dio.post<List<int>>(

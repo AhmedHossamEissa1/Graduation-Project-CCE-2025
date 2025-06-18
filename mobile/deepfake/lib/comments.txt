@@ -11,6 +11,10 @@ to route to any page ==>  GoRouter.of(context).push(AppRouter.Name_of_the_page);
 flutter pub run flutter_launcher_icons:main ==>change icon
 
 
+for checking the unused files == > run 
+dart run dart_unused_files:dart_unused_files scan //!!!! 
+
+
 
 
 

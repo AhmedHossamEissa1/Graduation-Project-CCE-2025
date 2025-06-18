@@ -1,9 +1,13 @@
+import 'dart:convert';
 import 'dart:developer';
 
+import 'package:deepfake/core/dependency_injection/service_locator.dart';
 import 'package:deepfake/core/routing/app_router.dart';
 import 'package:deepfake/core/utils/app_images.dart';
+import 'package:deepfake/core/utils/constants.dart';
 import 'package:deepfake/core/utils/entities/user_entity.dart';
 import 'package:deepfake/core/utils/helper/build_error_bar.dart';
+import 'package:deepfake/core/utils/helper/clear_user_data.dart';
 import 'package:deepfake/core/widgets/custom_appbar.dart';
 import 'package:deepfake/features/home/presentation/manager/authorization_cubit/authorized_cubit.dart';
 import 'package:deepfake/features/home/presentation/views/widgets/custom_home_card.dart';
@@ -11,19 +15,21 @@ import 'package:deepfake/features/home/presentation/views/widgets/play_video_wid
 import 'package:deepfake/generated/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:go_router/go_router.dart';
-import 'package:hive/hive.dart';
 
 class HomeViewBody extends StatelessWidget {
   const HomeViewBody({super.key});
 
   @override
   Widget build(BuildContext context) {
+     var secureStorage = getIt<FlutterSecureStorage>();
+
     return BlocListener<AuthorizedCubit, AuthorizedState>(
       listener: (context, state) async {
         if (state is Authorized) {
           //! Save user data in Hive here
-          var box = await Hive.openBox<UserEntity>('userBox'); // Open Hive box
+          clearUserData();
 
           final userEntity = UserEntity(
             id: state.userData.id,
@@ -34,18 +40,19 @@ class HomeViewBody extends StatelessWidget {
             authorizedMessage: state.userData.authorizedMessage,
             password: state.userData.password,
           );
-          log("Created UserEntity:");
-          log("ID: ${userEntity.id}");
-          log("First Name: ${userEntity.firstName}");
-          log("Last Name: ${userEntity.lastName}");
-          log("Email: ${userEntity.email}");
-          log("password: ${userEntity.password}");
 
-          log("Country: ${userEntity.country}");
-          log("Authorized Message: ${userEntity.authorizedMessage}");
-          await box.clear();
-          await box.put('user', userEntity); // Store user data in Hive
-          log("User stored in Hive: ${box.get('user')?.password}"); // Check if it is stored
+
+          final userJson = jsonEncode(userEntity.toJson());
+
+
+          // Store user data securely
+          await secureStorage.write(key: kUserDataKey, value: userJson);
+
+          final storedData = await secureStorage.read(key: kUserDataKey);
+          if (storedData != null) {
+            log("User data retrieved successfully");
+          }
+          
 
           if (state.targetRoute != null) {
             GoRouter.of(context).push(state.targetRoute!);

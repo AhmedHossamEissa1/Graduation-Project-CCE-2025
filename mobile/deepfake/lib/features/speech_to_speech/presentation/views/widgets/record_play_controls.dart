@@ -26,11 +26,13 @@ class RecordPlayControls extends StatelessWidget {
               children: [
                 // Play/Pause Button
                 IconButton(
-                  onPressed: () {
-                    final recordingCubit = context.read<RecordingCubit>();
-
-                    recordingCubit.playRecording(null);
-                  },
+                  onPressed: (state is RecordingInitial)
+                      ? null
+                      : () {
+                          final recordingCubit = context.read<RecordingCubit>();
+                          // Use togglePlayback to properly handle play/pause
+                          recordingCubit.togglePlayback();
+                        },
                   icon: _getPlayPauseIcon(state),
                 ),
 
@@ -58,15 +60,21 @@ class RecordPlayControls extends StatelessWidget {
   // Determine the appropriate play/pause icon based on the current state
   Widget _getPlayPauseIcon(RecordingState state) {
     if (state is RecordingPlaying) {
+      // Show pause icon when playing
       return const Icon(Icons.pause, color: Colors.blue);
-    } else if (state is RecordingComplete || state is RecordingInitial) {
-      return SvgPicture.asset(Assets.assetsImagesRecordPlaySound);
-    } else if (state is RecordingPaused) {
+    } else if (state is RecordingComplete) {
+      // Show play icon when recording is complete and stopped
       return const Icon(Icons.play_arrow, color: Colors.blue);
+    } else if (state is RecordingPaused) {
+      // Show play icon when paused
+      return const Icon(Icons.play_arrow, color: Colors.blue);
+    } else if (state is RecordingInitial) {
+      // Show disabled play icon when no recording exists
+      return const Icon(Icons.play_arrow, color: Colors.grey);
     }
 
-    // Default case
-    return SvgPicture.asset(Assets.assetsImagesRecordPlaySound);
+    // Default case for other states
+    return const Icon(Icons.play_arrow, color: Colors.grey);
   }
 
   // Determine the appropriate record icon based on the current state
