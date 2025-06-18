@@ -57,9 +57,9 @@ export default function Detection() {
             credentials: "include",
           }
         );
-        if (!response.ok) throw new Error("Failed to fetch stored voices");
-        const data = await response.json();
-        const normalized = data.map((row) => ({
+        if (!response.ok) throw new Error("Failed to fetch stored voices");        const data = await response.json();
+        const normalized = data.map((row, index) => ({
+          id: row.id || Date.now() + index, // Ensure each result has a unique ID
           fileName: row.file_name,
           prediction: row.detection_value,
           confidence: row.confidence_score,
