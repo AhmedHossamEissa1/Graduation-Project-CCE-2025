@@ -1,8 +1,8 @@
-import React, { useRef } from "react";
-import "../styles/voice_results.css";
-import trash from "../../../assets/images/trash.svg";
-import play from "../../../assets/images/play_detection.svg";
+import { useRef } from "react";
 import { useTranslation } from "react-i18next";
+import play from "../../../assets/images/play_detection.svg";
+import trash from "../../../assets/images/trash.svg";
+import "../styles/voice_results.css";
 
 export default function VoiceResults({ results, onClearResults }) {
   const { t } = useTranslation();
@@ -11,13 +11,20 @@ export default function VoiceResults({ results, onClearResults }) {
   const handlePlay = (idx) => {
     // Pause all other audios
     audioRefs.current.forEach((audio, i) => {
-      if (audio && i !== idx) audio.pause();
+      if (audio && i !== idx) {
+        audio.pause();
+        audio.currentTime = 0;
+      }
     });
     // Play the selected audio
     const audio = audioRefs.current[idx];
     if (audio) {
-      audio.currentTime = 0;
-      audio.play();
+      if (audio.paused) {
+        audio.currentTime = 0;
+        audio.play();
+      } else {
+        audio.pause();
+      }
     }
   };
 
@@ -41,18 +48,11 @@ export default function VoiceResults({ results, onClearResults }) {
               alt="play"
               style={{ cursor: "pointer" }}
               onClick={() => handlePlay(idx)}
+              title="Play/Pause Audio"
             />
             <div className="voice-data">
               <p>{result.fileName || t("Audio File")}</p>
               <p>{result.date || new Date().toLocaleString()}</p>
-              {result.audioUrl && (
-                <audio
-                  ref={(el) => (audioRefs.current[idx] = el)}
-                  src={result.audioUrl}
-                  style={{ display: "none" }}
-                  preload="auto"
-                />
-              )}
             </div>
           </div>
 
@@ -80,6 +80,19 @@ export default function VoiceResults({ results, onClearResults }) {
               onClick={() => onClearResults(result.id)}
             />
           </div>
+
+          {/* Audio player at the bottom of the card with 15px margin */}
+          {result.audioUrl && (
+            <div style={{ margin: "15px", textAlign: "center" }}>
+              <audio
+                ref={(el) => (audioRefs.current[idx] = el)}
+                src={result.audioUrl}
+                controls
+                style={{ width: "100%", maxWidth: "400px" }}
+                preload="auto"
+              />
+            </div>
+          )}
         </div>
       ))}
     </div>
