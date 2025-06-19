@@ -12,6 +12,8 @@ export default function Questions() {
   const [isAuthorized, setIsAuthorized] = useState(null);
   const [correctType, setCorrectType] = useState("");
   const [gameOver, setGameOver] = useState(false);
+  const [showFeedback, setShowFeedback] = useState(false);
+  const [isCorrectAnswer, setIsCorrectAnswer] = useState(false);
   const { t } = useTranslation();
   const navigate = useNavigate();
 
@@ -67,12 +69,20 @@ export default function Questions() {
   //   setRound(0);
   //   fetchAudio();
   // };
-
   const handleChoice = (userChoice) => {
-    setRound((prevRound) => prevRound + 1);
-    if (userChoice === correctType) {
+    const isCorrect = userChoice === correctType;
+    setIsCorrectAnswer(isCorrect);
+    setShowFeedback(true);
+    
+    if (isCorrect) {
       setScore((prevScore) => prevScore + 1);
     }
+    
+    // Hide feedback after 1.5 seconds and move to next round
+    setTimeout(() => {
+      setShowFeedback(false);
+      setRound((prevRound) => prevRound + 1);
+    }, 1500);
   };
 
   if (isAuthorized === null) {
@@ -93,22 +103,31 @@ export default function Questions() {
               </h2>
               <p>"{t("identify")}"</p>
             </div>
-          </div>
-
-          <div className="choices">
+          </div>          <div className="choices">
             <button
               className="real-button"
               onClick={() => handleChoice("Real")}
+              disabled={showFeedback}
             >
               {t("real")}
             </button>
             <button
               className="fake-button"
               onClick={() => handleChoice("Fake")}
+              disabled={showFeedback}
             >
               {t("fake")}
             </button>
           </div>
+          
+          {showFeedback && (
+            <div className={`feedback ${isCorrectAnswer ? 'correct' : 'incorrect'}`}>
+              <span className="feedback-icon">
+                {isCorrectAnswer ? '✓' : '✗'}
+              </span>
+            </div>
+          )}
+          
           <div className="audio" style={{ textAlign: "center" }}>
             {audioSrc ? (
               <audio controls src={audioSrc}></audio>
