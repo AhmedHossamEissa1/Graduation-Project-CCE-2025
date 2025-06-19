@@ -16,6 +16,8 @@ export default function Detection() {
   const [results, setResults] = useState([]);
   const [isAuthorized, setIsAuthorized] = useState(null);
   const [selectedFile, setSelectedFile] = useState(null);
+  const [detectedAudioFile, setDetectedAudioFile] = useState(null);
+  // const [showAudio, setShowAudio] = useState(false);
   const fileInputRef = useRef(null);
   const navigate = useNavigate();
 
@@ -57,7 +59,8 @@ export default function Detection() {
         );
         if (!response.ok) throw new Error("Failed to fetch stored voices");
         const data = await response.json();
-        const normalized = data.map((row) => ({
+        const normalized = data.map((row, index) => ({
+          id: row.id || Date.now() + index, // Ensure each result has a unique ID
           fileName: row.file_name,
           prediction: row.detection_value,
           confidence: row.confidence_score,
@@ -115,12 +118,13 @@ export default function Detection() {
           confidence: data.confidence_score,
           fileName: selectedFile.name,
           date: uploadDateTime,
+          // audioUrl: URL.createObjectURL(selectedFile), // Add audio URL for playback
         };
         setResults((prev) => {
           const updated = [...prev, newResult];
-          // Sort by date descending
           return updated.sort((a, b) => new Date(b.date) - new Date(a.date));
         });
+        setDetectedAudioFile(selectedFile); // Set the file for audio playback
       })
       .catch((error) => {
         setResults((prev) => [
@@ -130,6 +134,7 @@ export default function Detection() {
             error: t("detectionError"),
           },
         ]);
+        setDetectedAudioFile(null);
       })
       .finally(() => {
         setIsLoading(false);
@@ -167,16 +172,23 @@ export default function Detection() {
           display={"block"}
         />
 
+        
         <VoiceResults results={results} onClearResults={handleClearResults} />
-
+        
         <input
-          type="file"
+        type="file"
           ref={fileInputRef}
           style={{ display: "none" }}
           accept=".wav"
           onChange={handleFileChange}
-        />
-      </div>
+          />
+          </div>
+          {/* Show audio player after detection */}
+          {detectedAudioFile && (
+            <div style={{ textAlign: "center", margin: "1em 0" }}>
+              <audio controls src={URL.createObjectURL(detectedAudioFile)} />
+            </div>
+          )}
     </div>
   );
 }

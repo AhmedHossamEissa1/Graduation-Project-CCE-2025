@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useRef } from "react";
 import "../styles/voice_results.css";
 import trash from "../../../assets/images/trash.svg";
 import play from "../../../assets/images/play_detection.svg";
@@ -6,6 +6,20 @@ import { useTranslation } from "react-i18next";
 
 export default function VoiceResults({ results, onClearResults }) {
   const { t } = useTranslation();
+  const audioRefs = useRef([]);
+
+  const handlePlay = (idx) => {
+    // Pause all other audios
+    audioRefs.current.forEach((audio, i) => {
+      if (audio && i !== idx) audio.pause();
+    });
+    // Play the selected audio
+    const audio = audioRefs.current[idx];
+    if (audio) {
+      audio.currentTime = 0;
+      audio.play();
+    }
+  };
 
   if (!results || results.length === 0) {
     return <div className="no-results">{t("NoResults")}</div>;
@@ -19,13 +33,27 @@ export default function VoiceResults({ results, onClearResults }) {
           {t("clear_all")}
         </h4>
       </div>
-      {results.map((result) => (
+      {results.map((result, idx) => (
         <div className="inner" key={result.id}>
           <div className="first">
-            <img src={play} alt="play" />
+            <img
+              src={play}
+              alt="play"
+              style={{ cursor: "pointer" }}
+              onClick={() => handlePlay(idx)}
+              title="Play/Pause Audio"
+            />
             <div className="voice-data">
               <p>{result.fileName || t("Audio File")}</p>
               <p>{result.date || new Date().toLocaleString()}</p>
+              {result.audioUrl && (
+                <audio
+                  ref={(el) => (audioRefs.current[idx] = el)}
+                  src={result.audioUrl}
+                  style={{ display: "none" }}
+                  preload="auto"
+                />
+              )}
             </div>
           </div>
 
@@ -53,6 +81,8 @@ export default function VoiceResults({ results, onClearResults }) {
               onClick={() => onClearResults(result.id)}
             />
           </div>
+
+          
         </div>
       ))}
     </div>
