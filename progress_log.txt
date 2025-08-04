@@ -1,0 +1,10 @@
+Dark mode ==< Mohamed Emad (2 weeks)
+
+Flutter native screen (Delete manual splash screen and use flutter native splash package *Kiro* 1 week)
+google auth (Flutter app google auth button Ahmed Hossam 1 WEEK)
+Summary for project (Yones and Ali Taha make a summary for the project to show it to anyone interested in the project 2 Weeks)
+Social Media and  Demo (1 post for facebook and another for youtube, Demo on facebook 1 week Nour Nafady)
+
+Deployment (later)
+ 
+notifications (Later)
