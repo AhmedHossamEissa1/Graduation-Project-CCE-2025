@@ -74,3 +74,7 @@ class DeepFake extends StatelessWidget {
     );
   }
 }
+
+
+// سيبه هنا
+// flutter pub run intl_utils:generate

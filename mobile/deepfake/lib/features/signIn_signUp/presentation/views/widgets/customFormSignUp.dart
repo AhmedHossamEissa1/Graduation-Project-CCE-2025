@@ -10,7 +10,7 @@ import 'package:deepfake/features/signIn_signUp/presentation/views/widgets/custo
 import 'package:deepfake/features/signIn_signUp/presentation/views/widgets/emailForm.dart';
 import 'package:deepfake/features/signIn_signUp/presentation/views/widgets/passwordForm.dart';
 import 'package:deepfake/features/signIn_signUp/presentation/views/widgets/signInGestureDetector.dart';
-import 'package:deepfake/features/signIn_signUp/presentation/views/widgets/sign_up_with_google_button.dart';
+import 'package:deepfake/features/signIn_signUp/presentation/views/widgets/sign_with_google_button.dart';
 import 'package:deepfake/generated/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -149,7 +149,9 @@ class CustomformsignUp extends StatelessWidget {
                   height: screenHeight * 0.02,
                 ),
                 GestureDetector(
-                  child: const SignUpWithGoogleButton(),
+                  child: SignWithGoogleButton(
+                    str: S.of(context).signwithgoogle,
+                  ),
                 ),
                 SizedBox(
                   height: screenHeight * 0.01,

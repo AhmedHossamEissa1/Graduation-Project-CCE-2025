@@ -167,6 +167,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "scoreText": m1,
         "secondname": MessageLookupByLibrary.simpleMessage("Second Name"),
         "sery": MessageLookupByLibrary.simpleMessage("Marawan Sery"),
+        "signInwithgoogle":
+            MessageLookupByLibrary.simpleMessage("Sign In with Google"),
         "signin": MessageLookupByLibrary.simpleMessage("Sign In"),
         "signup": MessageLookupByLibrary.simpleMessage("Sign Up"),
         "signwithgoogle":

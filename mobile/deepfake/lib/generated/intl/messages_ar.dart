@@ -166,6 +166,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "scoreText": m1,
         "secondname": MessageLookupByLibrary.simpleMessage("الاسم الثاني"),
         "sery": MessageLookupByLibrary.simpleMessage("مروان سيري"),
+        "signInwithgoogle":
+            MessageLookupByLibrary.simpleMessage("تسجيل الدخول باستخدام جوجل"),
         "signin": MessageLookupByLibrary.simpleMessage("تسجيل دخول"),
         "signup": MessageLookupByLibrary.simpleMessage("انشاء حساب جديد"),
         "signwithgoogle":

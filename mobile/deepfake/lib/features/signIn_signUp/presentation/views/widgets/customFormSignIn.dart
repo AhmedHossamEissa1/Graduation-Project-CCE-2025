@@ -6,6 +6,7 @@ import 'package:deepfake/features/signIn_signUp/presentation/views/widgets/email
 import 'package:deepfake/features/signIn_signUp/presentation/views/widgets/forgetPasswordGestureDetector.dart';
 import 'package:deepfake/features/signIn_signUp/presentation/views/widgets/passwordForm.dart';
 import 'package:deepfake/features/signIn_signUp/presentation/views/widgets/signUpGestureDetecture.dart';
+import 'package:deepfake/features/signIn_signUp/presentation/views/widgets/sign_with_google_button.dart';
 import 'package:deepfake/generated/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:modal_progress_hud_nsn/modal_progress_hud_nsn.dart';
@@ -36,16 +37,17 @@ class _CustomformsigninState extends State<Customformsignin> {
       final String password = passwordController.text.trim();
 
       SignInService service = SignInService();
-      bool checkLoading =await service.signIn(context: context, email: email, password: password);
+      bool checkLoading = await service.signIn(
+          context: context, email: email, password: password);
       // UserModel? user = await getUser();
       // log(user.toString());
       if (!checkLoading) {
         isLoading = false;
         setState(() {});
-      }else{
+      } else {
         isLoading = false;
         setState(() {});
-      } 
+      }
     }
     isLoading = false;
     setState(() {});
@@ -92,7 +94,15 @@ class _CustomformsigninState extends State<Customformsignin> {
               onTap: () => signIn(context),
               child: const Continuebutton(),
             ),
-            SizedBox(height: screenHeight * 0.04),
+            SizedBox(height: screenHeight * 0.02),
+            GestureDetector(
+              child: SignWithGoogleButton(
+                str: S.of(context).signInwithgoogle,
+              ),
+            ),
+            SizedBox(
+              height: screenHeight * 0.02,
+            ),
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [

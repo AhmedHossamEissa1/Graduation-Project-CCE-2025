@@ -680,6 +680,16 @@ class S {
     );
   }
 
+  /// `Sign In with Google`
+  String get signInwithgoogle {
+    return Intl.message(
+      'Sign In with Google',
+      name: 'signInwithgoogle',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Return back to listen to the Converted Audio`
   String get return_back {
     return Intl.message(
