@@ -1,0 +1,134 @@
+{
+  "project_info": {
+    "project_number": "1144368098",
+    "project_id": "chat-app-f7807",
+    "storage_bucket": "chat-app-f7807.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1144368098:android:4a0bf5b84cf37b1ea4e7bb",
+        "android_client_info": {
+          "package_name": "com.example.chatbot"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "1144368098-oikl9gv6che8n76sh231aiehqrtfecak.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.chatbot",
+            "certificate_hash": "1d0b5e1289988531daa3780a934d71ac9576760e"
+          }
+        },
+        {
+          "client_id": "1144368098-hbv9cg8f5stcf22rk8o5epmpgodqcecn.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyASZDnaW5R6x2YI_lpJLPyxFbTebJupsIk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "1144368098-hbv9cg8f5stcf22rk8o5epmpgodqcecn.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "1144368098-6rvtltsaesuubj38tuv8fc2iarq7ke51.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.chatbot"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1144368098:android:a9b964674219cd93a4e7bb",
+        "android_client_info": {
+          "package_name": "com.example.deepfake"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "1144368098-hbv9cg8f5stcf22rk8o5epmpgodqcecn.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyASZDnaW5R6x2YI_lpJLPyxFbTebJupsIk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "1144368098-hbv9cg8f5stcf22rk8o5epmpgodqcecn.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "1144368098-6rvtltsaesuubj38tuv8fc2iarq7ke51.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.chatbot"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1144368098:android:118ab59fdc84dae9a4e7bb",
+        "android_client_info": {
+          "package_name": "com.example.test"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "1144368098-gdlu698ipk3p97oo6vrt3o0g8si1lfbo.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.test",
+            "certificate_hash": "f0d0a58c6acd2b84f02bb66c04f5f960d452b42f"
+          }
+        },
+        {
+          "client_id": "1144368098-hbv9cg8f5stcf22rk8o5epmpgodqcecn.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyASZDnaW5R6x2YI_lpJLPyxFbTebJupsIk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "1144368098-hbv9cg8f5stcf22rk8o5epmpgodqcecn.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "1144368098-6rvtltsaesuubj38tuv8fc2iarq7ke51.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.chatbot"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

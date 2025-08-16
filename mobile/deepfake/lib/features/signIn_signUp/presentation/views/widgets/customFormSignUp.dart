@@ -1,3 +1,6 @@
+
+import 'dart:developer';
+
 import 'package:deepfake/core/routing/app_router.dart';
 import 'package:deepfake/core/services/sign_up_service.dart';
 import 'package:deepfake/core/widgets/custom_scaffold_massegnger.dart';
@@ -149,6 +152,10 @@ class CustomformsignUp extends StatelessWidget {
                   height: screenHeight * 0.02,
                 ),
                 GestureDetector(
+                  onTap: () {
+                    log("Sign in with Google");
+                    BlocProvider.of<SignUpCubit>(context).signInWithGoogle();
+                  },
                   child: SignWithGoogleButton(
                     str: S.of(context).signwithgoogle,
                   ),

@@ -1,6 +1,5 @@
 import 'package:deepfake/core/utils/constants.dart';
 import 'package:deepfake/core/utils/styles.dart';
-import 'package:deepfake/generated/l10n.dart';
 import 'package:flutter/material.dart';
 
 class SignWithGoogleButton extends StatelessWidget {

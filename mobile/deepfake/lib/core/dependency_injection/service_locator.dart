@@ -3,8 +3,11 @@ import 'package:deepfake/core/repos/auth_repo/auth_repo.dart';
 import 'package:deepfake/core/repos/auth_repo/auth_repo_imple.dart';
 import 'package:deepfake/core/services/check_auth_service.dart';
 import 'package:deepfake/core/services/database_service.dart';
+import 'package:deepfake/core/services/firebase_auth_service.dart';
 import 'package:deepfake/core/services/postgerl_service.dart';
 import 'package:deepfake/core/utils/helper/audio_service.dart';
+import 'package:deepfake/features/signIn_signUp/data/repos/social_auth_repo_impl.dart';
+import 'package:deepfake/features/signIn_signUp/domain/repos/social_auth_repo.dart';
 import 'package:deepfake/features/speech_to_speech/data/repos/audio_repo_impl.dart';
 import 'package:deepfake/features/speech_to_speech/domain/audio_repo.dart';
 import 'package:dio/dio.dart';
@@ -30,6 +33,11 @@ void setUpServiceLocator() {
   getIt.registerSingleton<Dio>(Dio());
 
   getIt.registerSingleton<CheckAuthService>(CheckAuthService());
+  getIt.registerSingleton<FirebaseAuthService>(FirebaseAuthService());
+
+  getIt.registerSingleton<SocialAuthRepo>(SocialAuthRepoImpl(
+      firebaseAuthService: getIt.get<FirebaseAuthService>()));
+
   getIt.registerSingleton<AuthRepo>(AuthRepoImple(
     checkAuthService: getIt.get<CheckAuthService>(),
   ));

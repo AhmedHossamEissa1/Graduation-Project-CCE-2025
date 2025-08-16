@@ -7,7 +7,9 @@ import 'package:deepfake/core/utils/cubits/language_cubit/language_cubit.dart';
 import 'package:deepfake/core/utils/cubits/language_cubit/language_states.dart';
 import 'package:deepfake/core/utils/simple_bloc_observer.dart';
 import 'package:deepfake/core/widgets/gradient_background.dart';
+import 'package:deepfake/firebase_options.dart';
 import 'package:deepfake/generated/l10n.dart';
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -15,6 +17,9 @@ import 'package:hive_flutter/adapters.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
   await Hive.initFlutter();
   await setupDependencies();
   // Hive.registerAdapter(UserEntityAdapter());

@@ -1,5 +1,6 @@
 import 'package:deepfake/core/routing/app_router.dart';
 import 'package:deepfake/core/services/sign_in_service.dart';
+import 'package:deepfake/features/signIn_signUp/presentation/manager/signInCubit/signIn_cubit.dart';
 import 'package:deepfake/features/signIn_signUp/presentation/views/widgets/checkIcon.dart';
 import 'package:deepfake/features/signIn_signUp/presentation/views/widgets/continueButton.dart';
 import 'package:deepfake/features/signIn_signUp/presentation/views/widgets/emailForm.dart';
@@ -9,26 +10,26 @@ import 'package:deepfake/features/signIn_signUp/presentation/views/widgets/signU
 import 'package:deepfake/features/signIn_signUp/presentation/views/widgets/sign_with_google_button.dart';
 import 'package:deepfake/generated/l10n.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_web_auth/flutter_web_auth.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:modal_progress_hud_nsn/modal_progress_hud_nsn.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-void _loginWithGoogle() async {
-  final url = Uri.parse("http://192.168.1.13:4000/google");
+// void _loginWithGoogle() async {
+//   final url = Uri.parse("http://192.168.1.13:4000/google");
 
-  try {
-    bool launched = await launchUrl(
-      url,
-      mode: LaunchMode.externalApplication,
-    );
+//   try {
+//     bool launched = await launchUrl(
+//       url,
+//       mode: LaunchMode.externalApplication,
+//     );
 
-    if (!launched) {
-      throw 'Could not launch $url';
-    }
-  } catch (e) {
-    print("Error launching URL: $e");
-  }
-}
+//     if (!launched) {
+//       throw 'Could not launch $url';
+//     }
+//   } catch (e) {
+//     print("Error launching URL: $e");
+//   }
+// }
 
 class Customformsignin extends StatefulWidget {
   const Customformsignin({super.key});
@@ -115,7 +116,7 @@ class _CustomformsigninState extends State<Customformsignin> {
             ),
             SizedBox(height: screenHeight * 0.02),
             GestureDetector(
-              onTap: _loginWithGoogle,
+              onTap: BlocProvider.of<SigninCubit>(context).signInWithGoogle,
               child: SignWithGoogleButton(
                 str: S.of(context).signInwithgoogle,
               ),

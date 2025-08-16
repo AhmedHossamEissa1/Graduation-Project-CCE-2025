@@ -2,8 +2,10 @@
 // emad
 // const String ip = '192.168.1.5';
 
-const String ip = '192.168.1.13';
+// const String ip = '192.168.1.13';
 // eldok
+
+const String ip = 'localhost';
 
 class BackEndEndpoints {
   static const String baseUrl = 'http://$ip:4000';
@@ -15,4 +17,5 @@ class BackEndEndpoints {
   static const String checkAuth = '/checkAuth';
   static const String speechToSpeech = '/speechToSpeech';
   static const String textToSpeech = '$baseUrl/tts';
+  static const String googleSignIn = '$baseUrl/google';
 }

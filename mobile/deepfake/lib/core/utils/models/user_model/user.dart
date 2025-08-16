@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-class User {
+class UserData {
   int? id;
   String? firstName;
   String? lastName;
@@ -8,7 +8,7 @@ class User {
   String? password;
   String? country;
 
-  User({
+  UserData({
     this.id,
     this.firstName,
     this.lastName,
@@ -17,7 +17,7 @@ class User {
     this.country,
   });
 
-  factory User.fromMap(Map<String, dynamic> data) => User(
+  factory UserData.fromMap(Map<String, dynamic> data) => UserData(
         id: data['id'] as int?,
         firstName: data['first_name'] as String?,
         lastName: data['last_name'] as String?,
@@ -37,13 +37,13 @@ class User {
 
   /// `dart:convert`
   ///
-  /// Parses the string and returns the resulting Json object as [User].
-  factory User.fromJson(String data) {
-    return User.fromMap(json.decode(data) as Map<String, dynamic>);
+  /// Parses the string and returns the resulting Json object as [UserData].
+  factory UserData.fromJson(String data) {
+    return UserData.fromMap(json.decode(data) as Map<String, dynamic>);
   }
 
   /// `dart:convert`
   ///
-  /// Converts [User] to a JSON string.
+  /// Converts [UserData] to a JSON string.
   String toJson() => json.encode(toMap());
 }

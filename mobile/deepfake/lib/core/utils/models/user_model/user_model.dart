@@ -6,7 +6,7 @@ import 'user.dart';
 
 class UserModel {
   String? message;
-  User? user;
+  UserData? user;
 
   UserModel({this.message, this.user});
 
@@ -14,7 +14,7 @@ class UserModel {
         message: data['message'] as String?,
         user: data['user'] == null
             ? null
-            : User.fromMap(data['user'] as Map<String, dynamic>),
+            : UserData.fromMap(data['user'] as Map<String, dynamic>),
       );
 
   Map<String, dynamic> toMap() => {
@@ -29,7 +29,7 @@ class UserModel {
     return UserModel.fromMap(json.decode(data) as Map<String, dynamic>);
   }
 
-  UserEntity toEntity(UserModel model){
+  UserEntity toEntity(UserModel model) {
     return UserEntity.fromModel(model);
   }
 

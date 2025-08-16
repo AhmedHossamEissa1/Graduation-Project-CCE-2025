@@ -1,20 +1,20 @@
-import 'package:deepfake/core/utils/constants.dart';
-import 'package:deepfake/features/signIn_signUp/presentation/manager/signInCubit/signIn_states.dart';
+import 'package:deepfake/features/signIn_signUp/domain/repos/social_auth_repo.dart';
 import 'package:deepfake/features/signIn_signUp/presentation/manager/signUpCubit/signUp_states.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class SignUpCubit extends Cubit<SignUpStates> {
-  SignUpCubit() : super(InitialSignUpState());
+  SignUpCubit(this.authRepo) : super(InitialSignUpState());
 
-  Future<void> signUpFun({required email, required password}) async {
-    emit(LoadingSignUp());
+  final SocialAuthRepo authRepo;
 
-    await Future.delayed(const Duration(seconds: 2));
-    emit(SuccessSignUp());
-    // if (email == kEmail && password == kPassword) {
-    //   emit(SuccessSignUp());
-    // } else {
-    //   emit(FailSignUp());
-    // }
-  }
+
+    Future<void> signInWithGoogle() async {
+      emit(LoadingSignUp());
+      final result = await authRepo.signInWithGoogle();
+      result.fold(
+        (failure) => emit(FailSignUp(errorMessage: failure.message)),
+        (user) => emit(SuccessSignUp(user: user)),
+      );
+    }
+  
 }
