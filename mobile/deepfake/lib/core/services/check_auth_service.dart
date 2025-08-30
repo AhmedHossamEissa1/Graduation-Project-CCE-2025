@@ -15,7 +15,8 @@ class CheckAuthService {
 
     try {
       // Debug: Check what cookies we have
-      final cookies = await cookieJar.loadForRequest(Uri.parse(BackEndEndpoints.baseUrl));
+      final cookies =
+          await cookieJar.loadForRequest(Uri.parse(BackEndEndpoints.baseUrl));
       log("=== CheckAuth Cookie Debug ===");
       log("Available cookies: ${cookies.length}");
       for (var cookie in cookies) {
@@ -25,7 +26,7 @@ class CheckAuthService {
 
       // Make the request with proper cookie handling
       log("Making checkAuth request to: ${BackEndEndpoints.checkAuth}");
-      
+
       // Ensure cookies are sent with the request
       final response = await dio.get(
         BackEndEndpoints.checkAuth,
