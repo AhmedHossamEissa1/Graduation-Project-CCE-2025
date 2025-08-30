@@ -375,7 +375,7 @@ app.post("/speechToSpeech",uploadEither, async (req, res, next) => {
     
             // NEVER FORGET TO CHANGE THE URL OF THE API EVERY RUN !!!!!!
             const apiRes = await axios.post(
-              "https://292c-34-16-151-245.ngrok-free.app/convert",
+              "https://f67e07b3b6b6.ngrok-free.app/convert",
               formData,
               {
                 headers: formData.getHeaders(), // Include headers from FormData
@@ -544,6 +544,83 @@ passport.use("google", new GoogleStrategy({
     }
 }
 ));
+
+//! google flutter 
+app.post("/google-signin", async (req, res) => {
+  try {
+    const { email, displayName, photoURL, uid } = req.body;
+
+    console.log("=== Google Sign-in Debug ===");
+    console.log("Request body:", { email, displayName, uid });
+
+    const nameParts = displayName ? displayName.split(" ") : ["", ""];
+    const firstName = nameParts[0] || "";
+    const lastName = nameParts.length > 1 ? nameParts.slice(1).join(" ") : "";
+
+    const result = await db.query("SELECT * FROM users WHERE email = $1", [
+      email,
+    ]);
+
+    let user;
+    if (result.rows.length === 0) {
+      const insertResult = await db.query(
+        `INSERT INTO users (first_name, last_name, email, password, country) 
+         VALUES ($1, $2, $3, $4, $5) RETURNING *`,
+        [firstName, lastName, email, uid, "Egypt"]
+      );
+      user = insertResult.rows[0];
+      console.log("New Google user created:", user);
+    } else {
+      user = result.rows[0];
+      console.log("Existing Google user found:", user);
+    }
+
+    // Login the user and create session
+    req.login(user, (err) => {
+      if (err) {
+        console.error("❌ Error during req.login:", err);
+        return res.status(500).json({ message: "Failed to create session" });
+      }
+
+      console.log("✅ req.login successful");
+      console.log("Session after login:", {
+        sessionID: req.sessionID,
+        passport: req.session.passport,
+        isAuthenticated: req.isAuthenticated(),
+        user: req.user,
+      });
+
+      // Explicitly save the session
+      req.session.save((saveErr) => {
+        if (saveErr) {
+          console.error("❌ Error saving session:", saveErr);
+          return res.status(500).json({ message: "Failed to save session" });
+        }
+
+        console.log("✅ Session saved successfully");
+        console.log("Final session state:", {
+          sessionID: req.sessionID,
+          passport: req.session.passport,
+        });
+
+        return res.status(200).json({
+          message: "Google sign-in successful",
+          user: {
+            id: user.id,
+            email: user.email,
+            firstName: user.first_name,
+            lastName: user.last_name,
+            country: user.country,
+          },
+        });
+      });
+    });
+  } catch (err) {
+    console.error("Error in /google-signin:", err);
+    res.status(500).json({ message: "Internal server error" });
+  }
+});
+//! end of google flutter
 
 passport.serializeUser((user, cb) => {
     cb(null, user);

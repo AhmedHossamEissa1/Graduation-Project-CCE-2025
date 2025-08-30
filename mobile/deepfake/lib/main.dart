@@ -21,7 +21,7 @@ void main() async {
     options: DefaultFirebaseOptions.currentPlatform,
   );
   await Hive.initFlutter();
-  await setupDependencies();
+  // await setupDependencies();
   // Hive.registerAdapter(UserEntityAdapter());
 
   setUpServiceLocator();

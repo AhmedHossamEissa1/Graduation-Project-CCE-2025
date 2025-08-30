@@ -7,6 +7,8 @@ class UserData {
   String? email;
   String? password;
   String? country;
+  String? photoURL;
+  String? uid;
 
   UserData({
     this.id,
@@ -15,6 +17,8 @@ class UserData {
     this.email,
     this.password,
     this.country,
+    this.photoURL,
+    this.uid,
   });
 
   factory UserData.fromMap(Map<String, dynamic> data) => UserData(

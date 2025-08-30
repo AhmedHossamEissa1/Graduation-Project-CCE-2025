@@ -5,7 +5,8 @@
 // const String ip = '192.168.1.13';
 // eldok
 
-const String ip = 'localhost';
+// const String ip = 'localhost';
+const String ip = "192.168.1.4";
 
 class BackEndEndpoints {
   static const String baseUrl = 'http://$ip:4000';

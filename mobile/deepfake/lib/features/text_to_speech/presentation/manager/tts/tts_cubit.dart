@@ -21,17 +21,6 @@ class TtsCubit extends Cubit<TtsState> {
       ..options = BaseOptions(
         baseUrl: BackEndEndpoints.baseUrl,
       );
-    final dir = await getApplicationDocumentsDirectory();
-    final cookieJar = getIt<PersistCookieJar>(param1: FileStorage(dir.path));
-    dio.interceptors.add(CookieManager(cookieJar));
-
-    final cookies =
-        await cookieJar.loadForRequest(Uri.parse(BackEndEndpoints.baseUrl));
-    String cookieHeader =
-        cookies.map((cookie) => "${cookie.name}=${cookie.value}").join("; ");
-
-    log("cookies in game");
-    log("Cookies before request: ${await cookieJar.loadForRequest(Uri.parse(BackEndEndpoints.baseUrl))}");
 
     // Add validation and error handling for characterId parsing
       int parsedCharacterId;
@@ -60,7 +49,7 @@ class TtsCubit extends Cubit<TtsState> {
           headers: {
             'Content-Type': 'application/json',
             'Accept': 'application/json',
-            'Cookie': cookieHeader, // Manually add cookies
+            // 'Cookie': cookieHeader, // Manually add cookies
           },
           responseType: ResponseType.bytes,
         ),

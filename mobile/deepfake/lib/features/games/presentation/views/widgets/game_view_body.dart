@@ -1,5 +1,4 @@
 import 'package:deepfake/core/utils/constants.dart';
-import 'package:deepfake/core/utils/styles.dart';
 import 'package:deepfake/core/widgets/custom_appbar.dart';
 import 'package:deepfake/core/widgets/custom_buttons.dart';
 import 'package:deepfake/core/widgets/custom_text.dart';
@@ -13,7 +12,7 @@ import '../../manager/gaming/game_cubit.dart';
 import '../../manager/gaming/game_state.dart';
 
 class GameViewBody extends StatelessWidget {
-  GameViewBody({super.key});
+  const GameViewBody({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -37,9 +36,9 @@ class GameViewBody extends StatelessWidget {
                 padding: const EdgeInsets.all(16.0),
                 child: CustomHeaderGameViewText(
                   text: S.of(context).scoreText(
-                    state.score.toString(),
-                    state.totalRounds.toString(),
-                  ),
+                        state.score.toString(),
+                        state.totalRounds.toString(),
+                      ),
                 ),
               ),
               Center(
@@ -47,12 +46,12 @@ class GameViewBody extends StatelessWidget {
                   children: [
                     CustomHeaderGameViewText(
                       text: S.of(context).roundText(
-                        displayedRound.toString(),
-                        state.totalRounds.toString(),
-                      ),
+                            displayedRound.toString(),
+                            state.totalRounds.toString(),
+                          ),
                     ),
                     const SizedBox(height: 10),
-                     CustomRegularGameViewText(
+                    CustomRegularGameViewText(
                       //text: "Can you identify if this audio is real or fake?",
                       text: S.of(context).canyouidentifyifthisaudioisrealorfake,
                     ),
@@ -62,7 +61,7 @@ class GameViewBody extends StatelessWidget {
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
                           CustomGameButton(
-                          //  text: 'Real',
+                            //  text: 'Real',
                             text: S.of(context).realButton,
                             color: Colors.green,
                             onPressed: state.isLoading
@@ -88,14 +87,13 @@ class GameViewBody extends StatelessWidget {
                       Padding(
                         padding: const EdgeInsets.symmetric(vertical: 10),
                         child: Material(
-                          color: Colors.transparent,
-                          child: SoundPlayer(
-                            audioUrl: state.audioUrl,
-                            onLoadingChanged: (isLoading) {
-                              context.read<GameCubit>().setLoading(isLoading);
-                            },
-                          )
-                        ),
+                            color: Colors.transparent,
+                            child: SoundPlayer(
+                              audioUrl: state.audioUrl,
+                              onLoadingChanged: (isLoading) {
+                                context.read<GameCubit>().setLoading(isLoading);
+                              },
+                            )),
                       ),
                     const SizedBox(height: 6),
                     FeedbackWidget(

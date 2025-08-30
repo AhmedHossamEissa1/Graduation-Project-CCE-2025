@@ -26,14 +26,6 @@ class DetectionService {
 
   Future<String?> uploadAudioFile(String filePath) async {
     try {
-      final dir = await getApplicationDocumentsDirectory();
-      final cookieJar = getIt<PersistCookieJar>(param1: FileStorage(dir.path));
-      dio.interceptors.add(CookieManager(cookieJar));
-
-      final cookies =
-          await cookieJar.loadForRequest(Uri.parse(BackEndEndpoints.baseUrl));
-      final cookieHeader =
-          cookies.map((cookie) => "${cookie.name}=${cookie.value}").join("; ");
 
       final formData = FormData.fromMap({
         'uploadTime': returnDateNow(),
@@ -49,7 +41,6 @@ class DetectionService {
         options: Options(
           headers: {
             "Content-Type": "multipart/form-data",
-            "Cookie": cookieHeader,
           },
         ),
       );

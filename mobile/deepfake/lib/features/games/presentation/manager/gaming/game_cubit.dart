@@ -1,19 +1,17 @@
 import 'dart:convert';
 import 'dart:developer';
-import 'package:cookie_jar/cookie_jar.dart';
+
 import 'package:deepfake/core/dependency_injection/service_locator.dart';
 import 'package:deepfake/core/utils/back_end_endpoints.dart';
-import 'package:dio_cookie_manager/dio_cookie_manager.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:dio/dio.dart';
-import 'package:path_provider/path_provider.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+
 import '../../../../../generated/l10n.dart';
 import 'game_state.dart';
 
 class GameCubit extends Cubit<GameState> {
   final Dio _dio = getIt.get<Dio>();
   static const int _totalRounds = 5;
-  late PersistCookieJar _cookieJar;
 
   GameCubit() : super(GameState.initial()) {
     Future.microtask(() => _initializeDio().then((_) => fetchNewAudio()));
@@ -21,42 +19,28 @@ class GameCubit extends Cubit<GameState> {
 
   Future<void> _initializeDio() async {
     try {
-      final dir = await getApplicationDocumentsDirectory();
-      _cookieJar = getIt<PersistCookieJar>(param1: FileStorage(dir.path));
-
       _dio
         ..options.baseUrl = BackEndEndpoints.baseUrl
-        ..interceptors.add(CookieManager(_cookieJar))
         ..options.connectTimeout = const Duration(seconds: 15)
         ..options.receiveTimeout = const Duration(seconds: 15)
         ..options.validateStatus = (status) => status! < 500;
 
       log("🍪 Dio initialized with cookie management");
-      await _verifySessionCookies();
+      // await _verifySessionCookies();
     } catch (e) {
       log("❌ Dio initialization error: $e");
       _handleError('Connection initialization failed');
     }
   }
 
-  Future<void> _verifySessionCookies() async {
-    final cookies =
-        await _cookieJar.loadForRequest(Uri.parse(BackEndEndpoints.baseUrl));
-    if (cookies.isEmpty) {
-      log("⚠️ No session cookies found - user might be unauthenticated");
-    } else {
-      log("🔐 Existing cookies: ${cookies.map((c) => "${c.name}=${c.value}").join('; ')}");
-    }
-  }
-
-  Future<Map<String, String>> _getRequestHeaders() async {
-    final cookies =
-        await _cookieJar.loadForRequest(Uri.parse(BackEndEndpoints.baseUrl));
-    return {
-      'Accept': 'audio/wav',
-      'Cookie': cookies.map((c) => "${c.name}=${c.value}").join('; '),
-    };
-  }
+  // Future<Map<String, String>> _getRequestHeaders() async {
+  //   final cookies =
+  //       await _cookieJar.loadForRequest(Uri.parse(BackEndEndpoints.baseUrl));
+  //   return {
+  //     'Accept': 'audio/wav',
+  //     'Cookie': cookies.map((c) => "${c.name}=${c.value}").join('; '),
+  //   };
+  // }
 
   Future<void> fetchNewAudio() async {
     try {
@@ -65,12 +49,12 @@ class GameCubit extends Cubit<GameState> {
         audioUrl: '',
         errorMessage: null,
       ));
-      final headers = await _getRequestHeaders();
+      // final headers = await _getRequestHeaders();
       log("🌐 Fetching audio from: ${BackEndEndpoints.baseUrl}/game");
       final response = await _dio.get(
         '${BackEndEndpoints.baseUrl}/game',
         options: Options(
-          headers: headers,
+          // headers: headers,
           responseType: ResponseType.bytes,
           validateStatus: (status) => true,
         ),
@@ -200,7 +184,7 @@ class GameCubit extends Cubit<GameState> {
 
       if (response.statusCode == 200) {
         log("✅ Session refreshed successfully");
-        await _verifySessionCookies();
+        // await _verifySessionCookies();
         fetchNewAudio();
       } else {
         _handleError('Session refresh failed');

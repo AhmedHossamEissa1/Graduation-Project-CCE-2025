@@ -41,7 +41,7 @@ class HomeViewBody extends StatelessWidget {
             password: state.userData.password,
           );
 
-
+          log("User Entity: ${userEntity.toJson()}");
           final userJson = jsonEncode(userEntity.toJson());
 
 

@@ -1,7 +1,6 @@
 import 'dart:developer';
 import 'dart:io';
 
-import 'package:cookie_jar/cookie_jar.dart';
 import 'package:dartz/dartz.dart';
 import 'package:deepfake/core/dependency_injection/service_locator.dart';
 import 'package:deepfake/core/errors/failure.dart';
@@ -9,7 +8,6 @@ import 'package:deepfake/core/services/database_service.dart';
 import 'package:deepfake/core/utils/back_end_endpoints.dart';
 import 'package:deepfake/core/utils/constants.dart';
 import 'package:dio/dio.dart';
-import 'package:dio_cookie_manager/dio_cookie_manager.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 
@@ -28,10 +26,6 @@ class PostgerlService implements DatabaseService {
         receiveTimeout: const Duration(minutes: 3),
         responseType: ResponseType.bytes,
       );
-
-    final dir = await getApplicationDocumentsDirectory();
-    final cookieJar = getIt<PersistCookieJar>(param1: FileStorage(dir.path));
-    dio.interceptors.add(CookieManager(cookieJar));
 
     try {
       Response<List<int>>? response;
@@ -85,6 +79,7 @@ class PostgerlService implements DatabaseService {
 
       log('Returned filename: $fileName');
 
+      final dir = await getApplicationDocumentsDirectory();
       final outputPath = p.join(dir.path, fileName);
       await File(outputPath).writeAsBytes(response.data!);
       return Right(outputPath);

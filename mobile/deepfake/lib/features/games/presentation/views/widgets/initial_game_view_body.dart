@@ -2,7 +2,6 @@ import 'package:deepfake/core/routing/app_router.dart';
 import 'package:deepfake/core/utils/constants.dart';
 import 'package:deepfake/core/utils/styles.dart';
 import 'package:deepfake/core/widgets/custom_appbar.dart';
-import 'package:deepfake/features/games/presentation/views/widgets/test_soud_player.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -68,8 +67,9 @@ class InitialGameViewBody extends StatelessWidget {
                       children: [
                         // First part of the text with semi-bold style and font size 18
                         TextSpan(
-                         // text: "Welcome to the Audio Deepfake Challenge!\n",
-                          text: S.of(context).welcometotheAudioDeepfakeChallenge,
+                          // text: "Welcome to the Audio Deepfake Challenge!\n",
+                          text:
+                              S.of(context).welcometotheAudioDeepfakeChallenge,
                           style: Styles.textStyle18Game, // Semi-bold
                         ),
                         // Remaining part of the text with regular style and font size 14
@@ -94,7 +94,7 @@ class InitialGameViewBody extends StatelessWidget {
           height: 18,
         ),
         Text(
-         // "Can You Detect the Audio Deep fake?",
+          // "Can You Detect the Audio Deep fake?",
           S.of(context).canYouDetecttheAudioDeepfake,
           style: Styles.textStyle18GameBold,
         ),
@@ -103,7 +103,7 @@ class InitialGameViewBody extends StatelessWidget {
         ),
         Text(
             //"Challenge the AI and test your skills!?",
-         S.of(context).challengetheAIandtestyourskills,
+            S.of(context).challengetheAIandtestyourskills,
             style: Styles.textStyle16Regular),
         kSizedBox16,
         Container(

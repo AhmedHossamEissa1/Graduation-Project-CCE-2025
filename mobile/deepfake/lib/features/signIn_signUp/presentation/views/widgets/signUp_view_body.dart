@@ -1,5 +1,5 @@
 import 'package:deepfake/core/utils/styles.dart';
-import 'package:deepfake/features/signIn_signUp/presentation/views/widgets/customFormSignUp.dart';
+import 'package:deepfake/features/signIn_signUp/presentation/views/widgets/custom_form_sign_up.dart';
 import 'package:deepfake/generated/l10n.dart';
 import 'package:flutter/material.dart';
 

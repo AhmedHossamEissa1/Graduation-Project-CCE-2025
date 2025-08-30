@@ -13,27 +13,28 @@ class SocialAuthRepoImpl extends SocialAuthRepo {
   SocialAuthRepoImpl({required this.firebaseAuthService});
 
   @override
-  Future<Either<Failure, UserData>> signInWithGoogle() async {
+  Future<Either<Failure, User>> signInWithGoogle() async {
     try {
       final User user = await firebaseAuthService.signInWithGoogle();
 
       // Split display name into first and last name
-      final fullName = user.displayName ?? '';
-      final nameParts = fullName.split(' ');
-      final firstName = nameParts.isNotEmpty ? nameParts.first : '';
-      final lastName =
-          nameParts.length > 1 ? nameParts.sublist(1).join(' ') : '';
+      // final fullName = user.displayName ?? '';
+      // final nameParts = fullName.split(' ');
+      // final firstName = nameParts.isNotEmpty ? nameParts.first : '';
+      // final lastName =
+      //     nameParts.length > 1 ? nameParts.sublist(1).join(' ') : '';
 
       return right(
-        UserData(
-          id: user.uid
-              .hashCode, // Convert UID to int using hashCode instead of parsing
-          email: user.email ?? '',
-          firstName: firstName,
-          lastName: lastName,
-          country: 'Egypt',
-          password: user.uid,
-        ),
+        // UserData(
+        //   id: user.uid
+        //       .hashCode, // Convert UID to int using hashCode instead of parsing
+        //   email: user.email ?? '',
+        //   firstName: firstName,
+        //   lastName: lastName,
+        //   country: 'Egypt',
+        //   password: user.uid,
+        // ),
+        user
       );
     } on FirebaseAuthException catch (e) {
       log("FirebaseAuthException during Google sign-in: ${e.code} - ${e.message}");
