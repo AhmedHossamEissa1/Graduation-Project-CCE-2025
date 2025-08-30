@@ -50,7 +50,6 @@ class SignInService {
       customScaffold(context, message: S.of(context).wrong);
       return false;
     }
-    return true;
   }
 
   Future<bool> signInWithGoogle({
